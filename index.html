@@ -1430,6 +1430,7 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .kh-swipe{position:relative;overflow:hidden;border-radius:14px}
 .kh-del{position:absolute;right:0;top:0;bottom:0;width:96px;border:0;background:#C92A2A;color:#fff;font:inherit;font-weight:700;border-radius:0 14px 14px 0;cursor:pointer}
 .kh-swipe .kh-it{position:relative;z-index:1;background:var(--surface);transition:transform .22s ease;touch-action:pan-y}
+.it svg{width:23px!important;height:23px!important}.it.it-sm svg{width:19px!important;height:19px!important}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -3770,7 +3771,7 @@ const IC_COL = ["emerald","teal","cyan","blue","indigo","violet","purple","fuchs
 const icTile = (name, col, cls = "") => `<span class="it it-${col} ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC_P[name] || IC_P.book}</svg></span>`;
 // each tool's icon and colour, used wherever the tool appears
 const IC_OF = { quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
-  khatam:["users","fuchsia"], wudu:["drop","cyan"], ghusl:["shower","blue"], salah:["rug","indigo"], qadaguide:["history","violet"], umrah:["kaaba","purple"], hajj:["kaaba","fuchsia"],
+  khatam:["users","fuchsia"], wudu:["drop","cyan"], ghusl:["shower","blue"], salah:["rug","indigo"], qadaguide:["history","violet"], umrah:["kaaba","purple"], pilgrim:["kaaba","purple"], hajj:["kaaba","fuchsia"],
   qibla:["compass","rose"], qada:["calendar","red"], zakat:["coins","orange"], inherit:["scale","amber"], stories:["scroll","orange"], lineage:["tree","amber"], family:["home","lime"],
   prophets:["star","green"], cards:["refresh","emerald"], mycards:["cards","teal"], qaida:["alif","blue"], dict:["search","indigo"], techdict:["bookclosed","violet"], glossary:["words","purple"],
   tools:["grid","blue"], mywords:["pen","orange"], course:["cap","indigo"], share:["share","teal"], settings:["gear","slate"], read:["book","amber"] };
@@ -3815,8 +3816,7 @@ function toolsView(){
       ${row('data-guide="ghusl"', "drop", "Ghusl", "Step by step")}
       ${row('data-guide="salah"', "pray", "Prayer", "Every position and what to say")}
       ${row('data-guide="qada"', "qada", "Missed prayers", "How to make them up")}
-      ${row('data-guide="umrah"', "kaaba", "'Umrah", "Step by step, with the du'as")}
-      ${row('data-guide="hajj"', "kaaba", "Hajj", "Day by day, with the du'as")}</div>
+      ${row('data-go="pilgrim"', "kaaba", "Hajj and 'Umrah", "Step by step, with the du'as")}</div>
     <p class="label">Calculators</p><div class="stack">
       ${row('data-go="qibla"', "qibla", "Qibla", "Point your phone to the Ka'bah")}
       ${row('data-go="qada"', "qada", "Qada' tracker", "Count and track missed prayers")}
@@ -3842,7 +3842,7 @@ function guideView(id){
   if (!GUIDES) { loadGuides().then(render); return shell(`<p class="muted">Loading…</p>`); }
   const g = GUIDES.find(x => x.id === id); if (!g) return shell(`<p class="muted">Not found.</p>`);
   const done = (S.guides||{})[id] || [], n = g.steps.length, d = done.length;
-  return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1 style="margin-bottom:2px">${esc(g.title)}</h1>
+  return shell(`${/^(hajj|umrah)$/.test(id) ? `<button class="back" data-go="pilgrim">${ICON.back} Hajj and 'Umrah</button>` : `<button class="back" data-go="tools">${ICON.back} Tools</button>`}<h1 style="margin-bottom:2px">${esc(g.title)}</h1>
     <p class="muted" style="margin:0 0 10px">${esc(g.sub)}. From ${esc(g.src)}.</p>
     <div class="topic-p" style="margin-bottom:14px"><span class="bar" style="flex:1;height:6px"><i style="width:${Math.max(2, d/n*100)}%;background:var(--brand)"></i></span><span class="small muted">${d} of ${n}</span></div>
     ${g.steps.some(x => x.rule) ? `<details class="exbox"><summary><b>What do Fard, Wajib and Sunnah mean?</b></summary><ul class="small" style="margin:8px 0 0;padding-left:18px;line-height:1.55">
@@ -4412,6 +4412,10 @@ function toolsRender(app){
   if (view.name === "qasaid") { app.innerHTML = qasaidView(view.id); return true; }
   if (view.name === "amal") { app.innerHTML = amalView(); return true; }
   if (view.name === "khatam") { app.innerHTML = khatamView(); return true; }
+  if (view.name === "pilgrim") { app.innerHTML = shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>Hajj and 'Umrah</h1>
+    <p class="muted" style="margin:-4px 0 16px">Which are you performing?</p>
+    <div class="kh-opts"><button class="item tool" data-guide="hajj">${icFor("hajj")}<span style="min-width:0"><span class="t">Hajj</span><br><span class="s">Tamattu', day by day</span></span><span aria-hidden="true">›</span></button>
+    <button class="item tool" data-guide="umrah">${icFor("umrah")}<span style="min-width:0"><span class="t">'Umrah</span><br><span class="s">Step by step, with the du'as</span></span><span aria-hidden="true">›</span></button></div>`); return true; }
   if (view.name === "placement") { app.innerHTML = placementView(); return true; }
   if (view.name === "techdict") { app.innerHTML = techView(); return true; }
   if (view.name === "duas") { app.innerHTML = duasView(view.sec); return true; }
@@ -4767,7 +4771,7 @@ const HOME_TOOLS = [
   ["glossary", 'data-go="glossary"', () => TOOL_ICON.book, "Words to know", () => "Key terms explained"],
   ["wudu", 'data-guide="wudu"', () => TOOL_ICON.drop, "Wudu guide", () => "Step by step"],
   ["salah", 'data-guide="salah"', () => TOOL_ICON.pray, "How to pray", () => "Step by step"],
-  ["umrah", 'data-guide="umrah"', () => TOOL_ICON.kaaba, "'Umrah guide", () => "Step by step"],
+  ["umrah", 'data-go="pilgrim"', () => TOOL_ICON.kaaba, "Hajj and 'Umrah", () => "Step by step"],
   ["family", 'data-golin="family"', () => TOOL_ICON.tree, "Prophet's ﷺ family", () => "Family tree"],
   ["prophets", 'data-golin="prophets"', () => TOOL_ICON.star, "The Prophets عليهم السلام", () => "From Adam to Muhammad ﷺ"],
 ];
@@ -8479,5 +8483,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=ca756313c5");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=98a83d4b23");</script></body>
 </html>
