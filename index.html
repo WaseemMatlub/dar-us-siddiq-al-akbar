@@ -1433,6 +1433,7 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .it svg{width:23px!important;height:23px!important}.it.it-sm svg{width:19px!important;height:19px!important}
 .lcard .lc-h,.kh-top h1{font-family:"Libre Baskerville","Honor",Georgia,serif}
 .kh-row .kh-mid b{font-size:1.02rem}.kh-row.done .kh-mid b{color:var(--muted)}.kh-chip.me{font-weight:800}
+.kh-acts{display:flex;align-items:center;gap:8px;flex:none;max-width:62%}.kh-acts .kh-chip{max-width:110px}.kh-tk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;font-size:.7rem;margin-right:2px}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -8403,8 +8404,8 @@ function khatamOne(id){
         if (KH_F !== "all" && KH_F !== st) return "";
         const sub = p.k === "quran" ? "" : `<span class="kh-sub">${DL_PARTS[j]}</span>`;
         const right = !c ? `<button class="kh-res" data-take="${i}|${j + 1}">Reserve</button>`
-          : c.done ? `<span class="kh-chip ok">✓ ${esc(c.name)}</span>`
-          : `<span class="kh-chip ${c.mine ? "me" : ""}">${esc(c.name)}</span>`;
+          : c.done ? `<span class="kh-chip ok"><span class="kh-tk" aria-hidden="true">✓</span> ${esc(c.name)}</span>`
+          : c.mine ? `<span class="kh-acts"><span class="kh-chip me">${esc(c.name)}</span><button class="kh-res solid" data-kdone="${c.id}">Complete</button></span>` : `<span class="kh-chip">${esc(c.name)}</span>`;
         return `<div class="kh-row ${st}"><span class="kh-mid"><b>${unitName(p, j + 1)}</b>${sub}</span>${right}</div>`; }).join("");
       return `<section class="card kh-sec"><div class="kh-h"><h2>${p.k === "quran" ? "Complete Qur'an" : "Dala'il al-Khayrat"}</h2><span class="kh-meta">${nd} read · ${nr} reserved · ${n - cl.length} available</span></div>
         <div class="kh-bar"><i style="width:${nd / n * 100}%"></i><b style="width:${nr / n * 100}%"></b></div>
@@ -8423,7 +8424,7 @@ function khatamOne(id){
   const pct = total ? Math.round(done / total * 100) : 0;
   const myRows = mine.map(c => { const p = d.parts[c.sec], what = p.k === "quran" || p.k === "dalail" ? unitName(p, c.slot) + (p.k === "dalail" ? ` · ${DL_PARTS[c.slot - 1]}` : "") : `${partTitle(p)} × ${c.n}`;
     return `<div class="kh-my"><span class="kh-mid"><b>${what}</b><span class="kh-sub">${p.k === "quran" ? "Complete Qur'an" : p.k === "dalail" ? "Dala'il al-Khayrat" : "Reserved by you"}</span></span>
-      <button class="kh-res solid" data-kdone="${c.id}">Mark Read</button><button class="kh-x" data-krel="${c.id}" aria-label="Give back">✕</button></div>`; }).join("");
+      <button class="kh-res solid" data-kdone="${c.id}">Complete</button><button class="kh-x" data-krel="${c.id}" aria-label="Give back">✕</button></div>`; }).join("");
   return shell(`<button class="back" data-go="khatam">${ICON.back} Esaal-e-Sawaab</button>
     <section class="kh-top"><p class="kh-int">${esc(d.intention || "Esaal-e-Sawaab")}</p><h1>${esc(d.for || d.title)}</h1>
       <p class="kh-dua" lang="ar" dir="rtl">اَللّٰهُمَّ أَوْصِلْ ثَوَابَ مَا قَرَأْنَاهُ</p>
@@ -8431,7 +8432,7 @@ function khatamOne(id){
       <div class="kh-stats"><span><b>${done}</b>Read</span><span><b>${res}</b>Reserved</span><span><b>${Math.max(0, total - done - res)}</b>Available</span></div>
       <button class="btn kh-share" id="khshare">${typeof ICON.share === "string" ? ICON.share : ""} Invite People</button>
       <button class="kh-namebtn" id="khname">${S.khName ? `Reading as <b>${esc(S.khName)}</b> · Change` : "Add your name"}</button></section>
-    ${mine.length ? `<section class="card kh-sec kh-mine"><div class="kh-h"><h2>Your Reading</h2><span class="kh-meta">Tap Mark Read when you finish</span></div>${myRows}</section>` : ""}
+    ${mine.length ? `<section class="card kh-sec kh-mine"><div class="kh-h"><h2>Your Reading</h2><span class="kh-meta">Tap Complete when you finish</span></div>${myRows}</section>` : ""}
     ${secs}
     <p class="small muted" style="margin:14px 2px">Anyone with the link can join. Names appear here as soon as people reserve.</p>`);
 }
@@ -8480,7 +8481,7 @@ function bindKhatam(app){
   app.querySelectorAll("[data-kf]").forEach(b => b.onclick = () => { KH_F = b.dataset.kf; const y = window.scrollY; render(); window.scrollTo(0, y); });
   app.querySelectorAll("[data-take]").forEach(b => b.onclick = () => named(() => { const [s, j] = b.dataset.take.split("|").map(Number); b.disabled = true; act("khatam_claim", { p_sec:s, p_slot:j, p_n:1, p_name:S.khName }, "Reserved. JazakAllahu khayran"); }));
   app.querySelectorAll("[data-tally]").forEach(b => b.onclick = () => named(() => { const s = +b.dataset.tally, n = Math.max(1, Math.min(1000, +$("#kc" + s).value || 1)); b.disabled = true; act("khatam_claim", { p_sec:s, p_slot:null, p_n:n, p_name:S.khName }, "Reserved. JazakAllahu khayran"); }));
-  app.querySelectorAll("[data-kdone]").forEach(b => b.onclick = () => act("khatam_update", { p_claim:+b.dataset.kdone, p_action:"done" }, "May Allah accept it"));
+  app.querySelectorAll("[data-kdone]").forEach(b => b.onclick = () => act("khatam_update", { p_claim:+b.dataset.kdone, p_action:"done" }, "Completed. May Allah accept it"));
   app.querySelectorAll("[data-kundo]").forEach(b => b.onclick = () => act("khatam_update", { p_claim:+b.dataset.kundo, p_action:"undo" }));
   app.querySelectorAll("[data-krel]").forEach(b => b.onclick = () => confirmBox("Give this back so someone else can read it?", () => act("khatam_update", { p_claim:+b.dataset.krel, p_action:"release" }), "Give back", "Keep it"));
   KH_T = setInterval(() => { if (view.name !== "khatam" || view.id !== id || document.hidden || document.querySelector(".modal")) return; rel(); }, 5000);
@@ -8500,5 +8501,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=7d80916109");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=ba092a9c14");</script></body>
 </html>
