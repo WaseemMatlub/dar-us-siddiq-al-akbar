@@ -1431,6 +1431,7 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .kh-del{position:absolute;right:0;top:0;bottom:0;width:96px;border:0;background:#C92A2A;color:#fff;font:inherit;font-weight:700;border-radius:0 14px 14px 0;cursor:pointer}
 .kh-swipe .kh-it{position:relative;z-index:1;background:var(--surface);transition:transform .22s ease;touch-action:pan-y}
 .it svg{width:23px!important;height:23px!important}.it.it-sm svg{width:19px!important;height:19px!important}
+.lcard .lc-h,.kh-top h1{font-family:"Libre Baskerville","Honor",Georgia,serif}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -7348,10 +7349,10 @@ const deckPic = x => { if (!x || !x.id || typeof artURI !== "function") return "
 const LESSON_ART = {
   belief1:["study","bookOpen","day"], aq_islam:["custom","levels","day"], aq_proof:["nightsky","galaxy","night"], belief2:["nightsky","hourglass","night"],
   belief3:["nightsky","starBright","night"], belief4:["study","lightbeam","day"], aq_twenty:["study","lawh","dawn"], aq_speech:["masjid","mushafOpen","day"],
-  aq_jaiz:["study","scaleHang","day"], belief5:["desert","tablets","gold"], aq_nabi:["oasis","dome","day"], aq_kutub:["study","bookStack","day"],
+  aq_jaiz:["study","scaleHang","day"], belief5:["desert","tablets","gold"], aq_nabi:["oasis","dome","day"], aq_kutub:["study","books","dawn"],
   aq_shahada:["masjid","mishkat","night"], belief6:["study","lawh","day"], aq_sins:["garden","seedling","day"], aq_riddah:["hijaz","signpost","dusk"],
   aq_shirk:["desert","sunset","dusk"], aq_mawlid:["courtyard","garland","night"], aq_ghayb:["home","candle","night"], aq_akhira:["hijaz","bridge","dusk"],
-  aq_ruya:["garden","path","gold"], aq_qadr:["study","pen","day"], aq_signs:["desert","hourglass","dusk"], aq_awliya:["courtyard","lantern","night"], aq_jamaa:["courtyard","rows","dusk"],
+  aq_ruya:["custom","paradise","day"], aq_qadr:["study","pen","day"], aq_signs:["desert","hourglass","dusk"], aq_awliya:["courtyard","lantern","night"], aq_jamaa:["courtyard","rows","dusk"],
   fiqh0:["study","scroll","day"], f_istinja:["home","ewer","day"], purity1:["desert","well","day"], purity2:["masjid","wuduArea","day"], purity3:["home","miswak","day"],
   purity4:["garden","drops","day"], purity5:["home","bucket","day"], f_discharge:["home","towel","day"], f_najasa:["home","clothesline","day"], purity6:["desert","stone","day"],
   fiqh_khuff:["home","khuff","day"], fiqh_hayd:["home","calendar","day"], f_madhur:["home","medicine","day"], f_times:["masjid","timetable","dawn"], f_adhan:["masjid","minaret","dawn"],
@@ -7399,15 +7400,29 @@ const fitVB = (b, W, H, pad) => { const w = b.width * (1 + pad * 2), h = b.heigh
 // hand-drawn pictures for lessons no single object can show
 const EMB_CUSTOM = {
   // the hadith of Jibril: Islam, Iman and Ihsan as three rising steps, lit from above
-  levels: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><radialGradient id="lvG" cx="50%" cy="20%" r="55%"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE9A8" stop-opacity=".25"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
-    <linearGradient id="lvA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCC0"/><stop offset="1" stop-color="#D2C09A"/></linearGradient><linearGradient id="lvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCCBA6"/><stop offset="1" stop-color="#C4AE83"/></linearGradient><linearGradient id="lvC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDB78C"/><stop offset="1" stop-color="#B09670"/></linearGradient></defs>
-    <circle cx="150" cy="78" r="76" fill="url(#lvG)"/>
-    <ellipse cx="150" cy="208" rx="118" ry="9" fill="#000" opacity=".12"/>
-    <rect x="40" y="164" width="220" height="42" rx="6" fill="url(#lvC)"/><rect x="40" y="164" width="220" height="7" rx="3" fill="#E7D9BB"/>
-    <rect x="74" y="124" width="152" height="42" rx="6" fill="url(#lvB)"/><rect x="74" y="124" width="152" height="7" rx="3" fill="#EFE3C8"/>
-    <rect x="108" y="84" width="84" height="42" rx="6" fill="url(#lvA)"/><rect x="108" y="84" width="84" height="7" rx="3" fill="#F6EDD7"/>
-    <g fill="#0F5A4A"><circle cx="150" cy="190" r="5"/><circle cx="138" cy="148" r="5"/><circle cx="162" cy="148" r="5"/><circle cx="134" cy="108" r="5"/><circle cx="150" cy="108" r="5"/><circle cx="166" cy="108" r="5"/></g>
-    <path d="M150 30l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L150 58.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8Z" fill="#E2B34C"/><path d="M150 30l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L150 58.7Z" fill="#F0C865"/></svg>` };
+  // Islam, Iman and Ihsan: three nested arches, like a mihrab, each deeper and brighter, a lamp lit in the innermost
+  levels: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><radialGradient id="lvL" cx="50%" cy="62%" r="40%"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".6" stop-color="#F4D58A" stop-opacity=".55"/><stop offset="1" stop-color="#F4D58A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lvF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F5A4A"/><stop offset="1" stop-color="#0B4438"/></linearGradient></defs>
+    <ellipse cx="150" cy="221" rx="112" ry="6" fill="#000" opacity=".1"/>
+    <path d="M44 218V108C44 58 96 22 150 8C204 22 256 58 256 108V218Z" fill="url(#lvF)"/>
+    <path d="M44 218V108C44 58 96 22 150 8C204 22 256 58 256 108V218" fill="none" stroke="#C9A24A" stroke-width="5"/>
+    <path d="M74 218V118C74 80 112 50 150 38C188 50 226 80 226 118V218Z" fill="#E9DCC0"/>
+    <path d="M104 218V128C104 102 128 80 150 72C172 80 196 102 196 128V218Z" fill="#F7EFDC"/>
+    <rect x="44" y="214" width="212" height="8" rx="2" fill="#C9A24A"/>
+    <circle cx="150" cy="150" r="58" fill="url(#lvL)"/>
+    <path d="M150 104v14" stroke="#8C6A2A" stroke-width="2"/><path d="M136 122h28l-4 30h-20Z" fill="#D9AE5A"/><path d="M140 152h20l-3 8h-14Z" fill="#B88A35"/><ellipse cx="150" cy="136" rx="6" ry="9" fill="#FFF6D8"/>
+    <g fill="#C9A24A"><circle cx="150" cy="24" r="3"/></g></svg>`,
+  // seeing Allah in Paradise: gardens beneath which rivers flow, opening onto light
+  paradise: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><clipPath id="pdC"><path d="M40 214V120A110 110 0 0 1 260 120V214Q260 222 252 222H48Q40 222 40 214Z"/></clipPath>
+    <linearGradient id="pdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDF3D6"/><stop offset=".55" stop-color="#F6E2A8"/><stop offset="1" stop-color="#E9D08A"/></linearGradient>
+    <radialGradient id="pdG" cx="50%" cy="40%" r="45%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FFF6DA" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6DA" stop-opacity="0"/></radialGradient></defs>
+    <g clip-path="url(#pdC)"><rect x="0" y="0" width="300" height="230" fill="url(#pdS)"/><circle cx="150" cy="92" r="96" fill="url(#pdG)"/>
+      <path d="M40 150Q95 132 150 142T260 138V230H40Z" fill="#7FA66A"/><path d="M40 168Q100 152 150 160T260 156V230H40Z" fill="#5E8F55"/>
+      <path d="M150 146C140 156 160 166 148 178C134 192 170 202 150 230" fill="none" stroke="#8CC3D8" stroke-width="16" stroke-linecap="round"/><path d="M150 146C140 156 160 166 148 178C134 192 170 202 150 230" fill="none" stroke="#B7DDEA" stroke-width="6" stroke-linecap="round"/><path d="M134 208c8-2 14 0 20-3M144 186c6-1 10 1 14-1" stroke="#fff" stroke-width="1.6" opacity=".7" fill="none"/>
+      <g fill="#3F7A45"><ellipse cx="78" cy="146" rx="20" ry="26"/><ellipse cx="222" cy="144" rx="20" ry="26"/><ellipse cx="56" cy="160" rx="16" ry="20"/><ellipse cx="244" cy="158" rx="16" ry="20"/></g>
+      <g fill="#6B4A2B"><rect x="76" y="166" width="4" height="14"/><rect x="220" y="164" width="4" height="14"/></g>
+      <g fill="#E98A8A"><circle cx="70" cy="140" r="3"/><circle cx="86" cy="150" r="3"/><circle cx="230" cy="138" r="3"/><circle cx="214" cy="150" r="3"/></g></g>
+    <path d="M40 214V120A110 110 0 0 1 260 120V214" fill="none" stroke="#C9A24A" stroke-width="4"/></svg>` };
 function emblemURI(e, shape, tint){ if (e[0] === "custom" && EMB_CUSTOM[e[1]]) return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(EMB_CUSTOM[e[1]]);
   const k = e.join("|") + "|" + shape + "|" + tint; if (EMB_CACHE[k]) return EMB_CACHE[k];
   const id = "em" + (++ART_N); let s;
@@ -8483,5 +8498,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=98a83d4b23");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=94b2996b72");</script></body>
 </html>
