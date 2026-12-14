@@ -1472,6 +1472,7 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .hon-lig{font-family:"Honor",var(--body,system-ui),sans-serif}[lang=ar].hon-lig,.ar .hon-lig{font-size:1em}
 .st-seg{display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible}.st-seg button{padding-left:4px!important;padding-right:4px!important;white-space:nowrap;font-size:.88rem}
 .st-pick{display:flex;align-items:center;gap:10px;margin:10px 0 16px;font-size:.9rem;color:var(--muted)}.st-pick select{flex:1;appearance:none;-webkit-appearance:none;font:inherit;font-weight:600;color:var(--ink);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;padding:10px 36px 10px 14px}
+.hme-r .hme-pic{display:flex;align-items:center;justify-content:center;background:none!important;overflow:visible;width:40px;height:40px}.hme-r .hme-pic .it{margin:0}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -4901,7 +4902,7 @@ function homeEdit(){
   const draw = (d, focus) => { const L = on();
     d.querySelector(".hme-list").innerHTML = [...L.map(id => HOME_TOOLS.find(x => x[0] === id)).filter(Boolean), ...HOME_TOOLS.filter(x => !L.includes(x[0]))].map(([id, , ico, t]) => { const k = L.indexOf(id), tt = t.replace(/ ﷺ/g, "");
       return `<li class="hme-r ${k < 0 ? "off" : ""}" data-hmid="${id}">${k >= 0 ? `<button class="hme-grip" data-hmgrip="${id}" aria-label="Reorder ${tt}. Drag, or use the up and down arrow keys">${GRIP}</button>` : `<span class="hme-grip" aria-hidden="true"></span>`}
-        <span class="hm-ico hme-pic" aria-hidden="true">${homeArt(id) || ico()}</span><span class="hme-t">${t}</span>
+        <span class="hme-pic" aria-hidden="true">${icFor(id, "it-sm")}</span><span class="hme-t">${typeof titleCase === "function" ? titleCase(t) : t}</span>
         <label class="hme-sw"><input type="checkbox" data-hmon="${id}" ${k >= 0 ? "checked" : ""} aria-label="Show ${tt} on the home page"><span></span></label></li>`; }).join("");
     d.querySelectorAll("[data-hmon]").forEach(c => c.onchange = () => { const L2 = on().filter(x => x !== c.dataset.hmon); if (c.checked) L2.push(c.dataset.hmon); setOrder(L2); HAPTIC(); draw(d); });
     d.querySelectorAll("[data-hmgrip]").forEach(g => {
@@ -4916,9 +4917,9 @@ function homeEdit(){
           if (to !== i0) { const L2 = on(), [x] = L2.splice(i0, 1); L2.splice(to, 0, x); setOrder(L2); HAPTIC(); } draw(d); };
         g.onpointermove = move; g.onpointerup = up; g.onpointercancel = up; }; });
     if (focus) { const f = d.querySelector(`[data-hmgrip="${focus}"]`); if (f) f.focus(); } };
-  const d = modal(`<div class="spread"><h2 style="margin:0">Home shortcuts</h2><button class="x" id="hmx" aria-label="Close">${ICON.x}</button></div>
+  const d = modal(`<div class="spread"><h2 style="margin:0">Home Shortcuts</h2><button class="x" id="hmx" aria-label="Close">${ICON.x}</button></div>
     <p class="small muted" style="margin:6px 0 10px">Turn on the tools you use most. Drag the handle to change the order they appear in on the home page.</p><ul class="hme-list"></ul>
-    <button class="linkbtn small" id="hmreset">Back to the default shortcuts</button>`, (d, close) => { d.querySelector("#hmx").onclick = () => { close(); if (view.name === "home") render(); }; d.onclick = e => { if (e.target === d) { close(); if (view.name === "home") render(); } };
+    <button class="linkbtn small" id="hmreset">Reset to Default</button>`, (d, close) => { d.querySelector("#hmx").onclick = () => { close(); if (view.name === "home") render(); }; d.onclick = e => { if (e.target === d) { close(); if (view.name === "home") render(); } };
       d.querySelector("#hmreset").onclick = () => { delete S.homeTiles; save(); draw(d); }; });
   d.classList.add("sheet"); draw(d);
 }
@@ -8629,5 +8630,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=379d670827");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=c0931d0972");</script></body>
 </html>
