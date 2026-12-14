@@ -1451,6 +1451,17 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .lp-other{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
 .lpath{gap:24px}.lp-n.cur{margin-top:22px}
+/* book reader: the page first, controls out of the way */
+.bookmode .bk-head{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.bk-title{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;line-height:1.25}.bk-title b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-title span{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-aa{flex:none;width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:inherit;font-family:Georgia,serif;font-weight:700;font-size:1.05rem;color:var(--ink);cursor:pointer}.bk-aa.on{background:var(--ink);color:var(--surface)}
+.bk-panel{padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:10px}.bk-panel[hidden]{display:none}
+.bk-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bk-lab{font-size:.85rem;font-weight:700;margin-right:4px}
+.bookmode .pbody.reader{padding-top:12px}
+.bookmode .paper{min-height:calc(100dvh - 190px)}
+.pp-h{margin:0 0 14px;font-size:1.2rem;text-align:center;font-family:"Libre Baskerville",Georgia,serif}.pp-h.ar{font-family:var(--arabic);font-size:1.6rem;direction:rtl}
+.bk-foot{padding:6px 14px 10px}.bk-foot input[type=range]{height:4px}.bk-foot .pb-row{margin-top:4px}
+.bk-foot .pb-arrow{width:44px;height:44px;border-radius:50%}.bk-foot .pb-page{background:none;color:var(--muted);font-size:.85rem;font-weight:600}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2958,20 +2969,22 @@ function readView(b, i){
   const ar = s.v || s.p;   // esc() removes harakat when they're switched off, but never inside ayat
   const enBook = !hasAr(ar.slice(0, 3).join(" "));
   const paras = ar.map((t,j) => enBook ? `<div class="para" data-pj="${j}"><p class="en-read en-only" dir="ltr">${esc(t)}</p></div>` : `<div class="para" data-pj="${j}"><p class="ar-read">${esc(t)}</p>${tlLine(t, "tl-read")}${P.english && s.en && s.en[j] ? `<p class="en-read">${esc(s.en[j])}</p>` : ""}${fathBtn(b, s, j)}</div>`).join("");
-  return `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="rquit" aria-label="Close">${ICON.x}</button><div class="bar"><i style="width:${(i+1)/T.sections.length*100}%;background:${b.color}"></i></div><span class="count">${i+1}/${T.sections.length}</span></div>
-    <div class="pbody reader rf-${P.font || "naskh"}"><div class="kicker">${esc(b.title)}${s.parent?` · <span class="${hasAr(s.parent)?"ar":""}">${esc(s.parent)}</span>`:""}</div>
-      ${hasAr(s.h)?`<h2 class="ar" style="text-align:right;font-size:1.5rem;margin:4px 0 2px">${esc(s.h)}</h2>`:`<h2 style="font-size:1.25rem;margin:4px 0 2px">${esc(s.h)}</h2>`}${s.he?`<p class="muted" style="margin:0 0 8px">${esc(s.he)}</p>`:""}
-      <div class="tools" style="margin:6px 0 10px">${enBook ? "" : `<button class="tool listen ${AUD.on?"on":""}" id="listen">${AUD.on?ICON.pause+" Pause":ICON.play+" Listen"}</button>`}
-        ${/[\u064B-\u0652]/.test(ar.join(" ").slice(0, 400)) ? `<button class="tool ${tlOn()?"on":""}" id="tg-tl" aria-pressed="${tlOn()}">Aa Transliteration</button>` : ""}${s.en?`<button class="tool ${P.english?"on":""}" id="tg-e">EN English</button>`:""}
-        <button class="tool ${RD_MORE ? "on" : ""}" id="tg-more" aria-expanded="${RD_MORE}" aria-controls="rd-more">${ICON.gear ? ICON.gear.replace("<svg", '<svg width="15" height="15"') : ""} Display</button></div>
-      <div class="tools rd-more" id="rd-more" style="margin:-4px 0 10px" ${RD_MORE ? "" : "hidden"}><button class="tool ${P.book !== false ? "on" : ""}" id="tg-book" aria-pressed="${P.book !== false}">Page view</button><button class="tool ${P.uk ? "on" : ""}" id="tg-uk" aria-pressed="${!!P.uk}">New words</button><button class="tool" id="tg-font" aria-label="Arabic font: ${(P.font || "naskh") === "naskh" ? "clear Naskh" : "Amiri"}. Tap to change">${(P.font || "naskh") === "naskh" ? "Font: clear" : "Font: Amiri"}</button><button class="tool" id="fsdn" aria-label="Smaller text">A−</button><button class="tool" id="fsup" aria-label="Larger text">A+</button>
-        ${AUD.on?`<button class="tool" id="rate">${P.rate}× speed</button>`:""}</div>
-      ${(S.dictUsed && hlEntries().length) || (S.rdTips || 0) > 12 ? "" : `<p class="small muted" style="margin:0 0 8px">Tip: tap a word to look it up. Press and hold, then select words to highlight them or add a note. Pin a sticky note to any page.</p>`}${typeof stickyHtml === "function" ? stickyHtml(b.id, i) : ""}${P.book !== false
-      ? `<article class="paper ${READ_TURN ? "turn-" + READ_TURN : ""} fs${P.size}" aria-label="Page ${i+1} of ${T.sections.length}"><p class="pp-run">${esc(b.title)}${s.parent ? ` · <span class="${hasAr(s.parent) ? "ar" : ""}">${esc(s.parent)}</span>` : ""}</p>${paras}<p class="pp-num">${(i+1).toLocaleString()}</p></article>`
+  const pct = Math.round((i + 1) / T.sections.length * 100), title = hasAr(s.h) ? `<h2 class="pp-h ar">${esc(s.h)}</h2>` : `<h2 class="pp-h">${esc(s.h)}</h2>`;
+  return `<div class="player bookmode"><div class="player-in"><div class="phead bk-head"><button class="x" id="rquit" aria-label="Close the book">${ICON.x}</button>
+      <div class="bk-title"><b>${esc(b.title)}</b><span>${s.parent ? `<span class="${hasAr(s.parent) ? "ar" : ""}">${esc(s.parent)}</span>` : esc(s.he || "")}</span></div>
+      <button class="bk-aa ${RD_MORE ? "on" : ""}" id="tg-more" aria-expanded="${RD_MORE}" aria-controls="rd-more" aria-label="Reading options">Aa</button></div>
+    <div class="bk-panel" id="rd-more" ${RD_MORE ? "" : "hidden"}>
+      <div class="bk-row">${enBook ? "" : `<button class="tool listen ${AUD.on?"on":""}" id="listen">${AUD.on?ICON.pause+" Pause":ICON.play+" Listen"}</button>`}${AUD.on?`<button class="tool" id="rate">${P.rate}× speed</button>`:""}
+        ${s.en?`<button class="tool ${P.english?"on":""}" id="tg-e">English</button>`:""}${/[\u064B-\u0652]/.test(ar.join(" ").slice(0, 400)) ? `<button class="tool ${tlOn()?"on":""}" id="tg-tl" aria-pressed="${tlOn()}">Transliteration</button>` : ""}</div>
+      <div class="bk-row"><span class="bk-lab">Text size</span><button class="tool" id="fsdn" aria-label="Smaller text">A−</button><button class="tool" id="fsup" aria-label="Larger text">A+</button><button class="tool" id="tg-font">${(P.font || "naskh") === "naskh" ? "Clear font" : "Amiri font"}</button></div>
+      <div class="bk-row"><button class="tool ${P.book !== false ? "on" : ""}" id="tg-book" aria-pressed="${P.book !== false}">Page view</button><button class="tool ${P.uk ? "on" : ""}" id="tg-uk" aria-pressed="${!!P.uk}">Mark new words</button></div>
+      <p class="small muted" style="margin:4px 0 0">Tap a word to look it up. Press and hold to highlight or add a note.</p></div>
+    <div class="pbody reader rf-${P.font || "naskh"}" id="bkbody">${typeof stickyHtml === "function" ? stickyHtml(b.id, i) : ""}${P.book !== false
+      ? `<article class="paper ${READ_TURN ? "turn-" + READ_TURN : ""} fs${P.size}" aria-label="Page ${i+1} of ${T.sections.length}">${title}${paras}<p class="pp-num">${(i+1).toLocaleString()}</p></article>`
       : `<div class="card fs${P.size}">${paras}</div>`}${toolRow(key,false)}</div>
-    ${P.book !== false ? `<div class="pfoot pbook"><input type="range" id="rslide" min="1" max="${T.sections.length}" value="${i+1}" aria-label="Go to page"><div class="pb-row">
+    ${P.book !== false ? `<div class="pfoot pbook bk-foot"><input type="range" id="rslide" min="1" max="${T.sections.length}" value="${i+1}" aria-label="Go to page"><div class="pb-row">
       <button class="pb-arrow" id="rprev" aria-label="Previous page" ${i===0?"disabled":""}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span class="pb-page" id="rpage">${i+1} / ${T.sections.length}</span>
+      <span class="pb-page" id="rpage">Page ${i+1} of ${T.sections.length} · ${pct}%</span>
       <button class="pb-arrow" id="rnext" aria-label="${i+1<T.sections.length?"Mark read and go to the next page":"Finish the book"}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>`
     : `<div class="pfoot"><div class="grades two"><button class="grade" id="rprev" style="background:var(--surface);color:var(--ink);border:1px solid var(--line)" ${i===0?"disabled":""}>← Previous</button><button class="grade g2" id="rnext">${i+1<T.sections.length?"✓ Read · next":"✓ Finish"}</button></div></div>`}</div></div>`;
 }
@@ -3114,6 +3127,10 @@ async function showLookup(word, ctx){
   }).catch(() => {});
 }
 let READ_TURN = "";
+function bindBookSwipe(){ const el = document.getElementById("bkbody"); if (!el) return; let x0 = null, y0 = 0, t0 = 0;
+  el.addEventListener("touchstart", e => { if (e.touches.length !== 1) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive:true });
+  el.addEventListener("touchend", e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 600 && !String(getSelection())) { const b = document.getElementById(dx < 0 ? "rnext" : "rprev"); if (b && !b.disabled) b.click(); } }, { passive:true }); }
 function bindRead(b, i){
   app.querySelectorAll("[data-fath]").forEach(x => x.onclick = e => { e.stopPropagation(); openFath(+x.dataset.fath); });
   if ((S.rdTips || 0) <= 12) S.rdTips = (S.rdTips || 0) + 1;
@@ -8547,5 +8564,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=877b426b53");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=143d28758a");</script></body>
 </html>
