@@ -5025,14 +5025,14 @@ function storiesView(){
   if (!STORIES) { loadStories().then(() => { if (view.name === "stories" || view.name === "story") render(); }); return shell(`<p class="muted">Loading…</p>`); }
   const col = view.col || "all", th = view.theme || "", L = STORIES.stories.filter(s => (col === "all" || s.col === col) && (!th || s.themes.includes(th)));
   const d = stOfDay(), nRead = stRead().length, tot = STORIES.stories.length;
-  const segs = [["all", "All"], ...STORIES.cols.map(c => [c.id, c.id === "prophet" ? "Prophet ﷺ" : c.id === "anbiya" ? "Prophets" : "Awliya"])];
+  const segs = [["all", "All"], ...STORIES.cols.map(c => [c.id, c.id === "prophet" ? "Muhammad ﷺ" : c.id === "anbiya" ? "Prophets" : "Awliya"])];
   const groups = col === "all" && !th ? STORIES.cols.map(c => [c, L.filter(s => s.col === c.id)]) : [[null, L]];
   return shell(`<button class="back" data-go="library">${ICON.back} Library</button><h1 style="margin-bottom:4px">Stories</h1>
-    <p class="muted" style="margin:0 0 14px">The Prophet ﷺ, the Prophets عليهم السلام and the friends of Allah, retold from the classical books, with the lesson in each and where it comes from. ${nRead ? `You have read ${nRead} of ${tot}.` : ""}</p>
+    <p class="muted" style="margin:0 0 14px">Muhammad ﷺ, the Prophets عليهم السلام and the friends of Allah, retold from the classical books, with the lesson in each and where it comes from. ${nRead ? `You have read ${nRead} of ${tot}.` : ""}</p>
     ${d && col === "all" && !th ? `<button class="st-day" data-story="${d.id}">${stPic(d, "st-day-img")}<span class="st-day-txt"><span class="st-day-k">Story of the day</span><span class="st-day-t">${esc(d.title)}</span><span class="st-day-p">${esc(d.person)}</span></span></button>` : ""}
     <div class="dseg st-seg" role="tablist" aria-label="Collections">${segs.map(([id, t]) => `<button role="tab" aria-selected="${id === col}" class="${id === col ? "on" : ""}" data-stcol="${id}">${t}</button>`).join("")}</div>
     <label class="st-pick"><span>Theme</span><select id="stthemesel" aria-label="Theme"><option value="">All themes</option>${stThemes().map(x => `<option value="${esc(x)}" ${x === th ? "selected" : ""}>${esc(stCap(x))}</option>`).join("")}</select></label>
-    ${groups.map(([c, xs]) => xs.length ? `${c ? `<div class="st-colh"><img src="${artURI(c.art)}" alt="" class="st-colimg"><span><span class="t">${c.title}</span><br><span class="s">${esc(c.sub)}</span></span></div>` : ""}<div class="stack">${xs.map(stRow).join("")}</div>` : "").join("")}
+    ${groups.map(([c, xs]) => xs.length ? `${c ? `<div class="st-colh"><img src="${artURI(c.art)}" alt="" class="st-colimg"><span><span class="t">${c.id === "prophet" ? "Muhammad ﷺ" : c.title}</span><br><span class="s">${esc(c.sub)}</span></span></div>` : ""}<div class="stack">${xs.map(stRow).join("")}</div>` : "").join("")}
     ${!L.length ? `<p class="muted">No stories with this theme here yet.</p>` : ""}
     <p class="small muted" style="margin-top:18px">More stories are added in batches, each checked by our teachers. ${esc(STORIES.credit || "")}</p>`);
 }
@@ -8358,12 +8358,12 @@ function qasaidView(id){
     <p class="small muted" style="margin-top:18px">Every poem here was written centuries ago and is free to share. The English is our own and is checked by our teachers.</p>`);
   const p = P.find(x => x.id === id); if (!p) return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button><p class="muted">This poem isn't in the collection.</p>`);
   if (p.src) return qsdDiwan(p);
-  const o = qsdOpts(), rtl = p.lang !== "tr", lang = p.lang === "tr" ? "tr" : p.lang;
+  const o = qsdOpts(), rtl = p.lang !== "tr", lang = p.lang === "tr" ? "tr" : p.lang, ur = p.lang === "ur";   // Urdu naʿts always show the reading and the meaning
   let n = 0;
   const verse = v => { n++; return `<div class="qsd-v" id="qv${n}"><span class="qsd-n" aria-hidden="true">${n}</span>
       <div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(v[0])}<b hidden> ، </b></span><span>${esc(v[1])}</span></div>
-      ${tlOn() && v[2] ? `<p class="qsd-rd">${esc(v[2])}</p>` : ""}${o.en ? `<p class="qsd-en">${esc(v[3])}</p>` : ""}</div>`; };
-  const ref = p.refrain ? `<div class="qsd-ref"><div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(p.refrain[0])}<b hidden> ، </b></span><span>${esc(p.refrain[1])}</span></div>${o.en ? `<p class="qsd-en">${esc(p.refrain[2])}</p>` : ""}</div>` : "";
+      ${(ur || tlOn()) && v[2] ? `<p class="qsd-rd">${esc(v[2])}</p>` : ""}${(ur || o.en) && v[3] ? `<p class="qsd-en">${esc(v[3])}</p>` : ""}</div>`; };
+  const ref = p.refrain ? `<div class="qsd-ref"><div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(p.refrain[0])}<b hidden> ، </b></span><span>${esc(p.refrain[1])}</span></div>${(ur || o.en) ? `<p class="qsd-en">${esc(p.refrain[2])}</p>` : ""}</div>` : "";
   return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button>
     <h1 style="margin-bottom:2px">${esc(p.t)}</h1><p class="qsd-arh" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}">${esc(p.ar)}</p>
     <p class="small muted" style="margin:0 0 8px">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""}${p.d ? ` (${esc(p.d)})` : ""}${p.sub ? ` · ${esc(p.sub)}` : ""}</p>
@@ -8631,5 +8631,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=eb718add50");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=15bf48614d");</script></body>
 </html>
