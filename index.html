@@ -7278,19 +7278,19 @@ const deckPic = x => { if (!x || !x.id || typeof artURI !== "function") return "
 
 // ---- one meaningful picture per lesson, framed like a medallion (circle or arch) on a white card
 const LESSON_ART = {
-  belief1:["study","bookOpen","day"], aq_islam:["masjid","dome","day"], aq_proof:["nightsky","galaxy","night"], belief2:["nightsky","hourglass","night"],
-  belief3:["nightsky","starBright","night"], belief4:["study","lightbeam","day"], aq_twenty:["study","scrollRack","day"], aq_speech:["masjid","mushafOpen","day"],
-  aq_jaiz:["study","scaleHang","day"], belief5:["desert","tablets","gold"], aq_nabi:["desert","palmMasjid","gold"], aq_kutub:["study","bookStack","day"],
+  belief1:["study","bookOpen","day"], aq_islam:["hijaz","kaabaArches","dawn"], aq_proof:["nightsky","galaxy","night"], belief2:["nightsky","hourglass","night"],
+  belief3:["nightsky","starBright","night"], belief4:["study","lightbeam","day"], aq_twenty:["study","lawh","dawn"], aq_speech:["masjid","mushafOpen","day"],
+  aq_jaiz:["study","scaleHang","day"], belief5:["desert","tablets","gold"], aq_nabi:["oasis","dome","day"], aq_kutub:["study","bookStack","day"],
   aq_shahada:["masjid","mishkat","night"], belief6:["study","lawh","day"], aq_sins:["garden","seedling","day"], aq_riddah:["hijaz","signpost","dusk"],
   aq_shirk:["desert","sunset","dusk"], aq_mawlid:["courtyard","garland","night"], aq_ghayb:["home","candle","night"], aq_akhira:["hijaz","bridge","dusk"],
-  aq_ruya:["garden","path","gold"], aq_qadr:["study","pen","day"], aq_signs:["desert","hourglass","dusk"], aq_awliya:["courtyard","lantern","night"], aq_jamaa:["desert","footprints","day"],
+  aq_ruya:["garden","path","gold"], aq_qadr:["study","pen","day"], aq_signs:["desert","hourglass","dusk"], aq_awliya:["courtyard","lantern","night"], aq_jamaa:["courtyard","rows","dusk"],
   fiqh0:["study","scroll","day"], f_istinja:["home","ewer","day"], purity1:["desert","well","day"], purity2:["masjid","wuduArea","day"], purity3:["home","miswak","day"],
   purity4:["garden","drops","day"], purity5:["home","bucket","day"], f_discharge:["home","towel","day"], f_najasa:["home","clothesline","day"], purity6:["desert","stone","day"],
-  fiqh_khuff:["home","khuff","day"], fiqh_hayd:["home","calendar","day"], f_madhur:["home","medicine","day"], f_times:["masjid","sundial","day"], f_adhan:["masjid","minaret","dawn"],
+  fiqh_khuff:["home","khuff","day"], fiqh_hayd:["home","calendar","day"], f_madhur:["home","medicine","day"], f_times:["masjid","timetable","dawn"], f_adhan:["masjid","minaret","dawn"],
   prayer1:["masjid","compass","day"], prayer2:["masjid","rug","day"], prayer3:["masjid","rugHang","day"], f_how1:["masjid","mihrab","day"], f_how2:["courtyard","rugOutdoor","day"],
-  f_rakahs:["masjid","timetable","day"], f_texts:["masjid","mushafOpen","night"], f_sunan:["home","kufi","day"], f_sahw:["masjid","rugPile","day"], f_tilawah:["masjid","rahl","day"],
+  f_rakahs:["home","pocketwatch","day","free"], f_texts:["masjid","mushafOpen","night"], f_sunan:["home","kufi","day"], f_sahw:["masjid","rugPile","day"], f_tilawah:["masjid","rahl","day"],
   f_sick:["home","cushion","day"], prayer4:["masjid","phone","day"], prayer5:["masjid","lampsRow","night"], f_sunnahs:["masjid","chandelier","day"], f_nafl:["home","oillamp","night"],
-  f_jamaah:["masjid","rows","day"], f_travel:["desert","milestone","day"], f_qada:["home","rug","dusk"], f_jumuah:["masjid","minbar","day"], f_janazah:["desert","bier","day"],
+  f_jamaah:["masjid","rows","day"], f_travel:["desert","milestone","day"], f_qada:["masjid","rug","dusk"], f_jumuah:["masjid","minbar","day"], f_janazah:["desert","bier","day"],
   f_death:["desert","graves","dusk"], f_eid:["home","sweets","day"], f_sawm0:["nightsky","crescentBig","night"], fasting1:["home","dates","dusk"], fasting2:["home","jug","day"],
   fasting3:["desert","camel","day"], zakat1:["market","pouch","day"], zakat2:["market","scale","day"], zakat3:["market","charitybox","day"], f_fitr:["field","wheat","day"],
   f_udhiyah:["field","sheep","dawn"], hj1:["hijaz","kaaba","day"], hj2:["hijaz","ihram","day"], hj3:["market","attar","day"], hj4:["hijaz","mountainArafah","day"],
@@ -7304,29 +7304,40 @@ const LESSON_ART = {
   fm_together:["courtyard","lanternFloor","dusk"], fm_divorce:["study","letter","day"], hh_parents:["home","teapot","day"], fm_children:["home","cradle","day"], fm_kin:["home","pot","day"],
   dd1:["study","oillamp","night"], dd2:["study","candle","night"], dd3:["study","books","day"], dd4:["nightsky","crescentBig","night"], dd5:["hijaz","path","dawn"], dd6:["nightsky","telescope","night"],
   sr1:["hijaz","kaabaNight","night"], sr1b:["desert","camel","gold"], sr2:["cave","lightbeam","night"], sr3:["hijaz","stone","day"], sr_sorrow:["city","gateArch","dusk"],
-  sr_aqabah:["desert","tents","night"], sr4:["city","aqsa","night"], sr_madinah:["oasis","palmMasjid","day"], sr5:["desert","trench","day"], sr_hudaybiyah:["desert","acacia","day"],
+  sr_aqabah:["desert","tents","night"], sr4:["city","aqsa","night"], sr_madinah:["oasis","palmMasjid","day"], sr5:["desert","tents","dawn"], sr_hudaybiyah:["desert","acacia","day"],
   sr6:["hijaz","kaaba","dawn"], sr_farewell:["hijaz","mountainArafah","dusk"], sr_passing:["oasis","dome","gold"], sr_family:["garden","pomegranate","day"], sr7:["garden","roses","day"],
   qr0:["masjid","mushafShelf","day"], qr1:["study","lightbeam","dawn"], qr2:["study","folio","dawn"], qr3:["study","bookStack","day"], qr4:["home","quranBox","day"], qr5:["masjid","rahl","dawn"],
   tw_what:["nightsky","starBright","night"], tw_roots:["garden","tree","dawn"], heart1:["home","mirror","day"], heart2:["hijaz","path","dawn"], tw_fear:["sea","dhow","dusk"],
   tw_stations:["nightsky","ladder","night"], tw_ikhlas:["home","candle","night"], heart3:["study","lock","day"], heart4:["home","medicine","dusk"], tz_dhikr:["home","beadsTray","day"],
-  tz_tawakkul:["desert","birds","day"], tz_sabr:["garden","seedling","dusk"], heart5:["study","satchel","day"], tw_tariqah:["desert","footprints","dusk"], tw_shaykh:["courtyard","lantern","dusk"],
-  tw_states:["nightsky","rays","night"], tw_question:["study","bookcase","day"], tz_path:["nightsky","chain","night"],
-  sh_who:["desert","palmMasjid","day"], sh_abubakr:["cave","starBright","night"], sh_umar:["masjid","mishkat","day"], sh_uthman:["desert","well","gold"], sh_ali:["home","sword","day"],
+  tz_tawakkul:["desert","birds","day"], tz_sabr:["garden","seedling","dusk"], heart5:["study","satchel","day"], tw_tariqah:["desert","signpost","dawn"], tw_shaykh:["courtyard","lantern","dusk"],
+  tw_states:["nightsky","rays","night"], tw_question:["study","bookcase","day"], tz_path:["hijaz","path","gold"],
+  sh_who:["courtyard","lampsRow","dusk"], sh_abubakr:["cave","starBright","night"], sh_umar:["masjid","mishkat","day"], sh_uthman:["desert","well","gold"], sh_ali:["home","sword","day"],
   sh_ten:["garden","fountain","day"], sh_mothers:["home","teapot","dusk"], sh_bayt:["garden","roses","dawn"], sh_love:["study","scrollsTied","dawn"],
-  ad_wake:["desert","fajr","dawn"], ad_adhkar:["desert","sundial","day"], ad_afterprayer:["masjid","beads","day"], ad_salam:["home","doorOpen","dawn"], ad_eat:["courtyard","sufrah","day"],
+  ad_wake:["home","windowLight","dawn"], ad_adhkar:["home","beadsHook","day","free"], ad_afterprayer:["masjid","beads","day"], ad_salam:["home","doorOpen","dawn"], ad_eat:["courtyard","sufrah","day"],
   ad_dress:["home","comb","day"], ad_home:["home","shoes","day"], ad_social:["home","medicine","day"], ad_sleep:["home","bed","night"], ad_limbs:["study","candle","dawn"], ad_teach:["study","books","day"] };
 const EMB_CACHE = {};
 // three frames, as in a well-made picture book: the object alone on a soft disc, an arch, or a rounded square
 const EMB_TINT = [["#E7F0E4","#D3E3CE"],["#F3E8D2","#E8D8B5"],["#E1ECF2","#CBDDE8"],["#F2E4E0","#E6CFC8"],["#ECE6F2","#DACFE6"],["#EAF0E0","#D6E2C2"]];
+// measure an object's drawn area so it can be centred with breathing room, never cut off
+const EMB_BOX = {};
+function objBox(sub, light, markup){ const k = sub + light; if (EMB_BOX[k]) return EMB_BOX[k];
+  let b = { x: 60, y: 0, width: 240, height: 200 };
+  try { const n = document.createElementNS("http://www.w3.org/2000/svg", "svg"); n.setAttribute("viewBox", "0 0 360 200");
+    n.setAttribute("style", "position:absolute;left:-9999px;top:0;width:360px;height:200px"); n.innerHTML = markup; document.body.appendChild(n);
+    const r = n.getBBox(); n.remove(); if (r.width > 4 && r.height > 4) b = { x: r.x, y: r.y, width: r.width, height: r.height }; } catch(e){}
+  return (EMB_BOX[k] = b); }
+const fitVB = (b, W, H, pad) => { const w = b.width * (1 + pad * 2), h = b.height * (1 + pad * 2), sc = Math.max(w / W, h / H), vw = W * sc, vh = H * sc;
+  return `${(b.x + b.width / 2 - vw / 2).toFixed(1)} ${(b.y + b.height / 2 - vh / 2).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`; };
 function emblemURI(e, shape, tint){ const k = e.join("|") + "|" + shape + "|" + tint; if (EMB_CACHE[k]) return EMB_CACHE[k];
   const id = "em" + (++ART_N); let s;
-  if (shape === "free") s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><svg x="0" y="0" width="300" height="230" viewBox="60 -2 240 206">${ART.objOnly(e[1], e[2], ART_N)}</svg></svg>`;
-  else if (shape === "disc") { const [c1, c2] = EMB_TINT[tint % EMB_TINT.length], obj = ART.objOnly(e[1], e[2], ART_N);
-    let pat = ""; for (let r = 30; r < 110; r += 16) pat += `<circle cx="150" cy="116" r="${r}" fill="none" stroke="${c2}" stroke-width="1.4" opacity=".7"/>`;
-    s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><clipPath id="${id}"><circle cx="150" cy="116" r="104"/></clipPath></defs><circle cx="150" cy="116" r="104" fill="${c1}"/><g clip-path="url(#${id})">${pat}</g><svg x="18" y="8" width="264" height="220" viewBox="48 -6 264 220">${obj}</svg></svg>`;
+  if (shape === "free" || shape === "disc") {
+    const obj = ART.objOnly(e[1], e[2], ART_N), bx = objBox(e[1], e[2], obj);
+    if (shape === "free") s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><svg x="20" y="10" width="260" height="210" viewBox="${fitVB(bx, 260, 210, .04)}">${obj}</svg></svg>`;
+    else { const [c1, c2] = EMB_TINT[tint % EMB_TINT.length]; let pat = ""; for (let r = 26; r < 110; r += 15) pat += `<circle cx="150" cy="115" r="${r}" fill="none" stroke="${c2}" stroke-width="1.3" opacity=".75"/>`;
+      s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><clipPath id="${id}"><circle cx="150" cy="115" r="106"/></clipPath></defs><circle cx="150" cy="115" r="106" fill="${c1}"/><g clip-path="url(#${id})">${pat}</g><svg x="64" y="34" width="172" height="164" viewBox="${fitVB(bx, 172, 164, .02)}">${obj}</svg></svg>`; }
   } else { const inner = ART.svg(e[0], e[1], e[2], ART_N, 0).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-    const clip = shape === "arch" ? `<path d="M30 212V100C30 50 84 16 150 16S270 50 270 100V212Q270 220 262 220H38Q30 220 30 212Z"/>` : `<rect x="30" y="16" width="240" height="204" rx="22"/>`;
-    s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><clipPath id="${id}">${clip}</clipPath></defs><g clip-path="url(#${id})"><svg x="30" y="16" width="240" height="204" viewBox="58 -4 244 206" preserveAspectRatio="xMidYMid slice">${inner}</svg></g></svg>`; }
+    const clip = shape === "arch" ? `<path d="M34 214V130A116 116 0 0 1 266 130V214Q266 222 258 222H42Q34 222 34 214Z"/>` : `<rect x="34" y="14" width="232" height="208" rx="22"/>`;
+    s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><clipPath id="${id}">${clip}</clipPath></defs><g clip-path="url(#${id})"><svg x="34" y="14" width="232" height="208" viewBox="68 -14 223 200" preserveAspectRatio="xMidYMax slice">${inner}</svg></g></svg>`; }
   return (EMB_CACHE[k] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s)); }
 const lessonArt = (u, k) => { const l = u && u.lessons && u.lessons[k]; return l && (LESSON_ART[l.id] || artPlanFor(u, k, 0)); };
 const EMB_SOLO = new Set("bookOpen scaleHang seedling candle ewer drops stone calendar hourglass jug bucket khuff medicine rahl mushafOpen mushafClosed beads beadsTray lantern teapot dates sheep coins scale pouch charitybox houseModel lock mirror keys rings gift cradle pot comb shoes sword quranBox inkpot pen lawh scroll scrollsTied bookStack telescope magnifier phone compass timetable sweets bread wheat jewelbox attar oillamp letter cushion kufi miswak towel satchel books steelyard banknotes pomegranate daff robe tablets".split(" "));
@@ -8371,5 +8382,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=6087f649fa");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=dbee989eea");</script></body>
 </html>
