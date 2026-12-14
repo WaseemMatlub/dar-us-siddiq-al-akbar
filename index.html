@@ -2390,7 +2390,7 @@ function homeView(){
         const pic = homeArt(id) || `<span class="hm-fallback">${ico()}</span>`;
         return `<button class="hm-tile hm-art" ${attr} aria-label="${esc(t.replace(/ﷺ/g, ""))}${sub ? `, ${esc(sub)}` : ""}">${icFor(id, "it-sm")}${n ? `<i class="hm-badge">${n}</i>` : ""}<span class="hm-txt"><span class="hm-t">${t}</span>${sub ? `<span class="hm-s">${sub}</span>` : ""}</span></button>`; }).join("")}
     </div>
-    ${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}<button class="card simple-row slim" data-go="stories">${icFor("stories")}<span style="flex:1"><b>Stories</b><span class="small muted" style="display:block">The Prophets and the awliya</span></span></button>
+    ${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}${(S.homeTiles || HOME_DEFAULT).includes("stories") ? "" : `<button class="card simple-row slim" data-go="stories">${icFor("stories")}<span style="flex:1"><b>Stories</b><span class="small muted" style="display:block">The Prophets and the awliya</span></span></button>`}
     ${installCard()}`);
 }
 // Flashcards overview: every deck you study, how many are waiting in each, then start one or all
@@ -3496,6 +3496,18 @@ function checkUnlock(){
   const n = recYear(); if (n >= YEARS.length || !loaded(yearOf(n))) return;
   const y = yearOf(n); if (y.prepared && yearStatus(y).open) { S.recYear = n + 1; if (!S.unlocked.includes(n+1)) S.unlocked.push(n+1); save(); setTimeout(() => toast(`Well done. Year ${n+1} is recommended next`), 400); }
 }
+const TC_SMALL = new Set("a an and as at but by for from in into of on or the to with vs".split(" "));
+function titleCase(t){ return t.replace(/[\p{L}ʿ][\p{L}\p{M}'’ʿʾ]*/gu, (w, i) => { const before = t.slice(0, i);
+  if (/\p{Lu}/u.test(w.slice(1)) || /(^|[^\p{L}])(al|an|ad|ar|as|at|ash|az|adh|ath|aṣ|aḍ|aṭ|aẓ|wa|bi|fi|li|bin|ibn|bint)-$/iu.test(before) || /(^|\s)(al|ibn|bint|wa|bi|fi|li)-?$/i.test(before.slice(-4)) ) return w;
+  const nextHy = t.charAt(i + w.length) === "-";
+  if (nextHy && /^(e|al|an|ad|ar|as|at|ash|az|adh|ath|aṣ|aḍ|aṭ|aẓ|wa|bi|fi|li)$/i.test(w) && /\p{L}/u.test(before)) return w.toLowerCase();
+  if (w === "e" && /-$/.test(before)) return w;
+  const first = !/\p{L}/u.test(before.replace(/[^\p{L}:·–—]/gu, "").slice(-1)) || /[:·–—]\s*$/.test(before);
+  return (!first && TC_SMALL.has(w.toLowerCase())) ? w.toLowerCase() : (w[0] === "ʿ" ? "ʿ" + w.charAt(1).toUpperCase() + w.slice(2) : w[0].toUpperCase() + w.slice(1)); }); }
+const TC_SEL = ".btn, .lc-btn, h1, h2, h3, .sec-h, .label, .simple-row b, .item .t, .hm-t, .g-t, .ms-t, .lc-h, .pg-h h2, .kh-h h2, .kh-o b, .td-m > b";
+function applyTitleCase(root){ root.querySelectorAll(TC_SEL).forEach(el => { if (el.closest("[lang=ar], .ar, .reader, .rd, .qsd-card, .fc")) return;
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (/[A-Za-z]/.test(n.nodeValue) && !n.parentElement.closest("[lang=ar]")) n.nodeValue = titleCase(n.nodeValue); } }); }
+let TC_RAF = 0; new MutationObserver(() => { cancelAnimationFrame(TC_RAF); TC_RAF = requestAnimationFrame(() => applyTitleCase(document.getElementById("app") || document.body)); }).observe(document.getElementById("app") || document.body, { childList:true, subtree:true });
 function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBar === "function") hlHideBar();
   const app = $("#app");
   if (!S.welcomed && view.name !== "khatam"){ app.innerHTML = welcomeView(); bindWelcome(); return; }
@@ -3542,7 +3554,7 @@ function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBa
   app.querySelectorAll("[data-vpace]").forEach(b => b.onclick = () => { S.newPerDay = +b.dataset.vpace; save(); render(); });
   app.querySelectorAll("[data-ttest]").forEach(b => b.onclick = () => { const [n, t] = b.dataset.ttest.split(".").map(Number); startTest(n, false, t); });
   app.querySelectorAll("[data-startlesson]").forEach(b => b.onclick = () => { const [id, i] = b.dataset.startlesson.split("|"); startLesson(id, +i); });
-  bindReadLinks(app); toolsBind(app);
+  bindReadLinks(app); toolsBind(app); applyTitleCase(app);
   app.querySelectorAll("[data-spec]").forEach(b => b.onclick = () => go({ name:"spec" }));
   app.querySelectorAll("[data-tutor]").forEach(b => b.onclick = () => tutorSheet(b.dataset.tutor));
   if (view.name === "live" && typeof bindLive === "function") bindLive();
@@ -7337,7 +7349,7 @@ function emblemURI(e, shape, tint){ const k = e.join("|") + "|" + shape + "|" + 
       s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><clipPath id="${id}"><circle cx="150" cy="115" r="106"/></clipPath></defs><circle cx="150" cy="115" r="106" fill="${c1}"/><g clip-path="url(#${id})">${pat}</g><svg x="64" y="34" width="172" height="164" viewBox="${fitVB(bx, 172, 164, .02)}">${obj}</svg></svg>`; }
   } else { const inner = ART.svg(e[0], e[1], e[2], ART_N, 0).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
     const clip = shape === "arch" ? `<path d="M34 214V130A116 116 0 0 1 266 130V214Q266 222 258 222H42Q34 222 34 214Z"/>` : `<rect x="34" y="14" width="232" height="208" rx="22"/>`;
-    s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><clipPath id="${id}">${clip}</clipPath></defs><g clip-path="url(#${id})"><svg x="34" y="14" width="232" height="208" viewBox="68 -14 223 200" preserveAspectRatio="xMidYMax slice">${inner}</svg></g></svg>`; }
+    s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><clipPath id="${id}">${clip}</clipPath></defs><g clip-path="url(#${id})"><svg x="34" y="14" width="232" height="208" viewBox="68 0 223 200" preserveAspectRatio="xMidYMid slice">${inner}</svg></g></svg>`; }
   return (EMB_CACHE[k] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s)); }
 const lessonArt = (u, k) => { const l = u && u.lessons && u.lessons[k]; return l && (LESSON_ART[l.id] || artPlanFor(u, k, 0)); };
 const EMB_SOLO = new Set("bookOpen scaleHang seedling candle ewer drops stone calendar hourglass jug bucket khuff medicine rahl mushafOpen mushafClosed beads beadsTray lantern teapot dates sheep coins scale pouch charitybox houseModel lock mirror keys rings gift cradle pot comb shoes sword quranBox inkpot pen lawh scroll scrollsTied bookStack telescope magnifier phone compass timetable sweets bread wheat jewelbox attar oillamp letter cushion kufi miswak towel satchel books steelyard banknotes pomegranate daff robe tablets".split(" "));
@@ -8382,5 +8394,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=dbee989eea");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=5d40502d74");</script></body>
 </html>
