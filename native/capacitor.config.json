@@ -1,0 +1,3 @@
+{ "appId": "org.darassiddiq.app", "appName": "Dār aṣ-Ṣiddīq", "webDir": "www",
+  "server": { "url": "https://waseemmatlub.github.io/ihsan/", "errorPath": "index.html", "androidScheme": "https" },
+  "android": { "backgroundColor": "#0F5A4A" } }
