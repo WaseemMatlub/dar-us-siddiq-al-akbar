@@ -3551,7 +3551,11 @@ function titleCase(t){ return t.replace(/[\p{L}ʿ][\p{L}\p{M}'’ʿʾ]*/gu, (w, 
   const first = !/\p{L}/u.test(before.replace(/[^\p{L}:·–—]/gu, "").slice(-1)) || /[:·–—]\s*$/.test(before);
   return (!first && TC_SMALL.has(w.toLowerCase())) ? w.toLowerCase() : (w[0] === "ʿ" ? "ʿ" + w.charAt(1).toUpperCase() + w.slice(2) : w[0].toUpperCase() + w.slice(1)); }); }
 const TC_SEL = ".btn, .lc-btn, h1, h2, h3, .sec-h, .label, .simple-row b, .item .t, .hm-t, .g-t, .ms-t, .lc-h, .pg-h h2, .kh-h h2, .kh-o b, .td-m > b";
-function applyTitleCase(root){ root.querySelectorAll(TC_SEL).forEach(el => { if (el.closest("[lang=ar], .ar, .reader, .rd, .qsd-card, .fc")) return;
+const TERM_RE = new RegExp("(^|[^\\p{L}'ʿʾ-])(" + ["awliya", "awliyaʾ", "wali", "wudu", "wudhu", "wudu'", "ghusl", "salah", "salat", "salawat", "salat", "zakat", "sadaqah", "hajj", "umrah", "'umrah", "ʿumrah", "ihram", "tawaf", "sa'y", "sunnah", "sunnahs", "fard", "wajib", "makruh", "haram", "halal", "mubah", "mustahabb", "iman", "ihsan", "islam", "aqeedah", "ʿaqidah", "'aqidah", "fiqh", "tasawwuf", "tazkiyah", "dhikr", "adhkar", "du'a", "du'as", "duʿa", "duʿas", "dua", "duas", "tasbih", "tahlil", "takbir", "tashahhud", "tahajjud", "witr", "duha", "awwabin", "jumu'ah", "jumuʿah", "janazah", "qurbani", "udhiyah", "eid", "ramadan", "suhur", "iftar", "qibla", "qiblah", "adhan", "iqamah", "rak'ah", "rakʿah", "rak'ahs", "sajdah", "ruku'", "rukuʿ", "qiyam", "juz", "khatam", "esaal-e-sawaab", "tilawah", "tajweed", "tajwid", "hadith", "seerah", "sirah", "shariʿah", "shari'ah", "shariah", "tariqah", "tariqahs", "shaykh", "murid", "mawlid", "tawassul", "istighathah", "naʿt", "na't", "qasida", "qasidas", "qasidah", "hizb", "ahzab", "dalaʾil", "dala'il", "khayrat", "qadr", "qada", "qada'", "qadaʾ", "tayammum", "istinja", "istinja'", "khuffs", "khuff", "miswak", "mahram", "nikah", "mahr", "ʿiddah", "'iddah", "khulʿ", "khul'", "riba", "nisab", "sahabah", "ahl", "jibril"].map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((x, y) => y.length - x.length).join("|") + ")(?![\\p{L}])", "gu");
+const capTerm = t => t.replace(TERM_RE, (m, pre, w) => { const i = /^['ʿʾ]/.test(w) ? 1 : 0; return pre + w.slice(0, i) + w.charAt(i).toUpperCase() + w.slice(i + 1); });
+function applyTerms(root){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentElement; return !p || p.closest("input, textarea, script, style, [lang=ar], .ar, [contenteditable]") || !/[a-z]/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+  const L = []; let n; while ((n = w.nextNode())) L.push(n); for (const x of L) { const v = capTerm(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; } }
+function applyTitleCase(root){ applyTerms(root); root.querySelectorAll(TC_SEL).forEach(el => { if (el.closest("[lang=ar], .ar, .reader, .rd, .qsd-card, .fc")) return;
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (/[A-Za-z]/.test(n.nodeValue) && !n.parentElement.closest("[lang=ar]")) n.nodeValue = titleCase(n.nodeValue); } }); }
 let TC_RAF = 0; new MutationObserver(() => { cancelAnimationFrame(TC_RAF); TC_RAF = requestAnimationFrame(() => applyTitleCase(document.getElementById("app") || document.body)); }).observe(document.getElementById("app") || document.body, { childList:true, subtree:true });
 function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBar === "function") hlHideBar();
@@ -8501,5 +8505,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=ba092a9c14");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=792b3c5c32");</script></body>
 </html>
