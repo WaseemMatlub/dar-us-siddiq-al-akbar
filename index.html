@@ -1470,6 +1470,8 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .rdopt-in .arsize{margin:0;border:0;padding:0}.rdopt-in .dl-tr{margin:0}
 .rdopt{display:block;text-align:right}.rdopt-in{text-align:left}.qsd-ctl{display:block}
 .hon-lig{font-family:"Honor",var(--body,system-ui),sans-serif}[lang=ar].hon-lig,.ar .hon-lig{font-size:1em}
+.st-seg{display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible}.st-seg button{padding-left:4px!important;padding-right:4px!important;white-space:nowrap;font-size:.88rem}
+.st-pick{display:flex;align-items:center;gap:10px;margin:10px 0 16px;font-size:.9rem;color:var(--muted)}.st-pick select{flex:1;appearance:none;-webkit-appearance:none;font:inherit;font-weight:600;color:var(--ink);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;padding:10px 36px 10px 14px}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -5023,13 +5025,13 @@ function storiesView(){
   if (!STORIES) { loadStories().then(() => { if (view.name === "stories" || view.name === "story") render(); }); return shell(`<p class="muted">Loading…</p>`); }
   const col = view.col || "all", th = view.theme || "", L = STORIES.stories.filter(s => (col === "all" || s.col === col) && (!th || s.themes.includes(th)));
   const d = stOfDay(), nRead = stRead().length, tot = STORIES.stories.length;
-  const segs = [["all", "All"], ...STORIES.cols.map(c => [c.id, c.id === "prophet" ? "The Prophet ﷺ" : c.id === "anbiya" ? "Prophets" : "Awliya"])];
+  const segs = [["all", "All"], ...STORIES.cols.map(c => [c.id, c.id === "prophet" ? "Prophet ﷺ" : c.id === "anbiya" ? "Prophets" : "Awliya"])];
   const groups = col === "all" && !th ? STORIES.cols.map(c => [c, L.filter(s => s.col === c.id)]) : [[null, L]];
   return shell(`<button class="back" data-go="library">${ICON.back} Library</button><h1 style="margin-bottom:4px">Stories</h1>
     <p class="muted" style="margin:0 0 14px">The Prophet ﷺ, the Prophets عليهم السلام and the friends of Allah, retold from the classical books, with the lesson in each and where it comes from. ${nRead ? `You have read ${nRead} of ${tot}.` : ""}</p>
     ${d && col === "all" && !th ? `<button class="st-day" data-story="${d.id}">${stPic(d, "st-day-img")}<span class="st-day-txt"><span class="st-day-k">Story of the day</span><span class="st-day-t">${esc(d.title)}</span><span class="st-day-p">${esc(d.person)}</span></span></button>` : ""}
     <div class="dseg st-seg" role="tablist" aria-label="Collections">${segs.map(([id, t]) => `<button role="tab" aria-selected="${id === col}" class="${id === col ? "on" : ""}" data-stcol="${id}">${t}</button>`).join("")}</div>
-    <div class="st-themes" aria-label="Themes"><span class="small muted">Theme:</span>${stThemes().map(t => `<button class="chip ${t === th ? "on" : ""}" data-sttheme="${esc(t)}" aria-pressed="${t === th}">${esc(stCap(t))}</button>`).join("")}</div>
+    <label class="st-pick"><span>Theme</span><select id="stthemesel" aria-label="Theme"><option value="">All themes</option>${stThemes().map(x => `<option value="${esc(x)}" ${x === th ? "selected" : ""}>${esc(stCap(x))}</option>`).join("")}</select></label>
     ${groups.map(([c, xs]) => xs.length ? `${c ? `<div class="st-colh"><img src="${artURI(c.art)}" alt="" class="st-colimg"><span><span class="t">${c.title}</span><br><span class="s">${esc(c.sub)}</span></span></div>` : ""}<div class="stack">${xs.map(stRow).join("")}</div>` : "").join("")}
     ${!L.length ? `<p class="muted">No stories with this theme here yet.</p>` : ""}
     <p class="small muted" style="margin-top:18px">More stories are added in batches, each checked by our teachers. ${esc(STORIES.credit || "")}</p>`);
@@ -5057,6 +5059,7 @@ function bindStories(app){
   app.querySelectorAll(".st-links [data-learn]").forEach(b => b.onclick = async () => { const [u, k] = b.dataset.learn.split("|"); await loadLearn(); startLearn(u, +k); });
   app.querySelectorAll("[data-story]").forEach(b => b.onclick = () => { go({ name:"story", id:b.dataset.story }); window.scrollTo(0, 0); });
   app.querySelectorAll("[data-stcol]").forEach(b => b.onclick = () => { go({ name:"stories", col:b.dataset.stcol, theme:view.theme }); });
+  const sts = $("#stthemesel"); if (sts) sts.onchange = () => go({ name:"stories", col:view.col, theme:sts.value });
   app.querySelectorAll("[data-sttheme]").forEach(b => b.onclick = () => { const t = b.dataset.sttheme; go({ name:"stories", col: view.name === "story" ? "all" : view.col, theme: view.theme === t && view.name === "stories" ? "" : t }); window.scrollTo(0, 0); });
 }
 
@@ -8628,5 +8631,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=eb053b961f");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=eb718add50");</script></body>
 </html>
