@@ -1473,6 +1473,10 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .st-seg{display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible}.st-seg button{padding-left:4px!important;padding-right:4px!important;white-space:nowrap;font-size:.88rem}
 .st-pick{display:flex;align-items:center;gap:10px;margin:10px 0 16px;font-size:.9rem;color:var(--muted)}.st-pick select{flex:1;appearance:none;-webkit-appearance:none;font:inherit;font-weight:600;color:var(--ink);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;padding:10px 36px 10px 14px}
 .hme-r .hme-pic{display:flex;align-items:center;justify-content:center;background:none!important;overflow:visible;width:40px;height:40px}.hme-r .hme-pic .it{margin:0}
+/* text buttons look like app buttons, not web links */
+.linkbtn{text-decoration:none!important;color:var(--brand)!important;font-weight:600;-webkit-tap-highlight-color:transparent}.linkbtn:active{opacity:.6}
+#hmreset{display:block;width:100%;margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)!important;font-weight:600;font-size:.95rem;text-align:center}
+.sheet .spread:first-child{position:sticky;top:-1px;z-index:2;background:var(--surface);padding-top:4px;padding-bottom:6px}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -8630,5 +8634,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=c0931d0972");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=38e2d3d46e").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>

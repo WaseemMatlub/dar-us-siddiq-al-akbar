@@ -1,4 +1,4 @@
-const V="ihsan-c0931d0972", D="ihsan-data", F="ihsan-fonts";
+const V="ihsan-38e2d3d46e", D="ihsan-data", F="ihsan-fonts";
 const CORE=["./","index.html","manifest.json","icon-192.png","icon-512.png","icon-maskable-192.png","icon-maskable-512.png","apple-touch-icon.png","favicon.png","logo-256.png","data/meta.json"];
 self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(x){d={title:"Dār aṣ-Ṣiddīq",body:e.data?e.data.text():""}} e.waitUntil(self.registration.showNotification(d.title||"Dār aṣ-Ṣiddīq",{body:d.body||"",icon:"icon-192.png",badge:"icon-192.png",tag:"streak"}))});
 self.addEventListener("notificationclick",e=>{e.notification.close(); e.waitUntil(clients.matchAll({type:"window"}).then(ws=>{for(const w of ws){if("focus" in w) return w.focus()} return clients.openWindow("./")}))});
@@ -11,7 +11,7 @@ self.addEventListener("fetch",e=>{const r=e.request; if(r.method!=="GET") return
   if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){ e.respondWith(caches.open(F).then(c=>c.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==="opaque")c.put(r,res.clone());return res})))); return; }
   if(u.origin!==location.origin) return;
   if(u.pathname.endsWith("config.json")) return;
-  if(r.mode==="navigate"||r.destination==="document"){ const net=fetch(r).then(res=>{if(res.ok)caches.open(V).then(c=>c.put("index.html",res.clone()));return res});
+  if(r.mode==="navigate"||r.destination==="document"){ const net=fetch(r.url,{cache:"no-cache",credentials:"same-origin"}).then(res=>{if(res.ok)caches.open(V).then(c=>c.put("index.html",res.clone()));return res});
     e.respondWith(Promise.race([net.catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),3500))]).then(res=>res||caches.match("index.html").then(hit=>hit||net))); return; }
   if(u.pathname.endsWith("fixes.json")){ e.respondWith(fetch(r).then(res=>{caches.open(D).then(c=>c.put(u.pathname,res.clone()));return res}).catch(()=>caches.match(u.pathname))); return; }
   if(/\/(data|audio)\//.test(u.pathname)){ const key=u.origin+u.pathname+(/[?&]v=/.test(u.search)?u.search:""); e.respondWith(caches.open(D).then(c=>c.match(key).then(hit=>{const net=fetch(r).then(res=>{if(res.ok)c.put(key,res.clone());return res}).catch(()=>hit);return hit||net}))); return; }
