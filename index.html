@@ -1388,6 +1388,8 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .item[data-kh]{grid-template-columns:42px 1fr auto!important;gap:14px}
 .ob-alt{display:flex;flex-direction:column;gap:12px;margin-top:18px;align-items:center}.ob-alt .linkbtn{font-weight:600}
 .welcome .w-hadith{margin:18px 0 26px}
+.seg.kh-seg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));flex-wrap:nowrap}.seg.kh-seg button{min-width:0;padding:9px 2px;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kh-h{flex-direction:column;align-items:flex-start;gap:2px}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -3682,13 +3684,23 @@ window.addEventListener("online", () => { if (LEARN && !LEARN.length) { LEARN = 
 
 /* ---- coloured icon tiles: a white line icon on a soft gradient square, one colour per tool ---- */
 const IC_P = {
+  bookmark:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5Z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/><path d="M10 3v7l2-1.5 2 1.5V3"/>',
+  listcheck:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.5 1.5L8 4.5M3.5 12l1.5 1.5L8 10.5M3.5 18l1.5 1.5L8 16.5"/>',
+  feather:'<path d="M20.2 3.8a6 6 0 0 0-8.5 0L5 10.5V19h8.5l6.7-6.7a6 6 0 0 0 0-8.5Z"/><path d="M16 8 2 22M17.5 15H9"/>',
+  shower:'<path d="M4 4h6a6 6 0 0 1 6 6v1"/><path d="M11 11h10"/><path d="M13 15l-.6 2M16 15v2M19 15l.6 2M13.5 20l-.4 1.5M16 20v1.5M18.5 20l.4 1.5"/>',
+  history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+  home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  bookclosed:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5Z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/><path d="M9 8h6M9 11.5h4"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moonstar:'<path d="M18 15.5A7.5 7.5 0 1 1 8.5 6a6 6 0 0 0 9.5 9.5Z"/><path d="m18 3 .8 1.7 1.7.8-1.7.8L18 8l-.8-1.7-1.7-.8 1.7-.8Z"/>',
   book:'<path d="M2 5.5C4 4.3 7 4 12 6c5-2 8-1.7 10-.5V19c-2-1.2-5-1.5-10 .5-5-2-8-1.7-10-.5Z"/><path d="M12 6v13.5"/>',
   quran:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3Z"/><path d="M4 17a3 3 0 0 1 3-3h12"/><path d="m11.5 7 .9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z"/>',
   heart:'<path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 6.8 5c2 0 3.3 1 4.2 2.4C11.9 6 13.2 5 15.2 5c3.2 0 5.2 3.2 3.8 6.4C17 15.6 12 20 12 20Z"/>',
   moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
   sparkle:'<path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9Z"/><path d="M19 3v4M17 5h4"/>',
   beads:'<circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/>',
-  hands:'<path d="M7 21v-5l-3-4V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M17 21v-5l3-4V6.5a1.5 1.5 0 0 0-3 0V11"/><path d="M7 11l2.5 3M17 11l-2.5 3"/>',
+  hands:'<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
   drop:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/>',
   rug:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 21V11a3 3 0 0 1 6 0v10"/><path d="M6 1.5v1.5M10 1.5v1.5M14 1.5v1.5M18 1.5v1.5"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -3702,7 +3714,7 @@ const IC_P = {
   star:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8Z"/>',
   cards:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/>',
   pen:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z"/><path d="M14 7l3 3"/>',
-  alif:'<path d="M12 4v16"/><path d="M9 6.5c1 .8 2 .8 3-.2"/>',
+  alif:'<text x="12" y="17" text-anchor="middle" font-size="15" font-family="Amiri,serif" font-weight="700" fill="currentColor" stroke="none">أ ب</text>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>',
   words:'<path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 15 2 4 2-4"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/>',
@@ -3717,11 +3729,11 @@ const IC_P = {
 const IC_COL = ["emerald","teal","cyan","blue","indigo","violet","purple","fuchsia","rose","red","orange","amber","lime","green"];
 const icTile = (name, col, cls = "") => `<span class="it it-${col} ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC_P[name] || IC_P.book}</svg></span>`;
 // each tool's icon and colour, used wherever the tool appears
-const IC_OF = { quran:["quran","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["moon","blue"], dalail:["scroll","indigo"], qasaid:["sparkle","violet"], tasbih:["beads","purple"],
-  khatam:["users","fuchsia"], wudu:["drop","cyan"], ghusl:["drop","blue"], salah:["rug","indigo"], qadaguide:["clock","violet"], umrah:["kaaba","purple"], hajj:["kaaba","fuchsia"],
-  qibla:["compass","rose"], qada:["calendar","red"], zakat:["coins","orange"], inherit:["scale","amber"], stories:["read","orange"], lineage:["tree","amber"], family:["tree","lime"],
-  prophets:["star","green"], cards:["refresh","emerald"], mycards:["cards","teal"], qaida:["alif","blue"], dict:["search","indigo"], techdict:["scroll","violet"], glossary:["words","purple"],
-  tools:["sparkle","blue"], mywords:["pen","orange"], course:["cap","indigo"], share:["share","teal"], settings:["gear","slate"], read:["book","amber"] };
+const IC_OF = { quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
+  khatam:["users","fuchsia"], wudu:["drop","cyan"], ghusl:["shower","blue"], salah:["rug","indigo"], qadaguide:["history","violet"], umrah:["kaaba","purple"], hajj:["kaaba","fuchsia"],
+  qibla:["compass","rose"], qada:["calendar","red"], zakat:["coins","orange"], inherit:["scale","amber"], stories:["scroll","orange"], lineage:["tree","amber"], family:["home","lime"],
+  prophets:["star","green"], cards:["refresh","emerald"], mycards:["cards","teal"], qaida:["alif","blue"], dict:["search","indigo"], techdict:["bookclosed","violet"], glossary:["words","purple"],
+  tools:["grid","blue"], mywords:["pen","orange"], course:["cap","indigo"], share:["share","teal"], settings:["gear","slate"], read:["book","amber"] };
 const icFor = (id, cls) => { const x = IC_OF[id] || ["book", "slate"]; return icTile(x[0], x[1], cls); };
 
 /* ============================ TOOLS: Qibla, Qada', Zakat, Inheritance, Hajj guides, Salawat ============================
@@ -7290,7 +7302,7 @@ const deckPic = x => { if (!x || !x.id || typeof artURI !== "function") return "
 
 // ---- one meaningful picture per lesson, framed like a medallion (circle or arch) on a white card
 const LESSON_ART = {
-  belief1:["study","bookOpen","day"], aq_islam:["hijaz","kaabaArches","dawn"], aq_proof:["nightsky","galaxy","night"], belief2:["nightsky","hourglass","night"],
+  belief1:["study","bookOpen","day"], aq_islam:["custom","levels","day"], aq_proof:["nightsky","galaxy","night"], belief2:["nightsky","hourglass","night"],
   belief3:["nightsky","starBright","night"], belief4:["study","lightbeam","day"], aq_twenty:["study","lawh","dawn"], aq_speech:["masjid","mushafOpen","day"],
   aq_jaiz:["study","scaleHang","day"], belief5:["desert","tablets","gold"], aq_nabi:["oasis","dome","day"], aq_kutub:["study","bookStack","day"],
   aq_shahada:["masjid","mishkat","night"], belief6:["study","lawh","day"], aq_sins:["garden","seedling","day"], aq_riddah:["hijaz","signpost","dusk"],
@@ -7340,7 +7352,20 @@ function objBox(sub, light, markup){ const k = sub + light; if (EMB_BOX[k]) retu
   return (EMB_BOX[k] = b); }
 const fitVB = (b, W, H, pad) => { const w = b.width * (1 + pad * 2), h = b.height * (1 + pad * 2), sc = Math.max(w / W, h / H), vw = W * sc, vh = H * sc;
   return `${(b.x + b.width / 2 - vw / 2).toFixed(1)} ${(b.y + b.height / 2 - vh / 2).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`; };
-function emblemURI(e, shape, tint){ const k = e.join("|") + "|" + shape + "|" + tint; if (EMB_CACHE[k]) return EMB_CACHE[k];
+// hand-drawn pictures for lessons no single object can show
+const EMB_CUSTOM = {
+  // the hadith of Jibril: Islam, Iman and Ihsan as three rising steps, lit from above
+  levels: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><radialGradient id="lvG" cx="50%" cy="20%" r="55%"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE9A8" stop-opacity=".25"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lvA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCC0"/><stop offset="1" stop-color="#D2C09A"/></linearGradient><linearGradient id="lvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCCBA6"/><stop offset="1" stop-color="#C4AE83"/></linearGradient><linearGradient id="lvC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDB78C"/><stop offset="1" stop-color="#B09670"/></linearGradient></defs>
+    <circle cx="150" cy="78" r="76" fill="url(#lvG)"/>
+    <ellipse cx="150" cy="208" rx="118" ry="9" fill="#000" opacity=".12"/>
+    <rect x="40" y="164" width="220" height="42" rx="6" fill="url(#lvC)"/><rect x="40" y="164" width="220" height="7" rx="3" fill="#E7D9BB"/>
+    <rect x="74" y="124" width="152" height="42" rx="6" fill="url(#lvB)"/><rect x="74" y="124" width="152" height="7" rx="3" fill="#EFE3C8"/>
+    <rect x="108" y="84" width="84" height="42" rx="6" fill="url(#lvA)"/><rect x="108" y="84" width="84" height="7" rx="3" fill="#F6EDD7"/>
+    <g fill="#0F5A4A"><circle cx="150" cy="190" r="5"/><circle cx="138" cy="148" r="5"/><circle cx="162" cy="148" r="5"/><circle cx="134" cy="108" r="5"/><circle cx="150" cy="108" r="5"/><circle cx="166" cy="108" r="5"/></g>
+    <path d="M150 30l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L150 58.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8Z" fill="#E2B34C"/><path d="M150 30l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L150 58.7Z" fill="#F0C865"/></svg>` };
+function emblemURI(e, shape, tint){ if (e[0] === "custom" && EMB_CUSTOM[e[1]]) return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(EMB_CUSTOM[e[1]]);
+  const k = e.join("|") + "|" + shape + "|" + tint; if (EMB_CACHE[k]) return EMB_CACHE[k];
   const id = "em" + (++ART_N); let s;
   if (shape === "free" || shape === "disc") {
     const obj = ART.objOnly(e[1], e[2], ART_N), bx = objBox(e[1], e[2], obj);
@@ -8394,5 +8419,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=5d40502d74");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=459a2e1fce");</script></body>
 </html>
