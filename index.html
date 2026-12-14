@@ -1434,6 +1434,23 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .lcard .lc-h,.kh-top h1{font-family:"Libre Baskerville","Honor",Georgia,serif}
 .kh-row .kh-mid b{font-size:1.02rem}.kh-row.done .kh-mid b{color:var(--muted)}.kh-chip.me{font-weight:800}
 .kh-acts{display:flex;align-items:center;gap:8px;flex:none;max-width:62%}.kh-acts .kh-chip{max-width:110px}.kh-tk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;font-size:.7rem;margin-right:2px}
+.kh-row .kh-mid b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+/* lesson path */
+.lp-head{padding:16px;border-radius:18px;background:var(--uc);color:#fff;margin-bottom:8px}.lp-head h1{color:#fff;margin:0 0 10px}.lp-k{margin:0;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;opacity:.85;font-weight:700}
+.lp-pr{display:flex;align-items:center;gap:10px}.lp-pr .bar{flex:1;height:10px;background:rgba(255,255,255,.25)}.lp-pr .bar i{background:#fff}
+.lpath{list-style:none;padding:10px 0 4px;margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.lp-n{position:relative;transform:translateX(var(--x));display:flex;flex-direction:column;align-items:center;width:140px}
+.lp-b{width:70px;height:70px;border-radius:50%;border:0;font:inherit;font-size:1.3rem;font-weight:800;color:var(--muted);background:var(--line);box-shadow:0 6px 0 color-mix(in srgb,var(--line) 70%,#000 12%);cursor:pointer;display:grid;place-items:center}
+.lp-n.ok .lp-b{background:var(--uc);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--uc) 70%,#000 30%)}
+.lp-n.cur .lp-b{width:84px;height:84px;background:var(--gold,#C9A24A);color:#fff;box-shadow:0 7px 0 #9C7A2E,0 0 0 8px color-mix(in srgb,var(--gold,#C9A24A) 22%,transparent);font-size:1.5rem}
+.lp-b:active{transform:translateY(4px);box-shadow:none}
+.lp-t{margin-top:10px;font-size:.78rem;text-align:center;color:var(--muted);line-height:1.25;max-width:140px}
+.lp-n.cur .lp-t{color:var(--ink);font-weight:700}
+.lp-tip{position:absolute;top:-30px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:10px;animation:lpb 1.6s ease-in-out infinite}
+@keyframes lpb{50%{transform:translateY(-4px)}}@media (prefers-reduced-motion:reduce){.lp-tip{animation:none}}
+.lp-other{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+.lpath{gap:24px}.lp-n.cur{margin-top:22px}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2118,7 +2135,7 @@ function shell(inner){
   return `<header class="topbar"><button class="brandmark" data-go="home" aria-label="Dār aṣ-Ṣiddīq, go to home">${ICON.logo}<span>Dār aṣ-Ṣiddīq</span></button>
     <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip iconbtn" data-go="settings" aria-label="Settings">${ICON.gear}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button>${S.xp ? "" : "<!--"}<button class="chip mini xp" data-golb="1" aria-label="${S.xp} XP, open the leaderboard">${S.xp >= 10000 ? (S.xp/1000).toFixed(0)+"k" : S.xp}<span class="xp-l" aria-hidden="true">XP</span></button>${S.xp ? "" : "-->"}</div></header>
     <main>${inner}</main>
-    <nav class="tabs"><div class="in"><button data-go="home" ${["home","unit","duas","salawat","dalail","basics","glossary","cards","notes","lineage","family","prophets"].includes(view.name)?'aria-current="page"':""}>${ICON.home}Learn</button><button data-go="syllabus" ${["syllabus","year","spec","live"].includes(view.name)||(view.name==="book"&&!isLibBook())?'aria-current="page"':""}>${ICON.learn}Course</button><button data-go="library" ${view.name==="library"||isLibBook()?'aria-current="page"':""}>${ICON.shelf}Library</button><button data-go="tools" ${["tools","guide","qibla","qada","zakat","inherit","qaida"].includes(view.name)?'aria-current="page"':""}>${ICON.tools}Tools</button><button data-go="profile" ${view.name==="profile"?'aria-current="page"':""}>${ICON.user}Progress</button></div></nav>`;
+    <nav class="tabs"><div class="in"><button data-go="home" ${["home","unit","duas","salawat","dalail","basics","lpath","glossary","cards","notes","lineage","family","prophets"].includes(view.name)?'aria-current="page"':""}>${ICON.home}Learn</button><button data-go="syllabus" ${["syllabus","year","spec","live"].includes(view.name)||(view.name==="book"&&!isLibBook())?'aria-current="page"':""}>${ICON.learn}Course</button><button data-go="library" ${view.name==="library"||isLibBook()?'aria-current="page"':""}>${ICON.shelf}Library</button><button data-go="tools" ${["tools","guide","qibla","qada","zakat","inherit","qaida"].includes(view.name)?'aria-current="page"':""}>${ICON.tools}Tools</button><button data-go="profile" ${view.name==="profile"?'aria-current="page"':""}>${ICON.user}Progress</button></div></nav>`;
 }
 /* First visit: three short steps, then straight into learning */
 const ARCH = (w=170) => `<svg class="arch" viewBox="0 0 200 240" width="${w}" aria-hidden="true"><defs><pattern id="ob-p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 1l2.6 6.4L19 10l-6.4 2.6L10 19l-2.6-6.4L1 10l6.4-2.6z" fill="none" stroke="#E2C27A" stroke-width=".7" opacity=".45"/></pattern></defs>
@@ -2398,7 +2415,7 @@ function finishLearn(){
     <div class="tiles"><div class="tile"><b>${Math.round(right / l.checks.length * 100)}%</b><span>Lesson score</span></div><div class="tile"><b>${S.streak}</b><span>Day streak</span></div><div class="tile"><b class="xp-t">+${earned}</b><span>XP earned</span></div></div>
     ${LS.fixed ? `<p class="small muted" style="margin-top:14px">You went back over ${LS.fixed} question${LS.fixed > 1 ? "s" : ""} until you got ${LS.fixed > 1 ? "them" : "it"} right.</p>` : `<p class="small muted" style="margin-top:14px">Every answer right first time. Mā shā' Allāh.</p>`}</div>
     <div class="pfoot">${next ? `<button class="btn" id="nextl">Next: ${esc(next.title)}</button>` : ""}<button class="btn ${next ? "ghost" : ""}" id="cont">${next ? "Continue later" : "Done"}</button></div></div></div>`;
-  if (adv) toast(`${S.streak} day streak! Keep going`);
+  celebrate(); if (adv) toast(`${S.streak} day streak! Keep going`);
   const nl = $("#nextl"); if (nl) nl.onclick = () => startLearn(u.id, k+1);
   $("#cont").onclick = () => { S.topic = u.id; save(); LS = null; go({ name:"home" }); };
 }
@@ -2426,7 +2443,7 @@ function homeView(){
   return shell(`
     <h1 class="hello">Salaam${S.name ? `, ${esc(S.name)}` : ""}</h1>
     ${streakCard}
-    <div class="sec-row"><h2 class="sec-h">Learn the basics</h2><button class="hm-edit" data-go="basics" aria-label="See the whole path">Full path<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="sec-row"><h2 class="sec-h">Learn the basics</h2><button class="hm-edit" data-lpath="1" aria-label="See the lesson path">Lesson path<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     ${learnHome()}
     ${todayCard()}
     <section class="card hotd" id="hotd" hidden></section>
@@ -3550,7 +3567,7 @@ function titleCase(t){ return t.replace(/[\p{L}ʿ][\p{L}\p{M}'’ʿʾ]*/gu, (w, 
   if (w === "e" && /-$/.test(before)) return w;
   const first = !/\p{L}/u.test(before.replace(/[^\p{L}:·–—]/gu, "").slice(-1)) || /[:·–—]\s*$/.test(before);
   return (!first && TC_SMALL.has(w.toLowerCase())) ? w.toLowerCase() : (w[0] === "ʿ" ? "ʿ" + w.charAt(1).toUpperCase() + w.slice(2) : w[0].toUpperCase() + w.slice(1)); }); }
-const TC_SEL = ".btn, .lc-btn, h1, h2, h3, .sec-h, .label, .simple-row b, .item .t, .hm-t, .g-t, .ms-t, .lc-h, .pg-h h2, .kh-h h2, .kh-o b, .td-m > b";
+const TC_SEL = ".btn, .lc-btn, h1, h2, h3, .sec-h, .label, .simple-row b, .item .t, .hm-t, .g-t, .ms-t, .lc-h, .lp-t, .pg-h h2, .kh-h h2, .kh-o b, .td-m > b";
 const TERM_RE = new RegExp("(^|[^\\p{L}'ʿʾ-])(" + ["awliya", "awliyaʾ", "wali", "wudu", "wudhu", "wudu'", "ghusl", "salah", "salat", "salawat", "salat", "zakat", "sadaqah", "hajj", "umrah", "'umrah", "ʿumrah", "ihram", "tawaf", "sa'y", "sunnah", "sunnahs", "fard", "wajib", "makruh", "haram", "halal", "mubah", "mustahabb", "iman", "ihsan", "islam", "aqeedah", "ʿaqidah", "'aqidah", "fiqh", "tasawwuf", "tazkiyah", "dhikr", "adhkar", "du'a", "du'as", "duʿa", "duʿas", "dua", "duas", "tasbih", "tahlil", "takbir", "tashahhud", "tahajjud", "witr", "duha", "awwabin", "jumu'ah", "jumuʿah", "janazah", "qurbani", "udhiyah", "eid", "ramadan", "suhur", "iftar", "qibla", "qiblah", "adhan", "iqamah", "rak'ah", "rakʿah", "rak'ahs", "sajdah", "ruku'", "rukuʿ", "qiyam", "juz", "khatam", "esaal-e-sawaab", "tilawah", "tajweed", "tajwid", "hadith", "seerah", "sirah", "shariʿah", "shari'ah", "shariah", "tariqah", "tariqahs", "shaykh", "murid", "mawlid", "tawassul", "istighathah", "naʿt", "na't", "qasida", "qasidas", "qasidah", "hizb", "ahzab", "dalaʾil", "dala'il", "khayrat", "qadr", "qada", "qada'", "qadaʾ", "tayammum", "istinja", "istinja'", "khuffs", "khuff", "miswak", "mahram", "nikah", "mahr", "ʿiddah", "'iddah", "khulʿ", "khul'", "riba", "nisab", "sahabah", "ahl", "jibril"].map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((x, y) => y.length - x.length).join("|") + ")(?![\\p{L}])", "gu");
 const capTerm = t => t.replace(TERM_RE, (m, pre, w) => { const i = /^['ʿʾ]/.test(w) ? 1 : 0; return pre + w.slice(0, i) + w.charAt(i).toUpperCase() + w.slice(i + 1); });
 function applyTerms(root){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentElement; return !p || p.closest("input, textarea, script, style, [lang=ar], .ar, [contenteditable]") || !/[a-z]/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
@@ -3565,6 +3582,7 @@ function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBa
   else if (view.name === "live") { app.innerHTML = liveView(); }
   else if (view.name === "cards") { app.innerHTML = cardsView(); }
   else if (view.name === "basics") { app.innerHTML = basicsView(); }
+  else if (view.name === "lpath") { app.innerHTML = pathView(view.id); }
   else if (view.name === "glossary") { app.innerHTML = glossaryView(); }
   else if (view.name === "notes") { app.innerHTML = notesView(); }
   else if (view.name === "lineage") { app.innerHTML = lineageView(); lineageBind(); }
@@ -5832,6 +5850,32 @@ document.addEventListener("click", e => {
 // the Learn page's salawat row: a ring that fills toward a hundred a day
 const SAL_DAILY = 100;
 const salSub = () => { const n = salToday(); return !n ? "Send blessings on the Prophet ﷺ. Tap the circle to send one" : n >= SAL_DAILY ? `${n} sent today. Mā shā' Allāh!` : `${n} of ${SAL_DAILY} today. Tap the circle for one more`; };
+
+/* ---- the lesson path: one course as a winding line of lessons, like the best learning apps ---- */
+function pathView(id){
+  if (!LEARN) { loadLearn().then(() => { if (view.name === "lpath") render(); }); return shell(`<p class="muted">Loading…</p>`); }
+  const u = LEARN.find(x => x.id === (id || OLD_TOPIC[S.topic] || S.topic)) || (nextLearn() || {}).u || LEARN[0];
+  const nxt = u.lessons.findIndex(l => !learnDone(l.id)), d = u.lessons.filter(l => learnDone(l.id)).length, n = u.lessons.length;
+  const X = [0, 46, 70, 46, 0, -46, -70, -46];
+  const nodes = u.lessons.map((l, k) => { const ok = learnDone(l.id), cur = k === nxt, x = X[k % 8];
+    return `<li class="lp-n ${ok ? "ok" : cur ? "cur" : ""}" style="--x:${x}px">${cur ? `<span class="lp-tip">Start</span>` : ""}
+      <button class="lp-b" data-learn="${u.id}|${k}" aria-label="Lesson ${k + 1}: ${esc(l.title)}${ok ? ", done" : cur ? ", next" : ""}">${ok ? ICON.check.replace("<svg", '<svg width="26" height="26"') : k + 1}</button>
+      <span class="lp-t">${esc(l.title)}</span></li>`; }).join("");
+  const others = basicsCourses().filter(x => x.id !== u.id).map(x => `<button class="chip" data-lpath="${x.id}">${esc(x.title)}</button>`).join("");
+  return shell(`<button class="back" data-go="home">${ICON.back} Home</button>
+    <section class="lp-head" style="--uc:${u.color}"><p class="lp-k">Course</p><h1>${esc(u.title)}</h1>
+      <div class="lp-pr"><span class="bar"><i style="width:${Math.max(2, d / n * 100)}%"></i></span><b>${d}/${n}</b></div></section>
+    <ol class="lpath" style="--uc:${u.color}">${nodes}</ol>
+    ${nxt < 0 ? `<button class="btn" data-final="${u.id}" style="margin:6px 0 18px">${(S.cert || {})[u.id] ? "Retake the Final Test" : "Take the Final Test"}</button>` : ""}
+    <p class="label">Other courses</p><div class="lp-other">${others}</div>`);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-lpath]"); if (!b) return; const v = b.dataset.lpath; go({ name:"lpath", id: v === "1" ? null : v }); });
+// a short burst of colour when a lesson is passed
+function celebrate(){ try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas"), W = c.width = innerWidth, H = c.height = innerHeight, x = c.getContext("2d"); c.className = "confetti"; document.body.appendChild(c);
+  const col = ["#0F5A4A", "#C9A24A", "#14B8A6", "#F2A93B", "#8B5CF6", "#F43F5E"], P = Array.from({ length: 90 }, () => ({ x: W / 2, y: H * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 11 - 4, r: Math.random() * 6 + 3, c: col[Math.floor(Math.random() * col.length)], a: Math.random() * 6 }));
+  let t = 0; const step = () => { x.clearRect(0, 0, W, H); for (const p of P) { p.vy += .32; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); }
+    if (++t < 90) requestAnimationFrame(step); else c.remove(); }; step(); HAPTIC && HAPTIC(); } catch(e){} }
 
 // ---- tappable words: any glossary term in lessons, questions, explanations and notes opens its meaning
 const GLOSS_MORE = [
@@ -8399,21 +8443,19 @@ function khatamOne(id){
   const C = d.claims || [];
   let total = 0, done = 0, res = 0;
   const mine = C.filter(c => c.mine && !c.done);
-  const unitName = (p, j) => p.k === "quran" ? `Juz ${j}` : `Part ${j}`;
+  const unitName = (p, j) => `${j}`;
   const secs = d.parts.map((p, i) => {
     const cl = C.filter(c => c.sec === i);
     if (p.k === "quran" || p.k === "dalail") {
       const n = p.k === "quran" ? 30 : 8, nd = cl.filter(c => c.done).length, nr = cl.length - nd; total += n; done += nd; res += nr;
       const rows = [...Array(n).keys()].map(j => { const c = cl.find(x => x.slot === j + 1), st = !c ? "free" : c.done ? "done" : "res";
-        if (KH_F !== "all" && KH_F !== st) return "";
         const sub = p.k === "quran" ? "" : `<span class="kh-sub">${DL_PARTS[j]}</span>`;
         const right = !c ? `<button class="kh-res" data-take="${i}|${j + 1}">Reserve</button>`
           : c.done ? `<span class="kh-chip ok"><span class="kh-tk" aria-hidden="true">✓</span> ${esc(c.name)}</span>`
           : c.mine ? `<span class="kh-acts"><span class="kh-chip me">${esc(c.name)}</span><button class="kh-res solid" data-kdone="${c.id}">Complete</button></span>` : `<span class="kh-chip">${esc(c.name)}</span>`;
         return `<div class="kh-row ${st}"><span class="kh-mid"><b>${unitName(p, j + 1)}</b>${sub}</span>${right}</div>`; }).join("");
-      return `<section class="card kh-sec"><div class="kh-h"><h2>${p.k === "quran" ? "Complete Qur'an" : "Dala'il al-Khayrat"}</h2><span class="kh-meta">${nd} read · ${nr} reserved · ${n - cl.length} available</span></div>
+      return `<section class="card kh-sec"><div class="kh-h"><h2>${p.k === "quran" ? "Complete Qur'an · 30 Juz" : "Dala'il al-Khayrat · 8 Parts"}</h2><span class="kh-meta">${nd} read · ${nr} reserved · ${n - cl.length} available</span></div>
         <div class="kh-bar"><i style="width:${nd / n * 100}%"></i><b style="width:${nr / n * 100}%"></b></div>
-        <div class="seg kh-seg" role="tablist">${[["all", "All"], ["free", "Available"], ["res", "Reserved"], ["done", "Read"]].map(([k, l]) => `<button role="tab" aria-selected="${KH_F === k}" class="${KH_F === k ? "on" : ""}" data-kf="${k}">${l}</button>`).join("")}</div>
         <div class="kh-list">${rows || `<p class="small muted" style="padding:12px 0">Nothing here.</p>`}</div></section>`;
     }
     const want = p.n, got = cl.filter(c => c.done).reduce((s, c) => s + c.n, 0), pledged = cl.reduce((s, c) => s + c.n, 0), left = Math.max(0, want - pledged);
@@ -8505,5 +8547,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=792b3c5c32");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=877b426b53");</script></body>
 </html>
