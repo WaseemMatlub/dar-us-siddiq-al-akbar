@@ -1462,6 +1462,13 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .pp-h{margin:0 0 14px;font-size:1.2rem;text-align:center;font-family:"Libre Baskerville",Georgia,serif}.pp-h.ar{font-family:var(--arabic);font-size:1.6rem;direction:rtl}
 .bk-foot{padding:6px 14px 10px}.bk-foot input[type=range]{height:4px}.bk-foot .pb-row{margin-top:4px}
 .bk-foot .pb-arrow{width:44px;height:44px;border-radius:50%}.bk-foot .pb-page{background:none;color:var(--muted);font-size:.85rem;font-weight:600}
+.rdopt{margin:-2px 0 12px;align-self:flex-end}
+.rd-aa{list-style:none;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;font-size:.88rem;color:var(--ink);cursor:pointer;user-select:none}
+.rd-aa::-webkit-details-marker{display:none}.rd-aa-i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);font-family:Georgia,serif;font-weight:700}
+.rdopt[open] .rd-aa{background:var(--ink);color:var(--surface)}.rdopt[open] .rd-aa-i{background:rgba(255,255,255,.18)}
+.rdopt-in{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.rdopt-in .arsize{margin:0;border:0;padding:0}.rdopt-in .dl-tr{margin:0}
+.rdopt{display:block;text-align:right}.rdopt-in{text-align:left}.qsd-ctl{display:block}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2141,7 +2148,7 @@ let view = { name:"home" };
 const isLibBook = () => view.name === "book" && bookById(view.id) && bookById(view.id).type === "text";
 function applyTheme(){ const t = S.theme || "auto", r = document.documentElement; if (t === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
   const dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches), m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#111315" : "#FFFFFF"; }
-function go(v){ if (typeof stopAudio === "function" && AUD.on) stopAudio(); view = v; render(); window.scrollTo(0,0); }
+function go(v){ RD_OPEN = false; if (typeof stopAudio === "function" && AUD.on) stopAudio(); view = v; render(); window.scrollTo(0,0); }
 function shell(inner){
   return `<header class="topbar"><button class="brandmark" data-go="home" aria-label="Dār aṣ-Ṣiddīq, go to home">${ICON.logo}<span>Dār aṣ-Ṣiddīq</span></button>
     <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip iconbtn" data-go="settings" aria-label="Settings">${ICON.gear}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button>${S.xp ? "" : "<!--"}<button class="chip mini xp" data-golb="1" aria-label="${S.xp} XP, open the leaderboard">${S.xp >= 10000 ? (S.xp/1000).toFixed(0)+"k" : S.xp}<span class="xp-l" aria-hidden="true">XP</span></button>${S.xp ? "" : "-->"}</div></header>
@@ -4293,8 +4300,11 @@ function dlBody(paras, en, times){
 const dlTrSwitch = has => has ? `<label class="dl-tr"><span>Show English</span><input type="checkbox" id="dltr" role="switch" ${S.dlTr ? "checked" : ""}></label>` : "";
 // Short phrases flow on one line with a stop mark between them; a new paragraph starts at each "Allahumma"
 // One Arabic size for every reading page (Dala'il, du'as, guides), saved on this device
-function arSizeCtl(){ const v = S.arSize || 1;
-  return `${tlSwitch()}<div class="arsize"><span class="small muted">Arabic size</span><span class="ar small" aria-hidden="true">ا</span><input type="range" id="arsz" min="0.8" max="1.8" step="0.1" value="${v}" aria-label="Arabic text size"><span class="ar" aria-hidden="true" style="font-size:1.4rem">ا</span></div>`; }
+// Reading settings live behind one small "Aa" button, as in reading apps, so the page opens straight onto the text
+let RD_OPEN = false;
+function arSizeCtl(extra = ""){ const v = S.arSize || 1;
+  return `<details class="rdopt" ${RD_OPEN ? "open" : ""}><summary class="rd-aa" aria-label="Reading options"><span class="rd-aa-i">Aa</span><span>Display</span></summary><div class="rdopt-in">${tlSwitch()}<div class="arsize"><span class="small muted">Arabic size</span><span class="ar small" aria-hidden="true">ا</span><input type="range" id="arsz" min="0.8" max="1.8" step="0.1" value="${v}" aria-label="Arabic text size"><span class="ar" aria-hidden="true" style="font-size:1.4rem">ا</span></div>${extra}</div></details>`; }
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("rdopt")) RD_OPEN = e.target.open; }, true);
 function bindArSize(){ const r = $("#arsz"); if (r) r.oninput = () => { S.arSize = +r.value; document.documentElement.style.setProperty("--arz", S.arSize); save(); };
   const t = $("#dltr"); if (t) t.onchange = () => { S.dlTr = t.checked; save(); render(); }; }
 function dlFlow(paras){
@@ -4322,7 +4332,7 @@ function dalailView(n, x){
   if (x) { const e = (DALAIL.extra || {})[x], title = x === "khatm" ? "Du'a of Completion" : e ? e.title : "";
     const order = ["opening","asma","iftitah","nabi","niyyah"], k = order.indexOf(x), nx = k >= 0 ? (order[k+1] ? ["x", order[k+1]] : ["n", 1]) : null;
     return shell(`<button class="back" data-dlmenu>${ICON.back} Dala'il al-Khayrat</button><h1 style="margin-bottom:2px">${esc(title)}</h1>
-      ${e && e.about ? `<p class="small muted" style="margin:0 0 10px">${esc(e.about)}</p>` : ""}${arSizeCtl()}${dlTrSwitch(e && e.en)}
+      ${e && e.about ? `<p class="small muted" style="margin:0 0 10px">${esc(e.about)}</p>` : ""}${arSizeCtl(dlTrSwitch(e && e.en))}
       ${e ? `<section class="card pad dl-card">${dlBody(e.paras, e.en, e.times)}</section>` : `<p class="muted">This section is being typed in from the printed edition.</p>`}
       ${nx ? `<div class="btnrow"><span></span><button class="btn" ${nx[0] === "x" ? `data-dlx="${nx[1]}">${esc(DALAIL.extra[nx[1]] ? DALAIL.extra[nx[1]].title : "")}` : `data-hizb="${dalailToday()}">Today's part`} ›</button></div>` : ""}
       ${x === "nabi" ? `<p class="small muted">The meanings of the names are short glosses to help understanding.</p>` : ""}`); }
@@ -4332,7 +4342,7 @@ function dalailView(n, x){
   return shell(`<button class="back" data-dlmenu>${ICON.back} Dala'il al-Khayrat</button>
     <div class="spread" style="align-items:baseline"><h1 style="margin-bottom:2px">Part ${cur.n}</h1><span class="ar muted" lang="ar" style="font-size:1.1rem">${esc(cur.ar)}</span></div>
     <p class="muted" style="margin:0 0 12px">${esc(cur.day)}${cur.n === t ? " · today's part" : ""}. Book pages ${esc(cur.pages)}.</p>
-    ${arSizeCtl()}${dlTrSwitch(cur.en)}
+    ${arSizeCtl(dlTrSwitch(cur.en))}
     <section class="card pad dl-card">
       ${cur.paras ? `${dlBody(cur.paras, cur.en)}
         <button class="btn ${read ? "ghost" : ""}" id="dlread" style="margin-top:12px" ${read ? "disabled" : ""}>${read ? "Read today, alhamdulillah" : "I've read this part today"}</button>`
@@ -8333,7 +8343,7 @@ function qsdDiwan(p){
     <h1 style="margin-bottom:2px">${esc(q.ten || q.t)}</h1><p class="qsd-arh" lang="ar" dir="rtl">${esc(q.ar)}</p>
     <p class="small muted" style="margin:0 0 8px">Poem ${q.n} · the letter ${esc(q.sect)}${q.bp ? ` · page ${q.bp} of the Arabic edition` : ""}</p>
     ${q.intro ? `<p class="small" style="margin:0 0 12px">${esc(q.intro)}</p>` : ""}
-    <div class="qsd-ctl">${arSizeCtl()}<div class="qsd-tg"><button class="chip ${o.en ? "on" : ""}" id="qsden" aria-pressed="${o.en}">English</button></div></div>
+    <div class="qsd-ctl">${arSizeCtl(`<label class="dl-tr"><span>Show English</span><input type="checkbox" id="qsden" role="switch" ${o.en ? "checked" : ""}></label>`)}</div>
     <section class="card pad qsd-card">${q.v.map(verse).join("")}</section>
     <div class="btnrow" style="margin-top:14px">${prev ? `<button class="btn ghost" data-qsdn="${prev[0]}">‹ Poem ${prev[0]}</button>` : "<span></span>"}${next ? `<button class="btn" data-qsdn="${next[0]}">Poem ${next[0]} ›</button>` : ""}</div>
     <p class="small muted" style="margin-top:14px">Draft: the Arabic was read from a scan of the printed edition and the translation is new. Please check anything important with your teachers.</p>`);
@@ -8565,5 +8575,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=061da2784a");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=27e21e9912");</script></body>
 </html>
