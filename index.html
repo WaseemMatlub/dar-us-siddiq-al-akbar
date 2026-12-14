@@ -1432,6 +1432,7 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .kh-swipe .kh-it{position:relative;z-index:1;background:var(--surface);transition:transform .22s ease;touch-action:pan-y}
 .it svg{width:23px!important;height:23px!important}.it.it-sm svg{width:19px!important;height:19px!important}
 .lcard .lc-h,.kh-top h1{font-family:"Libre Baskerville","Honor",Georgia,serif}
+.kh-row .kh-mid b{font-size:1.02rem}.kh-row.done .kh-mid b{color:var(--muted)}.kh-chip.me{font-weight:800}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -8400,11 +8401,11 @@ function khatamOne(id){
       const n = p.k === "quran" ? 30 : 8, nd = cl.filter(c => c.done).length, nr = cl.length - nd; total += n; done += nd; res += nr;
       const rows = [...Array(n).keys()].map(j => { const c = cl.find(x => x.slot === j + 1), st = !c ? "free" : c.done ? "done" : "res";
         if (KH_F !== "all" && KH_F !== st) return "";
-        const sub = p.k === "quran" ? `<span class="kh-sub" lang="ar" dir="rtl">${AR_NUM(j + 1)} · ${PARAS[j]}</span>` : `<span class="kh-sub">${DL_PARTS[j]}</span>`;
+        const sub = p.k === "quran" ? "" : `<span class="kh-sub">${DL_PARTS[j]}</span>`;
         const right = !c ? `<button class="kh-res" data-take="${i}|${j + 1}">Reserve</button>`
           : c.done ? `<span class="kh-chip ok">✓ ${esc(c.name)}</span>`
-          : c.mine ? `<span class="kh-chip me">You</span>` : `<span class="kh-chip">${esc(c.name)}</span>`;
-        return `<div class="kh-row ${st}"><span class="kh-num">${j + 1}</span><span class="kh-mid"><b>${unitName(p, j + 1)}</b>${sub}</span>${right}</div>`; }).join("");
+          : `<span class="kh-chip ${c.mine ? "me" : ""}">${esc(c.name)}</span>`;
+        return `<div class="kh-row ${st}"><span class="kh-mid"><b>${unitName(p, j + 1)}</b>${sub}</span>${right}</div>`; }).join("");
       return `<section class="card kh-sec"><div class="kh-h"><h2>${p.k === "quran" ? "Complete Qur'an" : "Dala'il al-Khayrat"}</h2><span class="kh-meta">${nd} read · ${nr} reserved · ${n - cl.length} available</span></div>
         <div class="kh-bar"><i style="width:${nd / n * 100}%"></i><b style="width:${nr / n * 100}%"></b></div>
         <div class="seg kh-seg" role="tablist">${[["all", "All"], ["free", "Available"], ["res", "Reserved"], ["done", "Read"]].map(([k, l]) => `<button role="tab" aria-selected="${KH_F === k}" class="${KH_F === k ? "on" : ""}" data-kf="${k}">${l}</button>`).join("")}</div>
@@ -8432,7 +8433,7 @@ function khatamOne(id){
       <button class="kh-namebtn" id="khname">${S.khName ? `Reading as <b>${esc(S.khName)}</b> · Change` : "Add your name"}</button></section>
     ${mine.length ? `<section class="card kh-sec kh-mine"><div class="kh-h"><h2>Your Reading</h2><span class="kh-meta">Tap Mark Read when you finish</span></div>${myRows}</section>` : ""}
     ${secs}
-    <p class="small muted" style="margin:14px 2px">Anyone with the link can join. The page updates by itself.</p>`);
+    <p class="small muted" style="margin:14px 2px">Anyone with the link can join. Names appear here as soon as people reserve.</p>`);
 }
 function khAskName(then){
   modal(`<p style="margin-top:0;font-weight:700">As-salamu 'alaykum</p><p class="small muted" style="margin:0 0 8px">Enter your name. It shows beside what you reserve, so the family knows who is reading.</p>
@@ -8482,8 +8483,9 @@ function bindKhatam(app){
   app.querySelectorAll("[data-kdone]").forEach(b => b.onclick = () => act("khatam_update", { p_claim:+b.dataset.kdone, p_action:"done" }, "May Allah accept it"));
   app.querySelectorAll("[data-kundo]").forEach(b => b.onclick = () => act("khatam_update", { p_claim:+b.dataset.kundo, p_action:"undo" }));
   app.querySelectorAll("[data-krel]").forEach(b => b.onclick = () => confirmBox("Give this back so someone else can read it?", () => act("khatam_update", { p_claim:+b.dataset.krel, p_action:"release" }), "Give back", "Keep it"));
-  KH_T = setInterval(() => { if (view.name !== "khatam" || view.id !== id || document.hidden || document.querySelector(".modal")) return; rel(); }, 15000);
+  KH_T = setInterval(() => { if (view.name !== "khatam" || view.id !== id || document.hidden || document.querySelector(".modal")) return; rel(); }, 5000);
 }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && view.name === "khatam" && view.id && view.id !== "new" && KH[view.id]) khLoad(view.id).then(() => { if (view.name === "khatam") { const y = window.scrollY; render(); window.scrollTo(0, y); } }); });
 function khShare(){
   const d = KH[view.id]; if (!d || !d.id) return;
   const what = d.parts.map(partTitle).join(", "), url = khUrl(d.id);
@@ -8498,5 +8500,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=94b2996b72");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=7d80916109");</script></body>
 </html>
