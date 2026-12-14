@@ -1390,6 +1390,46 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .welcome .w-hadith{margin:18px 0 26px}
 .seg.kh-seg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));flex-wrap:nowrap}.seg.kh-seg button{min-width:0;padding:9px 2px;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kh-h{flex-direction:column;align-items:flex-start;gap:2px}
+/* khatam, second pass: clear rows, one obvious action each */
+.kh-pick{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer}
+.kh-pick input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}
+.kh-pick:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+.kh-tick{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center}
+.kh-pick:has(input:checked) .kh-tick{background:var(--brand);border-color:var(--brand)}
+.kh-pick:has(input:checked) .kh-tick::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.kh-pick:has(input:focus-visible){outline:2px solid var(--brand);outline-offset:2px}
+.kh-pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.kh-pt b{font-size:1rem}.kh-pt small{color:var(--muted);font-size:.85rem}
+.kh-pt select{margin-top:8px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)}
+.kh-pt .kh-step{margin-top:8px}
+.kh-step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);align-self:flex-start}
+.kh-step button{width:42px;height:42px;border:0;background:var(--soft);font-size:1.25rem;font-weight:700;color:var(--ink);cursor:pointer}
+.kh-step input{width:72px;height:42px;border:0;text-align:center;font:inherit;font-weight:700;background:var(--surface);color:var(--ink);-moz-appearance:textfield}
+.kh-step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.kh-top{padding:20px 18px}
+.kh-prog{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.kh-pbar{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.22);overflow:hidden}.kh-pbar i{display:block;height:100%;background:#fff;border-radius:6px}
+.kh-prog span{white-space:nowrap;opacity:.95}.kh-prog b{font-size:1.15rem}
+.kh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.kh-stats span{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 4px;font-size:.78rem;opacity:.95;display:flex;flex-direction:column}
+.kh-stats b{font-size:1.3rem;line-height:1.2}
+.kh-share{background:#fff!important;color:var(--brand)!important;display:flex;align-items:center;justify-content:center;gap:8px}.kh-share svg{width:18px;height:18px}
+.kh-namebtn{margin-top:10px;background:none;border:0;color:#fff;opacity:.85;font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kh-meta{font-size:.84rem;color:var(--muted)}
+.kh-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);min-height:58px}
+.kh-num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums}
+.kh-row.res .kh-num{background:color-mix(in srgb,var(--gold,#C8A04A) 22%,var(--surface))}.kh-row.done .kh-num{background:var(--brand);color:#fff}
+.kh-mid{flex:1;min-width:0;display:flex;flex-direction:column}.kh-mid b{font-size:.98rem}
+.kh-sub{font-size:.85rem;color:var(--muted);text-align:left}.kh-sub[lang=ar]{font-family:var(--arabic);font-size:1rem;direction:rtl;text-align:left;unicode-bidi:plaintext}
+.kh-res{flex:none;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);font:inherit;font-weight:700;font-size:.88rem;padding:8px 14px;border-radius:999px;cursor:pointer}
+.kh-res.solid{background:var(--brand);color:#fff}
+.kh-chip{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.kh-chip.ok{background:color-mix(in srgb,var(--brand) 12%,var(--surface));color:var(--brand)}.kh-chip.me{background:color-mix(in srgb,var(--gold,#C8A04A) 25%,var(--surface))}
+.kh-my{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.kh-x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.kh-mine{border-color:var(--brand)}
+.kh-count{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.kh-sec .btn[data-tally]{width:100%}
+.kh-swipe{position:relative;overflow:hidden;border-radius:14px}
+.kh-del{position:absolute;right:0;top:0;bottom:0;width:96px;border:0;background:#C92A2A;color:#fff;font:inherit;font-weight:700;border-radius:0 14px 14px 0;cursor:pointer}
+.kh-swipe .kh-it{position:relative;z-index:1;background:var(--surface);transition:transform .22s ease;touch-action:pan-y}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -8302,66 +8342,78 @@ function khRemember(d){ S.khatams = (S.khatams || []).filter(x => x.id !== d.id)
 function khatamView(){
   if (view.id) return khatamOne(view.id);
   const mine = S.khatams || [];
-  return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>Esaal-e-sawaab</h1>
+  return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>Esaal-e-Sawaab</h1>
     <p class="muted" style="margin:0 0 16px">Start a khatam for someone and send the link. Each person picks what they will read, and everyone sees what is left.</p>
-    <button class="btn" id="khnew">Start a khatam</button>
-    ${mine.length ? `<p class="label">Your khatams</p><div class="stack">${mine.map(k => `<button class="item" data-kh="${esc(k.id)}">${icFor("khatam")}<span style="flex:1;min-width:0"><span class="t">${esc(k.f || k.t)}</span><br><span class="s">${esc(k.t)}</span></span><span aria-hidden="true">›</span></button>`).join("")}</div>` : ""}
+    <button class="btn" id="khnew">Start a New Khatam</button>
+    ${mine.length ? `<p class="label">Your Khatams</p><div class="stack">${mine.map(k => `<div class="kh-swipe"><button class="kh-del" data-kdel="${esc(k.id)}" tabindex="-1">Remove</button><button class="item kh-it" data-kh="${esc(k.id)}">${icFor("khatam")}<span style="min-width:0"><span class="t">${esc(k.f || k.t)}</span><br><span class="s">${esc(k.t)}</span></span><span aria-hidden="true">›</span></button></div>`).join("")}</div><p class="small muted" style="margin:8px 2px 0">Swipe left on a khatam to remove it from this list.</p>` : ""}
     <p class="small muted" style="margin-top:18px">Your name shows beside what you choose to read. Nothing else about you is stored.</p>`);
 }
+const AR_NUM = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const stepper = (id, val, min, max) => `<span class="kh-step"><button type="button" data-stp="${id}|-1" aria-label="Fewer">−</button><input type="number" id="${id}" value="${val}" min="${min}" max="${max}" inputmode="numeric" aria-label="How many"><button type="button" data-stp="${id}|1" aria-label="More">+</button></span>`;
 function khatamNew(){
-  const sur = KH_SURAHS.filter(x => x[0] !== 36).map(([n, t]) => `<option value="${n}">${t}</option>`).join("");
-  return shell(`<button class="back" data-go="khatam">${ICON.back} Esaal-e-sawaab</button><h1>Start a khatam</h1>
-    <label class="kh-f"><span>Who is it for?</span><input id="khfor" maxlength="80" placeholder="e.g. the late Haji Muhammad Aslam"></label>
-    <label class="kh-f"><span>Intention</span><select id="khint"><option>Esaal-e-sawaab</option><option>Shifa (healing)</option><option>Barakah</option><option>For a need</option></select></label>
-    <p class="label">What should be read?</p>
+  const sur = KH_SURAHS.filter(x => x[0] !== 36).map(([n, t]) => `<option value="${n}">Surah ${t}</option>`).join("");
+  const opt = (id, on, t, sub, extra = "") => `<label class="kh-pick"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><span class="kh-tick" aria-hidden="true"></span><span class="kh-pt"><b>${t}</b><small>${sub}</small>${extra}</span></label>`;
+  return shell(`<button class="back" data-go="khatam">${ICON.back} Esaal-e-Sawaab</button><h1>New Khatam</h1>
+    <p class="muted" style="margin:-4px 0 18px">Choose what should be read, then invite people with one link.</p>
+    <label class="kh-f"><span>Who is it for?</span><input id="khfor" maxlength="80" placeholder="e.g. Late Haji Muhammad Aslam"></label>
+    <label class="kh-f"><span>Intention</span><select id="khint"><option>Esaal-e-Sawaab</option><option>Shifa (healing)</option><option>Barakah</option><option>For a need</option></select></label>
+    <p class="label">What should be read</p>
     <div class="kh-opts">
-      <label class="kh-o"><input type="checkbox" id="kq" checked><span><b>The whole Qur'an</b><small>30 paras, one person per para</small></span></label>
-      <label class="kh-o"><input type="checkbox" id="ky"><span><b>Surah Ya-Sin</b><small>How many times in total?</small></span><input type="number" id="kyn" value="41" min="1" max="10000" inputmode="numeric" aria-label="Number of Ya-Sin"></label>
-      <label class="kh-o"><input type="checkbox" id="kd"><span><b>Dala'il al-Khayrat</b><small>The 8 parts, one person per part</small></span></label>
-      <label class="kh-o"><input type="checkbox" id="ks"><span><b>A surah</b><select id="kss" aria-label="Which surah">${sur}</select></span><input type="number" id="ksn" value="100" min="1" max="100000" inputmode="numeric" aria-label="How many times"></label>
+      ${opt("kq", true, "Complete Qur'an", "30 juz, one person per juz")}
+      ${opt("ky", false, "Surah Ya-Sin", "Total number of readings", stepper("kyn", 41, 1, 10000))}
+      ${opt("kd", false, "Dala'il al-Khayrat", "8 parts, one person per part")}
+      ${opt("ks", false, "Another surah", "Choose a surah and a total", `<select id="kss" aria-label="Which surah">${sur}</select>${stepper("ksn", 100, 1, 100000)}`)}
     </div>
-    <button class="btn" id="khmake" style="margin-top:16px">Create and share</button>`);
+    <button class="btn" id="khmake" style="margin-top:18px">Create Khatam</button>`);
 }
 function khatamOne(id){
   if (id === "new") return khatamNew();
   const d = KH[id];
   if (!d) { khLoad(id).then(() => { if (view.name === "khatam" && view.id === id) render(); }); return shell(`<p class="muted">Opening the khatam…</p>`); }
-  if (d.error || d.missing) return shell(`<button class="back" data-go="khatam">${ICON.back} Esaal-e-sawaab</button><p class="muted">${d.missing ? "This khatam wasn't found. Check the link." : "This needs an internet connection. Check your connection and try again."}</p><button class="btn ghost" id="khretry">Try again</button>`);
+  if (d.error || d.missing) return shell(`<button class="back" data-go="khatam">${ICON.back} Esaal-e-Sawaab</button><p class="muted">${d.missing ? "This khatam wasn't found. Check the link." : "This needs an internet connection. Check your connection and try again."}</p><button class="btn ghost" id="khretry">Try again</button>`);
   const C = d.claims || [];
-  let total = 0, done = 0;
+  let total = 0, done = 0, res = 0;
+  const mine = C.filter(c => c.mine && !c.done);
+  const unitName = (p, j) => p.k === "quran" ? `Juz ${j}` : `Part ${j}`;
   const secs = d.parts.map((p, i) => {
     const cl = C.filter(c => c.sec === i);
     if (p.k === "quran" || p.k === "dalail") {
-      const n = p.k === "quran" ? 30 : 8; total += n; done += cl.filter(c => c.done).length;
+      const n = p.k === "quran" ? 30 : 8, nd = cl.filter(c => c.done).length, nr = cl.length - nd; total += n; done += nd; res += nr;
       const rows = [...Array(n).keys()].map(j => { const c = cl.find(x => x.slot === j + 1), st = !c ? "free" : c.done ? "done" : "res";
         if (KH_F !== "all" && KH_F !== st) return "";
-        const label = p.k === "quran" ? `<span class="kh-n">${String(j + 1).padStart(2, "0")}</span><span class="kh-ar" lang="ar" dir="rtl">${PARAS[j]}</span>` : `<span class="kh-n">${j + 1}</span><span class="kh-dl">${DL_PARTS[j]}</span>`;
-        const act = !c ? `<button class="btn small-btn ghost kh-take" data-take="${i}|${j + 1}">Reserve</button>`
-          : `<span class="kh-who ${c.done ? "ok" : ""}">${esc(c.name)}${c.done ? " ✓" : ""}</span>${c.mine && !c.done ? `<button class="linkbtn small" data-kdone="${c.id}">Mark read</button><button class="linkbtn small kh-rel" data-krel="${c.id}">Give back</button>` : c.mine ? `<button class="linkbtn small" data-kundo="${c.id}">Undo</button>` : d.mine && !c.done ? `<button class="linkbtn small kh-rel" data-krel="${c.id}">Free up</button>` : ""}`;
-        return `<div class="kh-row ${st}">${label}<span class="kh-act">${act}</span></div>`; }).join("");
-      const nd = cl.filter(c => c.done).length, nr = cl.length - nd;
-      return `<section class="card kh-sec"><div class="kh-h"><h2>${partTitle(p)}</h2><span class="small muted">${nd} read · ${nr} reserved · ${n - cl.length} left</span></div>
+        const sub = p.k === "quran" ? `<span class="kh-sub" lang="ar" dir="rtl">${AR_NUM(j + 1)} · ${PARAS[j]}</span>` : `<span class="kh-sub">${DL_PARTS[j]}</span>`;
+        const right = !c ? `<button class="kh-res" data-take="${i}|${j + 1}">Reserve</button>`
+          : c.done ? `<span class="kh-chip ok">✓ ${esc(c.name)}</span>`
+          : c.mine ? `<span class="kh-chip me">You</span>` : `<span class="kh-chip">${esc(c.name)}</span>`;
+        return `<div class="kh-row ${st}"><span class="kh-num">${j + 1}</span><span class="kh-mid"><b>${unitName(p, j + 1)}</b>${sub}</span>${right}</div>`; }).join("");
+      return `<section class="card kh-sec"><div class="kh-h"><h2>${p.k === "quran" ? "Complete Qur'an" : "Dala'il al-Khayrat"}</h2><span class="kh-meta">${nd} read · ${nr} reserved · ${n - cl.length} available</span></div>
         <div class="kh-bar"><i style="width:${nd / n * 100}%"></i><b style="width:${nr / n * 100}%"></b></div>
-        ${p.k === "quran" ? `<div class="seg kh-seg" role="tablist">${[["all", "All"], ["free", "Available"], ["res", "Reserved"], ["done", "Read"]].map(([k, l]) => `<button role="tab" aria-selected="${KH_F === k}" class="${KH_F === k ? "on" : ""}" data-kf="${k}">${l}</button>`).join("")}</div>` : ""}
-        <div class="kh-list">${rows || `<p class="small muted">Nothing here.</p>`}</div></section>`;
+        <div class="seg kh-seg" role="tablist">${[["all", "All"], ["free", "Available"], ["res", "Reserved"], ["done", "Read"]].map(([k, l]) => `<button role="tab" aria-selected="${KH_F === k}" class="${KH_F === k ? "on" : ""}" data-kf="${k}">${l}</button>`).join("")}</div>
+        <div class="kh-list">${rows || `<p class="small muted" style="padding:12px 0">Nothing here.</p>`}</div></section>`;
     }
-    const want = p.n, got = cl.filter(c => c.done).reduce((s, c) => s + c.n, 0), pledged = cl.reduce((s, c) => s + c.n, 0); total += want; done += Math.min(want, got);
-    const mineL = cl.filter(c => c.mine);
-    return `<section class="card kh-sec"><div class="kh-h"><h2>${partTitle(p)}</h2><span class="small muted">${got.toLocaleString()} of ${want.toLocaleString()} read</span></div>
+    const want = p.n, got = cl.filter(c => c.done).reduce((s, c) => s + c.n, 0), pledged = cl.reduce((s, c) => s + c.n, 0), left = Math.max(0, want - pledged);
+    total += want; done += Math.min(want, got); res += Math.max(0, pledged - got);
+    const names = [...new Set(cl.map(c => c.name))];
+    return `<section class="card kh-sec"><div class="kh-h"><h2>${partTitle(p)}</h2><span class="kh-meta">${got.toLocaleString()} of ${want.toLocaleString()} read · ${left.toLocaleString()} still needed</span></div>
       <div class="kh-bar"><i style="width:${Math.min(100, got / want * 100)}%"></i><b style="width:${Math.max(0, Math.min(100, pledged / want * 100) - Math.min(100, got / want * 100))}%"></b></div>
-      <p class="small muted" style="margin:8px 0">${Math.max(0, want - pledged).toLocaleString()} still to be picked up${pledged ? `, ${(pledged - got).toLocaleString()} reserved` : ""}.</p>
-      <div class="kh-count"><span>I'll read it</span><input type="number" min="1" max="1000" value="${p.k === "yasin" ? 1 : Math.min(100, Math.max(1, want - pledged)) || 1}" id="kc${i}" inputmode="numeric" aria-label="How many times"><span>times</span><button class="btn small-btn" data-tally="${i}">Reserve</button></div>
-      ${mineL.length ? `<div class="kh-mine">${mineL.map(c => `<div class="kh-row ${c.done ? "done" : "res"}"><span>You: ${c.n} time${c.n > 1 ? "s" : ""}</span><span class="kh-act">${c.done ? `<span class="kh-who ok">Read ✓</span>` : `<button class="linkbtn small" data-kdone="${c.id}">Mark read</button><button class="linkbtn small kh-rel" data-krel="${c.id}">Give back</button>`}</span></div>`).join("")}</div>` : ""}
-      ${cl.length ? `<details class="kh-who-l"><summary class="small">Who is reading (${new Set(cl.map(c => c.name)).size})</summary><p class="small">${[...new Set(cl.map(c => c.name))].map(esc).join(", ")}</p></details>` : ""}</section>`;
+      <div class="kh-count"><span>I will read it</span>${stepper("kc" + i, 1, 1, 1000)}<span>time(s)</span></div>
+      <button class="btn" data-tally="${i}" style="margin-top:10px">Reserve</button>
+      ${names.length ? `<p class="small muted" style="margin:10px 0 0">Reading: ${names.map(esc).join(", ")}</p>` : ""}</section>`;
   }).join("");
   const pct = total ? Math.round(done / total * 100) : 0;
-  return shell(`<button class="back" data-go="khatam">${ICON.back} Esaal-e-sawaab</button>
-    <section class="kh-top"><p class="kh-int">${esc(d.intention || "Esaal-e-sawaab")}</p><h1>${esc(d.for || d.title)}</h1>
+  const myRows = mine.map(c => { const p = d.parts[c.sec], what = p.k === "quran" || p.k === "dalail" ? unitName(p, c.slot) + (p.k === "dalail" ? ` · ${DL_PARTS[c.slot - 1]}` : "") : `${partTitle(p)} × ${c.n}`;
+    return `<div class="kh-my"><span class="kh-mid"><b>${what}</b><span class="kh-sub">${p.k === "quran" ? "Complete Qur'an" : p.k === "dalail" ? "Dala'il al-Khayrat" : "Reserved by you"}</span></span>
+      <button class="kh-res solid" data-kdone="${c.id}">Mark Read</button><button class="kh-x" data-krel="${c.id}" aria-label="Give back">✕</button></div>`; }).join("");
+  return shell(`<button class="back" data-go="khatam">${ICON.back} Esaal-e-Sawaab</button>
+    <section class="kh-top"><p class="kh-int">${esc(d.intention || "Esaal-e-Sawaab")}</p><h1>${esc(d.for || d.title)}</h1>
       <p class="kh-dua" lang="ar" dir="rtl">اَللّٰهُمَّ أَوْصِلْ ثَوَابَ مَا قَرَأْنَاهُ</p>
-      <div class="kh-big"><b>${pct}%</b><span>complete</span></div>
-      <div class="btnrow"><button class="btn" id="khshare">Share with family</button><button class="btn ghost" id="khname">${S.khName ? `You: ${esc(S.khName)}` : "Add your name"}</button></div></section>
+      <div class="kh-prog"><div class="kh-pbar"><i style="width:${pct}%"></i></div><span><b>${pct}%</b> complete</span></div>
+      <div class="kh-stats"><span><b>${done}</b>Read</span><span><b>${res}</b>Reserved</span><span><b>${Math.max(0, total - done - res)}</b>Available</span></div>
+      <button class="btn kh-share" id="khshare">${typeof ICON.share === "string" ? ICON.share : ""} Invite People</button>
+      <button class="kh-namebtn" id="khname">${S.khName ? `Reading as <b>${esc(S.khName)}</b> · Change` : "Add your name"}</button></section>
+    ${mine.length ? `<section class="card kh-sec kh-mine"><div class="kh-h"><h2>Your Reading</h2><span class="kh-meta">Tap Mark Read when you finish</span></div>${myRows}</section>` : ""}
     ${secs}
-    <p class="small muted" style="margin-top:14px">Updates every few seconds. Tap “Mark read” when you finish, so everyone can see the khatam is complete.</p>`);
+    <p class="small muted" style="margin:14px 2px">Anyone with the link can join. The page updates by itself.</p>`);
 }
 function khAskName(then){
   modal(`<p style="margin-top:0;font-weight:700">As-salamu 'alaykum</p><p class="small muted" style="margin:0 0 8px">Enter your name. It shows beside what you reserve, so the family knows who is reading.</p>
@@ -8378,8 +8430,16 @@ function bindKhatam(app){
   const act = async (fn, body, okMsg) => { try { const r = await sbCall(fn, { p_id:id, p_device:khDev(), ...body }); if (r === false) toast("Someone has just taken that. Pick another."); else if (okMsg) toast(okMsg); }
     catch(e){ toast(e.message || "Something went wrong. Check your connection and try again."); } rel(); };
   const named = f => S.khName ? f() : khAskName(f);
+  app.querySelectorAll("[data-stp]").forEach(b => b.onclick = e => { e.preventDefault(); const [fid, dv] = b.dataset.stp.split("|"), f = $("#" + fid); f.value = Math.max(+f.min || 1, Math.min(+f.max || 1e5, (+f.value || 0) + +dv)); });
   app.querySelector("#khnew")?.addEventListener("click", () => go({ name:"khatam", id:"new" }));
-  app.querySelectorAll("[data-kh]").forEach(b => b.onclick = () => go({ name:"khatam", id:b.dataset.kh }));
+  app.querySelectorAll(".kh-swipe").forEach(w => { const it = w.querySelector(".kh-it"); let x0 = null, dx = 0, open = false;
+    const set = v => { it.style.transform = v ? `translateX(${v}px)` : ""; };
+    it.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; dx = 0; it.style.transition = "none"; }, { passive:true });
+    it.addEventListener("touchmove", e => { if (x0 === null) return; dx = e.touches[0].clientX - x0 + (open ? -96 : 0); set(Math.max(-110, Math.min(0, dx))); }, { passive:true });
+    it.addEventListener("touchend", () => { it.style.transition = ""; open = dx < -48; set(open ? -96 : 0); w.querySelector(".kh-del").tabIndex = open ? 0 : -1; x0 = null; });
+    it.onclick = e => { if (open || dx < -10) { e.preventDefault(); open = false; dx = 0; set(0); return; } go({ name:"khatam", id:it.dataset.kh }); };
+    it.addEventListener("keydown", e => { if (e.key === "Delete" || e.key === "Backspace") w.querySelector(".kh-del").click(); }); });
+  app.querySelectorAll("[data-kdel]").forEach(b => b.onclick = () => { const k = b.dataset.kdel; S.khatams = (S.khatams || []).filter(x => x.id !== k); save(); toast("Removed from your list"); render(); });
   app.querySelector("#khretry")?.addEventListener("click", () => { delete KH[id]; render(); });
   const mk = app.querySelector("#khmake");
   if (mk) mk.onclick = () => named(async () => {
@@ -8408,7 +8468,7 @@ function bindKhatam(app){
 function khShare(){
   const d = KH[view.id]; if (!d || !d.id) return;
   const what = d.parts.map(partTitle).join(", "), url = khUrl(d.id);
-  const text = `As-salamu 'alaykum. ${d.intention || "Esaal-e-sawaab"} for ${d.for}: ${what}. Please pick what you can read:`;
+  const text = `${d.intention || "Esaal-e-Sawaab"} for ${d.for}: ${what}. Please join and pick what you can read:`;
   if (navigator.share) navigator.share({ title:`${d.intention}: ${d.for}`, text, url }).catch(() => {});
   else { const wa = () => window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`, "_blank", "noopener");
     try { navigator.clipboard.writeText(`${text} ${url}`).then(() => toast("Link copied. Paste it into WhatsApp or a message."), wa); } catch(e){ wa(); } }
@@ -8419,5 +8479,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=459a2e1fce");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=ca756313c5");</script></body>
 </html>
