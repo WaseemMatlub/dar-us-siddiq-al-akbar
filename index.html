@@ -1386,6 +1386,8 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .pg-w{gap:10px}
 .ms{display:grid!important;grid-template-columns:36px 1fr;column-gap:10px;row-gap:2px;align-items:center}.ms .it{grid-row:span 2}.ms .ms-d{grid-column:2}.ms .ms-bar{grid-column:1/-1;margin-top:6px}
 .item[data-kh]{grid-template-columns:42px 1fr auto!important;gap:14px}
+.ob-alt{display:flex;flex-direction:column;gap:12px;margin-top:18px;align-items:center}.ob-alt .linkbtn{font-weight:600}
+.welcome .w-hadith{margin:18px 0 26px}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2080,36 +2082,17 @@ const ARCH = (w=170) => `<svg class="arch" viewBox="0 0 200 240" width="${w}" ar
   <text x="100" y="186" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="25" fill="#E2C27A" direction="rtl">دار الصديق</text><text x="100" y="214" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="19" fill="#E2C27A" direction="rtl">الأكبر</text></svg>`;
 let OB = { step:1 };
 let RD_MORE = false;   // the reader's Display options, folded away until asked for
-function welcomeView(){
-  const dots = `<div class="ob-dots" aria-hidden="true">${[1,2,3].map(k => `<i class="${k===OB.step?"on":""}"></i>`).join("")}</div>`;
-  if (OB.step === 1) return `<div class="welcome"><div class="welcome-in"><div class="ob-logo">${ICON.logo.replace('width="56" height="56"', 'width="132" height="132"')}</div>
-    <h1>Dār aṣ-Ṣiddīq al-Akbar</h1><p class="w-tag">Learn your deen from the classical books, made simple, a few minutes a day.</p>
-    <ul class="ob-points"><li><b>Learn:</b> the essentials for every Muslim. Belief, purification, prayer, fasting, zakat and the heart, in short lessons.</li>
-      <li><b>Course:</b> for students of knowledge. The classical books year by year, with lessons and flashcards.</li>
-      <li><b>Library:</b> complete books, from the Ṭaḥāwiyyah to Ṣaḥīḥ al-Bukhārī, free to read.</li></ul>
-    <p class="w-hadith">The Prophet ﷺ said: “Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.” <span>Sahih Muslim</span></p>
-    <button class="btn gold" id="ob-next">Continue</button>${dots}</div></div>`;
-  if (OB.step === 2) return `<div class="welcome"><div class="welcome-in left"><button class="back" id="ob-back">${ICON.back} Back</button>
-    <h1>Where would you like to start?</h1><p class="muted">You can change this later.</p>
-    <div class="choices">
-      <button class="choice" data-start="fard"><b>Learn the essentials</b><span>Fard al-'Ayn: what every Muslim must know, in short lessons. The best place for most people.</span></button>
-      <button class="choice" data-start="y1"><b>Start the Course</b><span>For students of knowledge: the classical books, starting from Year 1.</span></button>
-      <button class="choice" data-start="place"><b>I've studied before</b><span>Take a placement test and start in a later year.</span></button></div>${dots}</div></div>`;
-  return `<div class="welcome"><div class="welcome-in left"><button class="back" id="ob-back">${ICON.back} Back</button>
-    <h1>How much time each day?</h1><p class="muted">This sets how many new flashcards you get. Lessons stay short either way.</p>
-    <div class="choices">${[[5,"Light","About 10 minutes"],[10,"Steady","About 20 minutes"],[20,"Serious","About 40 minutes"]].map(([n,t,d]) => `<button class="choice ${S.newPerDay===n?"on":""}" data-pace="${n}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
-    <label class="ob-name"><span>What should we call you? <em>Optional</em></span><input id="ob-name" autocomplete="given-name" maxlength="30" value="${esc(S.name||"")}"></label>
-    <button class="btn gold" id="begin">Bismillah, let's begin</button>${dots}</div></div>`;
+function welcomeView(){   // one screen, one clear action: the first lesson starts straight away
+  return `<div class="welcome"><div class="welcome-in"><div class="ob-logo">${ICON.logo.replace('width="56" height="56"', 'width="120" height="120"')}</div>
+    <h1>Dār aṣ-Ṣiddīq al-Akbar</h1><p class="w-tag">Learn your deen from the classical books, a few minutes a day.</p>
+    <p class="w-hadith">“Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.” <span>Sahih Muslim</span></p>
+    <button class="btn gold" id="ob-go">Start learning</button>
+    <div class="ob-alt"><button class="linkbtn" data-start="y1">I'm a student of knowledge</button><button class="linkbtn" data-start="place">I've studied before</button></div></div></div>`;
 }
 function bindWelcome(){
-  const app = $("#app"), redraw = () => { app.innerHTML = welcomeView(); bindWelcome(); window.scrollTo(0,0); };
-  const nx = $("#ob-next"); if (nx) nx.onclick = () => { OB.step = 2; redraw(); };
-  const bk = $("#ob-back"); if (bk) bk.onclick = () => { OB.step--; redraw(); };
-  app.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { OB.start = b.dataset.start; OB.step = 3; redraw(); });
-  app.querySelectorAll("[data-pace]").forEach(b => b.onclick = () => { S.newPerDay = +b.dataset.pace; app.querySelectorAll("[data-pace]").forEach(x => x.classList.toggle("on", x === b)); });
-  const bg = $("#begin"); if (bg) bg.onclick = () => { const n = $("#ob-name").value.trim(); if (n) S.name = n; S.welcomed = true; S.start = OB.start || "y1"; save();
-    if (S.start === "fard") { go({ name:"home" }); }
-    else go({ name:"syllabus" }); };
+  const done = start => { S.welcomed = true; S.start = start; save(); };
+  const g = $("#ob-go"); if (g) g.onclick = () => { done("fard"); loadLearn().then(() => { const nx = nextLearn(); if (nx && typeof startLearn === "function") startLearn(nx.u.id, nx.k); else go({ name:"home" }); }); };
+  document.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { done(b.dataset.start); go({ name: b.dataset.start === "place" ? "placement" : "syllabus" }); });
 }
 let INSTALL = null; window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALL = e; if (view.name === "home") render(); });
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
@@ -2397,9 +2380,9 @@ function homeView(){
   return shell(`
     <h1 class="hello">Salaam${S.name ? `, ${esc(S.name)}` : ""}</h1>
     ${streakCard}
-    ${todayCard()}
     <div class="sec-row"><h2 class="sec-h">Learn the basics</h2><button class="hm-edit" data-go="basics" aria-label="See the whole path">Full path<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     ${learnHome()}
+    ${todayCard()}
     <section class="card hotd" id="hotd" hidden></section>
     <div class="sec-row"><h2 class="sec-h">Daily practice</h2><button class="hm-edit" id="hmedit" aria-label="Customise Daily practice">Customise<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="hm-grid">
@@ -5379,11 +5362,10 @@ function todayCard(){
     return `<path d="M${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}" fill="none" stroke="${ok ? (all ? "var(--gold,#C8A04A)" : "var(--brand)") : "var(--line)"}" stroke-width="4" stroke-linecap="round"/>`; }).join("");
   const dayName = new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
   const lessonImgOf = (u, k) => typeof lessonEmblem === "function" ? lessonEmblem(u, k, "td-em") : "";
-  return `<section class="card today ${all ? "td-all" : ""}" aria-labelledby="td-h"><div class="td-head"><div><h2 id="td-h">Today</h2><span class="td-date">${all ? "All three done. Mā shā' Allāh, see you tomorrow." : esc(dayName)}</span></div>
+  return `<section class="card today ${all ? "td-all" : ""}" aria-labelledby="td-h"><div class="td-head"><div><h2 id="td-h">Today</h2><span class="td-date">${all ? "All three done. Mā shā' Allāh, see you tomorrow." : `${t.lesson ? "Lesson done ✓" : "Your lesson above"}, a review and salawat`}</span></div>
       <span class="td-ring" role="img" aria-label="${done} of 3 done"><svg viewBox="0 0 36 36" width="44" height="44">${ring}</svg><b>${done}/3</b></span></div>
     <ol class="td-list">
-      ${l ? row(t.lesson, lessonImgOf(u, k), t.lesson ? `Next: ${esc(l.title)}` : esc(l.title), `${t.lesson ? "Today's lesson is done. " : ""}${esc(u.title)} · ${k + 1} of ${u.lessons.length} · 5 min`, `data-learn="${u.id}|${k}"`)
-          : row(true, `<span class="td-ic"></span>`, "All the basics are done", "Mā shā' Allāh. Keep reviewing, or move on to the Course.", `data-go="syllabus"`)}
+      ${l ? "" : row(true, `<span class="td-ic"></span>`, "All the basics are done", "Mā shā' Allāh. Keep reviewing, or move on to the Course.", `data-go="syllabus"`)}
       ${row(rvOk, `<span class="td-ic"></span>`, due ? `Review ${due} question${due > 1 ? "s" : ""}` : "Review",
           due ? "From lessons you finished. Coming back to them is what makes them stick." : (Object.keys(S.rv||{}).length ? (rvOk ? "Done for today. Tap for a quick mix of ten." : "Nothing due. Tap for a quick mix of ten from your lessons.") : "Questions from lessons you finish come back here."),
           due || Object.keys(S.rv||{}).length ? `id="rvgo"` : "")}
@@ -8377,5 +8359,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=f673f552b8");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=f8b23b3668");</script></body>
 </html>
