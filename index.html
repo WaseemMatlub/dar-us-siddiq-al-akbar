@@ -2495,9 +2495,9 @@ function cardsView(){
   return shell(`<button class="back" data-go="home">${ICON.back} Home</button><h1 style="margin-bottom:4px">Flashcards</h1>
     <p class="small muted" style="margin:0 0 12px">Short question cards that come back just before you would forget them. A few minutes a day keeps what you learnt.</p>
     ${total ? `<button class="btn" data-study="all" style="width:100%">Start a Quick Review (${Math.min(total, SESSION_LEN)} cards)</button>` : `<div class="notice ok"><span>All caught up for today. Come back tomorrow, or open a deck below to study ahead.</span></div>`}
+    <div class="stack" style="margin-top:12px"><button class="item md-deck" data-go="mycards"><span class="md-pic" aria-hidden="true"><img src="${artURI(["study", "lawh", "dusk", 1])}" alt=""></span><span style="flex:1;min-width:0"><span class="t">My flashcards</span><br><span class="s">${mdCount() ? `${mdCount()} card${mdCount() === 1 ? "" : "s"} in ${MD().length} deck${MD().length === 1 ? "" : "s"}` : "Make decks of your own and study them"}</span></span>${mdAllDue() ? `<span class="pill md-due">${mdAllDue()} due</span>` : `<span aria-hidden="true">›</span>`}</button></div>
     ${learn.length ? `<p class="label">From Learn the basics</p><div class="stack">${learn.map(d => itemDeck(d, true)).join("")}</div>` : ""}
     ${course.length ? `<p class="label">From your Course</p><div class="stack">${course.map(d => itemDeck(d, true)).join("")}</div>` : ""}
-    <p class="label">Your own cards</p><div class="stack"><button class="item md-deck" data-go="mycards"><span class="md-pic" aria-hidden="true"><img src="${artURI(["study", "lawh", "dusk", 1])}" alt=""></span><span style="flex:1;min-width:0"><span class="t">My flashcards</span><br><span class="s">${mdCount() ? `${mdCount()} card${mdCount() === 1 ? "" : "s"} in ${MD().length} deck${MD().length === 1 ? "" : "s"}` : "Make decks of your own and study them"}</span></span>${mdAllDue() ? `<span class="pill md-due">${mdAllDue()} due</span>` : `<span aria-hidden="true">›</span>`}</button></div>
     <details class="exbox" style="margin-top:14px"><summary><b>How flashcards work</b></summary><p class="small" style="margin:8px 0 0;line-height:1.6">Read the question, think of the answer, then tap to see it. Say how well you knew it: cards you found hard come back sooner, easy ones later. New cards are added a few each day so it never piles up.</p></details>`);
 }
 /* Optional course before Year 1: what every Muslim must know. Never required, never locks anything. */
@@ -3932,8 +3932,7 @@ function toolsView(){
       ${row('data-golin="lineage"', "tree", "The Prophet's ﷺ lineage", "Back to Adam عليه السلام")}
       ${row('data-golin="family"', "tree", "The Prophet's ﷺ family", "Wives, children and grandchildren")}
       ${row('data-golin="prophets"', "star", "The Prophets عليهم السلام", "All of them, with their stories")}
-      ${row('data-go="cards"', "book", "Flashcards", "Review your cards")}
-      ${row('data-go="mycards"', "book", "My flashcards", "Make your own")}</div>
+      ${row('data-go="cards"', "book", "Flashcards", "Quick review and your own cards")}</div>
     <p class="label">Arabic</p><div class="stack">
       ${row('data-go="qaida"', "book", "Qa'idah", "Learn to read the Qur'an")}
       ${row('data-go="dict"', "book", "Dictionary", "Arabic and English")}
@@ -4865,8 +4864,7 @@ const HOME_TOOLS = [
   ["dalail", 'data-go="dalail"', () => `<span class="ar">د</span>`, "Dala'il al-Khayrat", () => `Part ${typeof dalailToday === "function" ? dalailToday() : 1} of 7 today`],
   ["duas", 'data-dua="daily"', () => (typeof GICO !== "undefined" && GICO.daily) || TOOL_ICON.book, "Daily du'as", () => "Morning, evening and every day"],
   ["tasbih", 'data-go="tasbih"', () => typeof ICON_BEADS !== "undefined" ? ICON_BEADS : TOOL_ICON.beads, "Tasbih counter", () => "Count your dhikr"],
-  ["cards", 'data-go="cards"', () => ICON.flame.replace("<svg", '<svg width="22" height="22"'), "Quick review", n => n ? sessionTxt(n) : "All done for today"],
-  ["mycards", 'data-go="mycards"', () => TOOL_ICON.book, "My flashcards", () => { const n = typeof mdCount === "function" ? mdCount() : 0, d = typeof mdAllDue === "function" ? mdAllDue() : 0; return n ? `${n} card${n === 1 ? "" : "s"}${d ? `, ${d} due` : ""}` : "Make and study your own"; }],
+  ["cards", 'data-go="cards"', () => ICON.flame.replace("<svg", '<svg width="22" height="22"'), "Flashcards", n => { const m = typeof mdAllDue === "function" ? mdAllDue() : 0; return n ? sessionTxt(n + m) : m ? sessionTxt(m) : "Make your own cards"; }],
   ["qaida", 'data-go="qaida"', () => TOOL_ICON.book, "Qa'idah", () => "Learn to read the Qur'an"],
   ["stories", 'data-go="stories"', () => TOOL_ICON.book, "Stories", () => "Prophets and awliya"],
   ["tools", 'data-go="tools"', () => ICON.tools.replace("<svg", '<svg width="22" height="22"'), "Tools and guides", () => "Qibla, zakat, wudu and more"],
@@ -4894,7 +4892,7 @@ const toolArt = k => ""; const toolArtOld = k => { const e = TOOL_ART[k] || (typ
 const homeArt = id => ""; const homeArtOld = id => HOME_ART[id] && typeof artURI === "function" ? `<img class="hm-img" src="${artURI(HOME_ART[id])}" alt="" decoding="async">` : "";
 const HOME_DEFAULT = ["quran", "salawat", "dalail", "duas", "tasbih", "cards"];
 if (S.homeTiles && !S.qrTile) { if (!S.homeTiles.includes("quran")) S.homeTiles.unshift("quran"); S.qrTile = 1; save(); }
-if (S.homeTiles && !S.homeTiles.includes("mycards") && !S.mcTileAdded) { const i = S.homeTiles.indexOf("cards"); S.homeTiles.splice(i < 0 ? S.homeTiles.length : i + 1, 0, "mycards"); S.mcTileAdded = 1; }
+if (S.homeTiles && S.homeTiles.includes("mycards")) { S.homeTiles = S.homeTiles.filter(x => x !== "mycards"); if (!S.homeTiles.includes("cards")) S.homeTiles.push("cards"); }   // one Flashcards place for both
 const homeTiles = () => (S.homeTiles || HOME_DEFAULT).map(id => HOME_TOOLS.find(x => x[0] === id)).filter(Boolean);
 function homeEdit(){
   const on = () => S.homeTiles || HOME_DEFAULT.slice();
@@ -8631,5 +8629,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=15bf48614d");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=379d670827");</script></body>
 </html>
