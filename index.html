@@ -1469,6 +1469,7 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .rdopt-in{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
 .rdopt-in .arsize{margin:0;border:0;padding:0}.rdopt-in .dl-tr{margin:0}
 .rdopt{display:block;text-align:right}.rdopt-in{text-align:left}.qsd-ctl{display:block}
+.hon-lig{font-family:"Honor",var(--body,system-ui),sans-serif}[lang=ar].hon-lig,.ar .hon-lig{font-size:1em}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2040,6 +2041,13 @@ function mcqOK(c){
   if (/\b(AH|CE)\b/.test(a) && /\b1[34]\d\d\b/.test(a)) return false;      // editors' notes about the printed edition
   return true;
 }
+const ansKind = s => { const t = (s || "").replace(/[\u0600-\u06FF\uFD3E-\uFDFF]+/g, " ").trim();
+  if (/^(about |around |roughly |over |nearly )?(\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|a hundred|a thousand)\b/i.test(t)) return "num";
+  if (/\b(\d{1,4} ?(AH|CE|AD|BH))\b|\b(Ramadan|Shawwal|Muharram|Safar|Rajab|Sha'ban|Dhu|Rabi|Jumada)\b/.test(t)) return "date";
+  if (/\b(ibn|bint|abu|umm|al-[A-Z])|ﷺ|﵁|﵂|رَضِيَ/i.test(s) && t.split(/\s+/).length <= 9) return "person";
+  if (/^(masjid|mount|cave|the cave|makkah|madinah|mecca|medina|ta'if|jerusalem|abyssinia|yemen|sham|syria|iraq|egypt|the valley)/i.test(t)) return "place";
+  if (/^(yes|no)\b/i.test(t)) return "yn"; if (/^(it is|it was|they|he|she)\b/i.test(t)) return "clause";
+  return t.split(/\s+/).length <= 3 ? "short" : "long"; };
 function pickDistractors(c, pool, n=3){
   const qk = kw(c.f), al = Math.max(4, c.b.length), aAr = arRatio(c.b) > .5, i0 = c._i ?? 0, out = [];
   for (const x of pool){
@@ -2048,7 +2056,9 @@ function pickDistractors(c, pool, n=3){
     const lr = x.b.length / al; if (lr < .35 || lr > 2.8) continue;
     let ov = 0; for (const w of kw(x.f)) if (qk.has(w)) ov++;
     const near = Math.max(0, 1 - Math.abs((x._i ?? 0) - i0) / 80);
-    out.push([ov*2 + near*2.5 + (x.g && x.g === c.g ? 3 : 0) - Math.abs(Math.log(lr)) + Math.random()*.8, x.b]);
+    const same = ansKind(x.b) === ansKind(c.b) ? 3.5 : -2.5;          // a number answer gets number choices, a person gets people
+    let aw = 0; const ak = kw(c.b); for (const w of kw(x.b)) if (ak.has(w)) aw++;
+    out.push([ov*2 + near*2.5 + same + Math.min(aw, 3) + (x.g && x.g === c.g ? 3 : 0) - Math.abs(Math.log(lr))*1.5 + Math.random()*.8, x.b]);
   }
   out.sort((p,q) => q[0]-p[0]);
   return distinct(out.slice(0, 10).map(s => s[1]), c.b, n);
@@ -2445,7 +2455,7 @@ function homeView(){
       <span style="flex:1;min-width:0"><b>Your Course: Year ${y.n}</b><span class="small muted" style="display:block">Next: ${esc(nameOf(nl.b))}, lesson ${nl.i+1}</span></span><span class="pill brand">Continue</span></button>`
     : `<button class="card simple-row" data-go="syllabus">${icFor("course")}<span style="flex:1"><b>Go deeper with the Course</b><span class="small muted" style="display:block">The classical books, year by year</span></span></button>`;
   const cardsRow = cards ? `<button class="card simple-row" data-study="all">${icFor("cards")}
-      <span style="flex:1"><b>Flashcards</b><span class="small muted" style="display:block">${cards} to review, about ${Math.max(2, Math.round(cards*0.15))} min</span></span><span class="pill brand">Review</span></button>` : "";
+      <span style="flex:1"><b>Quick Review</b><span class="small muted" style="display:block">${sessionTxt(cards)}</span></span><span class="pill brand">Review</span></button>` : "";
   const last = S.lastRead && bookById(S.lastRead.id);
   const readRow = last ? `<button class="card simple-row" data-read="${last.id}|${S.lastRead.i}"><span class="libthumb">${cover(last, 30)}</span>
       <span style="flex:1;min-width:0"><b>Keep reading</b><span class="small muted" style="display:block">${esc(last.title)}</span></span><span class="pill">Read</span></button>` : "";
@@ -2467,7 +2477,7 @@ function homeView(){
     <section class="card hotd" id="hotd" hidden></section>
     <div class="sec-row"><h2 class="sec-h">Daily practice</h2><button class="hm-edit" id="hmedit" aria-label="Customise Daily practice">Customise<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="hm-grid">
-      ${homeTiles().map(([id, attr, ico, t, sf]) => { const sub = sf ? sf(cards) : "", n = id === "cards" ? cards : id === "mycards" && typeof mdAllDue === "function" ? mdAllDue() : 0;
+      ${homeTiles().map(([id, attr, ico, t, sf]) => { const sub = sf ? sf(cards) : "", n = id === "cards" ? 0 : id === "mycards" && typeof mdAllDue === "function" ? mdAllDue() : 0;
         const pic = homeArt(id) || `<span class="hm-fallback">${ico()}</span>`;
         return `<button class="hm-tile hm-art" ${attr} aria-label="${esc(t.replace(/ﷺ/g, ""))}${sub ? `, ${esc(sub)}` : ""}">${icFor(id, "it-sm")}${n ? `<i class="hm-badge">${n}</i>` : ""}<span class="hm-txt"><span class="hm-t">${t}</span>${sub ? `<span class="hm-s">${sub}</span>` : ""}</span></button>`; }).join("")}
     </div>
@@ -2482,7 +2492,7 @@ function cardsView(){
   const learn = decks.filter(d => d.fard), course = decks.filter(d => !d.fard);
   return shell(`<button class="back" data-go="home">${ICON.back} Home</button><h1 style="margin-bottom:4px">Flashcards</h1>
     <p class="small muted" style="margin:0 0 12px">Short question cards that come back just before you would forget them. A few minutes a day keeps what you learnt.</p>
-    ${total ? `<button class="btn" data-study="all" style="width:100%">Review all ${total} waiting today</button>` : `<div class="notice ok"><span>All caught up for today. Come back tomorrow, or open a deck below to study ahead.</span></div>`}
+    ${total ? `<button class="btn" data-study="all" style="width:100%">Start a Quick Review (${Math.min(total, SESSION_LEN)} cards)</button>` : `<div class="notice ok"><span>All caught up for today. Come back tomorrow, or open a deck below to study ahead.</span></div>`}
     ${learn.length ? `<p class="label">From Learn the basics</p><div class="stack">${learn.map(d => itemDeck(d, true)).join("")}</div>` : ""}
     ${course.length ? `<p class="label">From your Course</p><div class="stack">${course.map(d => itemDeck(d, true)).join("")}</div>` : ""}
     <p class="label">Your own cards</p><div class="stack"><button class="item md-deck" data-go="mycards"><span class="md-pic" aria-hidden="true"><img src="${artURI(["study", "lawh", "dusk", 1])}" alt=""></span><span style="flex:1;min-width:0"><span class="t">My flashcards</span><br><span class="s">${mdCount() ? `${mdCount()} card${mdCount() === 1 ? "" : "s"} in ${MD().length} deck${MD().length === 1 ? "" : "s"}` : "Make decks of your own and study them"}</span></span>${mdAllDue() ? `<span class="pill md-due">${mdAllDue()} due</span>` : `<span aria-hidden="true">›</span>`}</button></div>
@@ -2638,7 +2648,7 @@ function yearView(n){
     <p class="small muted" style="margin:14px 2px 0">${n < YEARS.length ? `When every term is done, Year ${n+1} is recommended next.` : "When every term is done, the course is complete."}</p>
     <p class="label" style="margin-top:22px">Revision</p>
     <section class="stepsec" style="margin-top:6px"><div class="stephead"><div style="flex:1"><h2>Flashcards</h2><p class="small muted">Today's reviews from all of this year's sets.</p></div><span class="small muted">${st.cm.toLocaleString()} of ${st.ct.toLocaleString()} learnt</span></div>
-      ${open ? `<button class="btn" data-study="all" ${ready?"":"disabled"}>${ready ? `Review flashcards (${ready})` : "All done for today"}</button>` : ""}</section>
+      ${open ? `<button class="btn" data-study="all" ${ready?"":"disabled"}>${ready ? `Quick Review (${Math.min(ready, SESSION_LEN)} cards)` : "All done for today"}</button>` : ""}</section>
     <section class="stepsec"><div class="stephead"><div style="flex:1"><h2>End-of-year test</h2><p class="small muted">${TEST_LEN} questions from the whole year.</p></div></div>
       ${st.best!==null?`<p class="small muted" style="margin:0 0 10px">Best so far: <b>${pct(st.best)}</b></p>`:""}
       <button class="btn ghost" data-test="${n}" ${open?"":"disabled"}>${st.best!==null?"Try it again":"Take the test"}</button></section>
@@ -3291,6 +3301,7 @@ function bindTools(root, rerender){
 
 /* ======================= STUDY SESSION ======================= */
 let Q = null;
+const SESSION_LEN = 10, sessionTxt = n => `${Math.min(n, SESSION_LEN)} cards · about ${Math.max(1, Math.round(Math.min(n, SESSION_LEN) * .2))} min`;
 function startStudy(decks){
   const t = today(), q = [];
   for (const d of decks){ if (!d.cards) continue;
@@ -3298,6 +3309,7 @@ function startStudy(decks){
   const pools = decks.filter(d => d.cards).map(d => d.cards.filter(c => !S.cards[c.id])); let left = newLeft();   // new cards, a few from each subject in turn
   for (let k = 0; left > 0 && pools.some(p => p.length); k = (k+1) % pools.length) if (pools[k].length) { q.push(pools[k].shift()); left--; }
   if (!q.length) return modal(`<p style="margin-top:0;font-weight:700">Nothing to study right now.</p><p class="small muted">Come back tomorrow for your next reviews, or raise new cards per day in Progress.</p><button class="btn" id="mok">OK</button>`, (d,c)=>d.querySelector("#mok").onclick=c);
+  q.splice(SESSION_LEN);                                   // short sessions: ten cards, then stop (more can be done with another session)
   const deckById = Object.fromEntries(decks.map(d=>[d.id,d]));
   Q = { q, i:0, shown:false, total:q.length, done:0, xp:0, deckById };
   renderStudy();
@@ -3384,29 +3396,57 @@ function grade(g){
   Q.done++; Q.i++; Q.shown = false; Q.xp++; S.xp++; S.days[today()] = (S.days[today()]||0) + 1; save(); renderStudy();
 }
 function finishStudy(){
-  const xp = Q.xp, adv = touchDay(0); Q = null;
+  const xp = Q.xp, adv = touchDay(0); Q = null; let moreLeft = 0; try { const ds = studyDecks(); moreLeft = ds.reduce((s,d) => s + deckStats(d).due, 0) + newAvail(ds); } catch(e){}
   $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="done-screen"><div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120" width="112"><path class="seal-ring" d="M60.0 6.0 L75.3 23.0 L98.2 21.8 L97.0 44.7 L114.0 60.0 L97.0 75.3 L98.2 98.2 L75.3 97.0 L60.0 114.0 L44.7 97.0 L21.8 98.2 L23.0 75.3 L6.0 60.0 L23.0 44.7 L21.8 21.8 L44.7 23.0Z" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/><circle class="seal-in" cx="60" cy="60" r="26" fill="var(--brand)"/><path class="seal-tick" d="M48 60l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="big">Session complete</div>${adv?streakBurst():""}
     <div class="tiles"><div class="tile"><b>${xp}</b><span>Cards studied</span></div><div class="tile"><b>${S.streak}</b><span>Day streak</span></div></div>
-    <p class="muted small" style="margin:0;max-width:320px">Cards you knew well come back in a few days. Ones you missed come back sooner.</p></div><div class="pfoot"><button class="btn" id="cont">Continue</button></div></div></div>`;
-  $("#cont").onclick = () => render();
+    <p class="muted small" style="margin:0;max-width:320px">Cards you knew well come back in a few days. Ones you missed come back sooner.</p></div><div class="pfoot">${moreLeft ? `<button class="btn ghost" id="more10">Do ${Math.min(moreLeft, SESSION_LEN)} more</button>` : ""}<button class="btn" id="cont">Done</button></div></div></div>`;
+  $("#cont").onclick = () => render(); const m = $("#more10"); if (m) m.onclick = () => startStudy(studyDecks());
 }
 
 /* ======================= BOOK LESSON ======================= */
 let B = null;
-function bookQuiz(b, l){
-  const i = b.lines.indexOf(l), near = (fn, ok) => b.lines.map((x,k) => ({ x, k })).filter(({x,k}) => k !== i && ok(x)).sort((p,q) => Math.abs(p.k-i) - Math.abs(q.k-i) + (Math.random()-.5)*6).slice(0, 12).map(({x}) => fn(x));
+// Test questions should need knowledge, not guessing: no reference-only lines, and wrong options that look like the right one
+const plainAr = s => (s || "").replace(/[ً-ْٰـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
+const trivialLine = l => { const ar = plainAr(l.ar || ""), en = (l.en || "").trim();
+  return ar.replace(/[^ء-ي ]/g, "").trim().split(/\s+/).length < 6 || /^(وفي )?(رواه|اخرجه|حديث حسن|حديث صحيح|متفق عليه)/.test(ar.trim()) || /^(narrated by|reported by|a (hasan|sahih|da'if) hadith|in a narration|agreed upon|al-bukhari and muslim)/i.test(en); };
+const enToks = s => new Set((s || "").toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(w => w.length > 3 && !/^(that|this|with|from|have|they|their|said|were|will|which|what|when|then|there|them|your|unto)$/.test(w)));
+const arToks = s => new Set(plainAr(s).replace(/[^ء-ي ]/g, " ").split(/\s+/).filter(w => w.length > 2));
+const simSet = (A, B) => { let n = 0; for (const x of A) if (B.has(x)) n++; return n / Math.max(1, Math.min(A.size, B.size)); };
+// the most similar lines in the book: same names, same kind of wording, similar length
+function closeOnes(b, l, pick, ok, n = 3){ const me = pick(l), toks = /[؀-ۿ]/.test(me) ? arToks : enToks, A = toks(me);
+  return b.lines.filter(x => x !== l && !trivialLine(x) && ok(x) && pick(x) && pick(x) !== me)
+    .map(x => ({ v:pick(x), s:simSet(A, toks(pick(x))) - Math.abs(pick(x).length - me.length) / Math.max(me.length, 1) * .35 + Math.random() * .08 }))
+    .sort((p, q) => q.s - p.s).map(x => x.v).filter((v, k, arr) => arr.indexOf(v) === k).slice(0, n); }
+const isnadOff = l => { let ar = l.ar, en = l.en;
+  const ma = ar.match(/^[«"]?\s*(?:وَ?عَنْ|حَدَّثَنَا|أَخْبَرَنَا)[^:]{0,160}?(?:قَالَ|يَقُولُ)\s*:?\s*/); if (ma && ar.length - ma[0].length > 25) ar = ar.slice(ma[0].length);
+  const me = en.match(/^[^:"“]{0,170}?\b(said|reported|narrated|relates?|says)\b[^:"“]{0,60}:\s*/i); if (me && en.length - me[0].length > 25) en = en.slice(me[0].length);
+  return { ar, en, note:l.note }; };
+function bookQuiz(b, L){
+  const l = b.type === "hadith" ? L : isnadOff(L), lines0 = b.lines; b = Object.assign({}, b, { lines: b.type === "hadith" ? lines0 : lines0.map(x => x === L ? l : isnadOff(x)) });
+  if (b.type !== "hadith" && trivialLine(l)) return null;
   if (b.type === "hadith"){
     const who = narrator(l.en); if (!who) return null;
     const others = distinct([...new Set(b.lines.map(x => narrator(x.en)).filter(n => n && n !== who))], who, 3); if (others.length < 3) return null;
     const saying = l.en.replace(/^[^:"“]{0,160}?:\s*/, "").replace(/^Allah's (Messenger|Apostle)[^:]{0,40}:\s*/, "");
     return { prompt:null, q:`Who narrated this hadith? “${snip(saying, 200)}”`, answer:who, options:shuffle([who, ...others]), explain:{ title:l.note, body:snip(l.en, 420) } };
   }
+  const ar = plainAr(l.ar), words = ar.split(/\s+/).filter(w => /^[ء-ي]{4,}$/.test(w) && !/^(الله|رسول|صلي|عليه|وسلم|قال|رضي|عنه|عنها|عنهما|تعالي|النبي)$/.test(w));
+  // a third of the time: which word completes the line (needs the Arabic itself)
+  if (Math.random() < .34 && words.length >= 3) {
+    const pickW = words[Math.floor(words.length / 2 + (Math.random() - .5) * words.length / 2)] || words[0];
+    const rx = new RegExp("(^|\\s)([^\\s]*)", "g"); let shown = null;
+    const parts = l.ar.split(/(\s+)/); for (let k = 0; k < parts.length; k++) if (plainAr(parts[k]).replace(/[^ء-ي]/g, "") === pickW) { shown = parts[k].replace(/[«»().,،:؛!؟"]/g, ""); parts[k] = parts[k].replace(shown, "＿＿＿"); break; }
+    if (shown) { const pool = [...new Set(b.lines.flatMap(x => x === l ? [] : x.ar.split(/\s+/)).map(w => w.replace(/[«»().,،:؛!؟"]/g, "")).filter(w => { const s = plainAr(w); return s.length >= 3 && s !== pickW && Math.abs(s.length - pickW.length) <= 2; }))];
+      const sameStart = pool.filter(w => plainAr(w)[0] === pickW[0] || plainAr(w).slice(-1) === pickW.slice(-1)), ds = shuffle(sameStart.length >= 3 ? sameStart : pool).slice(0, 3);
+      if (ds.length === 3) return { prompt:parts.join(""), q:"Which word fills the gap?", answer:shown, ansAr:true, options:shuffle([shown, ...ds]), explain:{ title:"The full line", body:l.en, note:l.note && snip(l.note, 360) } }; }
+  }
   if (l.en.length <= 240) {
-    const head = s => s.split(/[\s(,;:]/)[0].toLowerCase();          // i'rab and ayah practice: no choice that is the same word or starts the same way
-    const opts = distinct(near(x => x.en, x => x.en.length <= 240 && x.en.length > l.en.length*.35 && x.en.length < l.en.length*2.8 && (!b.ask || (x.ar !== l.ar && head(x.en) !== head(l.en)))).filter((e, k, arr) => !b.ask || arr.findIndex(f => head(f) === head(e)) === k), l.en, 3);
+    const head = s => s.split(/[\s(,;:]/)[0].toLowerCase();
+    const opts = closeOnes(b, l, x => x.en, x => x.en.length <= 240 && x.en.length > l.en.length * .4 && x.en.length < l.en.length * 2.4 && (!b.ask || (x.ar !== l.ar && head(x.en) !== head(l.en))));
     if (opts.length === 3) return { prompt:l.ar, q:b.ask || "What does this line mean?", answer:l.en, options:shuffle([l.en, ...opts]), explain:{ title:b.askTitle || "The full line", body:l.en, note:l.note && snip(l.note, 360) } };
   }
-  const opts = distinct(near(x => x.ar, x => x.ar.length < 220), l.ar, 3);         // long English: ask the other way round
+  const opts = closeOnes(b, l, x => x.ar, x => x.ar.length < 260);
+  if (opts.length < 3) return null;
   return { prompt:null, q:`Which line says: “${snip(l.en, 220)}”`, answer:l.ar, ansAr:true, options:shuffle([l.ar, ...opts]), explain:{ title:"The full line", body:l.en, note:l.note && snip(l.note, 360) } };
 }
 /* ---- Word lessons: meet each word (big, with harakat, meaning, pronunciation guide and audio), then check both ways ---- */
@@ -3597,7 +3637,20 @@ const TERM_FIX = [[/\b[Aa]hl al-bayt\b/g, "Ahl al-Bayt"], [/\b[Aa]hl al-sunnah\b
 const capTerm = t => { let v = t.replace(TERM_RE, (m, pre, w) => { const i = /^['ʿʾ]/.test(w) ? 1 : 0; return pre + w.slice(0, i) + w.charAt(i).toUpperCase() + w.slice(i + 1); }); for (const [r, s] of TERM_FIX) v = v.replace(r, s); return v; };
 function applyTerms(root){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentElement; return !p || p.closest("input, textarea, script, style, [lang=ar], .ar, [contenteditable], .tl-read, .qsd-rd, .fc-tl, .tl, [class*=tl-], .translit, i, em") || !/[a-z]/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
   const L = []; let n; while ((n = w.nextNode())) L.push(n); for (const x of L) { const v = capTerm(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; } }
-function applyTitleCase(root){ applyTerms(root); root.querySelectorAll(TC_SEL).forEach(el => { if (el.closest("[lang=ar], .ar, .reader, .rd, .qsd-card, .fc")) return;
+// Honorifics written out in full inside English read as compact symbols, the way ﷺ does
+const HON_RX = (() => { const mk = s => s.split("").map(c => c === " " ? "\\s+" : (c === "ي" ? "[يى]" : c === "ا" ? "[اأإآٱ]" : c) + "[\\u064B-\\u0652\\u0670\\u0640]*").join("");
+  const L = [["رضي الله تعالي عنهما", "﵄"], ["رضي الله عنهما", "﵄"], ["رضي الله تعالي عنهم", "﵃"], ["رضي الله عنهم", "﵃"], ["رضي الله تعالي عنها", "﵂"], ["رضي الله عنها", "﵂"], ["رضي الله تعالي عنه", "﵁"], ["رضي الله عنه", "﵁"],
+    ["عليهما السلام", "﵉"], ["عليهم السلام", "﵈"], ["عليها السلام", "﵍"], ["عليه السلام", "﵇"], ["صلي الله عليه وسلم", "ﷺ"], ["صلي الله عليه واله وسلم", "ﷺ"]];
+  return L.map(([p, g]) => [new RegExp(mk(p.replace(/ي/g, "ي")), "g"), g]); })();
+const honorize = t => { let v = t; for (const [r, g] of HON_RX) v = v.replace(r, g); return v; };
+function applyHonor(root){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /[ء-ي]/.test(n.nodeValue) && n.parentElement && !n.parentElement.closest("input, textarea, script, style") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const L = []; let n; while ((n = w.nextNode())) L.push(n);
+  for (const x of L) { const el = x.parentElement, own = x.nodeValue, latin = /[A-Za-z]/.test(own);
+    // a short Arabic honorific on its own (in an English sentence), or inside English text
+    const ctx = latin ? own : (stripHon(own).length <= 26 && /[A-Za-z]/.test((el.closest("p, li, h1, h2, h3, button, span.t, .s, div") || el).textContent) ? own : null);
+    if (ctx === null) continue; const v = honorize(own); if (v !== own) { x.nodeValue = v; (latin ? el : el).classList.add("hon-lig"); } } }
+const stripHon = s => s.replace(/[ً-ْٰـ\s]/g, "");
+function applyTitleCase(root){ applyHonor(root); applyTerms(root); root.querySelectorAll(TC_SEL).forEach(el => { if (el.closest("[lang=ar], .ar, .reader, .rd, .qsd-card, .fc")) return;
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (/[A-Za-z]/.test(n.nodeValue) && !n.parentElement.closest("[lang=ar]")) n.nodeValue = titleCase(n.nodeValue); } }); }
 let TC_RAF = 0; new MutationObserver(() => { cancelAnimationFrame(TC_RAF); TC_RAF = requestAnimationFrame(() => applyTitleCase(document.getElementById("app") || document.body)); }).observe(document.getElementById("app") || document.body, { childList:true, subtree:true });
 function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBar === "function") hlHideBar();
@@ -4810,7 +4863,7 @@ const HOME_TOOLS = [
   ["dalail", 'data-go="dalail"', () => `<span class="ar">د</span>`, "Dala'il al-Khayrat", () => `Part ${typeof dalailToday === "function" ? dalailToday() : 1} of 7 today`],
   ["duas", 'data-dua="daily"', () => (typeof GICO !== "undefined" && GICO.daily) || TOOL_ICON.book, "Daily du'as", () => "Morning, evening and every day"],
   ["tasbih", 'data-go="tasbih"', () => typeof ICON_BEADS !== "undefined" ? ICON_BEADS : TOOL_ICON.beads, "Tasbih counter", () => "Count your dhikr"],
-  ["cards", 'data-go="cards"', () => ICON.flame.replace("<svg", '<svg width="22" height="22"'), "Flashcard review", n => n ? `${n} card${n === 1 ? "" : "s"} due today` : "All done for today"],
+  ["cards", 'data-go="cards"', () => ICON.flame.replace("<svg", '<svg width="22" height="22"'), "Quick review", n => n ? sessionTxt(n) : "All done for today"],
   ["mycards", 'data-go="mycards"', () => TOOL_ICON.book, "My flashcards", () => { const n = typeof mdCount === "function" ? mdCount() : 0, d = typeof mdAllDue === "function" ? mdAllDue() : 0; return n ? `${n} card${n === 1 ? "" : "s"}${d ? `, ${d} due` : ""}` : "Make and study your own"; }],
   ["qaida", 'data-go="qaida"', () => TOOL_ICON.book, "Qa'idah", () => "Learn to read the Qur'an"],
   ["stories", 'data-go="stories"', () => TOOL_ICON.book, "Stories", () => "Prophets and awliya"],
@@ -8575,5 +8628,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=27e21e9912");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=eb053b961f");</script></body>
 </html>
