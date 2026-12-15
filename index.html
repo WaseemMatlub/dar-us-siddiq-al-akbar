@@ -1486,6 +1486,7 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 #app > section, #app > .card, #app .card + .card{margin-bottom:18px}
 .today .td-s{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .brandmark span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;text-align:left}.brandmark span small{font-size:.68em;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.qsd-num{flex:0 0 32px;height:32px;border-radius:10px;background:var(--soft,#eef4f1);color:var(--brand);font-weight:700;display:flex;align-items:center;justify-content:center;margin-right:12px}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -8380,6 +8381,24 @@ function qasaidView(id){
       <div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(v[0])}<b hidden> ، </b></span><span>${esc(v[1])}</span></div>
       ${(ur || tlOn()) && v[2] ? `<p class="qsd-rd tl">${esc(v[2])}</p>` : ""}${(ur || o.en) && v[3] ? `<p class="qsd-en">${esc(v[3])}</p>` : ""}</div>`; };
   const ref = p.refrain ? `<div class="qsd-ref"><div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(p.refrain[0])}<b hidden> ، </b></span><span>${esc(p.refrain[1])}</span></div>${(ur || o.en) ? `<p class="qsd-en">${esc(p.refrain[2])}</p>` : ""}</div>` : "";
+  // a long poem with chapters (the Burdah): a list of chapters first, then one chapter at a time
+  if (p.parts.length >= 3) {
+    const c = view.n, P2 = p.parts;
+    if (!c) return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button>
+      <h1 style="margin-bottom:2px">${esc(p.t)}</h1><p class="qsd-arh" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}">${esc(p.ar)}</p>
+      <p class="small muted" style="margin:0 0 8px">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""}${p.d ? ` (${esc(p.d)})` : ""}</p>
+      <p class="small" style="margin:0 0 14px">${esc(p.intro)}</p>
+      <div class="stack">${P2.map((x, i) => `<button class="item qsd-row" data-qsdn="${i + 1}"><span class="qsd-num">${i + 1}</span><span class="qsd-tx"><span class="t">${esc(x.hen || x.h)}</span>${x.h ? `<span class="s" lang="ar" dir="rtl">${esc(x.h)}</span>` : ""}<span class="s">${x.v.length} verses</span></span>${ICON.chev || ""}</button>`).join("")}</div>`);
+    const x = P2[c - 1]; if (!x) { view.n = 0; return qasaidView(id); }
+    n = P2.slice(0, c - 1).reduce((s, y) => s + y.v.length, 0);
+    return shell(`<button class="back" data-qsdback>${ICON.back} ${esc(p.t)}</button>
+      <p class="small muted" style="margin:0 0 2px">Chapter ${c} of ${P2.length}</p>
+      <h1 style="margin-bottom:2px">${esc(x.hen || x.h)}</h1>${x.h ? `<p class="qsd-arh" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}">${esc(x.h)}</p>` : ""}
+      <div class="qsd-ctl">${arSizeCtl()}<div class="qsd-tg"><button class="chip ${o.en ? "on" : ""}" id="qsden" aria-pressed="${o.en}">English</button></div></div>
+      ${p.refrain ? `<p class="small muted" style="margin:6px 0 0">Refrain, sung between the verses:</p>${ref}` : ""}
+      <section class="card pad qsd-card">${x.v.map(verse).join("")}</section>
+      <div class="btnrow" style="margin-top:14px">${c > 1 ? `<button class="btn ghost" data-qsdn="${c - 1}">‹ Chapter ${c - 1}</button>` : "<span></span>"}${c < P2.length ? `<button class="btn" data-qsdn="${c + 1}">Chapter ${c + 1} ›</button>` : ""}</div>`);
+  }
   return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button>
     <h1 style="margin-bottom:2px">${esc(p.t)}</h1><p class="qsd-arh" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}">${esc(p.ar)}</p>
     <p class="small muted" style="margin:0 0 8px">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""}${p.d ? ` (${esc(p.d)})` : ""}${p.sub ? ` · ${esc(p.sub)}` : ""}</p>
@@ -8658,5 +8677,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=f69c47abb3").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=42dd26190a").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
