@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Dār aṣ-Ṣiddīq</string>
-    <string name="title_activity_main">Dār aṣ-Ṣiddīq</string>
+    <string name="app_name">Dār-uṣ-Ṣiddīq al-Akbar</string>
+    <string name="title_activity_main">Dār-uṣ-Ṣiddīq al-Akbar</string>
     <string name="package_name">org.darassiddiq.app</string>
     <string name="custom_url_scheme">org.darassiddiq.app</string>
 </resources>

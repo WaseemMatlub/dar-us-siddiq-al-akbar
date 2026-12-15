@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dār aṣ-Ṣiddīq al-Akbar</title>
+<title>Dār-uṣ-Ṣiddīq al-Akbar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Amiri+Quran&family=Inter:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
@@ -1481,6 +1481,11 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .qsd-row .qsd-tx{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;flex:1;text-align:left}.qsd-row .qsd-tx .s{display:block}.qsd-row .qsd-tx .s[dir=rtl]{align-self:stretch;text-align:right}
 .cv{position:relative}.fc-badge{position:absolute;top:6px;right:6px;z-index:2;width:26px;height:26px;border-radius:8px;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}.rf-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
 .fc-en-tr{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:1rem;line-height:1.55;color:var(--ink);text-align:left}
+/* calmer home: one-line tile subtitles, more air between sections */
+.hm-tile .hm-s,.hm-tile .s,.hm-tile small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#app > section, #app > .card, #app .card + .card{margin-bottom:18px}
+.today .td-s{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.brandmark span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;text-align:left}.brandmark span small{font-size:.68em;font-weight:600;color:var(--muted);letter-spacing:.01em}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -1968,7 +1973,7 @@ const liveStreak = () => streakGap() <= 1 ? S.streak : 0;
 let _stT = null;
 function streakTimer(){ clearTimeout(_stT); if (!S.welcomed || streakToday()) return;
   _stT = setTimeout(() => { if (!S.welcomed || streakToday() || document.visibilityState !== "visible") return; touchDay(1);
-    toast(S.streak > 1 ? `Day ${S.streak} of your streak. May Allah make it constant.` : "Your streak has started. Come back tomorrow to keep it going."); if (typeof appBadge === "function") appBadge(); }, 1200); }
+    if (typeof appBadge === "function") appBadge(); }, 1200); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && typeof render === "function" && S.welcomed && !streakToday()) streakTimer(); });
 const streakToday = () => S.lastDay === today();
 
@@ -2172,7 +2177,7 @@ function applyTheme(){ const t = S.theme || "auto", r = document.documentElement
   const dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches), m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#111315" : "#FFFFFF"; }
 function go(v){ RD_OPEN = false; if (typeof stopAudio === "function" && AUD.on) stopAudio(); view = v; render(); window.scrollTo(0,0); }
 function shell(inner){
-  return `<header class="topbar"><button class="brandmark" data-go="home" aria-label="Dār aṣ-Ṣiddīq, go to home">${ICON.logo}<span>Dār aṣ-Ṣiddīq</span></button>
+  return `<header class="topbar"><button class="brandmark" data-go="home" aria-label="Dār-uṣ-Ṣiddīq al-Akbar, go to home">${ICON.logo}<span>Dār-uṣ-Ṣiddīq<small>al-Akbar</small></span></button>
     <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip iconbtn" data-go="settings" aria-label="Settings">${ICON.gear}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button>${S.xp ? "" : "<!--"}<button class="chip mini xp" data-golb="1" aria-label="${S.xp} XP, open the leaderboard">${S.xp >= 10000 ? (S.xp/1000).toFixed(0)+"k" : S.xp}<span class="xp-l" aria-hidden="true">XP</span></button>${S.xp ? "" : "-->"}</div></header>
     <main>${inner}</main>
     <nav class="tabs"><div class="in"><button data-go="home" ${["home","unit","duas","salawat","dalail","basics","lpath","glossary","cards","notes","lineage","family","prophets"].includes(view.name)?'aria-current="page"':""}>${ICON.home}Learn</button><button data-go="syllabus" ${["syllabus","year","spec","live"].includes(view.name)||(view.name==="book"&&!isLibBook())?'aria-current="page"':""}>${ICON.learn}Course</button><button data-go="library" ${view.name==="library"||isLibBook()?'aria-current="page"':""}>${ICON.shelf}Library</button><button data-go="tools" ${["tools","guide","qibla","qada","zakat","inherit","qaida"].includes(view.name)?'aria-current="page"':""}>${ICON.tools}Tools</button><button data-go="profile" ${view.name==="profile"?'aria-current="page"':""}>${ICON.user}Progress</button></div></nav>`;
@@ -2187,7 +2192,7 @@ let OB = { step:1 };
 let RD_MORE = false;   // the reader's Display options, folded away until asked for
 function welcomeView(){   // one screen, one clear action: the first lesson starts straight away
   return `<div class="welcome"><div class="welcome-in"><div class="ob-logo">${ICON.logo.replace('width="56" height="56"', 'width="120" height="120"')}</div>
-    <h1>Dār aṣ-Ṣiddīq al-Akbar</h1><p class="w-tag">Learn your deen from the classical books, a few minutes a day.</p>
+    <h1>Dār-uṣ-Ṣiddīq al-Akbar</h1><p class="w-tag">Learn your deen from the classical books, a few minutes a day.</p>
     <p class="w-hadith">“Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.” <span>Sahih Muslim</span></p>
     <button class="btn gold" id="ob-go">Start learning</button>
     <div class="ob-alt"><button class="linkbtn" data-start="y1">I'm a student of knowledge</button><button class="linkbtn" data-start="place">I've studied before</button></div></div></div>`;
@@ -2246,7 +2251,7 @@ function learnHome(){
     <span class="tp-mid"><span class="tp-k">Course</span><span class="tp-t">${esc(u.title)}</span>
       <span class="tp-p"><span class="bar"><i style="width:${Math.max(2, pct)}%;background:${u.color}"></i></span><span class="tp-n">${d}/${n}</span></span></span>
     <span class="tp-ch">Change<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
-    <p class="small muted tp-b">Based on ${esc(u.book || "")}</p>`;
+`;
   const upNext = u.lessons.findIndex(l => !learnDone(l.id));
   const card = (l, k) => { const ok = learnDone(l.id);
     return `<article class="lcard ${k === upNext ? "up-next" : ""}" style="--uc:${u.color}"><div class="lc-em" aria-hidden="true">${lessonEmblem(u, k, "lc-emi")}</div>
@@ -2264,7 +2269,7 @@ function learnDecks(){
 const secH = (t, sub) => `<h2 class="sec-h">${t}</h2><p class="sec-s">${sub}</p>`;
 function tutorSheet(what){
   modal(`<h2 style="margin:4px 0 6px">Study with a teacher</h2>
-    <p class="small" style="margin:0 0 10px">Our madrasa at Dār aṣ-Ṣiddīq al-Akbar (Bradford) teaches the classical books with qualified teachers, in person and online. Reading a text with a teacher is the way knowledge has always been passed on.</p>
+    <p class="small" style="margin:0 0 10px">Our madrasa at Dār-uṣ-Ṣiddīq al-Akbar (Bradford) teaches the classical books with qualified teachers, in person and online. Reading a text with a teacher is the way knowledge has always been passed on.</p>
     <div class="about-box" style="margin:0 0 12px"><p class="small" style="margin:0"><b>You asked about:</b> ${esc(what)}</p></div>
     ${TUTOR_URL ? `<a class="btn" href="${TUTOR_URL}" target="_blank" rel="noopener">Open the sign-up form</a>` : `<p class="small muted" style="margin:0 0 10px">Sign-ups open with the madrasa in the new year, in shā' Allāh. Check back here soon.</p>`}
     <button class="btn ghost" id="tut-x" style="margin-top:10px">Close</button>`, (el, close) => { el.querySelector("#tut-x").onclick = close; el.onclick = e => { if (e.target === el) close(); }; });
@@ -2455,7 +2460,7 @@ function finishLearn(){
     <div class="tiles"><div class="tile"><b>${Math.round(right / l.checks.length * 100)}%</b><span>Lesson score</span></div><div class="tile"><b>${S.streak}</b><span>Day streak</span></div><div class="tile"><b class="xp-t">+${earned}</b><span>XP earned</span></div></div>
     ${LS.fixed ? `<p class="small muted" style="margin-top:14px">You went back over ${LS.fixed} question${LS.fixed > 1 ? "s" : ""} until you got ${LS.fixed > 1 ? "them" : "it"} right.</p>` : `<p class="small muted" style="margin-top:14px">Every answer right first time. Mā shā' Allāh.</p>`}</div>
     <div class="pfoot">${next ? `<button class="btn" id="nextl">Next: ${esc(next.title)}</button>` : ""}<button class="btn ${next ? "ghost" : ""}" id="cont">${next ? "Continue later" : "Done"}</button></div></div></div>`;
-  celebrate(); if (adv) toast(`${S.streak} day streak! Keep going`);
+  celebrate();
   const nl = $("#nextl"); if (nl) nl.onclick = () => startLearn(u.id, k+1);
   $("#cont").onclick = () => { S.topic = u.id; save(); LS = null; go({ name:"home" }); };
 }
@@ -2579,10 +2584,10 @@ const BOOK_PATHS = [
   ["Signs of the Hour", ["t_nihaya_fitan","t_fitan"]],
 ];
 function bookPath(id){ for (const [sub, ids] of BOOK_PATHS) { const L = ids.filter(bookById), i = L.indexOf(id); if (i >= 0) return { sub, before:L.slice(0, i).map(bookById), after:L[i+1] ? bookById(L[i+1]) : null, i, n:L.length }; } return null; }
-// Study a book with a teacher from the madrasa at Dar as-Siddiq al-Akbar
+// Study a book with a teacher from the madrasa at Dar-us-Siddiq al-Akbar
 const TUTOR_URL = "";   // the madrasa's sign-up form; set when ready
 function tutorBox(what){
-  return `<section class="tutor"><div style="flex:1;min-width:0"><b>Study with a teacher</b><span class="small muted" style="display:block">Read ${esc(what)} with a teacher from our madrasa at Dār aṣ-Ṣiddīq al-Akbar.</span></div>
+  return `<section class="tutor"><div style="flex:1;min-width:0"><b>Study with a teacher</b><span class="small muted" style="display:block">Read ${esc(what)} with a teacher from our madrasa at Dār-uṣ-Ṣiddīq al-Akbar.</span></div>
     <button class="btn small-btn" data-tutor="${esc(what)}">Request</button></section>`;
 }
 function step3(n, title, sub, status, frac, done){ return `<div class="step3 ${done?"done":""}"><span class="s3n">${done?ICON.check.replace("<svg",'<svg width="13" height="13"'):n}</span><div class="s3b"><div class="spread"><b>${title}</b><span class="small muted">${status}</span></div>${sub?`<span class="s3s">${sub}</span>`:""}<div class="bar"><i style="width:${Math.min(100,frac*100)}%;${done?"background:var(--ok)":""}"></i></div></div></div>`; }
@@ -2782,7 +2787,7 @@ function settingsView(){
       <p class="small muted" style="margin:8px 2px 0">Better voices on iPhone: Settings → Accessibility → Spoken Content → Voices, and download one marked “Enhanced” or “Premium”.</p></div></details>
     <details class="setgroup"><summary>Your reports${(S.reports||[]).some(r=>!r.sent)?` <span class="pill gold">${S.reports.filter(r=>!r.sent).length} unsent</span>`:""}</summary><div class="card small" style="margin-top:8px">${(S.reports||[]).length ? `${S.reports.slice(-5).reverse().map(r=>{ const it=itemByKey(r.k); return `<div class="spread" style="padding:4px 0;border-bottom:1px solid var(--line)"><span>${esc(it?it.src.title:r.k)}: ${esc(r.why)}</span><span class="pill ${r.sent?"ok":"gold"}">${r.sent?"Sent":"Not sent"}</span></div>`; }).join("")}
       ${S.reports.some(r=>!r.sent)?`<button class="btn ghost" id="sendall" style="margin-top:10px">Send unsent reports</button>`:""}` : `<p style="margin:0" class="muted">Spotted a mistake? Tap ${ICON.flag.replace("<svg",'<svg width="14" height="14" style="vertical-align:-2px"')} Report on any card, line or hadith.</p>`}</div></details>
-    <details class="setgroup"><summary>About the app</summary><div class="card small" style="margin-top:8px"><p style="margin-top:0">Dār aṣ-Ṣiddīq al-Akbar teaches the Fard al-'Ayn to everyone in simple lessons, and trains students year by year through the classical texts: Hanafi fiqh, Ash'ari and Maturidi creed, tasawwuf open to all the turuq, and the Arabic of the Qur'an.</p>
+    <details class="setgroup"><summary>About the app</summary><div class="card small" style="margin-top:8px"><p style="margin-top:0">Dār-uṣ-Ṣiddīq al-Akbar teaches the Fard al-'Ayn to everyone in simple lessons, and trains students year by year through the classical texts: Hanafi fiqh, Ash'ari and Maturidi creed, tasawwuf open to all the turuq, and the Arabic of the Qur'an.</p>
       <p style="margin-bottom:0">Flashcards are adapted from shared Anki decks; Qur'an word frequencies come from the Quranic Arabic Corpus; full Arabic texts come from the OpenITI corpus. Anything marked <span class="pill gold">AI · needs review</span> awaits a teacher's check.</p></div></details>
     <details class="setgroup"><summary>Advanced</summary><div class="setlist">
       ${row("advgrades","Advanced grading","Four buttons (Again, Hard, Good, Easy) instead of Got it / Redo", toggle("advgrades", !!S.advancedGrades))}</div>
@@ -3193,7 +3198,7 @@ function bindRead(b, i){
     pb.addEventListener("touchend", e => { if (x0 == null || String(getSelection())) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
       if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { HAPTIC(); if (dx < 0) $("#rnext").click(); else if (i > 0) $("#rprev").click(); } }, { passive: true }); }
   $("#rnext").onclick = () => { const d = S.books[b.id] = S.books[b.id]||[]; const first = !d.includes(i); if (first) d.push(i); S.readDay = today();
-    const adv = touchDay(first ? 2 : 0); if (adv) toast(`${S.streak} day streak! Keep going`);
+    touchDay(first ? 2 : 0);
     stopAudio(); READ_TURN = "fwd"; if (i+1 < T.sections.length) openRead(b.id, i+1); else { toast("Book finished, alhamdulillah"); go({ name:"book", id:b.id }); } };
 }
 /* ---- Listen: device voices now; recorded audio (s.audio[j]) is used when a section has it ---- */
@@ -3284,9 +3289,9 @@ function itemByKey(k){
 }
 const keyCard = c => `c|${c.id}`, keyLine = (b, l) => `l|${b.id}|${b.lines.indexOf(l)}`;
 function reportText(r){ const it = itemByKey(r.k); const what = !it ? r.k : it.kind === "sec" ? `${it.src.title}, section ${it.i+1}${it.s?`: ${it.s.h}\n${(it.s.p||[]).slice(0,2).join("\n")}`:""}` : it.kind === "card" ? `${it.src.title}\nQ: ${it.c.f}\nA: ${it.c.b}` : `${it.src.title}, ${it.src.type==="hadith"?"hadith":"line"} ${it.i+1}\n${it.l.ar||""}\n${it.l.en||""}`;
-  return `Dar as-Siddiq report [${r.k}]\nProblem: ${r.why}${r.note?`\nNote: ${r.note}`:""}\n\n${what}`; }
+  return `Dar-us-Siddiq report [${r.k}]\nProblem: ${r.why}${r.note?`\nNote: ${r.note}`:""}\n\n${what}`; }
 async function sendReports(list){
-  const body = list.map(reportText).join("\n\n----------\n\n"), subject = `Dar as-Siddiq: ${list.length} card report${list.length>1?"s":""}`;
+  const body = list.map(reportText).join("\n\n----------\n\n"), subject = `Dar-us-Siddiq: ${list.length} card report${list.length>1?"s":""}`;
   if (REPORT_TO) { location.href = `mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }
   else if (navigator.share) { try { await navigator.share({ title:subject, text:body }); } catch(e){ return false; } }
   else { try { await navigator.clipboard.writeText(body); toast("Report copied. Paste it to the team"); } catch(e){ return false; } }
@@ -3798,7 +3803,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 /* ---- Sharing: a question as an image card, and the app itself ---- */
 const APP_URL = "https://waseemmatlub.github.io/ihsan/";
 async function shareApp(){
-  const data = { title:"Dār aṣ-Ṣiddīq al-Akbar", text:"Learn your deen from the classical books, a few minutes a day. Free, and it works offline.", url:APP_URL };
+  const data = { title:"Dār-uṣ-Ṣiddīq al-Akbar", text:"Learn your deen from the classical books, a few minutes a day. Free, and it works offline.", url:APP_URL };
   const done = () => { if (!S.shared) { S.shared = 1; save(); setTimeout(() => toast("Milestone unlocked: Guide to good. Whoever guides to good has a reward like the one who does it."), 400); } };
   try { if (navigator.share) { await navigator.share(data); done(); return; } } catch(e){ if (e && e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(APP_URL); toast("Link copied. Paste it to share."); done(); } catch(e){ prompt("Copy this link to share the app:", APP_URL); }
@@ -3816,7 +3821,7 @@ async function questionImage(q, options){
   x.fillStyle = "#F6F4EE"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#0E5A43"; x.fillRect(0, 0, W, 170);
   const logo = await _loadImg("logo-256.png"); if (logo) x.drawImage(logo, P, 30, 110, 110);
-  x.fillStyle = "#FFFFFF"; x.font = `700 40px ${sans}`; x.fillText("Dār aṣ-Ṣiddīq al-Akbar", P + 136, 80);
+  x.fillStyle = "#FFFFFF"; x.font = `700 40px ${sans}`; x.fillText("Dār-uṣ-Ṣiddīq al-Akbar", P + 136, 80);
   x.fillStyle = "#E9C46A"; x.font = `500 30px ${sans}`; x.fillText("Can you answer this?", P + 136, 126);
   let y = 250; x.fillStyle = "#1B1B1B"; x.font = `700 46px ${sans}`; for (const l of ql) { x.fillText(l, P, y); y += 60; }
   y += 20; x.font = `500 38px ${sans}`;
@@ -3828,11 +3833,11 @@ async function questionImage(q, options){
   return new Promise(res => c.toBlob(b => res(b), "image/png"));
 }
 async function shareQuestion(q, options){
-  const text = `${q}\n\n${options.map((o, i) => "ABCD"[i] + ") " + o).join("\n")}\n\nFind the answer in Dār aṣ-Ṣiddīq al-Akbar: ${APP_URL}`;
+  const text = `${q}\n\n${options.map((o, i) => "ABCD"[i] + ") " + o).join("\n")}\n\nFind the answer in Dār-uṣ-Ṣiddīq al-Akbar: ${APP_URL}`;
   try {
     const blob = await questionImage(q, options), file = blob && new File([blob], "question.png", { type:"image/png" });
     if (file && navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], text:`Can you answer this? ${APP_URL}` }); return; }
-    if (navigator.share) { await navigator.share({ title:"A question from Dār aṣ-Ṣiddīq al-Akbar", text }); return; }
+    if (navigator.share) { await navigator.share({ title:"A question from Dār-uṣ-Ṣiddīq al-Akbar", text }); return; }
     if (blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "question.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Image saved. Share it from your downloads."); return; }
   } catch(e){ if (e && e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(text); toast("Question copied. Paste it to share."); } catch(e){}
@@ -5279,7 +5284,7 @@ function stickyBind(b, i){
 }
 
 /* ============================ LIVE CLASSES ============================
-   Teachers from the madrasa at Dar as-Siddiq al-Akbar teach a book of their choice live; anyone can join.
+   Teachers from the madrasa at Dar-us-Siddiq al-Akbar teach a book of their choice live; anyone can join.
    Timetable in Supabase (supabase/live.sql); the classroom is a free Jitsi Meet room; recordings are refined
    (noise removed, loudness levelled, silences trimmed, transcript and chapters added) and listed here afterwards. */
 let LIVE = null, LIVE_ERR = false;
@@ -5318,7 +5323,7 @@ function liveView(){
   const books = LIB().map(b => [b.id, b.title]).sort((a, b) => a[1].localeCompare(b[1]));
   return shell(`<button class="back" data-go="${book ? "library" : "syllabus"}">${ICON.back} ${book ? "Library" : "Course"}</button>
     <h1 style="margin-bottom:4px">Live classes${book ? `: ${esc(book.title)}` : ""}</h1>
-    <p class="small muted" style="margin:0 0 12px">Teachers from our madrasa at Dār aṣ-Ṣiddīq al-Akbar teach the classical books live. Join any class, ask questions, and catch up on the recordings.</p>
+    <p class="small muted" style="margin:0 0 12px">Teachers from our madrasa at Dār-uṣ-Ṣiddīq al-Akbar teach the classical books live. Join any class, ask questions, and catch up on the recordings.</p>
     ${LIVE_ERR ? `<div class="notice"><span>Live classes are being set up. Check back soon, in shā' Allāh.</span></div>` : ""}
     ${live.length ? `<p class="label">On now</p><div class="stack">${live.map(c => classRow(c, mine(c))).join("")}</div>` : ""}
     <p class="label">Coming up</p>${next.length ? `<div class="stack">${next.map(c => classRow(c, mine(c))).join("")}</div>` : `<p class="small muted">No classes scheduled${book ? " for this book" : ""} yet.</p>`}
@@ -5550,12 +5555,12 @@ function todayCard(){
     return `<path d="M${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}" fill="none" stroke="${ok ? (all ? "var(--gold,#C8A04A)" : "var(--brand)") : "var(--line)"}" stroke-width="4" stroke-linecap="round"/>`; }).join("");
   const dayName = new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
   const lessonImgOf = (u, k) => typeof lessonEmblem === "function" ? lessonEmblem(u, k, "td-em") : "";
-  return `<section class="card today ${all ? "td-all" : ""}" aria-labelledby="td-h"><div class="td-head"><div><h2 id="td-h">Today</h2><span class="td-date">${all ? "All three done. Mā shā' Allāh, see you tomorrow." : `${t.lesson ? "Lesson done ✓" : "Your lesson above"}, a review and salawat`}</span></div>
+  return `<section class="card today ${all ? "td-all" : ""}" aria-labelledby="td-h"><div class="td-head"><div><h2 id="td-h">Today</h2>${all ? `<span class="td-date">All done. See you tomorrow.</span>` : ""}</div>
       <span class="td-ring" role="img" aria-label="${done} of 3 done"><svg viewBox="0 0 36 36" width="44" height="44">${ring}</svg><b>${done}/3</b></span></div>
     <ol class="td-list">
       ${l ? "" : row(true, `<span class="td-ic"></span>`, "All the basics are done", "Mā shā' Allāh. Keep reviewing, or move on to the Course.", `data-go="syllabus"`)}
       ${row(rvOk, `<span class="td-ic"></span>`, due ? `Review ${due} question${due > 1 ? "s" : ""}` : "Review",
-          due ? "From lessons you finished. Coming back to them is what makes them stick." : (Object.keys(S.rv||{}).length ? (rvOk ? "Done for today. Tap for a quick mix of ten." : "Nothing due. Tap for a quick mix of ten from your lessons.") : "Questions from lessons you finish come back here."),
+          due ? "From your lessons" : (Object.keys(S.rv||{}).length ? (rvOk ? "Done for today" : "A quick mix of ten") : "Opens after your first lesson"),
           due || Object.keys(S.rv||{}).length ? `id="rvgo"` : "")}
       <li class="${t.practice ? "ok" : ""}"><div class="td-row td-sal"><button class="td-main" data-go="salawat">${pic(`<span class="td-ic"></span>`, t.practice)}
         <span class="td-m"><b>Salawat</b><span class="td-s" id="td-sals">${salSub()}</span></span></button>
@@ -5944,7 +5949,7 @@ document.addEventListener("click", e => {
 
 // the Learn page's salawat row: a ring that fills toward a hundred a day
 const SAL_DAILY = 100;
-const salSub = () => { const n = salToday(); return !n ? "Send blessings on the Prophet ﷺ. Tap the circle to send one" : n >= SAL_DAILY ? `${n} sent today. Mā shā' Allāh!` : `${n} of ${SAL_DAILY} today. Tap the circle for one more`; };
+const salSub = () => { const n = salToday(); return !n ? "Tap the circle to send one" : n >= SAL_DAILY ? `${n} sent today` : `${n} of ${SAL_DAILY} today`; };
 
 /* ---- the lesson path: one course as a winding line of lessons, like the best learning apps ---- */
 function pathView(id){
@@ -8653,5 +8658,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=96547168f4").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=f69c47abb3").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
