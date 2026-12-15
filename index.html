@@ -1487,6 +1487,7 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .today .td-s{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .brandmark span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;text-align:left}.brandmark span small{font-size:.68em;font-weight:600;color:var(--muted);letter-spacing:.01em}
 .qsd-num{flex:0 0 32px;height:32px;border-radius:10px;background:var(--soft,#eef4f1);color:var(--brand);font-weight:700;display:flex;align-items:center;justify-content:center;margin-right:12px}
+.hm-cont{margin-top:26px}.hm-grid{margin-bottom:6px}.hm-cont + .stack .card{margin-bottom:0}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2497,9 +2498,9 @@ function homeView(){
     <div class="hm-grid">
       ${homeTiles().map(([id, attr, ico, t, sf]) => { const sub = sf ? sf(cards) : "", n = id === "cards" ? 0 : id === "mycards" && typeof mdAllDue === "function" ? mdAllDue() : 0;
         const pic = homeArt(id) || `<span class="hm-fallback">${ico()}</span>`;
-        return `<button class="hm-tile hm-art" ${attr} aria-label="${esc(t.replace(/ﷺ/g, ""))}${sub ? `, ${esc(sub)}` : ""}">${icFor(id, "it-sm")}${n ? `<i class="hm-badge">${n}</i>` : ""}<span class="hm-txt"><span class="hm-t">${t}</span>${sub ? `<span class="hm-s">${sub}</span>` : ""}</span></button>`; }).join("")}
+        return `<button class="hm-tile hm-art" ${attr} aria-label="${esc(t.replace(/ﷺ/g, ""))}${sub ? `, ${esc(sub)}` : ""}">${icFor(id, "it-sm")}${n ? `<i class="hm-badge">${n}</i>` : ""}<span class="hm-txt"><span class="hm-t">${t}</span>${sub && /\d/.test(sub) ? `<span class="hm-s">${sub}</span>` : ""}</span></button>`; }).join("")}
     </div>
-    ${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}${(S.homeTiles || HOME_DEFAULT).includes("stories") ? "" : `<button class="card simple-row slim" data-go="stories">${icFor("stories")}<span style="flex:1"><b>Stories</b><span class="small muted" style="display:block">The Prophets and the awliya</span></span></button>`}
+    ${course || readRow ? `<div class="sec-row hm-cont"><h2 class="sec-h">Continue Learning</h2></div><div class="stack">${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}</div>` : ""}
     ${installCard()}`);
 }
 // Flashcards overview: every deck you study, how many are waiting in each, then start one or all
@@ -4883,7 +4884,7 @@ const HOME_TOOLS = [
   ["dalail", 'data-go="dalail"', () => `<span class="ar">د</span>`, "Dala'il al-Khayrat", () => `Part ${typeof dalailToday === "function" ? dalailToday() : 1} of 7 today`],
   ["duas", 'data-dua="daily"', () => (typeof GICO !== "undefined" && GICO.daily) || TOOL_ICON.book, "Daily du'as", () => "Morning, evening and every day"],
   ["tasbih", 'data-go="tasbih"', () => typeof ICON_BEADS !== "undefined" ? ICON_BEADS : TOOL_ICON.beads, "Tasbih counter", () => "Count your dhikr"],
-  ["cards", 'data-go="cards"', () => ICON.flame.replace("<svg", '<svg width="22" height="22"'), "Flashcards", n => { const m = typeof mdAllDue === "function" ? mdAllDue() : 0; return n ? sessionTxt(n + m) : m ? sessionTxt(m) : "Make your own cards"; }],
+  ["cards", 'data-go="cards"', () => ICON.flame.replace("<svg", '<svg width="22" height="22"'), "Flashcards", n => { const m = typeof mdAllDue === "function" ? mdAllDue() : 0; const k = Math.min(n + m, SESSION_LEN); return k ? `${k} cards` : "Make your own cards"; }],
   ["qaida", 'data-go="qaida"', () => TOOL_ICON.book, "Qa'idah", () => "Learn to read the Qur'an"],
   ["stories", 'data-go="stories"', () => TOOL_ICON.book, "Stories", () => "Prophets and awliya"],
   ["tools", 'data-go="tools"', () => ICON.tools.replace("<svg", '<svg width="22" height="22"'), "Tools and guides", () => "Qibla, zakat, wudu and more"],
@@ -8677,5 +8678,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=42dd26190a").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=2cd5b3c097").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
