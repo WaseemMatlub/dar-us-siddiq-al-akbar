@@ -1477,6 +1477,8 @@ img.emb.done-ill{width:190px;height:190px;object-fit:contain;border-radius:0;mar
 .linkbtn{text-decoration:none!important;color:var(--brand)!important;font-weight:600;-webkit-tap-highlight-color:transparent}.linkbtn:active{opacity:.6}
 #hmreset{display:block;width:100%;margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)!important;font-weight:600;font-size:.95rem;text-align:center}
 .sheet .spread:first-child{position:sticky;top:-1px;z-index:2;background:var(--surface);padding-top:4px;padding-bottom:6px}
+.qsd-find{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:0 0 8px}.qsd-yt{display:inline-block;margin:0 0 12px;text-decoration:none}.qsd-pair.qsd-en{font-family:var(--body,system-ui);font-size:1.02rem;line-height:1.6}
+.qsd-row .qsd-tx{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;flex:1;text-align:left}.qsd-row .qsd-tx .s{display:block}.qsd-row .qsd-tx .s[dir=rtl]{align-self:stretch;text-align:right}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -8358,14 +8360,14 @@ function qasaidView(id){
   if (!id) return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1 style="margin-bottom:4px">Qasida Collection</h1>
     <p class="muted" style="margin:0 0 14px">Poems in praise of the Prophet ﷺ to read and recite, each with an English translation.</p>
     ${QSD.langs.map(([l, name]) => { const ps = P.filter(p => p.lang === l); return ps.length ? `<p class="label">${esc(name)}</p><div class="stack">${ps.map(p => `<button class="item qsd-row" data-qsd="${p.id}"><span class="qsd-tx"><span class="t">${esc(p.t)}</span><br><span class="qsd-arl" lang="${p.lang === "tr" ? "tr" : p.lang}" dir="${p.lang === "tr" ? "ltr" : "rtl"}">${esc(p.ar)}</span><span class="s">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""} · ${p.parts.reduce((n, x) => n + x.v.length, 0)} verses</span></span><span aria-hidden="true">›</span></button>`).join("")}</div>` : ""; }).join("")}
-    <p class="small muted" style="margin-top:18px">Every poem here was written centuries ago and is free to share. The English is our own and is checked by our teachers.</p>`);
+    <p class="small muted" style="margin-top:18px">The Qasida Collection Library is shared with permission from qasidacollection.com. The other English translations are our own.</p>`);
   const p = P.find(x => x.id === id); if (!p) return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button><p class="muted">This poem isn't in the collection.</p>`);
   if (p.src) return qsdDiwan(p);
   const o = qsdOpts(), rtl = p.lang !== "tr", lang = p.lang === "tr" ? "tr" : p.lang, ur = p.lang === "ur";   // Urdu naʿts always show the reading and the meaning
   let n = 0;
   const verse = v => { n++; return `<div class="qsd-v" id="qv${n}"><span class="qsd-n" aria-hidden="true">${n}</span>
       <div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(v[0])}<b hidden> ، </b></span><span>${esc(v[1])}</span></div>
-      ${(ur || tlOn()) && v[2] ? `<p class="qsd-rd">${esc(v[2])}</p>` : ""}${(ur || o.en) && v[3] ? `<p class="qsd-en">${esc(v[3])}</p>` : ""}</div>`; };
+      ${(ur || tlOn()) && v[2] ? `<p class="qsd-rd tl">${esc(v[2])}</p>` : ""}${(ur || o.en) && v[3] ? `<p class="qsd-en">${esc(v[3])}</p>` : ""}</div>`; };
   const ref = p.refrain ? `<div class="qsd-ref"><div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(p.refrain[0])}<b hidden> ، </b></span><span>${esc(p.refrain[1])}</span></div>${(ur || o.en) ? `<p class="qsd-en">${esc(p.refrain[2])}</p>` : ""}</div>` : "";
   return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button>
     <h1 style="margin-bottom:2px">${esc(p.t)}</h1><p class="qsd-arh" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}">${esc(p.ar)}</p>
@@ -8378,34 +8380,44 @@ function qasaidView(id){
 /* a whole dīwān: its index, then one poem at a time (data/qasaid/<src>/<n>.json) */
 const QSDP = {};
 function qsdDiwan(p){
-  const n = view.n, o = qsdOpts();
+  const n = view.n, o = qsdOpts(), qc = p.src === "qc";
   if (!n) {
-    let sect = "", rows = "";
-    for (const [k, sc, t, ten, ar, c] of p.index) {
-      if (sc !== sect) { rows += `${sect ? "</div>" : ""}<p class="label">The letter ${esc(sc)}</p><div class="stack">`; sect = sc; }
-      rows += `<button class="item qsd-row" data-qsdn="${k}"><span class="qsd-tx"><span class="t">${k}. ${esc(ten || t)}</span><span class="s" lang="ar" dir="rtl">${esc(ar)}</span><span class="s">${c} verses</span></span>${ICON.chev || ""}</button>`;
+    const f = (view.qf || "").toLowerCase(); let sect = "", rows = "", shown = 0;
+    for (const [k, sc, t, ten, ar, c, by] of p.index) {
+      if (f && !`${t} ${ten} ${ar} ${by || ""}`.toLowerCase().includes(f)) continue; shown++;
+      if (sc !== sect) { rows += `${sect ? "</div>" : ""}<p class="label">${qc ? esc(sc) : `The letter ${esc(sc)}`}</p><div class="stack">`; sect = sc; }
+      rows += `<button class="item qsd-row" data-qsdn="${k}"><span class="qsd-tx"><span class="t">${qc ? "" : k + ". "}${esc(ten || t)}</span>${ar ? `<span class="s" lang="ar" dir="rtl">${esc(ar)}</span>` : ""}<span class="s">${by ? esc(by) + " · " : ""}${c} verses</span></span>${ICON.chev || ""}</button>`;
     }
     return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button>
       <h1 style="margin-bottom:2px">${esc(p.t)}</h1><p class="qsd-arh" lang="ar" dir="rtl">${esc(p.ar)}</p>
-      <p class="small muted" style="margin:0 0 8px">${esc(p.by)} <bdi class="hon" lang="ar">${p.hon}</bdi> (${esc(p.d)})</p>
-      <p class="small" style="margin:0 0 14px">${esc(p.intro)}</p>${rows}</div>`);
+      <p class="small muted" style="margin:0 0 8px">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""}${p.d ? ` (${esc(p.d)})` : ""}</p>
+      <p class="small" style="margin:0 0 14px">${esc(p.intro)}</p>
+      ${qc ? `<input class="qsd-find" id="qsdfind" type="search" placeholder="Search by title or poet" value="${esc(view.qf || "")}" aria-label="Search the qasidas">` : ""}
+      ${rows ? rows + "</div>" : `<p class="muted">No qasida matches that search.</p>`}`);
   }
   const q = QSDP[p.src + n];
   if (!q) { fetchJSON(`data/qasaid/${p.src}/${n}.json`).then(d => { QSDP[p.src + n] = d; if (view.name === "qasaid") render(); }).catch(() => toast("The poem needs a connection the first time it opens."));
     return shell(`<p class="muted">Opening the poem…</p>`); }
+  const en = q.lang === "en", L = en ? "en" : "ar", D = en ? "ltr" : "rtl";
   let k = 0;
-  const verse = v => { k++; return `<div class="qsd-v" id="qv${k}"><span class="qsd-n" aria-hidden="true">${k}</span>
-      <div class="qsd-pair qsd-ar${v[1] ? "" : " one"}" lang="ar" dir="rtl"><span>${esc(v[0])}${v[1] ? "<b hidden> ، </b>" : ""}</span>${v[1] ? `<span>${esc(v[1])}</span>` : ""}</div>
-      ${tlOn() && v[2] ? `<p class="qsd-rd">${esc(v[2])}</p>` : ""}${o.en ? `<p class="qsd-en">${esc(v[3])}</p>` : ""}</div>`; };
+  const line = (v, num) => { if (num) k++; const tl = !en && tlOn() ? (v[2] || translit((v[0] + " " + (v[1] || "")).trim())) : "";
+    return `<div class="qsd-v"${num ? ` id="qv${k}"` : ""}>${num ? `<span class="qsd-n" aria-hidden="true">${k}</span>` : ""}
+      <div class="qsd-pair qsd-${L}${v[1] ? "" : " one"}" lang="${L}" dir="${D}"><span>${esc(v[0])}${v[1] ? "<b hidden> ، </b>" : ""}</span>${v[1] ? `<span>${esc(v[1])}</span>` : ""}</div>
+      ${tl ? `<p class="qsd-rd tl">${esc(tl)}</p>` : ""}${o.en && v[3] && !en ? `<p class="qsd-en">${esc(v[3])}</p>` : ""}</div>`; };
+  const parts = q.parts || [{ v: q.v }];
+  const body = parts.map(x => `${x.chorus && x.chorus.length ? `<p class="small muted" style="margin:6px 0 0">Chorus, sung between the verses:</p><div class="qsd-ref">${x.chorus.map(v => line(v, false)).join("")}</div>` : ""}
+    <section class="card pad qsd-card">${x.h ? `<h2 class="qsd-h"><span lang="${L}" dir="${D}">${esc(x.h)}</span></h2>` : ""}${x.v.map(v => line(v, true)).join("")}</section>`).join("");
   const i = p.index.findIndex(x => x[0] === q.n), prev = p.index[i - 1], next = p.index[i + 1];
+  const yt = q.media && /^https:\/\/(www\.)?(youtu\.be|youtube\.com|m\.youtube\.com)\//.test(q.media) ? q.media : "";
   return shell(`<button class="back" data-qsdback>${ICON.back} ${esc(p.t)}</button>
-    <h1 style="margin-bottom:2px">${esc(q.ten || q.t)}</h1><p class="qsd-arh" lang="ar" dir="rtl">${esc(q.ar)}</p>
-    <p class="small muted" style="margin:0 0 8px">Poem ${q.n} · the letter ${esc(q.sect)}${q.bp ? ` · page ${q.bp} of the Arabic edition` : ""}</p>
+    <h1 style="margin-bottom:2px">${esc(q.ten || q.t)}</h1>${q.ar ? `<p class="qsd-arh" lang="ar" dir="rtl">${esc(q.ar)}</p>` : ""}
+    <p class="small muted" style="margin:0 0 8px">${qc ? `${q.by ? esc(q.by) : "Poet not recorded"}${q.byAr ? ` · <span lang="ar" dir="rtl">${esc(q.byAr)}</span>` : ""}` : `Poem ${q.n} · the letter ${esc(q.sect)}${q.bp ? ` · page ${q.bp} of the Arabic edition` : ""}`}</p>
     ${q.intro ? `<p class="small" style="margin:0 0 12px">${esc(q.intro)}</p>` : ""}
-    <div class="qsd-ctl">${arSizeCtl(`<label class="dl-tr"><span>Show English</span><input type="checkbox" id="qsden" role="switch" ${o.en ? "checked" : ""}></label>`)}</div>
-    <section class="card pad qsd-card">${q.v.map(verse).join("")}</section>
-    <div class="btnrow" style="margin-top:14px">${prev ? `<button class="btn ghost" data-qsdn="${prev[0]}">‹ Poem ${prev[0]}</button>` : "<span></span>"}${next ? `<button class="btn" data-qsdn="${next[0]}">Poem ${next[0]} ›</button>` : ""}</div>
-    <p class="small muted" style="margin-top:14px">Draft: the Arabic was read from a scan of the printed edition and the translation is new. Please check anything important with your teachers.</p>`);
+    ${en ? "" : `<div class="qsd-ctl">${arSizeCtl(`<label class="dl-tr"><span>Show English</span><input type="checkbox" id="qsden" role="switch" ${o.en ? "checked" : ""}></label>`)}</div>`}
+    ${yt ? `<a class="btn ghost qsd-yt" href="${esc(yt)}" target="_blank" rel="noopener">Listen to a recitation</a>` : ""}
+    ${body}
+    <div class="btnrow" style="margin-top:14px">${prev ? `<button class="btn ghost" data-qsdn="${prev[0]}">‹ Previous</button>` : "<span></span>"}${next ? `<button class="btn" data-qsdn="${next[0]}">Next ›</button>` : ""}</div>
+    <p class="small muted" style="margin-top:14px">${qc ? "From Qasida Collection (qasidacollection.com), shared with permission." : "Draft: the Arabic was read from a scan of the printed edition and the translation is new. Please check anything important with your teachers."}</p>`);
 }
 function bindQasaid(app){
   app.querySelectorAll("[data-qsdn]").forEach(b => b.onclick = () => go({ name: "qasaid", id: view.id, n: +b.dataset.qsdn }));
@@ -8413,6 +8425,7 @@ function bindQasaid(app){
   app.querySelectorAll("[data-qsd]").forEach(b => b.onclick = () => go({ name: "qasaid", id: b.dataset.qsd }));
   const t = (sel, k) => { const b = app.querySelector(sel); if (b) b.onclick = () => { qsdOpts()[k] = !qsdOpts()[k]; save(); render(); }; };
   t("#qsden", "en"); bindArSize();
+  const fd = app.querySelector("#qsdfind"); if (fd) fd.oninput = () => { const pos = fd.selectionStart; view.qf = fd.value; render(); const f2 = document.querySelector("#qsdfind"); if (f2) { f2.focus(); f2.setSelectionRange(pos, pos); } };
 }
 
 // ===== Daily ʿamal: a day of awrād and voluntary prayers, set out after Imam al-Ḥaddād's Risālat al-Muʿāwanah =====
@@ -8634,5 +8647,5 @@ window.addEventListener("hashchange", khFromHash);
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=38e2d3d46e").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=bfa80bb402").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
