@@ -2,7 +2,7 @@
 
 Learn your deen, year by year. A Hanafi, Maturidi syllabus with Arabic at its core.
 
-**Live site:** https://waseemmatlub.github.io/ihsan/
+**Live site:** https://waseemmatlub.github.io/dar-us-siddiq-al-akbar/
 
 ## How it works
 

@@ -3803,7 +3803,7 @@ window.addEventListener("unhandledrejection", e => console.warn("unhandled", e.r
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
 
 /* ---- Sharing: a question as an image card, and the app itself ---- */
-const APP_URL = "https://waseemmatlub.github.io/ihsan/";
+const APP_URL = "https://waseemmatlub.github.io/dar-us-siddiq-al-akbar/";
 async function shareApp(){
   const data = { title:"Dār-uṣ-Ṣiddīq al-Akbar", text:"Learn your deen from the classical books, a few minutes a day. Free, and it works offline.", url:APP_URL };
   const done = () => { if (!S.shared) { S.shared = 1; save(); setTimeout(() => toast("Milestone unlocked: Guide to good. Whoever guides to good has a reward like the one who does it."), 400); } };
@@ -3831,7 +3831,7 @@ async function questionImage(q, options){
     x.fillStyle = "#FFFFFF"; x.strokeStyle = "#D9D4C7"; x.lineWidth = 3; x.beginPath(); (x.roundRect ? x.roundRect(P, y, W - 2 * P, h, 22) : x.rect(P, y, W - 2 * P, h)); x.fill(); x.stroke();
     x.fillStyle = "#0E5A43"; x.font = `700 36px ${sans}`; x.fillText("ABCD"[i] || "", P + 34, y + 54);
     x.fillStyle = "#1B1B1B"; x.font = `500 38px ${sans}`; lines.forEach((l, k) => x.fillText(l, P + 96, y + 54 + k * 48)); y += h + 24; });
-  x.fillStyle = "#6B6B6B"; x.font = `500 30px ${sans}`; x.fillText("Find the answer in the app: waseemmatlub.github.io/ihsan", P, H - 60);
+  x.fillStyle = "#6B6B6B"; x.font = `500 30px ${sans}`; x.fillText("Find the answer in the app: waseemmatlub.github.io/dar-us-siddiq-al-akbar", P, H - 60);
   return new Promise(res => c.toBlob(b => res(b), "image/png"));
 }
 async function shareQuestion(q, options){
