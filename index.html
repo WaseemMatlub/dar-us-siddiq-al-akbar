@@ -1627,6 +1627,12 @@ nav.tabs .in{grid-template-columns:repeat(4,1fr)}
 .stack > .item.tool{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;background:transparent!important;padding-top:10px!important;padding-bottom:10px!important}
 .stack > .item.tool + .item.tool{box-shadow:inset 0 1px 0 var(--line)!important}
 .bp-all{margin-top:22px}.bp-all>summary{list-style:none;cursor:pointer;font-weight:700;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;justify-content:space-between}.bp-all>summary::after{content:"›";transform:rotate(90deg);color:var(--muted)}.bp-all[open]>summary::after{transform:rotate(-90deg)}.bp-all>summary::-webkit-details-marker{display:none}
+.fr-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fr-acts .btn{width:100%}
+.duel-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;width:140px;height:140px;margin:10px auto 26px;border-radius:50%;background:var(--soft,#eef4f1);color:var(--brand)}.duel-hero span{font-size:3.2rem;font-weight:800;line-height:1}.duel-hero small{font-weight:600}
+.duel-q{font-size:1.25rem;line-height:1.4;margin:0 0 16px}.duel-o{justify-content:flex-start;text-align:left;font-weight:600;padding:14px 16px!important}
+.duel-o.ok{border-color:#2f9e6b!important;background:#e8f6ee!important;color:#14563a}.duel-o.bad{border-color:#d0534a!important;background:#fdecea!important;color:#8a2a23}
+.duel-vs{display:flex;justify-content:center;align-items:center;gap:22px;margin:8px 0 6px}.duel-vs span{display:flex;flex-direction:column;align-items:center;font-size:.9rem}.duel-vs b{font-size:2.4rem;line-height:1.1}.duel-x{color:var(--muted)}
+.duel-q{font-weight:700}.duel-o{display:block!important;width:100%}.duel-score{font-size:1.1rem;color:var(--muted);margin:-6px 0 10px}.duel-score b{font-size:3rem;color:var(--ink);margin-right:4px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -1912,7 +1918,7 @@ async function lbFetch(mode){
 }
 async function fillLeaderboard(){
   const box = document.getElementById("lb"); if (!box || !(await sbConf())) return;
-  const L = S.lb || {}, mode = L.mode || "week";
+  const L = S.lb || {}, mode = L.mode || ((S.friends || []).length ? "friends" : "week");
   box.hidden = false;
   if (!L.on) { box.innerHTML = `<p class="label" style="margin-top:0">Leaderboard</p>
       <p class="small muted" style="margin:0 0 10px">See how you compare with other students around the world. Only a nickname you choose is shown.</p>
@@ -1922,12 +1928,14 @@ async function fillLeaderboard(){
       S.lb = { ...(S.lb||{}), on:true, name:n, pending:0, mode:"week" }; save(); box.innerHTML = `<p class="small muted" style="margin:0">Joining…</p>`;
       await lbSubmit(true); fillLeaderboard(); };
     return; }
-  box.innerHTML = `<div class="spread"><p class="label" style="margin:0">Leaderboard</p><div class="seg mini">${[["week","This week"],["all","All time"]].map(([k,t]) => `<button data-lbm="${k}" class="${mode===k?"on":""}">${t}</button>`).join("")}</div></div><p class="small muted" style="margin:8px 0">Loading…</p>`;
+  box.innerHTML = `<div class="spread"><p class="label" style="margin:0">Leaderboard</p><div class="seg mini">${[["friends","Friends"],["week","This week"],["all","All time"]].map(([k,t]) => `<button data-lbm="${k}" class="${mode===k?"on":""}">${t}</button>`).join("")}</div></div><p class="small muted" style="margin:8px 0">Loading…</p>
+    <div class="fr-acts"><button class="btn ghost small-btn" id="fr-invite">Add a friend</button><button class="btn small-btn" id="fr-duel">Challenge a friend</button></div>`;
+  $("#fr-invite").onclick = frInvite; $("#fr-duel").onclick = () => go({ name:"duel" });
   box.querySelectorAll("[data-lbm]").forEach(b => b.onclick = () => { S.lb.mode = b.dataset.lbm; save(); fillLeaderboard(); });
   await lbSubmit();
-  const rows = await lbFetch(mode), me = L.id;
-  const list = rows === null ? `<p class="small muted">The leaderboard couldn't load. Check your connection.</p>` : !rows.length ? `<p class="small muted">No one yet this week. Finish a lesson to be first.</p>` :
-    `<ol class="lb-list">${rows.map((r,i) => `<li class="${r.id===me?"me":""}"><span class="lb-rank">${i+1}</span><span class="lb-name">${esc(r.name)}${r.id===me?" (you)":""}</span><span class="lb-pts">${(mode==="all"?r.xp:r.week_xp).toLocaleString()} XP</span></li>`).join("")}</ol>`;
+  const rows = mode === "friends" ? await frFetch() : await lbFetch(mode), me = L.id;
+  const list = rows === null ? `<p class="small muted">The leaderboard couldn't load. Check your connection.</p>` : !rows.length || (mode === "friends" && rows.length < 2) ? `<p class="small muted">${mode === "friends" ? "No friends yet. Tap “Add a friend” and send them your link. When they open it, you appear on each other's list." : "No one yet this week. Finish a lesson to be first."}</p>` :
+    `<ol class="lb-list">${rows.map((r,i) => `<li class="${r.id===me?"me":""}"><span class="lb-rank">${i+1}</span><span class="lb-name">${esc(r.name)}${r.id===me?" (you)":""}</span><span class="lb-pts">${(mode==="all"?r.xp:r.week_xp).toLocaleString()} XP</span></li>`).join("")}</ol>${mode === "friends" ? `<p class="small muted" style="margin:6px 0 0">This week's XP. Resets every Monday.</p>` : ""}`;
   box.querySelector("p.small.muted").outerHTML = list + `<button class="linkbtn small" id="lb-leave">Leave the leaderboard</button>`;
   $("#lb-leave").onclick = async () => { if (!confirmInline("lb-leave", "Tap again to remove your name")) return; await sbRpc("leave_leaderboard", { p_id:S.lb.id, p_secret:S.lb.secret }); S.lb = { ...S.lb, on:false }; save(); fillLeaderboard(); };
 }
@@ -2255,7 +2263,7 @@ function bindReadLinks(root){ root.querySelectorAll("[data-read]").forEach(b => 
 let LEARN = null, LS = null;
 const LEARN_DECK = { aqeedah:["fard_aqeedah"], fiqh:["fard_tahara","fard_salah","fard_sawm","fard_zakat"] };
 const OLD_TOPIC = { belief:"aqeedah", purity:"fiqh", prayer:"fiqh", fasting:"fiqh", zakat:"fiqh", heart:"tazkiyah" };
-async function loadLearn(){ if (LEARN && LEARN.length) return LEARN; try { LEARN = await fetchJSON("data/learn.json?v=9b1349ec"); } catch(e){ try { LEARN = await fetchJSON("data/learn.json"); } catch(e2){ LEARN = []; toast(navigator.onLine ? "Couldn't load the lessons. Pull down or reopen the app to try again." : "You're offline and the lessons aren't saved yet. Connect once to save them for offline use."); return []; } } return LEARN; }
+async function loadLearn(){ if (LEARN && LEARN.length) return LEARN; try { LEARN = await fetchJSON("data/learn.json?v=2f18ea28"); } catch(e){ try { LEARN = await fetchJSON("data/learn.json"); } catch(e2){ LEARN = []; toast(navigator.onLine ? "Couldn't load the lessons. Pull down or reopen the app to try again." : "You're offline and the lessons aren't saved yet. Connect once to save them for offline use."); return []; } } return LEARN; }
 const learnDone = id => !!(S.learn||{})[id];
 function nextLearn(){ for (const u of LEARN||[]) for (let k = 0; k < u.lessons.length; k++) if (!learnDone(u.lessons[k].id)) return { u, k }; return null; }
 function learnHome(){
@@ -2772,6 +2780,7 @@ function profileView(){
     <section class="card pad pg-sec"><div class="pg-h"><h2>Activity</h2></div>${heatmap()}</section>
     ${milestones()}
     <section class="card lb" id="lb" hidden></section>
+    <button class="card simple-row" data-go="duel">${icFor("cards")}<span style="flex:1"><b>Challenge a friend</b><span class="small muted" style="display:block">Ten questions each. See who knows more</span></span></button>
     <button class="card simple-row" id="shareapp">${icFor("share")}<span style="flex:1"><b>Share the app</b><span class="small muted" style="display:block">Send it to family and friends</span></span></button>
 `);
 }
@@ -3690,7 +3699,7 @@ function applyTitleCase(root){ applyHonor(root); applyTerms(root); root.querySel
 let TC_RAF = 0; new MutationObserver(() => { cancelAnimationFrame(TC_RAF); TC_RAF = requestAnimationFrame(() => applyTitleCase(document.getElementById("app") || document.body)); }).observe(document.getElementById("app") || document.body, { childList:true, subtree:true });
 function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBar === "function") hlHideBar();
   const app = $("#app");
-  if (!S.welcomed && view.name !== "khatam"){ app.innerHTML = welcomeView(); bindWelcome(); return; }
+  if (!S.welcomed && view.name !== "khatam" && view.name !== "duel"){ app.innerHTML = welcomeView(); bindWelcome(); return; }
   if (view.name === "home") app.innerHTML = homeView();
   else if (view.name === "live") { app.innerHTML = liveView(); }
   else if (view.name === "cards") { app.innerHTML = cardsView(); }
@@ -4552,6 +4561,7 @@ function toolsRender(app){
   if (view.name === "qasaid") { app.innerHTML = qasaidView(view.id); return true; }
   if (view.name === "amal") { app.innerHTML = amalView(); return true; }
   if (view.name === "khatam") { app.innerHTML = khatamView(); return true; }
+  if (view.name === "duel") { app.innerHTML = duelView(); return true; }
   if (view.name === "pilgrim") { app.innerHTML = shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>Hajj and 'Umrah</h1>
     <p class="muted" style="margin:-4px 0 16px">Which are you performing?</p>
     <div class="kh-opts"><button class="item tool" data-guide="hajj">${icFor("hajj")}<span style="min-width:0"><span class="t">Hajj</span><br><span class="s">Tamattu', day by day</span></span><span aria-hidden="true">›</span></button>
@@ -4584,6 +4594,7 @@ function toolsBind(app){
   if (view.name === "placement") bindPlacement(app);
   if (view.name === "techdict") bindTech(app);
   if (view.name === "khatam") bindKhatam(app);
+  if (view.name === "duel") bindDuel(app);
   app.querySelectorAll("[data-dua]").forEach(b => b.onclick = () => { go({ name:"duas", sec:b.dataset.dua }); });
   app.querySelectorAll("[data-hizb]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This part is being typed in. Coming soon."); go({ name:"dalail", n:+b.dataset.hizb }); window.scrollTo(0,0); });
   app.querySelectorAll("[data-dlx]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This section is being typed in from a printed edition. Coming soon."); go({ name:"dalail", x:b.dataset.dlx }); });
@@ -8685,6 +8696,72 @@ function khShare(){
   else { const wa = () => window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`, "_blank", "noopener");
     try { navigator.clipboard.writeText(`${text} ${url}`).then(() => toast("Link copied. Paste it into WhatsApp or a message."), wa); } catch(e){ wa(); } }
 }
+
+/* ---- Friends: no accounts. Your friend link carries your leaderboard id; opening it adds you to each other's list. ---- */
+function frAdd(id, name){ if (!/^[0-9a-f-]{36}$/i.test(id)) return false; S.friends = S.friends || [];
+  if (S.lb && id === S.lb.id) return false; const f = S.friends.find(x => x.id === id);
+  if (f) f.name = name || f.name; else S.friends.push({ id, name:(name || "Friend").slice(0, 20), added:Date.now() }); save(); return true; }
+async function frFetch(){ const c = await sbConf(); if (!c) return null; const ids = [S.lb && S.lb.id, ...(S.friends || []).map(f => f.id)].filter(Boolean);
+  try { const r = await fetch(`${c.url}/rest/v1/leaderboard?select=id,name,xp,week_xp,week_start,streak&id=in.(${ids.join(",")})`, { headers:{ apikey:c.key } }); if (!r.ok) return null;
+    const wk = weekStartUTC(); return (await r.json()).map(x => ({ ...x, week_xp:x.week_start === wk ? x.week_xp : 0 })).sort((a, b) => b.week_xp - a.week_xp); } catch(e){ return null; } }
+async function frInvite(){ const L = S.lb || {}; if (!L.on || !L.id) return toast("Join the leaderboard with a nickname first.");
+  const url = `${APP_URL}#f=${L.id}~${encodeURIComponent(L.name)}`, text = `${L.name} has added you as a friend on Dār-uṣ-Ṣiddīq al-Akbar. Open this to see each other's progress each week:`;
+  try { if (navigator.share) { await navigator.share({ title:"Be my study friend", text, url }); return; } } catch(e){ if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Link copied. Send it to your friend."); } catch(e){ prompt("Copy this link and send it:", url); } }
+
+/* ---- Head-to-head: ten questions from the lessons, the same for both players, chosen from a shared number in the link ---- */
+const seeded = n => () => { n |= 0; n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function duelQs(seed){ const R = seeded(seed), all = [];
+  (LEARN || []).forEach(u => u.lessons.forEach(l => (l.checks || []).forEach(c => { if (c.a && c.w && c.w.length >= 3 && c.q.length < 160) all.push(c); })));
+  const pick = [], used = new Set(); while (pick.length < 10 && used.size < all.length) { const i = Math.floor(R() * all.length); if (used.has(i)) continue; used.add(i); pick.push(all[i]); }
+  return pick.map(c => { const o = [c.a, ...c.w.slice(0, 3)]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return { q:c.q, a:c.a, o, why:c.why }; }); }
+let DUEL = null;
+function duelView(){
+  if (!LEARN) { loadLearn().then(() => { if (view.name === "duel") render(); }); return shell(`<p class="muted">Loading…</p>`); }
+  const from = view.from;      // { name, score } when answering a friend's challenge
+  if (!DUEL || DUEL.seed !== (view.seed || DUEL.seed)) DUEL = null;
+  if (!DUEL) { if (!view.start) return shell(`<button class="back" data-go="profile">${ICON.back} Progress</button>
+      <h1>${from ? `${esc(from.name)} has challenged you` : "Challenge a friend"}</h1>
+      <p class="muted" style="margin:-4px 0 18px">${from ? `Ten questions from the lessons. ${esc(from.name)} scored <b>${from.score} out of 10</b>. Can you beat it?` : "Answer ten questions from the lessons, then send the same ten to a friend and see who knows more."}</p>
+      <div class="duel-hero" aria-hidden="true"><span>10</span><small>questions</small></div>
+      <button class="btn" id="duel-go">Start</button>`);
+    DUEL = { seed:view.seed || Math.floor(Math.random() * 1e9), qs:null, i:0, score:0, picked:null }; DUEL.qs = duelQs(DUEL.seed); }
+  const D = DUEL;
+  if (D.i >= D.qs.length) { const mine = D.score, them = from ? from.score : null;
+    const verdict = them === null ? "" : mine > them ? "You won, mā shā' Allāh." : mine === them ? "A draw." : `${esc(from.name)} won this time.`;
+    return shell(`<h1>Your score</h1><p class="duel-score"><b>${mine}</b>/10</p>${them !== null ? `<p class="duel-vs"><span><b>${mine}</b>You</span><span class="duel-x">vs</span><span><b>${them}</b>${esc(from.name)}</span></p><p style="text-align:center;font-weight:600">${verdict}</p>` : `<p class="muted">Now send the same ten questions to a friend.</p>`}
+      <button class="btn" id="duel-send">${them !== null ? "Send your score back" : "Send to a friend"}</button>
+      <button class="btn ghost" id="duel-new" style="margin-top:10px">New challenge</button>
+      <button class="btn ghost" data-go="profile" style="margin-top:10px">Done</button>`); }
+  const q = D.qs[D.i];
+  return shell(`<div class="spread" style="margin-bottom:10px"><button class="back" data-go="profile" style="margin:0">${ICON.x || "×"} Stop</button><span class="small muted">Question ${D.i + 1} of 10</span></div>
+    <span class="bar" style="display:block;margin-bottom:18px"><i style="width:${D.i * 10}%;background:var(--brand)"></i></span>
+    <p class="duel-q">${esc(q.q)}</p>
+    <div class="stack duel-opts">${q.o.map((o, k) => { const st = D.picked === null ? "" : o === q.a ? "ok" : k === D.picked ? "bad" : "";
+      return `<button class="item duel-o ${st}" data-dk="${k}" ${D.picked !== null ? "disabled" : ""}>${esc(o)}</button>`; }).join("")}</div>
+    ${D.picked !== null ? `<p class="small" style="margin:14px 0">${esc(q.why || "")}</p><button class="btn" id="duel-next">${D.i === 9 ? "See your score" : "Next"}</button>` : ""}`);
+}
+function bindDuel(app){
+  const go1 = app.querySelector("#duel-go"); if (go1) go1.onclick = () => { view.start = 1; render(); };
+  app.querySelectorAll("[data-dk]").forEach(b => b.onclick = () => { const D = DUEL, k = +b.dataset.dk; if (D.picked !== null) return; D.picked = k; if (D.qs[D.i].o[k] === D.qs[D.i].a) D.score++; render(); });
+  const nx = app.querySelector("#duel-next"); if (nx) nx.onclick = () => { DUEL.i++; DUEL.picked = null; if (DUEL.i >= 10) touchDay(DUEL.score); render(); };
+  const nw = app.querySelector("#duel-new"); if (nw) nw.onclick = () => { DUEL = null; go({ name:"duel" }); };
+  const sd = app.querySelector("#duel-send"); if (sd) sd.onclick = async () => { const name = (S.lb && S.lb.name) || S.name || "A friend";
+    const url = `${APP_URL}#d=${DUEL.seed}~${encodeURIComponent(name)}~${DUEL.score}${S.lb && S.lb.on ? "~" + S.lb.id : ""}`;
+    const text = view.from ? `I scored ${DUEL.score} out of 10 on your challenge. Try again?` : `I scored ${DUEL.score} out of 10 on these ten questions. Can you beat me?`;
+    try { if (navigator.share) { await navigator.share({ title:"A challenge", text, url }); return; } } catch(e){ if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Link copied. Send it to your friend."); } catch(e){ prompt("Copy this link and send it:", url); } };
+}
+// opening a friend link (#f=id~name) or a challenge (#d=seed~name~score~id)
+function socialFromHash(){ const h = location.hash;
+  let m = h.match(/^#f=([0-9a-f-]{36})~(.{1,80})$/i);
+  if (m) { history.replaceState(null, "", location.pathname); const n = decodeURIComponent(m[2]); if (frAdd(m[1], n)) { S.lb = { ...(S.lb || {}), mode:"friends" }; save(); setTimeout(() => toast(`${n} is now your friend. Join the leaderboard to appear on their list.`), 300); } go({ name:"profile" }); return true; }
+  m = h.match(/^#d=(\d{1,10})~([^~]{1,80})~(\d{1,2})(?:~([0-9a-f-]{36}))?$/i);
+  if (m) { history.replaceState(null, "", location.pathname); const n = decodeURIComponent(m[2]); if (m[4]) frAdd(m[4], n); DUEL = null;
+    go({ name:"duel", seed:+m[1], from:{ name:n.slice(0, 20), score:Math.min(10, +m[3]) } }); return true; }
+  return false; }
+window.addEventListener("hashchange", socialFromHash);
+if (/^#[fd]=/.test(location.hash)) setTimeout(socialFromHash, 0);
 // opening a shared link: …/#k=<id>
 function khFromHash(){ const m = location.hash.match(/^#k=([a-z0-9]{6,20})$/); if (!m) return false; history.replaceState(null, "", location.pathname); go({ name:"khatam", id:m[1] }); return true; }
 window.addEventListener("hashchange", khFromHash);
