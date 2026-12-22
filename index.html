@@ -1743,6 +1743,54 @@ nav.tabs .in{grid-template-columns:repeat(4,1fr)}
 .wm-end{text-align:center;display:grid;gap:10px;padding-top:26px}.wm-time{font-size:3.4rem;font-weight:800;margin:0;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.1}.wm-list{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:8px}.wm-list div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px}.wm-list div+div{border-top:1px solid var(--line)}.wm-list .ar{font-size:1.4rem}
 .wm-row{margin-top:12px}
 .item.wm-set{display:flex;align-items:center;gap:12px;text-align:left}
+
+/* ---- question kinds ---- */
+.xq-h{margin:-4px 0 12px;color:var(--muted);font-size:.9rem}
+.opt.xm{display:flex;align-items:center;gap:12px}.xm-b{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
+.opt.xm.sel .xm-b{background:var(--brand);border-color:var(--brand)}.opt.xm.right .xm-b{background:var(--ok);border-color:var(--ok)}.opt.xm.wrong .xm-b{background:var(--bad);border-color:var(--bad)}
+.opt.missed{border-color:var(--ok);border-style:dashed}
+.xo{list-style:none;margin:0;padding:0;display:grid;gap:8px}.xo-e,.xo-i{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;border-radius:14px;padding:8px 14px;text-align:start;font-weight:600;line-height:1.35}
+.xo-e{border:2px dashed var(--line);box-sizing:border-box}.xo-i{background:color-mix(in srgb,var(--brand) 9%,var(--surface));border:2px solid var(--brand)}
+.xo-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 .8rem/1 var(--body);background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
+.xo-pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.xo-c{background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:10px 14px;font-weight:600;text-align:start;line-height:1.35}
+.xo-ar{direction:rtl}.xo-ar .ar{font-size:1.25rem;line-height:1.8;font-weight:400}
+.xo-i.right,.xs-r.right,.xp-i.right{background:var(--ok-soft);border-color:var(--ok)}.xo-i.wrong,.xs-r.wrong,.xp-i.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.xs{display:grid;gap:10px}.xs-r{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px}.xs-r p{margin:0 0 10px;font-weight:600;line-height:1.35}.xs-r .ar{font-size:1.6rem;line-height:1.5}
+.xs-b{display:flex;gap:6px}.xs-b button{flex:1 1 0;min-width:0;min-height:40px;border-radius:11px;padding:6px 8px;font-size:.86rem;font-weight:600;line-height:1.2;background:var(--soft);border:1.5px solid transparent;color:var(--ink);overflow-wrap:break-word}
+.xs-b button.on{background:var(--brand);color:#fff}:root[data-theme=dark] .xs-b button.on{color:#08110E}.xs-r.wrong .xs-b button.on{background:var(--bad);color:#fff}.xs-r.right .xs-b button.on{background:var(--ok);color:#fff}.xs-b button.good:not(.on){border-color:var(--ok)}
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xp>div{display:grid;gap:8px;grid-auto-rows:1fr}
+.xp-i{position:relative;min-height:58px;display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:8px 10px;font-size:.92rem;font-weight:600;line-height:1.3;text-align:start;overflow-wrap:anywhere}
+.xp-i .ar{font-size:1.4rem;line-height:1.6;font-weight:400}.xp-i.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface))}.xp-i.set:not(.right):not(.wrong){border-color:var(--brand)}
+.xp-i i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 .72rem/1 var(--body)}.xp-i.right i{background:var(--ok)}.xp-i.wrong i{background:var(--bad)}
+.xa{margin:6px 0 8px;padding-inline-start:20px;display:grid;gap:4px}.xa .ar{font-size:1.2rem}.xq-w{margin:14px 0 0;line-height:1.55}
+.ds-list{justify-content:flex-start!important}.miss{width:100%;max-width:520px;text-align:start;margin-top:18px}.miss details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}.miss summary{padding:13px 15px;font-weight:600;line-height:1.4;cursor:pointer}.miss summary span{display:block;font-weight:400;font-size:.84rem;color:var(--muted)}.miss-a{padding:0 15px 13px;line-height:1.55}
+.player .phead .bar i{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: no-preference){
+  .step-in{overflow-x:clip}.step-in>*{animation:stepIn .26s cubic-bezier(.2,.8,.2,1)}@keyframes stepIn{from{opacity:0;transform:translateX(18px)}}
+  .xo-i,.xp-i i{animation:optPop .22s ease}.opt,.xo-c,.xp-i,.xs-b button,.btn{transition:transform .09s ease,background-color .15s ease,border-color .15s ease}
+  .opt:not([disabled]):active,.xo-c:active,.xp-i:not([disabled]):active,.xs-b button:not([disabled]):active,.btn:not([disabled]):active{transform:scale(.975)}
+}
+
+/* ---- new tools ---- */
+.exbox>summary{flex-wrap:nowrap}.exbox>summary>b{white-space:nowrap}.exbox>summary>span.small{flex:1;font-weight:400}
+.dl-tile{background:var(--surface)!important;background-image:none!important;color:var(--ink)!important;border:1px solid var(--line)!important;align-items:flex-start!important;text-align:start!important;padding:12px 14px!important;border-radius:14px!important}
+.dl-tile .dl-ts{color:var(--muted);opacity:1}.dl-tile.dl-today{background:var(--brand)!important;color:var(--brand-ink)!important;border-color:var(--brand)!important;box-shadow:none}.dl-tile.dl-today .dl-ts{color:inherit;opacity:.85}.dl-tile .dl-tl{font-size:1rem;font-weight:600}
+.seg-w{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.seg-w button{flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;color:var(--ink)}.seg-w button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.seg-5{flex-wrap:nowrap;gap:6px}.seg-5 button{flex:1 1 0;min-width:0;padding:8px 2px;font-size:.92rem}
+.pick{display:block;width:100%;text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 15px;color:var(--ink)}.pick b{display:block;font-weight:600}.pick span{font-size:.88rem;color:var(--muted)}.pick.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--surface))}
+.ans{margin-top:18px;scroll-margin-top:84px}.ans h2{margin:0 0 12px}.ans-l{margin:0;padding:0;list-style:none;counter-reset:a;display:grid;gap:14px}.ans-l li{counter-increment:a;position:relative;padding-inline-start:38px}.ans-l li::before{content:counter(a);position:absolute;inset-inline-start:0;top:0;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:.85rem}.ans-l b{display:block}.ans-l span{line-height:1.5}
+.t-in{width:100%;box-sizing:border-box;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 15px;font:inherit;margin:0 0 12px}.t-in:focus{outline:2px solid var(--brand);outline-offset:1px}
+.br-l,.nm-l,.cal-s{list-style:none;margin:0;padding:0}.br{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}.br b{font-weight:600;display:block;line-height:1.4}.br-n{display:block;color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:2px}
+.br-v{flex:none;width:64px;text-align:center;border-radius:9px;padding:5px 0;font-size:.82rem;font-weight:700;line-height:1.2}.br0 .br-v{background:var(--ok-soft);color:var(--ok)}.br1 .br-v{background:var(--bad-soft);color:var(--bad)}.br2 .br-v{background:color-mix(in srgb,var(--gold) 22%,var(--surface));color:var(--ink)}
+.nm-top{display:flex;align-items:center;gap:16px;margin-bottom:14px}.nm-top>div{flex:1}.nm-top .btn{flex:none;width:auto}
+.nm{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;color:var(--ink);text-align:start}.nm-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600;color:var(--muted);background:var(--soft)}.nm.on .nm-n{background:var(--brand);color:var(--brand-ink)}.nm-m{flex:1;min-width:0}.nm-m b{display:block;font-weight:600;line-height:1.35}.nm-m i{font-style:normal;font-size:.86rem;color:var(--muted)}.nm-a{font-size:1.55rem;line-height:1.7;text-align:right;direction:rtl}
+.cal-h{display:flex;align-items:center;justify-content:space-between;text-align:center;margin-bottom:10px}.cal-h b{display:block;font-size:1.1rem}.cal-h .ar{display:block;color:var(--brand);font-size:1.15rem;line-height:1.7}.cal-n{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink)}.cal-r svg{transform:scaleX(-1)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cal-w{text-align:center;font-size:.72rem;color:var(--muted);padding:4px 0}.cal-d{aspect-ratio:1/1.08;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.cal-d b{font-weight:600}.cal-d i{font-style:normal;font-size:.68rem;color:var(--muted)}.cal-d.wh{background:var(--soft)}.cal-d.ev{box-shadow:inset 0 0 0 2px var(--gold)}.cal-d.now{background:var(--brand);color:var(--brand-ink)}.cal-d.now i{color:inherit;opacity:.8}
+.cal-k{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin:12px 0 4px}.cal-k i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px;vertical-align:-1px}.k-ev{box-shadow:inset 0 0 0 2px var(--gold)}.k-wh{background:var(--soft);border:1px solid var(--line);box-sizing:border-box}
+.cal-e{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);line-height:1.45}.cal-e span{display:block;font-size:.9rem;color:var(--muted)}.cal-s li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cal-s li>span:first-child b{display:block;font-weight:600}.cal-s .pill{white-space:nowrap}
+.cal-adj{display:flex;align-items:center;gap:14px;justify-content:space-between;line-height:1.4}.cal-ab{display:flex;align-items:center;gap:10px}.cal-ab b{min-width:26px;text-align:center}.cal-ab button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem}.cal-ab button:disabled{opacity:.35}
+.fd-l{display:grid;gap:6px;line-height:1.45}.fd-i{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--soft)}.fd-i i{font-style:normal;color:var(--muted)}.fd-i input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.1rem;min-height:48px;outline:0}
+.fd-c h2{margin:0 0 4px;font-size:1.05rem}.fd-c p{margin:0 0 12px;line-height:1.5}.fd-r{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}.fd-r label{display:grid;gap:4px}.fd-r input{width:110px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:6px 12px;box-sizing:border-box}.fd-r>b{font-size:1.45rem;color:var(--brand)}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -1993,7 +2041,15 @@ async function loadDeck(d){ if (d.cards) return d; const r = await fetch(`data/d
 const KEY = "ihsan.v3";
 const PASS = 0.8, MASTER_IVL = 7, RETAIN = 0.85, TEST_LEN = 40;
 function fresh(){ return { welcomed:false, xp:0, streak:0, lastDay:null, days:{}, offset:0, newPerDay:10, newDone:{}, books:{}, cards:{}, log:[], tests:{}, unlocked:[1], spec:null, advancedGrades:false, saved:[], reports:[] }; }
-function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); return s && s.cards ? Object.assign(fresh(), s) : fresh(); }catch(e){ return fresh(); } }
+// Saved progress is checked as it is read: a damaged part goes back to its default instead of stopping the app, and a copy
+// from the last good day is kept in case the main one cannot be read.
+function mend(s){ const f = fresh(), kind = v => Array.isArray(v) ? "a" : v === null ? "n" : typeof v;
+  for (const k in f) if (k in s && f[k] !== null && kind(s[k]) !== kind(f[k])) { if (kind(f[k]) === "number" && isFinite(+s[k]) && s[k] !== null) s[k] = +s[k]; else delete s[k]; }
+  for (const k in f) if (typeof f[k] === "number" && k in s && !isFinite(s[k])) delete s[k];
+  for (const k of ["learn", "rv", "cert", "bkPos", "termTests", "optOn", "td", "wmBest"]) if (k in s && kind(s[k]) !== "object") delete s[k];
+  return Object.assign(f, s); }
+function load(){ for (const key of [KEY, KEY + "-copy"]) try { const s = JSON.parse(localStorage.getItem(key)); if (s && typeof s === "object" && s.cards) return mend(s); } catch(e){} return fresh(); }
+function keepCopy(){ try { const d = new Date().toDateString(), s = localStorage.getItem(KEY); if (S.copyDay !== d && s && s.length < 1.5e6) { S.copyDay = d; localStorage.setItem(KEY + "-copy", s); save(); } } catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ if (!save.warned) { save.warned = 1; setTimeout(() => typeof toast === "function" && toast("Your device storage is full, so progress may not be saved. Free some space and try again."), 0); } } }
 let S = load();
 if ((S.courseV || 1) < 2) {             // the course became seven years (Dars-e-Nizami): move each student to the matching year
@@ -2309,7 +2365,8 @@ let view = { name:"home" };
 const isLibBook = () => view.name === "book" && bookById(view.id) && bookById(view.id).type === "text";
 function applyTheme(){ const t = S.theme || "auto", r = document.documentElement; if (t === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
   const dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches), m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#111315" : "#FFFFFF"; }
-function go(v){ RD_OPEN = false; navNote(view, v); if (typeof stopAudio === "function" && AUD.on) stopAudio(); view = v; render(); window.scrollTo(0,0); }
+function go(v){ RD_OPEN = false; navNote(view, v); if (typeof stopAudio === "function" && AUD.on) stopAudio(); view = v; render(); window.scrollTo(0,0); fadeIn(); }
+function fadeIn(){ try { const m = document.querySelector("#app > main"); if (m && m.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) m.animate([{ opacity:.25 }, { opacity:1 }], { duration:180, easing:"ease-out" }); } catch(e){} }
 function shell(inner){
   return `<header class="topbar"><button class="brandmark" data-go="home" aria-label="Dār-uṣ-Ṣiddīq al-Akbar, go to home">${ICON.logo}<span>Dār-uṣ-Ṣiddīq<small>al-Akbar</small></span></button>
     <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip iconbtn" data-go="settings" aria-label="Settings">${ICON.gear}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button>${S.xp ? "" : "<!--"}<button class="chip mini xp" data-golb="1" aria-label="${S.xp} XP, open the leaderboard">${S.xp >= 10000 ? (S.xp/1000).toFixed(0)+"k" : S.xp}<span class="xp-l" aria-hidden="true">XP</span></button>${S.xp ? "" : "-->"}</div></header>
@@ -2373,7 +2430,7 @@ function bindReadLinks(root){ root.querySelectorAll("[data-read]").forEach(b => 
 let LEARN = null, LS = null;
 const LEARN_DECK = { aqeedah:["fard_aqeedah"], fiqh:["fard_tahara","fard_salah","fard_sawm","fard_zakat"] };
 const OLD_TOPIC = { belief:"aqeedah", purity:"fiqh", prayer:"fiqh", fasting:"fiqh", zakat:"fiqh", heart:"tazkiyah" };
-async function loadLearn(){ if (LEARN && LEARN.length) return LEARN; try { LEARN = await fetchJSON("data/learn.json?v=d71a5621"); } catch(e){ try { LEARN = await fetchJSON("data/learn.json"); } catch(e2){ LEARN = []; toast(navigator.onLine ? "Couldn't load the lessons. Pull down or reopen the app to try again." : "You're offline and the lessons aren't saved yet. Connect once to save them for offline use."); return []; } } return LEARN; }
+async function loadLearn(){ if (LEARN && LEARN.length) return LEARN; try { LEARN = await fetchJSON("data/learn.json?v=999a38d1"); } catch(e){ try { LEARN = await fetchJSON("data/learn.json"); } catch(e2){ LEARN = []; toast(navigator.onLine ? "Couldn't load the lessons. Pull down or reopen the app to try again." : "You're offline and the lessons aren't saved yet. Connect once to save them for offline use."); return []; } } return LEARN; }
 const learnDone = id => !!(S.learn||{})[id];
 function nextLearn(){ for (const u of LEARN||[]) for (let k = 0; k < u.lessons.length; k++) if (!learnDone(u.lessons[k].id)) return { u, k }; return null; }
 function learnHome(){
@@ -2441,7 +2498,7 @@ function unitView(id){
     <h1 style="margin-bottom:2px">${esc(u.title)}</h1><p class="muted" style="margin:0 0 16px">${esc(u.sub)}</p>
     ${["seerah", "sahabah", "aqeedah"].includes(id) ? chartsRow(id) : ""}
     <div class="stack">${u.lessons.map((l, k) => `<button class="item" data-learn="${u.id}|${k}"><span class="lnum" style="background:${u.color}">${learnDone(l.id) ? ICON.check.replace("<svg",'<svg width="14" height="14"') : k+1}</span>
-      <span style="flex:1;min-width:0"><span class="t">${esc(l.title)}</span><br><span class="s">${l.cards.length} cards, ${l.checks.length} questions</span></span>${learnDone(l.id) ? `<span class="pill ok">Done</span>` : ""}</button>`).join("")}</div>
+      <span style="flex:1;min-width:0"><span class="t">${esc(l.title)}</span><br><span class="s">${l.cards.length} cards, ${qsOf(l).length} questions</span></span>${learnDone(l.id) ? `<span class="pill ok">Done</span>` : ""}</button>`).join("")}</div>
     ${deck ? `<p class="label">Keep it fresh</p>${itemDeck(deck, true)}` : ""}`);
 }
 // a source line; when the book is in the Library it opens at that place, and closing the reader comes back here
@@ -2503,16 +2560,79 @@ function refBack(){
   if (r.ls) { LS = r.ls; view = r.view; renderLearn(); return true; }
   go(r.view); setTimeout(() => window.scrollTo(0, r.y), 50); return true;
 }
+// ---- question kinds beyond multiple choice: choose all that apply, put in order, sort into groups, match the pairs.
+// Each keeps its answer in st.x, redraws only its own box, and says when it is ready to be checked.
+const qsOf = l => [...(l.checks || []), ...(l.more || [])];
+function mkQ(c, extra){
+  if (!c.k) return { kind:"mcq", q:c.q, answer:c.a, why:c.why, src:c.src, ref:c.ref, options:shuffle([c.a, ...c.w]), ...extra };
+  const o = { kind:"xq", k:c.k, c, q:c.q, why:c.why, src:c.src, ref:c.ref, ...extra };
+  if (c.k === "multi") { o.opts = shuffle([...c.a, ...c.w]); o.x = []; }
+  if (c.k === "order") { do o.opts = shuffle(c.items); while (o.opts.every((v, i) => v === c.items[i])); o.x = []; }
+  if (c.k === "sort") { o.opts = shuffle(c.items); o.x = {}; }
+  if (c.k === "match") { o.opts = shuffle(c.pairs.map(p => p[0])); o.rs = shuffle(c.pairs.map(p => p[1])); o.x = {}; o.pick = null; }
+  return o;
+}
+const xqAr = t => /^[^A-Za-z]*[؀-ۿ][^A-Za-z]*$/.test(t);
+const xqT = t => xqAr(t) ? `<span class="ar" lang="ar" dir="rtl">${escQ(t)}</span>` : esc(t);
+function xqReady(st){ return st.k === "multi" ? st.x.length > 0 : st.k === "order" ? st.x.length === st.opts.length : Object.keys(st.x).length === st.opts.length; }
+function xqRight(st){ const c = st.c;
+  if (st.k === "multi") return st.x.length === c.a.length && c.a.every(a => st.x.includes(a));
+  if (st.k === "order") return st.x.length === c.items.length && st.x.every((v, i) => v === c.items[i]);
+  if (st.k === "sort") return c.items.every(([t, b]) => st.x[t] === b);
+  return c.pairs.every(([l, v]) => st.x[l] === v); }
+const XQ_HINT = { order:"Tap them in order. Tap one again to take it back", sort:"Choose a group for each one", match:"Tap one on the left, then its partner on the right" };
+function xqHTML(st, done){
+  const c = st.c, tick = ICON.check.replace("<svg", '<svg width="14" height="14" aria-hidden="true"'), cls = ok => done ? (ok ? "right" : "wrong") : "";
+  if (st.k === "multi") return `<div class="opts xq" role="group">${st.opts.map((o, i) => { const on = st.x.includes(o), good = c.a.includes(o);
+    return `<button class="opt xm ${done ? (good ? (on ? "right" : "missed") : on ? "wrong" : "") : on ? "sel" : ""}" data-xm="${i}" role="checkbox" aria-checked="${on}" ${done ? "disabled" : ""}><span class="xm-b">${on ? tick : ""}</span><span>${xqT(o)}</span></button>`; }).join("")}</div>`;
+  if (st.k === "order") { const rtl = st.rtl;
+    return `<ol class="xo ${rtl ? "xo-ar" : ""}">${st.opts.map((_, i) => { const v = st.x[i];
+        return v === undefined ? i > st.x.length ? "" : `<li class="xo-e"><span class="xo-n">${i + 1}</span></li>` : `<li><button class="xo-i ${cls(v === c.items[i])}" data-xb="${i}" ${done ? "disabled" : ""}><span class="xo-n">${i + 1}</span><span>${xqT(v)}</span></button></li>`; }).join("")}</ol>
+      ${done ? "" : `<div class="xo-pool ${rtl ? "xo-ar" : ""}">${st.opts.map((o, i) => st.x.includes(o) ? "" : `<button class="xo-c" data-xo="${i}">${xqT(o)}</button>`).join("")}</div>`}`; }
+  if (st.k === "sort") return `<div class="xs">${st.opts.map(([t, b], i) => { const v = st.x[t];
+    return `<div class="xs-r ${v === undefined ? "" : cls(v === b)}"><p>${xqT(t)}</p><div class="xs-b" role="radiogroup" aria-label="${esc(t)}">${c.bins.map((n, k) => `<button role="radio" aria-checked="${v === k}" class="${v === k ? "on" : ""} ${done && k === b ? "good" : ""}" data-xs="${i}|${k}" ${done ? "disabled" : ""}>${esc(n)}</button>`).join("")}</div></div>`; }).join("")}</div>`;
+  const nOf = l => Object.keys(st.x).indexOf(l) + 1;
+  return `<div class="xp"><div>${st.opts.map((l, i) => { const v = st.x[l], ok = v && c.pairs.find(p => p[0] === l)[1] === v;
+      return `<button class="xp-i ${v ? "set " + cls(ok) : st.pick === l ? "sel" : ""}" data-xl="${i}" ${done ? "disabled" : ""}>${v ? `<i>${nOf(l)}</i>` : ""}<span>${xqT(l)}</span></button>`; }).join("")}</div>
+    <div>${st.rs.map((v, i) => { const l = Object.keys(st.x).find(k => st.x[k] === v), ok = l && c.pairs.find(p => p[0] === l)[1] === v;
+      return `<button class="xp-i ${l ? "set " + cls(ok) : ""}" data-xr="${i}" ${done ? "disabled" : ""}>${l ? `<i>${nOf(l)}</i>` : ""}<span>${xqT(v)}</span></button>`; }).join("")}</div></div>`;
+}
+function xqBind(box, st, change){
+  const redo = () => { box.innerHTML = xqHTML(st, false); xqBind(box, st, change); HAPTIC(); change(xqReady(st)); };
+  const on = (k, f) => box.querySelectorAll(`[data-${k}]`).forEach(b => b.onclick = () => { f(b.dataset[k]); redo(); });
+  on("xm", i => { const o = st.opts[+i], j = st.x.indexOf(o); j < 0 ? st.x.push(o) : st.x.splice(j, 1); });
+  on("xo", i => st.x.push(st.opts[+i]));
+  on("xb", i => st.x.splice(+i, 1));
+  on("xs", v => { const [i, k] = v.split("|"); st.x[st.opts[+i][0]] = +k; });
+  on("xl", i => { const l = st.opts[+i]; if (st.x[l]) delete st.x[l]; else st.pick = st.pick === l ? null : l; });
+  on("xr", i => { const v = st.rs[+i], had = Object.keys(st.x).find(k => st.x[k] === v);
+    if (had) delete st.x[had]; else if (st.pick) { st.x[st.pick] = v; st.pick = null; } });
+}
+// the right answer in words, for the explanation and the list of mistakes
+function xqAnswer(st){ const c = st.c, li = a => `<ul class="xa">${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  if (st.kind === "mcq") return `<b>${esc(st.answer)}</b>`;
+  if (st.k === "multi") return li(c.a.map(xqT));
+  if (st.k === "order") return `<ol class="xa ${st.rtl ? "xo-ar" : ""}">${c.items.map(x => `<li>${xqT(x)}</li>`).join("")}</ol>`;
+  if (st.k === "sort") return li(c.bins.map((n, b) => `<b>${esc(n)}:</b> ${c.items.filter(x => x[1] === b).map(x => xqT(x[0])).join(", ")}`));
+  return li(c.pairs.map(([l, v]) => `${xqT(l)}: <b>${xqT(v)}</b>`)); }
+// a progress bar that glides from where it was (the page is redrawn at each step)
+const BAR = { w:0 };
+function barTo(p){ const el = document.querySelector(".player .phead .bar i"); if (!el) return; const from = p < BAR.w ? p : BAR.w; BAR.w = p;
+  el.style.width = from + "%"; requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = p + "%"; })); }
 function startLearn(uid, k, qOnly){
   const u = LEARN.find(x => x.id === uid), l = u.lessons[k];
-  const checks = shuffle(l.checks.map(c => ({ kind:"mcq", q:c.q, answer:c.a, why:c.why, src:c.src, ref:c.ref, options:shuffle([c.a, ...c.w]) })));
-  LS = { u, k, l, steps:[...l.cards.map((c, j) => ({ kind:"card", c, j })), ...checks, { kind:"recap" }], i:0, sel:null, answered:false, right:0 };
+  // the choices first, then the longer questions; last, one from an earlier lesson so that it stays with you (it does not count towards passing)
+  const checks = [...shuffle(l.checks.map(c => mkQ(c))), ...(l.more || []).map(c => mkQ(c))];
+  const old = rvAll().filter(x => x.l.id !== l.id), due = old.filter(x => (S.rv[x.k] || {}).d <= today()), back = shuffle(due.length ? due : old)[0];
+  if (back) checks.push(mkQ(back.c, { bonus:true, key:back.k, from:back.l.title }));
+  LS = { u, k, l, steps:[...l.cards.map((c, j) => ({ kind:"card", c, j })), ...checks, { kind:"recap" }], i:0, sel:null, answered:false, right:0, nq:checks.length - (back ? 1 : 0) };
   if (qOnly) LS.i = l.cards.length;   // straight back to the questions, with the cards a swipe away
   renderLearn();
 }
 function renderLearn(){
   qStop();
   const st = LS.steps[LS.i]; if (!st) return finishLearn();
+  const right = () => LS.sel !== -1 && (st.kind === "xq" ? xqRight(st) : st.options[LS.sel] === st.answer), stepNew = LS.drawn !== LS.i; LS.drawn = LS.i;
   let body, foot;
   if (st.kind === "card") return renderSwipe(st.j);
   {
@@ -2524,27 +2644,33 @@ function renderLearn(){
         ${nxt ? `<p class="muted" style="margin-top:16px">Next time: ${esc(nxt.title)}.</p>` : ""}`;
       foot = `<div class="pfoot"><button class="btn" id="next">Finish lesson</button></div>`;
     } else {
-    const q = LS.steps.slice(0, LS.i).filter(x => x.kind === "mcq" && !x.retry).length + 1, nq = LS.l.checks.length;
-    body = `<div class="kicker q-kick"><span>${st.retry ? "Let's try this one again" : `Question ${q} of ${nq}`}${st.from ? ` · <span style="font-weight:500">from ${esc(st.from)}</span>` : ""}</span><button class="q-share" id="qshare" aria-label="Share this question">${ICON.share}</button></div><p class="q" style="font-size:1.1rem">${esc(st.q)}</p>
-      <div class="opts">${st.options.map((o, i) => { let cls = ""; if (LS.answered) { if (o === st.answer) cls = "right"; else if (i === LS.sel) cls = "wrong"; } else if (i === LS.sel) cls = "sel";
-        return `<button class="opt ${cls}" data-o="${i}" ${LS.answered ? "disabled" : ""}>${esc(o)}</button>`; }).join("")}</div>`;
-    if (!LS.answered) foot = `<div class="pfoot pfoot-dk"><button class="btn ghost dk" id="dk">I don't know</button><button class="btn" id="check" ${LS.sel === null ? "disabled" : ""}>Check answer</button></div>`;
-    else { const ok = st.options[LS.sel] === st.answer, dk = LS.sel === -1;
+    const isQ = x => (x.kind === "mcq" || x.kind === "xq") && !x.retry && !x.bonus, q = LS.steps.slice(0, LS.i).filter(isQ).length + 1, nq = LS.steps.filter(isQ).length;
+    body = `<div class="kicker q-kick"><span>${st.retry ? "Let's try this one again" : st.bonus ? "Do you still remember?" : `Question ${q} of ${nq}`}${st.from && !LS.test ? ` · <span style="font-weight:500">from ${esc(st.from)}</span>` : ""}</span>${st.kind === "mcq" ? `<button class="q-share" id="qshare" aria-label="Share this question">${ICON.share}</button>` : ""}</div><p class="q ${LS.answered ? "q-done" : ""}" style="font-size:1.1rem">${esc(st.q)}</p>
+      ${st.kind === "xq" ? `${LS.answered ? "" : (XQ_HINT[st.k] ? `<p class="xq-h">${XQ_HINT[st.k]}</p>` : "")}<div id="xq">${xqHTML(st, LS.answered)}</div>` : `<div class="opts">${st.options.map((o, i) => { let cls = ""; if (LS.answered) { if (o === st.answer) cls = "right"; else if (i === LS.sel) cls = "wrong"; } else if (i === LS.sel) cls = "sel";
+        return `<button class="opt ${cls}" data-o="${i}" ${LS.answered ? "disabled" : ""}>${esc(o)}</button>`; }).join("")}</div>`}`;
+    if (!LS.answered) foot = `<div class="pfoot pfoot-dk"><button class="btn ghost dk" id="dk">I don't know</button><button class="btn" id="check" ${(st.kind === "xq" ? xqReady(st) : LS.sel !== null) ? "" : "disabled"}>${LS.test ? "Next" : "Check answer"}</button></div>`;
+    else { const ok = right(), dk = LS.sel === -1;
       body += `<section class="explain-box ${ok ? "ok" : dk ? "dk" : "bad"}" role="status"><p class="eb-h"><span>Explanation</span><span class="eb-tag">${ok ? ICON.check.replace("<svg",'<svg width="13" height="13"') + " Correct" : dk ? "Now you know" : "✕ Incorrect"}</span>${ok && st.gotXp ? `<span class="xp-plus">+2 XP</span>` : ""}</p>
-        ${ok ? "" : `<p class="eb-a">The answer is: <b>${esc(st.answer)}</b></p>`}<p>${esc(st.why || "")}</p>${st.src ? srcLine(st, "Source:", "eb-src") : ""}</section>`;
+        ${ok ? "" : `<div class="eb-a">The answer: ${xqAnswer(st)}</div>`}<p>${esc(st.why || "")}</p>${st.src ? srcLine(st, "Source:", "eb-src") : ""}</section>`;
       foot = `<div class="pfoot"><button class="btn" id="next">Next</button></div>`; }
     }
   }
-  $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="quit" aria-label="Leave lesson">${ICON.x}</button><div class="bar"><i style="width:${LS.i/LS.steps.length*100}%;background:${LS.u.color}"></i></div></div><div class="pbody" tabindex="0" aria-label="Question">${body}</div>${foot}</div></div>`;
-  document.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { LS.sel = +x.dataset.o; renderLearn(); });
+  $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="quit" aria-label="Leave lesson">${ICON.x}</button><div class="bar"><i style="background:${LS.u.color}"></i></div></div><div class="pbody ${stepNew ? "step-in" : ""}" tabindex="0" aria-label="Question">${body}</div>${foot}</div></div>`;
+  barTo((LS.i + (LS.answered ? 1 : 0)) / LS.steps.length * 100);
+  document.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { if (LS.answered) return; LS.sel = +x.dataset.o; HAPTIC();   // only the choice changes, so the page is not redrawn
+    document.querySelectorAll("[data-o]").forEach(y => y.classList.toggle("sel", y === x)); const c = $("#check"); if (c) c.disabled = false; });
+  if (st.kind === "xq" && !LS.answered) xqBind($("#xq"), st, ok => { const c = $("#check"); if (c) c.disabled = !ok; });
   const qs = $("#qshare"); if (qs) qs.onclick = () => shareQuestion(st.q, st.options);
-  const dkb = $("#dk"); if (dkb) dkb.onclick = () => { LS.sel = -1; $("#check").disabled = false; $("#check").click(); };
-  const ck = $("#check"); if (ck) ck.onclick = () => { LS.answered = true;
-    if (st.options[LS.sel] === st.answer) HAPTIC(); else { HAPTIC(14); setTimeout(() => HAPTIC(14), 120); }
-    if (st.key && !st.retry) (LS.res = LS.res || {})[st.key] = st.options[LS.sel] === st.answer;
-    if (st.options[LS.sel] === st.answer) { if (!st.retry) { LS.right++; LS.xp = (LS.xp || 0) + 2; st.gotXp = true; } }
+  const dkb = $("#dk"); if (dkb) dkb.onclick = () => { LS.sel = -1; const c = $("#check"); if (c) { c.disabled = false; c.click(); } };
+  const ck = $("#check"); if (ck) ck.onclick = () => { if (LS.answered) return; const ok = right();
+    if (LS.test) { if (ok) { LS.right++; LS.xp = (LS.xp || 0) + 2; } else (LS.miss = LS.miss || []).push(st); LS.i++; LS.sel = null; return renderLearn(); }   // a test shows its answers at the end
+    LS.answered = true;
+    if (ok) HAPTIC(); else { HAPTIC(14); setTimeout(() => HAPTIC(14), 120); }
+    if (st.key && !st.retry) { (LS.res = LS.res || {})[st.key] = ok; if (st.bonus) rvMark(st.key, ok); }
+    if (ok) { if (!st.retry) { if (!st.bonus) LS.right++; LS.xp = (LS.xp || 0) + 2; st.gotXp = true; } }
     else { LS.fixed = (LS.fixed || 0) + (st.retry ? 0 : 1);   // wrong: it comes back before the recap, until it is answered right
-      const r0 = LS.steps.findIndex(x => x.kind === "recap"), r = r0 < 0 ? LS.steps.length : r0; LS.steps.splice(r, 0, { ...st, retry:true, options:shuffle([...st.options]) }); }
+      const r0 = LS.steps.findIndex(x => x.kind === "recap"), r = r0 < 0 ? LS.steps.length : r0;
+      LS.steps.splice(r, 0, st.kind === "xq" ? mkQ(st.c, { retry:true, bonus:st.bonus, from:st.from }) : { ...st, retry:true, gotXp:false, options:shuffle([...st.options]) }); }
     renderLearn(); };
   const eb = document.querySelector(".explain-box"); if (eb) eb.scrollIntoView({ block:"nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const nx = $("#next"); if (nx) nx.onclick = () => { LS.i++; LS.sel = null; LS.answered = false; renderLearn(); window.scrollTo(0,0); };
@@ -2564,7 +2690,7 @@ function renderSwipe(start){
     [...sw.children].forEach((el, k) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (d < bd) { bd = d; b = k; } }); return b; };
   const show = j => { if (j !== LS.i) HAPTIC();
     LS.i = j; dots.forEach((d, k) => d.classList.toggle("on", k === j)); prev.disabled = j === 0;
-    next.textContent = j === n - 1 ? "Check what you learnt" : "Next"; bar.style.width = j / steps * 100 + "%"; };
+    next.textContent = j === n - 1 ? "Check what you learnt" : "Next"; barTo(j / steps * 100); };
   const goTo = j => sw.children[j].scrollIntoView({ behavior:smooth, inline:"center", block:"nearest" });
   let t; sw.onscroll = () => { clearTimeout(t); t = setTimeout(() => show(Math.min(n - 1, Math.max(0, at()))), 60); };
   prev.onclick = () => goTo(Math.max(0, LS.i - 1));
@@ -2577,10 +2703,10 @@ function renderSwipe(start){
 const LEARN_PASS = 1;   // every question right first time for a lesson to count as done
 function finishLearn(){
   if (LS.review || LS.test) return finishSpecial();
-  const { u, k, l, right } = LS, first = !learnDone(l.id), pct = right / l.checks.length;
+  const { u, k, l, right } = LS, nq = LS.nq || l.checks.length, first = !learnDone(l.id), pct = right / nq;
   if (pct < LEARN_PASS) {   // not passed: nothing is marked done, no points; go over the cards and try again
     $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="done-screen">${LS.k != null && LS.u.lessons[LS.k] === LS.l ? lessonImg(LS.u, LS.k, "done-ill") : ""}<h2>Not passed yet</h2><p class="muted">${esc(l.title)}</p>
-      <div class="tiles"><div class="tile"><b>${Math.round(pct * 100)}%</b><span>Right first time</span></div><div class="tile"><b>${Math.ceil(LEARN_PASS * l.checks.length)} of ${l.checks.length}</b><span>Needed to pass</span></div></div>
+      <div class="tiles"><div class="tile"><b>${Math.round(pct * 100)}%</b><span>Right first time</span></div><div class="tile"><b>${Math.ceil(LEARN_PASS * nq)} of ${nq}</b><span>Needed to pass</span></div></div>
       <p class="small muted" style="margin-top:14px">${pct >= 0.5 ? "So close. " : ""}Try the questions again now, or read the cards once more first. The lesson is marked done when you pass.</p></div>
       <div class="pfoot"><button class="btn" id="retryq">Try the questions again</button><button class="btn ghost" id="retryl">Read the cards first</button><button class="linkbtn small" id="cont" style="margin:4px auto 0;align-self:center;display:block">Continue later</button></div></div></div>`;
     $("#retryq").onclick = () => startLearn(u.id, k, true);
@@ -2591,7 +2717,7 @@ function finishLearn(){
   S.learn = { ...(S.learn||{}), [l.id]: Date.now() }; rvAddLesson(l); markToday("lesson"); const earned = (first ? 10 : 2) + (LS.xp || 0), adv = touchDay(earned); save();
   const next = u.lessons[k+1];
   $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="done-screen">${LS.k != null && LS.u.lessons[LS.k] === LS.l ? lessonImg(LS.u, LS.k, "done-ill") : illImg(LS.u.id, "done-ill")}<h2>Lesson complete</h2><p class="muted">${esc(l.title)}</p>
-    <div class="tiles"><div class="tile"><b>${Math.round(right / l.checks.length * 100)}%</b><span>Lesson score</span></div><div class="tile"><b>${S.streak}</b><span>Day streak</span></div><div class="tile"><b class="xp-t">+${earned}</b><span>XP earned</span></div></div>
+    <div class="tiles"><div class="tile"><b>${Math.round(right / nq * 100)}%</b><span>Lesson score</span></div><div class="tile"><b>${S.streak}</b><span>Day streak</span></div><div class="tile"><b class="xp-t">+${earned}</b><span>XP earned</span></div></div>
     ${LS.fixed ? `<p class="small muted" style="margin-top:14px">You went back over ${LS.fixed} question${LS.fixed > 1 ? "s" : ""} until you got ${LS.fixed > 1 ? "them" : "it"} right.</p>` : `<p class="small muted" style="margin-top:14px">Every answer right first time. Mā shā' Allāh.</p>`}</div>
     <div class="pfoot">${next ? `<button class="btn" id="nextl">Next: ${esc(next.title)}</button>` : ""}<button class="btn ${next ? "ghost" : ""}" id="cont">${next ? "Continue later" : "Done"}</button></div></div></div>`;
   celebrate();
@@ -3642,7 +3768,7 @@ const arToks = s => new Set(plainAr(s).replace(/[^ء-ي ]/g, " ").split(/\s+/).f
 const simSet = (A, B) => { let n = 0; for (const x of A) if (B.has(x)) n++; return n / Math.max(1, Math.min(A.size, B.size)); };
 // the most similar lines in the book: same names, same kind of wording, similar length
 function closeOnes(b, l, pick, ok, n = 3){ const me = pick(l), toks = /[؀-ۿ]/.test(me) ? arToks : enToks, A = toks(me);
-  return b.lines.filter(x => x !== l && !trivialLine(x) && ok(x) && pick(x) && pick(x) !== me)
+  return b.lines.filter(x => x !== l && (b.ask || !trivialLine(x)) && ok(x) && pick(x) && pick(x) !== me)
     .map(x => ({ v:pick(x), s:simSet(A, toks(pick(x))) - Math.abs(pick(x).length - me.length) / Math.max(me.length, 1) * .35 + Math.random() * .08 }))
     .sort((p, q) => q.s - p.s).map(x => x.v).filter((v, k, arr) => arr.indexOf(v) === k).slice(0, n); }
 const isnadOff = l => { let ar = l.ar, en = l.en;
@@ -3651,7 +3777,7 @@ const isnadOff = l => { let ar = l.ar, en = l.en;
   return { ar, en, note:l.note }; };
 function bookQuiz(b, L){
   const l = b.type === "hadith" ? L : isnadOff(L), lines0 = b.lines; b = Object.assign({}, b, { lines: b.type === "hadith" ? lines0 : lines0.map(x => x === L ? l : isnadOff(x)) });
-  if (b.type !== "hadith" && trivialLine(l)) return null;
+  if (b.type !== "hadith" && !b.ask && trivialLine(l)) return null;
   if (b.type === "hadith"){
     const who = narrator(l.en); if (!who) return null;
     const others = distinct([...new Set(b.lines.map(x => narrator(x.en)).filter(n => n && n !== who))], who, 3); if (others.length < 3) return null;
@@ -3724,19 +3850,33 @@ function wordQuiz(b, l, k){
   const opts = distinct(near.map(x => x.ar).filter(x => x.length < 30), l.ar, 3); if (opts.length < 3) return null;   // meaning -> Arabic
   return { prompt:null, q:`Which word means “${l.en}”?`, answer:l.ar, ansAr:true, options:shuffle([l.ar, ...opts]), word:true, guide:true };
 }
+// put a line of the text back in order: needs the Arabic itself, and is how a matn is memorised
+function lineOrder(b, l){
+  if (b.type === "hadith" || b.type === "words" || !l.ar) return null;
+  const w = l.ar.trim().split(/\s+/).filter(Boolean); if (w.length < 5 || w.length > 26) return null;
+  const n = Math.min(6, Math.max(4, Math.round(w.length / 3))), items = []; for (let i = 0; i < n; i++) items.push(w.slice(Math.floor(i * w.length / n), Math.floor((i + 1) * w.length / n)).join(" "));
+  if (new Set(items).size !== items.length || items.some(x => !/[ء-ي]/.test(x))) return null;
+  return mkQ({ k:"order", q:"Put this line back in order", items, why:l.en }, { rtl:true });
+}
 function startLesson(bookId, idx){
   const b = YEARS.flatMap(y=>y.books).find(x=>x.id===bookId), lines = b.lines.slice(idx*b.per, idx*b.per+b.per);
   if (b.type === "words") {
     const quiz = shuffle(lines.map((l,k) => wordQuiz(b, l, k)).filter(Boolean)).map(q => ({ kind:"mcq", ...q }));
+    const four = shuffle(lines.filter(l => l.ar.length < 24 && l.en.length < 44)).filter((l, i, a) => a.findIndex(x => x.en === l.en || x.ar === l.ar) === i).slice(0, 4);   // last, four pairs at once
+    if (four.length === 4) quiz.push(mkQ({ k:"match", q:"Match each word with its meaning", pairs:four.map(l => [l.ar, l.en]), why:"" }));
     B = { b, idx, steps:[...lines.map(l => ({ kind:"word", l })), ...quiz], i:0, sel:null, answered:false, correct:0, nq:quiz.length };
     wordAudio(); renderLesson(); return sayWord(lines[0]);
   }
   const quiz = shuffle(lines).map(l => bookQuiz(b, l)).filter(Boolean).slice(0, Math.min(3, lines.length)).map(q => ({ kind:"mcq", ...q }));
+  const ord = shuffle(lines).map(l => lineOrder(b, l)).find(Boolean); if (ord) quiz.push(ord);
+  const past = shuffle((S.books[b.id] || []).filter(i => i !== idx)).map(i => b.lines.slice(i*b.per, i*b.per+b.per)).filter(a => a.length)[0], pq = past && shuffle(past).map(l => bookQuiz(b, l)).find(Boolean);
+  if (pq) quiz.push({ kind:"mcq", ...pq, old:true });   // one from an earlier lesson of the same book
   B = { b, idx, steps:[...lines.map(l=>({kind:"read", l})), ...quiz], i:0, sel:null, answered:false, correct:0, nq:quiz.length };
   renderLesson();
 }
 function renderLesson(){
   const st = B.steps[B.i]; if (!st) return finishLesson();
+  const right = () => B.sel !== -1 && (st.kind === "xq" ? xqRight(st) : st.options[B.sel] === st.answer), stepNew = B.drawn !== B.i; B.drawn = B.i;
   let body, foot;
   if (st.kind === "word"){
     const nth = B.steps.filter((x,j)=>x.kind==="word" && j<=B.i).length, n = B.steps.filter(x=>x.kind==="word").length, tl = showTranslit(B.b) ? translit(st.l.ar) : "";
@@ -3755,19 +3895,23 @@ function renderLesson(){
     body += toolRow(keyLine(B.b, st.l), false);
     foot = `<div class="pfoot"><button class="btn" id="next">Continue</button></div>`;
   } else {
-    body = `<div class="kicker">Check your understanding</div>${st.prompt?`<p class="line-ar">${esc(st.prompt)}</p>`:""}<p class="q" style="font-size:1.05rem">${esc(st.q)}</p>
-      <div class="opts">${st.options.map((o,i)=>{ let cls=""; if (B.answered){ if (o===st.answer) cls="right"; else if (i===B.sel) cls="wrong"; } else if (i===B.sel) cls="sel";
+    body = `<div class="kicker">${st.retry ? "Let's try this one again" : st.old ? "From an earlier lesson" : "Check your understanding"}</div>${st.prompt?`<p class="line-ar">${esc(st.prompt)}</p>`:""}<p class="q ${B.answered ? "q-done" : ""}" style="font-size:1.05rem">${esc(st.q)}</p>
+      ${st.kind === "xq" ? `${B.answered ? "" : (XQ_HINT[st.k] ? `<p class="xq-h">${XQ_HINT[st.k]}</p>` : "")}<div id="xq">${xqHTML(st, B.answered)}</div>${B.answered && !right() ? `<div class="explain"><div class="kicker" style="margin:0 0 6px">The answer</div>${xqAnswer(st)}</div>` : ""}${B.answered && st.why ? `<p class="xq-w">${esc(st.why)}</p>` : ""}` : `<div class="opts">${st.options.map((o,i)=>{ let cls=""; if (B.answered){ if (o===st.answer) cls="right"; else if (i===B.sel) cls="wrong"; } else if (i===B.sel) cls="sel";
         const g = st.guide && showTranslit(B.b) ? translit(o) : "";
-        return `<button class="opt ${cls} ${st.ansAr?"ar":""}" style="${st.ansAr?"text-align:right;font-size:1.15rem":""}" data-o="${i}" ${B.answered?"disabled":""}>${st.word?escQ(o):esc(o)}${g?`<span class="opt-tl">${esc(g)}</span>`:""}</button>`; }).join("")}</div>
+        return `<button class="opt ${cls} ${st.ansAr?"ar":""}" style="${st.ansAr?"text-align:right;font-size:1.15rem":""}" data-o="${i}" ${B.answered?"disabled":""}>${st.word?escQ(o):esc(o)}${g?`<span class="opt-tl">${esc(g)}</span>`:""}</button>`; }).join("")}</div>`}
       ${B.answered && st.explain ? `<div class="explain"><div class="kicker" style="margin:0 0 6px">${esc(st.explain.title)}</div><p style="margin:0">${esc(st.explain.body)}</p>${st.explain.note?`<div class="small muted" style="margin-top:8px">${points(st.explain.note)}</div>`:""}</div>` : ""}`;
-    if (!B.answered) foot = `<div class="pfoot pfoot-dk"><button class="btn ghost dk" id="dk">I don't know</button><button class="btn" id="check" ${B.sel===null?"disabled":""}>Check</button></div>`;
-    else { const ok = st.options[B.sel] === st.answer; foot = `<div class="pfoot ${ok?"ok":"bad"}" role="status"><div class="fb"><strong>${ok?"Correct, masha'Allah":B.sel===-1?"Now you know":"Not quite"}</strong>${ok?"":`<span class="small">The highlighted answer is correct.</span>`}</div><button class="btn" id="next">Continue</button></div>`; }
+    if (!B.answered) foot = `<div class="pfoot pfoot-dk"><button class="btn ghost dk" id="dk">I don't know</button><button class="btn" id="check" ${(st.kind === "xq" ? xqReady(st) : B.sel !== null) ? "" : "disabled"}>Check</button></div>`;
+    else { const ok = right(); foot = `<div class="pfoot ${ok?"ok":"bad"}" role="status"><div class="fb"><strong>${ok?"Correct, mā shā' Allāh":B.sel===-1?"Now you know":"Not quite"}</strong>${ok?"":`<span class="small">The highlighted answer is correct.</span>`}</div><button class="btn" id="next">Continue</button></div>`; }
   }
-  $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="quit" aria-label="Leave lesson">${ICON.x}</button><div class="bar"><i style="width:${B.i/B.steps.length*100}%;background:${B.b.color}"></i></div></div><div class="pbody">${body}</div>${foot}</div></div>`;
+  $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="quit" aria-label="Leave lesson">${ICON.x}</button><div class="bar"><i style="background:${B.b.color}"></i></div></div><div class="pbody ${stepNew ? "step-in" : ""}">${body}</div>${foot}</div></div>`;
+  barTo((B.i + (B.answered ? 1 : 0)) / B.steps.length * 100);
   bindTools($("#app"), renderLesson);
-  document.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { B.sel = +x.dataset.o; renderLesson(); });
-  const ck = $("#check"); if (ck) ck.onclick = () => { B.answered = true; if (st.options[B.sel] === st.answer) B.correct++; renderLesson(); };
-  const dkb = $("#dk"); if (dkb) dkb.onclick = () => { B.sel = -1; B.answered = true; renderLesson(); };
+  document.querySelectorAll("[data-o]").forEach(x => x.onclick = () => { if (B.answered) return; B.sel = +x.dataset.o; HAPTIC(); document.querySelectorAll("[data-o]").forEach(y => y.classList.toggle("sel", y === x)); const c = $("#check"); if (c) c.disabled = false; });
+  if (st.kind === "xq" && !B.answered) xqBind($("#xq"), st, ok => { const c = $("#check"); if (c) c.disabled = !ok; });
+  // a wrong answer comes back at the end of the lesson, until it is right
+  const mark = () => { if (B.answered) return; const ok = right(); B.answered = true; if (ok) { if (!st.retry) B.correct++; HAPTIC(); } else { HAPTIC(14); B.steps.push(st.kind === "xq" ? mkQ(st.c, { retry:true, rtl:st.rtl }) : { ...st, retry:true, options:shuffle(st.options) }); } renderLesson(); };
+  const ck = $("#check"); if (ck) ck.onclick = mark;
+  const dkb = $("#dk"); if (dkb) dkb.onclick = () => { B.sel = -1; mark(); };
   const nx = $("#next"); if (nx) nx.onclick = () => { B.i++; B.sel = null; B.answered = false; renderLesson(); const n2 = B && B.steps[B.i]; if (n2 && n2.kind === "word") sayWord(n2.l); };
   const sy = $("#say"); if (sy) sy.onclick = () => sayWord(st.l);
   $("#quit").onclick = () => confirmBox("Leave this lesson? It won't be marked as done.", () => { const id = B.b.id; B = null; go({name:"book", id}); });
@@ -4000,12 +4144,26 @@ function showCrash(e){
   a.innerHTML = `<main class="wrap"><section class="card pad crash" role="alert"><h1>Something went wrong on this page</h1>
     <p class="muted">Your progress is safe. Go back to the start, or reload the app.</p>
     <div class="row" style="gap:10px;margin-top:14px"><button class="btn" id="crash-home">Go to Learn</button><button class="btn ghost" id="crash-reload">Reload</button></div></section></main>`;
-  document.getElementById("crash-home").onclick = () => { try { view = { name:"home" }; LS = null; render(); } catch(x){ location.reload(); } };
+  document.getElementById("crash-home").onclick = () => { try { view = { name:"home" }; LS = null; B = null; T = null; Q = null; render(); } catch(x){ location.reload(); } };
   document.getElementById("crash-reload").onclick = () => location.reload();
 }
 { const _render = render; render = function(){ try { return _render.apply(this, arguments); } catch(e){ console.error(e); showCrash(e); } }; }
-window.addEventListener("error", e => { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) console.error(e.error || e.message); });
-window.addEventListener("unhandledrejection", e => console.warn("unhandled", e.reason));
+// the same guard for lessons, tests and flashcards
+{ const wrap = f => function(){ try { return f.apply(this, arguments); } catch(e){ console.error(e); showCrash(e); } };
+  renderLearn = wrap(renderLearn); finishLearn = wrap(finishLearn); renderLesson = wrap(renderLesson); finishLesson = wrap(finishLesson); renderTest = wrap(renderTest); renderStudy = wrap(renderStudy); startLearn = wrap(startLearn); startLesson = wrap(startLesson); startFinal = wrap(startFinal); startReview = wrap(startReview); }
+// a page still saying "Loading…" after its data failed gets a clear message and a retry, and does not keep asking for the data in a loop
+{ const base = render; let key = "", n = 0, t0 = 0, timer = 0;
+  const waiting = () => { const m = document.querySelector("#app > main"); return m && m.textContent.trim().length < 60 && /Loading…\s*$/.test(m.textContent.trim()) ? m : null; };
+  const stuck = () => { const m = waiting(); if (!m) return; m.innerHTML = `<div class="done-screen" style="min-height:50vh"><h2>This page hasn't loaded</h2><p class="muted">${navigator.onLine ? "Something went wrong while fetching it." : "You are offline, and it hasn't been opened on this phone before."}</p><button class="btn" id="ld-again">Try again</button><button class="btn ghost" data-go="home">Go to Learn</button></div>`;
+    document.getElementById("ld-again").onclick = () => { n = 0; t0 = Date.now(); render(); }; m.querySelector("[data-go]").onclick = () => go({ name:"home" }); };
+  render = function(){ const k = view.name + (view.id || ""); if (k !== key) { key = k; n = 0; t0 = Date.now(); }
+    if (n > 3 && waiting()) return stuck();
+    const r = base.apply(this, arguments); clearTimeout(timer); if (waiting()) { n++; timer = setTimeout(stuck, 12000); } else n = 0; return r; }; }
+// if anything else fails and leaves an empty page, show the way back rather than a blank screen
+function blankCheck(err){ setTimeout(() => { const a = document.getElementById("app"); if (a && a.textContent.trim().length < 3 && !a.querySelector("img,svg,canvas,input")) showCrash(err); }, 1200); }
+window.addEventListener("error", e => { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) { console.error(e.error || e.message); blankCheck(e.error || e.message); } });
+window.addEventListener("unhandledrejection", e => { console.warn("unhandled", e.reason); blankCheck(e.reason); });
+setTimeout(keepCopy, 8000);
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
 
 /* ---- Sharing: a question as an image card, and the app itself ---- */
@@ -4073,6 +4231,7 @@ const IC_P = {
   sparkle:'<path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9Z"/><path d="M19 3v4M17 5h4"/>',
   beads:'<circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/>',
   hands:'<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/>',
   drop:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/>',
   rug:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 21V11a3 3 0 0 1 6 0v10"/><path d="M6 1.5v1.5M10 1.5v1.5M14 1.5v1.5M18 1.5v1.5"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -4101,7 +4260,7 @@ const IC_P = {
 const IC_COL = ["emerald","teal","cyan","blue","indigo","violet","purple","fuchsia","rose","red","orange","amber","lime","green"];
 const icTile = (name, col, cls = "") => `<span class="it it-${col} ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC_P[name] || IC_P.book}</svg></span>`;
 // each tool's icon and colour, used wherever the tool appears
-const IC_OF = { match:["star","amber"], quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
+const IC_OF = { match:["star","amber"], late:["clock","blue"], breaks:["help","teal"], names:["star","emerald"], calendar:["calendar","green"], fidyah:["coins","rose"], quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
   khatam:["users","fuchsia"], wudu:["drop","cyan"], ghusl:["shower","blue"], salah:["rug","indigo"], qadaguide:["history","violet"], umrah:["kaaba","purple"], pilgrim:["kaaba","purple"], hajj:["kaaba","fuchsia"],
   qibla:["compass","rose"], qada:["calendar","red"], zakat:["coins","orange"], inherit:["scale","amber"], stories:["scroll","orange"], lineage:["tree","amber"], family:["home","lime"],
   prophets:["star","green"], cards:["refresh","emerald"], mycards:["cards","teal"], qaida:["alif","blue"], dict:["search","indigo"], techdict:["bookclosed","violet"], glossary:["words","purple"],
@@ -4129,43 +4288,182 @@ const TOOL_ICON = {
   salawat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
 };
 function toolsView(){
-  const row = (go, ico, t, s) => { const k = (go.match(/="([^"]+)"/) || [])[1], id = /guide="qada"/.test(go) ? "qadaguide" : /dua="daily"/.test(go) ? "duas" : k;
-    return `<button class="tl-c" ${go} aria-label="${t.replace(/"/g, "&quot;")}: ${s.replace(/"/g, "&quot;")}">${icFor(id)}<span class="hm-t">${t}</span></button>`; };
-  return shell(`<div class="spread"><h1>Tools</h1><button class="linkbtn small" id="hmedit">Edit Home</button></div>
+  const row = (go, ico, t, s) => { const k = (go.match(/="([^"]+)"/) || [])[1], id = /golin=/.test(go) ? (go.match(/golin="([^"]+)"/) || [])[1] : /guide="qada"/.test(go) ? "qadaguide" : /dua="daily"/.test(go) ? "duas" : k;
+    const h = `<button class="tl-c" ${go} data-tid="${id}" aria-label="${t.replace(/"/g, "&quot;")}: ${s.replace(/"/g, "&quot;")}">${icFor(id)}<span class="hm-t">${t}</span></button>`; made[id] = h; return h; };
+  const made = {}, page = `
     <p class="label">Daily worship</p><div class="tl-g">
       ${row('data-go="quran"', "quran", "The Qur'an", "Read and listen, with translation")}
       ${row('data-go="salawat"', "salawat", "Salawat", "Send blessings on the Prophet ﷺ")}
       ${row('data-dua="daily"', "book", "Du'as", "Morning, evening and every day")}
       ${row('data-go="amal"', "book", "Daily ʿamal", "Your daily awrād")}
       ${row('data-go="dalail"', "book", "Dala'il", "Dala'il al-Khayrat, today's portion")}
-      ${row('data-go="qasaid"', "book", "Qasidas", "Poems in praise of the Prophet ﷺ")}
       ${row('data-go="tasbih"', "beads", "Tasbih", "Count your dhikr")}
+      ${row('data-go="names"', "star", "99 Names", "The Names of Allah, to learn by heart")}
+      ${row('data-go="qasaid"', "book", "Qasidas", "Poems in praise of the Prophet ﷺ")}
       ${row('data-go="khatam"', "book", "Khatam", "Share a khatam with family")}</div>
-    <p class="label">How to</p><div class="tl-g">
+    <p class="label">Prayer and purity</p><div class="tl-g">
       ${row('data-guide="wudu"', "drop", "Wudu", "Step by step")}
       ${row('data-guide="ghusl"', "drop", "Ghusl", "Step by step")}
       ${row('data-guide="salah"', "pray", "Prayer", "Every position and what to say")}
-      ${row('data-guide="qada"', "qada", "Missed prayers", "How to make them up")}
-      ${row('data-go="pilgrim"', "kaaba", "Hajj and 'Umrah", "Step by step, with the du'as")}</div>
-    <p class="label">Calculators</p><div class="tl-g">
+      ${row('data-go="late"', "clock", "Joined late", "Which rak'ahs to make up")}
+      ${row('data-go="breaks"', "drop", "Does it break it?", "Wudu, the fast and the prayer")}
       ${row('data-go="qibla"', "qibla", "Qibla", "Point your phone to the Ka'bah")}
       ${row('data-go="qada"', "qada", "Qada' tracker", "Count and track missed prayers")}
+      ${row('data-guide="qada"', "qada", "Missed prayers", "How to make them up")}
+      ${row('data-go="pilgrim"', "kaaba", "Hajj and 'Umrah", "Step by step, with the du'as")}</div>
+    <p class="label">Dates and giving</p><div class="tl-g">
+      ${row('data-go="calendar"', "calendar", "Islamic calendar", "Dates, special days and white days")}
       ${row('data-go="zakat"', "zakat", "Zakat", "Work out what you owe")}
+      ${row('data-go="fidyah"', "coins", "Fidyah", "Fidyah, fitr and expiations")}
       ${row('data-go="inherit"', "inherit", "Inheritance", "Shares by the Hanafi school")}</div>
     <p class="label">Read and study</p><div class="tl-g">
       ${row('data-go="stories"', "book", "Stories", "The Prophets and the awliya")}
       ${row('data-golin="lineage"', "tree", "His ﷺ lineage", "Back to Adam عليه السلام")}
       ${row('data-golin="family"', "tree", "His ﷺ family", "Wives, children and grandchildren")}
       ${row('data-golin="prophets"', "star", "The Prophets", "All of them, with their stories")}
-      ${row('data-go="cards"', "book", "Flashcards", "Quick review and your own cards")}</div>
+      ${row('data-go="cards"', "book", "Flashcards", "Quick review and your own cards")}
+      ${row('data-go="glossary"', "book", "Words to know", "Terms from the lessons")}</div>
     <p class="label">Arabic</p><div class="tl-g">
       ${row('data-go="qaida"', "book", "Qa'idah", "Learn to read the Qur'an")}
       ${row('data-go="match"', "star", "Word match", "A quick game of words and meanings")}
       ${row('data-go="dict"', "book", "Dictionary", "Arabic and English")}
-      ${row('data-go="techdict"', "book", "Scholars' terms", "Fiqh, ʿaqīdah, taṣawwuf and more")}
-      ${row('data-go="glossary"', "book", "Words to know", "Terms from the lessons")}</div>
-`);
+      ${row('data-go="techdict"', "book", "Scholars' terms", "Fiqh, ʿaqīdah, taṣawwuf and more")}</div>`;
+  const last = (S.tlast || []).filter(x => made[x]);
+  return shell(`<div class="spread"><h1>Tools</h1><button class="linkbtn small" id="hmedit">Edit Home</button></div>
+    ${last.length ? `<p class="label">Opened last</p><div class="tl-g">${last.map(x => made[x]).join("")}</div>` : ""}${page}`);
 }
+
+
+/* ============================ More tools: joined late, does it break?, the 99 Names, Islamic calendar, fidyah and expiations ============================
+   The rulings are those of the lessons and of Nur al-Idah; everything is worked out on the phone. */
+const backTools = `<button class="back" data-go="tools">${ICON.back} Tools</button>`;
+// ---- joined the prayer late: pick the prayer and where you joined, and see exactly what to pray
+const LATE = [["Fajr", 2], ["Zuhr", 4], ["'Asr", 4], ["Maghrib", 3], ["'Isha'", 4]], ORD = ["", "first", "second", "third", "fourth"];
+let LT = { p:null, j:null };
+function lateSteps(n, j){   // n rak'ahs in the prayer; joined in rak'ah j before the imam rose from ruku', or j = 0: after the last ruku'
+  const c = j ? n - j + 1 : 0, m = n - c, out = [];
+  if (!m) return [["You have missed nothing", "You joined before the first ruku' ended, so the whole prayer is with the imam. Give salam with him."]];
+  out.push([c ? "Finish with the imam" : "Join him where he is", c ? "Sit with him for his last sitting. Do not give salam with him: wait until he has finished." : "No rak'ah counts yet, but join him in whatever position he is in. Do not give salam with him."]);
+  out.push(["Stand up", "Say 'Allahu akbar' and stand. You are now praying on your own."]);
+  for (let i = 1; i <= m; i++) { const last = i === m, sit = c + i === 2 && !last;
+    out.push([`${m === 1 ? "Your one rak'ah" : `Your ${ORD[i]} rak'ah`}`, `${i === 1 ? (c ? "A'udhu billah, bismillah, " : "Opening praise, a'udhu billah, bismillah, ") : ""}${i <= 2 ? "al-Fatihah and a surah" : "al-Fatihah only"}, ruku', two sujud. ${last ? "Then the final sitting: tashahhud, salawat, du'a and salam." : sit ? "Then sit for the tashahhud, and stand." : "Then stand, without sitting."}`.replace(/^./, x => x.toUpperCase())]); }
+  return out;
+}
+function lateView(){
+  const L = LATE.find(x => x[0] === LT.p), n = L && L[1], st = L && LT.j !== null ? lateSteps(n, LT.j) : null, m = st && LT.j !== null ? (LT.j ? LT.j - 1 : n) : 0;
+  return shell(`${backTools}<h1 style="margin-bottom:2px">Joined late</h1><p class="muted" style="margin:0 0 14px">Which rak'ahs to make up, and how.</p>
+    <p class="label">Which prayer?</p><div class="seg-w seg-5">${LATE.map(([t]) => `<button class="${LT.p === t ? "on" : ""}" data-ltp="${esc(t)}" aria-pressed="${LT.p === t}">${esc(t)}</button>`).join("")}</div>
+    ${L ? `<p class="label">When did you join the imam?</p><div class="stack">${Array.from({ length:n }, (_, i) => i + 1).map(i => `<button class="pick ${LT.j === i ? "on" : ""}" data-ltj="${i}" aria-pressed="${LT.j === i}"><b>In the ${ORD[i]} rak'ah</b><span>before he rose from its ruku'</span></button>`).join("")}<button class="pick ${LT.j === 0 ? "on" : ""}" data-ltj="0" aria-pressed="${LT.j === 0}"><b>After the last ruku'</b><span>but before his salam</span></button></div>` : ""}
+    ${st ? `<section class="card pad ans" id="lt-a"><h2>${m ? `Make up ${m} rak'ah${m > 1 ? "s" : ""}` : "Nothing to make up"}</h2><ol class="ans-l">${st.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol>
+      <p class="small muted" style="margin:12px 0 0">If you forget something in what you make up, do the prostration of forgetfulness yourself at the end. If the imam does it, do it with him first.</p>
+      <button class="linkbtn small" data-openl="f_masbuq" style="margin-top:8px">Learn why in the lesson</button></section>` : ""}
+    <p class="small muted" style="margin-top:16px">Hanafi school, from Nur al-Idah and al-Mabsut. Jumu'ah has its own rules: ask your imam.</p>`);
+}
+// ---- does it break it? a quick look-up for wudu, the fast and the prayer
+const BRK = {
+  wudu: { t:"Wudu", l:"purity4", i:[
+    ["Urine, stool or wind", 1], ["Madhy or wadi", 1, "Wash it off and make wudu. Ghusl is not needed."], ["Blood or pus that flows", 1], ["A drop of blood that does not flow", 0], ["Vomiting a mouthful", 1], ["Vomiting less than a mouthful", 0],
+    ["Sleeping lying down or leaning", 1], ["Dozing while sitting firmly on the ground", 0], ["Fainting", 1], ["Laughing aloud in a prayer with ruku' and sujud", 1, "It breaks the prayer too, for an adult who is awake."], ["Smiling in prayer", 0],
+    ["Touching your private part", 0], ["Touching your husband or wife", 0, "Unless madhy comes out."], ["Crying", 0], ["Eating or drinking", 0], ["Cutting your nails or hair", 0], ["Taking off khuffs you wiped over", 2, "Wudu itself stays, but you must wash the feet."]] },
+  fast: { t:"The fast", l:"fasting1", i:[
+    ["Eating or drinking, having forgotten", 0, "Stop as soon as you remember, and carry on fasting."], ["Eating or drinking on purpose", 1, "In Ramadan: make up the day and pay the expiation."], ["Intercourse", 1, "In Ramadan: make up the day and pay the expiation."], ["Water slipping down while rinsing", 1, "Make up the day. There is no expiation."],
+    ["Swallowing something that is not food, like a pebble", 1, "Make up the day. There is no expiation."], ["An asthma inhaler", 1, "Make up the day. If you need it, use it."], ["Smoking, or inhaling smoke on purpose", 1], ["Dust or smoke entering without your doing", 0], ["Vomiting without meaning to", 0], ["Making yourself vomit a mouthful", 1, "Make up the day."],
+    ["Swallowing your own saliva", 0], ["Miswak", 0, "It is sunnah at any time of the day."], ["Kohl, or oil on the hair", 0], ["Eye drops", 0], ["A blood test", 0], ["An injection", 0, "This is the view of most contemporary Hanafi scholars."], ["Waking in need of ghusl", 0, "Make ghusl in time to pray Fajr."], ["Backbiting", 0, "But it ruins the reward of the fast."],
+    ["Menstruation starting", 1, "Make up the day later."]] },
+  prayer: { t:"The prayer", l:"prayer4", i:[
+    ["Speaking, even by mistake", 1], ["Returning someone's salam", 1], ["Saying 'al-hamdu lillah' as a reply to news", 1], ["Eating or drinking, even a little", 1], ["Laughing aloud", 1, "It breaks wudu too."], ["Smiling", 0], ["Losing your wudu", 1],
+    ["A lot of movement", 1, "So much that someone watching would think you are not praying."], ["Scratching once, or a small movement", 0], ["Turning the chest from the qiblah", 1], ["Glancing around with the eyes", 0, "Leave it: it takes the heart away."], ["Weeping out of fear of Allah", 0], ["Crying aloud from pain or a worldly loss", 1],
+    ["Someone walking in front of you", 0, "The sin is on the one who walks past."], ["Forgetting the first sitting", 2, "Carry on, and make the prostration of forgetfulness at the end."], ["Forgetting a sujud or the ruku'", 2, "It is a pillar: make it up before the salam, or the prayer is not valid."], ["A quarter of a limb of the 'awrah showing", 1, "If it lasts as long as a pillar of the prayer."], ["Cracking the fingers", 0, "It is disliked."], ["Yawning", 0, "Cover the mouth and hold it back."]] } };
+let BK_ = { t:"wudu", q:"" };
+function brkList(){ const q = norm(BK_.q), L = BRK[BK_.t].i.filter(x => !q || norm(x[0] + " " + (x[2] || "")).includes(q));
+  return L.length ? L.map(([t, v, n]) => `<li class="br br${v}"><span class="br-v">${["No", "Yes", "Repair it"][v]}</span><span><b>${esc(t)}</b>${n ? `<span class="br-n">${esc(n)}</span>` : ""}</span></li>`).join("") : `<li class="muted" style="padding:14px 0">Nothing found for that. Try one word, such as 'blood' or 'eye'.</li>`; }
+function brkView(){ const b = BRK[BK_.t];
+  return shell(`${backTools}<h1 style="margin-bottom:12px">Does it break it?</h1>
+    <div class="seg-w">${Object.keys(BRK).map(k => `<button class="${BK_.t === k ? "on" : ""}" data-brt="${k}" aria-pressed="${BK_.t === k}">${BRK[k].t}</button>`).join("")}</div>
+    <input id="brq" class="t-in" value="${esc(BK_.q)}" placeholder="Search, such as blood or sleep" aria-label="Search" autocomplete="off">
+    <ul class="br-l" id="brl">${brkList()}</ul>
+    <button class="linkbtn small" data-openl="${b.l}" style="margin-top:12px">Read the lesson</button>
+    <p class="small muted" style="margin-top:12px">Hanafi school, from Nur al-Idah. For anything unusual, ask a scholar.</p>`); }
+// ---- the Names of Allah
+const NM_TL = "ar-Raḥmān ar-Raḥīm al-Malik al-Quddūs as-Salām al-Muʾmin al-Muhaymin al-ʿAzīz al-Jabbār al-Mutakabbir al-Khāliq al-Bāriʾ al-Muṣawwir al-Ghaffār al-Qahhār al-Wahhāb ar-Razzāq al-Fattāḥ al-ʿAlīm al-Qābiḍ al-Bāsiṭ al-Khāfiḍ ar-Rāfiʿ al-Muʿizz al-Mudhill as-Samīʿ al-Baṣīr al-Ḥakam al-ʿAdl al-Laṭīf al-Khabīr al-Ḥalīm al-ʿAẓīm al-Ghafūr ash-Shakūr al-ʿAliyy al-Kabīr al-Ḥafīẓ al-Muqīt al-Ḥasīb al-Jalīl al-Karīm ar-Raqīb al-Mujīb al-Wāsiʿ al-Ḥakīm al-Wadūd al-Majīd al-Bāʿith ash-Shahīd al-Ḥaqq al-Wakīl al-Qawiyy al-Matīn al-Waliyy al-Ḥamīd al-Muḥṣī al-Mubdiʾ al-Muʿīd al-Muḥyī al-Mumīt al-Ḥayy al-Qayyūm al-Wājid al-Mājid al-Wāḥid al-Aḥad aṣ-Ṣamad al-Qādir al-Muqtadir al-Muqaddim al-Muʾakhkhir al-Awwal al-Ākhir aẓ-Ẓāhir al-Bāṭin al-Wālī al-Mutaʿāl al-Barr at-Tawwāb al-Muntaqim al-ʿAfuww ar-Raʾūf Mālik|al-Mulk Dhū|al-Jalāl|wa|al-Ikrām al-Muqsiṭ al-Jāmiʿ al-Ghaniyy al-Mughnī al-Māniʿ aḍ-Ḍārr an-Nāfiʿ an-Nūr al-Hādī al-Badīʿ al-Bāqī al-Wārith ar-Rashīd aṣ-Ṣabūr".split(" ").map(x => x.replace(/\|/g, " "));
+let NM = { q:"", known:false };
+const nmList = () => { const a = DALAIL.extra.asma; return a.paras.map((p, i) => [p.trim().split(/\s+/).slice(0, -2).join(" "), a.en[i].replace(/, exalted is His majesty\.$/, "")]).slice(2).filter(x => x[1] !== "The Giver"); };
+function nmRows(){ const K = S.names99 || {}, q = norm(NM.q), L = nmList().map((x, i) => [...x, i + 1]).filter(([ar, en, n]) => (!q || norm(ar + " " + en + " " + NM_TL[n - 1]).includes(q)));
+  return L.length ? L.map(([ar, en, n]) => `<li><button class="nm ${K[n] ? "on" : ""}" data-nm="${n}" aria-pressed="${!!K[n]}"><span class="nm-n">${K[n] ? ICON.check.replace("<svg", '<svg width="14" height="14"') : n}</span><span class="nm-m"><b>${esc(en)}</b><i>${esc(NM_TL[n - 1])}</i></span><span class="ar nm-a" lang="ar">${esc(ar)}</span></button></li>`).join("") : `<li class="muted" style="padding:14px 0">No name matches that.</li>`; }
+function namesView(){
+  if (!DALAIL) { loadDalail().then(render); return shell(`<p class="muted">Loading…</p>`); }
+  const k = Object.keys(S.names99 || {}).length;
+  return shell(`${backTools}<h1 style="margin-bottom:2px">The Names of Allah</h1><p class="muted" style="margin:0 0 12px">'Allah has ninety-nine names. Whoever learns them will enter Paradise.' <span class="small">(al-Bukhari and Muslim)</span></p>
+    <div class="card pad nm-top"><div><b id="nm-k">${k} of 99 known</b><div class="bar" style="margin-top:8px"><i id="nm-b" style="width:${k / .99}%"></i></div></div><button class="btn small-btn" id="nmtest">Practise ten</button></div>
+    <input id="nmq" class="t-in" value="${esc(NM.q)}" placeholder="Search a name or meaning" aria-label="Search the names" autocomplete="off">
+    <p class="small muted" style="margin:0 0 8px">Tap a name when you know it.</p><ul class="nm-l" id="nml">${nmRows()}</ul>
+    <p class="small muted" style="margin-top:14px">The list narrated by al-Tirmidhi, with its Arabic as it stands in the Dala'il al-Khayrat.</p>`); }
+function nmTest(){   // ten names: those not yet known come first
+  const K = S.names99 || {}, all = nmList().map((x, i) => ({ ar:x[0], en:x[1], n:i + 1 })), un = all.filter(x => !K[x.n]), ten = shuffle([...un.slice(0, 10), ...shuffle(all.filter(x => K[x.n]))].slice(0, 10));
+  const ask = (x, i) => { const o = shuffle(all.filter(y => y.en !== x.en && y.n !== x.n)).slice(0, 3); return i % 2 ? { q:`Which Name means '${x.en}'?`, a:x.ar, w:o.map(y => y.ar) } : { q:`What does ${x.ar} mean?`, a:x.en, w:o.map(y => y.en) }; };
+  const cs = [...ten.slice(0, 6).map(ask).map(c => ({ ...c, why:"" })), ...[ten.slice(6, 10), shuffle(ten).slice(0, 4)].map(f => ({ k:"match", q:"Match each Name with its meaning", pairs:f.map(x => [x.ar, x.en]), why:"" }))], l = { id:"names", title:"The Names of Allah", cards:[], checks:cs };
+  LS = { review:true, names:true, u:{ id:"review", color:"var(--brand)", lessons:[l] }, k:0, l, steps:cs.map(c => mkQ(c)), i:0, sel:null, answered:false, right:0, res:{} }; renderLearn();
+}
+// ---- Islamic calendar: dates by the Umm al-Qura calendar, which can be moved a day or two to match your masjid
+const HM_EN = ["Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani", "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qa'dah", "Dhu al-Hijjah"], HM_AR = ["مُحَرَّمٌ", "صَفَرٌ", "رَبِيعٌ الْأَوَّلُ", "رَبِيعٌ الثَّانِي", "جُمَادَى الْأُولَى", "جُمَادَى الْآخِرَةُ", "رَجَبٌ", "شَعْبَانُ", "رَمَضَانُ", "شَوَّالٌ", "ذُو الْقَعْدَةِ", "ذُو الْحِجَّةِ"];
+const HDAYS = [ // month, day, name, note
+  [1, 1, "The new Islamic year", "Counted from the year of the Hijrah"], [1, 10, "'Ashura'", "Fast it with the day before or the day after"],
+  [3, 3, "Passing of Shah Baha' al-Din Naqshband", "قدس سره, 791 AH"], [3, 12, "Mawlid al-Nabi ﷺ", "The birth of the Prophet ﷺ"], [4, 11, "Passing of Shaykh 'Abd al-Qadir al-Jilani", "قدس سره, 561 AH"],
+  [6, 22, "Passing of Abu Bakr al-Siddiq", "رضي الله عنه, 13 AH"], [7, 6, "Passing of Khwajah Mu'in al-Din Chishti", "قدس سره, 633 AH"], [7, 27, "Isra' and Mi'raj", "The best-known date. The night is the one before"], [8, 15, "The middle of Sha'ban", "Its night is the one before: pray, seek forgiveness and fast the day"],
+  [9, 1, "Ramadan begins", "Subject to the sighting of the moon"], [9, 27, "The 27th of Ramadan", "Seek Laylat al-Qadr in the last ten nights. This night is the one before"], [10, 1, "'Id al-Fitr", "Fasting is not allowed on this day"], [10, 2, "Six fasts of Shawwal", "Any six days of the month"],
+  [12, 1, "The ten days of Dhu al-Hijjah", "The best days of the year for good deeds"], [12, 9, "The Day of 'Arafah", "Fasting it is recommended if you are not on Hajj"], [12, 10, "'Id al-Adha", "The sacrifice is from today for three days"]];
+let _hf = null; const hFmt = () => _hf || (_hf = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day:"numeric", month:"numeric", year:"numeric" }));
+const dayAdd = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
+function hijri(d){ const o = {}; hFmt().formatToParts(dayAdd(d, S.hijAdj || 0)).forEach(p => o[p.type] = parseInt(p.value, 10)); return { y:o.year, m:o.month, d:o.day }; }
+let CALM = 0;   // months away from this one
+function calView(){
+  let now; try { now = hijri(new Date()); if (!(now.y > 1400 && now.y < 1600)) throw 0; } catch(e){ return shell(`${backTools}<h1>Islamic calendar</h1><p class="muted">This phone's browser doesn't include the Islamic calendar. Updating it should bring it in.</p>`); }
+  let first = dayAdd(new Date(), 1 - now.d); for (let i = 0; i < Math.abs(CALM); i++) first = CALM > 0 ? (d => dayAdd(d, 1 - hijri(d).d))(dayAdd(first, 32)) : (d => dayAdd(d, 1 - hijri(d).d))(dayAdd(first, -1));
+  const h = hijri(first), days = []; for (let i = 0; i < 31; i++) { const g = dayAdd(first, i), x = hijri(g); if (x.m !== h.m) break; days.push([x.d, g]); }
+  const lead = (first.getDay() + 6) % 7, ev = d => HDAYS.find(e => e[0] === h.m && e[1] === d), tk = new Date().toDateString(), last = days[days.length - 1][1], gm = d => d.toLocaleDateString("en-GB", { month:"long" });
+  const white = d => [13, 14, 15].includes(d) && !(h.m === 12 && d === 13) && h.m !== 9;
+  const soon = []; { const seen = new Set(); for (let i = 0; i < 356 && soon.length < 5; i++) { const g = dayAdd(new Date(), i), x = hijri(g); for (const e of HDAYS) if (e[0] === x.m && e[1] === x.d && !seen.has(e[2])) { seen.add(e[2]); soon.push([e, g, i]); } } }
+  return shell(`${backTools}<h1 style="margin-bottom:2px">Islamic calendar</h1><p class="muted" style="margin:0 0 12px">Today is <b>${now.d} ${HM_EN[now.m - 1]} ${now.y}</b>. The Islamic day begins at sunset.</p>
+    <section class="card pad"><div class="cal-h"><button class="iconbtn cal-n" data-calm="-1" aria-label="Previous month">${ICON.back}</button><div><b>${HM_EN[h.m - 1]} ${h.y}</b><span class="ar" lang="ar">${HM_AR[h.m - 1]}</span><span class="small muted">${gm(first) === gm(last) ? gm(first) : `${gm(first)}${first.getFullYear() !== last.getFullYear() ? " " + first.getFullYear() : ""} to ${gm(last)}`} ${last.getFullYear()}</span></div><button class="iconbtn cal-n cal-r" data-calm="1" aria-label="Next month">${ICON.back}</button></div>
+      <div class="cal-g">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span class="cal-w">${x}</span>`).join("")}${"<span></span>".repeat(lead)}${days.map(([d, g]) => `<span class="cal-d ${g.toDateString() === tk ? "now" : ""} ${ev(d) ? "ev" : ""} ${white(d) ? "wh" : ""}"><b>${d}</b><i>${g.getDate()}</i></span>`).join("")}</div>
+      <p class="cal-k"><span><i class="k-ev"></i>Special day</span><span><i class="k-wh"></i>White days, sunnah to fast</span></p>${CALM ? `<button class="linkbtn small" data-calm="0">Back to this month</button>` : ""}
+      ${days.map(([d]) => ev(d)).filter(Boolean).map(e => `<p class="cal-e"><b>${e[1]} ${HM_EN[e[0] - 1]}: ${esc(e[2])}</b><span>${esc(e[3])}</span></p>`).join("")}</section>
+    <p class="label">Coming up</p><ul class="cal-s">${soon.map(([e, g, i]) => `<li><span><b>${esc(e[2])}</b><span class="small muted">${g.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" })}</span></span><span class="pill">${i === 0 ? "Today" : i === 1 ? "Tomorrow" : `${i} days`}</span></li>`).join("")}</ul>
+    <p class="label">Match your masjid</p><div class="card pad cal-adj"><span>Move the dates if the moon was sighted on another day</span><div class="cal-ab"><button class="iconbtn" data-hij="-1" aria-label="One day back" ${(S.hijAdj || 0) <= -2 ? "disabled" : ""}>−</button><b>${(S.hijAdj || 0) > 0 ? "+" : ""}${S.hijAdj || 0}</b><button class="iconbtn" data-hij="1" aria-label="One day forward" ${(S.hijAdj || 0) >= 2 ? "disabled" : ""}>+</button></div></div>
+    <p class="small muted" style="margin-top:14px">Worked out from the Umm al-Qura calendar. Ramadan and the two 'Ids follow the sighting announced by your masjid.</p>`);
+}
+// ---- fidyah and expiations
+const FD = [["fidyah", "Fidyah for missed fasts", "Only for someone too old or ill to fast, who will not become able again.", "Fasts missed", 1],
+  ["fitr", "Sadaqat al-Fitr", "For yourself and each of your young children.", "People", 1],
+  ["fast", "Broke a Ramadan fast on purpose", "Fast sixty days in a row, and make up the day. Only if you truly cannot: feed sixty poor people two meals, or give each the amount above.", null, 60],
+  ["oath", "Broke an oath", "Feed or clothe ten poor people, or give each the amount above. Only if you cannot: fast three days in a row.", null, 10],
+  ["salah", "Prayers of someone who has died", "Six for each day, counting witr, if they left a bequest for it: from up to a third of the estate. Heirs may also give it freely.", "Days of prayers missed", 6]];
+function fidView(){ const F = S.fid = S.fid || { a:"", n:{} }, a = parseFloat(F.a) || 0, cur = (S.zakat && S.zakat.cur) || "£", m = v => cur + v.toLocaleString("en-GB", { minimumFractionDigits:v % 1 ? 2 : 0, maximumFractionDigits:2 });
+  return shell(`${backTools}<h1 style="margin-bottom:2px">Fidyah and expiations</h1><p class="muted" style="margin:0 0 14px">What to give when a fast, an oath or a prayer has to be made good.</p>
+    <section class="card pad"><label class="fd-l"><b>Amount for one person</b><span class="small muted">Half a sa' of wheat, about 1.6 kg, or its value. Use the sadaqat al-fitr amount your masjid announced.</span><span class="fd-i"><i>${esc(cur)}</i><input id="fda" inputmode="decimal" value="${esc(F.a)}" placeholder="0" autocomplete="off"></span></label></section>
+    <div class="stack" style="margin-top:12px">${FD.map(([k, t, x, l, mul]) => { const n = l ? parseInt(F.n[k], 10) || 0 : 1, tot = a * n * mul;
+      return `<section class="card pad fd-c"><h2>${t}</h2><p class="small">${x}</p><div class="fd-r">${l ? `<label><span class="small muted">${l}</span><input data-fdn="${k}" inputmode="numeric" value="${esc(F.n[k] || "")}" placeholder="0" autocomplete="off"></label>` : `<span class="small muted">${mul} people</span>`}<b data-fdt="${k}">${tot ? m(tot) : "–"}</b></div></section>`; }).join("")}</div>
+    <p class="small muted" style="margin-top:14px">Hanafi school, from Nur al-Idah and Mukhtasar al-Quduri. Give it to the poor who may receive zakat. Confirm your own case with a scholar.</p>`); }
+const openLesson = async id => { await loadLearn(); for (const u of LEARN) { const k = u.lessons.findIndex(l => l.id === id); if (k >= 0) return startLearn(u.id, k); } };
+document.addEventListener("click", e => { const t = e.target.closest("[data-ltp],[data-ltj],[data-openl],[data-brt],[data-nm],#nmtest,[data-calm],[data-hij]"); if (!t) return; const d = t.dataset;
+  const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
+  if (d.ltp) { LT = { p:d.ltp, j:null }; HAPTIC(); return keep(); }
+  if (d.ltj) { LT.j = +d.ltj; HAPTIC(); keep(); const a = $("#lt-a"); if (a) a.scrollIntoView({ block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
+  if (d.openl) return void openLesson(d.openl);
+  if (d.brt) { BK_ = { t:d.brt, q:"" }; return keep(); }
+  if (d.nm) { S.names99 = S.names99 || {}; if (S.names99[d.nm]) delete S.names99[d.nm]; else S.names99[d.nm] = 1; save(); HAPTIC(); const l = $("#nml"), k = Object.keys(S.names99).length; if (l) l.innerHTML = nmRows(); const kk = $("#nm-k"), kb = $("#nm-b"); if (kk) kk.textContent = `${k} of 99 known`; if (kb) kb.style.width = k / .99 + "%"; return; }
+  if (t.id === "nmtest") return nmTest();
+  if (d.calm !== undefined) { CALM = d.calm === "0" ? 0 : CALM + +d.calm; return keep(); }
+  if (d.hij) { S.hijAdj = Math.max(-2, Math.min(2, (S.hijAdj || 0) + +d.hij)); save(); return keep(); }
+});
+document.addEventListener("input", e => { const t = e.target;
+  if (t.id === "brq") { BK_.q = t.value; const l = $("#brl"); if (l) l.innerHTML = brkList(); }
+  else if (t.id === "nmq") { NM.q = t.value; const l = $("#nml"); if (l) l.innerHTML = nmRows(); }
+  else if (t.id === "fda" || t.dataset.fdn) { const F = S.fid = S.fid || { a:"", n:{} }; if (t.id === "fda") F.a = t.value.replace(/[^\d.]/g, ""); else F.n[t.dataset.fdn] = t.value.replace(/\D/g, ""); save();
+    const a = parseFloat(F.a) || 0, cur = (S.zakat && S.zakat.cur) || "£"; FD.forEach(([k, , , l, mul]) => { const el = document.querySelector(`[data-fdt="${k}"]`), v = a * (l ? parseInt(F.n[k], 10) || 0 : 1) * mul; if (el) el.textContent = v ? cur + v.toLocaleString("en-GB", { minimumFractionDigits:v % 1 ? 2 : 0, maximumFractionDigits:2 }) : "–"; }); }
+});
+// the tools opened last, kept at the top of the Tools page
+document.addEventListener("click", e => { const c = e.target.closest(".tl-c[data-tid]"); if (!c || c.dataset.tid === (S.tlast || [])[0]) return; S.tlast = [c.dataset.tid, ...(S.tlast || []).filter(x => x !== c.dataset.tid)].slice(0, 3); save(); }, true);
 
 /* ---------------- Guides ---------------- */
 function guideView(id){
@@ -4785,6 +5083,11 @@ function toolsRender(app){
   else if (view.name === "dict") app.innerHTML = dictView();
   else if (view.name === "mywords") app.innerHTML = myWordsView();
   else if (view.name === "bookwords") app.innerHTML = bookWordsView(view.id);
+  else if (view.name === "late") app.innerHTML = lateView();
+  else if (view.name === "breaks") app.innerHTML = brkView();
+  else if (view.name === "names") app.innerHTML = namesView();
+  else if (view.name === "calendar") app.innerHTML = calView();
+  else if (view.name === "fidyah") app.innerHTML = fidView();
   else if (view.name === "match") { app.innerHTML = matchView(); bindMatch(); }
   else if (view.name === "qaida") app.innerHTML = qaidaView();
   else if (view.name === "quran") app.innerHTML = quranView();
@@ -5125,6 +5428,10 @@ const HOME_TOOLS = [
   ["inherit", 'data-go="inherit"', () => TOOL_ICON.inherit, "Inheritance", () => "Shares under Hanafi law"],
   ["dict", 'data-go="dict"', () => TOOL_ICON.book, "Arabic dictionary", () => "Words grouped by root"],
   ["glossary", 'data-go="glossary"', () => TOOL_ICON.book, "Words to know", () => "Key terms explained"],
+  ["names", 'data-go="names"', () => TOOL_ICON.star, "Names of Allah", () => `${Object.keys(S.names99 || {}).length} of 99 known`],
+  ["calendar", 'data-go="calendar"', () => TOOL_ICON.star, "Islamic calendar", () => { try { const h = hijri(new Date()); return `${h.d} ${HM_EN[h.m - 1]}`; } catch(e){ return "Dates and special days"; } }],
+  ["breaks", 'data-go="breaks"', () => TOOL_ICON.drop, "Does it break it?", () => "Wudu, fast and prayer"],
+  ["late", 'data-go="late"', () => TOOL_ICON.pray, "Joined late", () => "Rak'ahs to make up"],
   ["wudu", 'data-guide="wudu"', () => TOOL_ICON.drop, "Wudu guide", () => "Step by step"],
   ["salah", 'data-guide="salah"', () => TOOL_ICON.pray, "How to pray", () => "Step by step"],
   ["umrah", 'data-go="pilgrim"', () => TOOL_ICON.kaaba, "Hajj and 'Umrah", () => "Step by step"],
@@ -5716,15 +6023,16 @@ document.addEventListener("click", e => { if (e.target.closest("[data-sal], #tbt
 
 // ---- spaced review of lesson questions. Each question you have passed comes back after 1, 3, 7, 18… days
 const rvKey = (lid, j) => `${lid}|${j}`;
-function rvAddLesson(l){ S.rv = S.rv || {}; l.checks.forEach((c, j) => { const k = rvKey(l.id, j); if (!S.rv[k]) S.rv[k] = { d:today() + 1, iv:1 }; }); }
+function rvAddLesson(l){ S.rv = S.rv || {}; qsOf(l).forEach((c, j) => { const k = rvKey(l.id, j); if (!S.rv[k]) S.rv[k] = { d:today() + 1, iv:1 }; }); }
 function rvDue(){
   if (!LEARN || !S.rv) return [];
   const byId = {}; LEARN.forEach(u => u.lessons.forEach(l => byId[l.id] = { u, l }));
-  return Object.entries(S.rv).filter(([k, v]) => v.d <= today()).map(([k]) => { const [lid, j] = k.split("|"), x = byId[lid]; return x && x.l.checks[+j] ? { k, u:x.u, l:x.l, c:x.l.checks[+j] } : null; }).filter(Boolean);
+  return Object.entries(S.rv).filter(([k, v]) => v.d <= today()).map(([k]) => { const [lid, j] = k.split("|"), x = byId[lid]; return x && qsOf(x.l)[+j] ? { k, u:x.u, l:x.l, c:qsOf(x.l)[+j] } : null; }).filter(Boolean);
 }
-function mcqOf(c, extra){ return { kind:"mcq", q:c.q, answer:c.a, why:c.why, src:c.src, ref:c.ref, options:shuffle([c.a, ...c.w]), ...extra }; }
+const mcqOf = mkQ;
+function rvMark(k, ok){ S.rv = S.rv || {}; const v = S.rv[k] || { iv:1 }; v.iv = ok ? Math.min(180, Math.max(3, Math.round(v.iv * 2.5))) : 1; v.d = today() + v.iv; S.rv[k] = v; save(); }
 function rvAll(){ if (!LEARN || !S.rv) return []; const byId = {}; LEARN.forEach(u => u.lessons.forEach(l => byId[l.id] = { u, l }));
-  return Object.keys(S.rv).map(k => { const [lid, j] = k.split("|"), x = byId[lid]; return x && x.l.checks[+j] ? { k, u:x.u, l:x.l, c:x.l.checks[+j] } : null; }).filter(Boolean); }
+  return Object.keys(S.rv).map(k => { const [lid, j] = k.split("|"), x = byId[lid]; return x && qsOf(x.l)[+j] ? { k, u:x.u, l:x.l, c:qsOf(x.l)[+j] } : null; }).filter(Boolean); }
 function startReview(){
   // due questions first; when none are due, a mixed practice of ten from everything already learnt
   let due = shuffle(rvDue()).slice(0, 15); if (!due.length) due = shuffle(rvAll()).slice(0, 10);
@@ -5734,8 +6042,11 @@ function startReview(){
   renderLearn();
 }
 function startFinal(uid){
-  const u = LEARN.find(x => x.id === uid), all = u.lessons.flatMap(l => l.checks.map(c => ({ c, l })));
-  const pick = shuffle(all).slice(0, Math.min(15, all.length)), l = { id:"test-" + uid, title:`${u.title}: final test`, cards:[], checks:pick.map(x => x.c) };
+  // twenty questions spread over the whole subject: a different lesson each time until every lesson has been used, at least six of the longer kinds, hardest last
+  const u = LEARN.find(x => x.id === uid), N = 20, long = shuffle(u.lessons.flatMap(l => (l.more || []).map(c => ({ c, l })))).slice(0, 6), used = new Set(long.map(x => x.l.id)), short = [];
+  const pools = shuffle(u.lessons).sort((a, b) => used.has(a.id) - used.has(b.id)).map(l => shuffle(l.checks.map(c => ({ c, l }))));
+  while (short.length + long.length < N && pools.some(p => p.length)) for (const p of pools) { if (short.length + long.length >= N) break; if (p.length) short.push(p.pop()); }
+  const pick = [...shuffle(short), ...long], l = { id:"test-" + uid, title:`${u.title}: final test`, cards:[], checks:pick.map(x => x.c) };
   LS = { test:true, u, k:0, l, steps:pick.map(x => mcqOf(x.c, { from:x.l.title })), i:0, sel:null, answered:false, right:0, res:{} };
   renderLearn();
 }
@@ -5749,18 +6060,20 @@ function finishSpecial(){
   if (LS.review) {
     Object.entries(LS.res).forEach(([k, ok]) => { const v = S.rv[k] || { iv:1 };
       v.iv = ok ? Math.min(180, Math.max(3, Math.round(v.iv * 2.5))) : 1; v.d = today() + v.iv; S.rv[k] = v; });
-    markToday("review"); const earned = LS.xp || 0; touchDay(earned); save();
-    endScreen("Review done", `${n} question${n > 1 ? "s" : ""} from your lessons`, [[`${Math.round(pct * 100)}%`, "Right first time"], [`+${earned}`, "XP earned"]],
-      "Questions you knew come back in a few days, then weeks. Ones you missed come back tomorrow.", `<button class="btn" id="cont">Done</button>`);
+    if (!LS.names) markToday("review"); const earned = LS.xp || 0; touchDay(earned); save();
+    endScreen("Review done", LS.names ? "The Names of Allah" : `${n} question${n > 1 ? "s" : ""} from your lessons`, [[`${Math.round(pct * 100)}%`, "Right first time"], [`+${earned}`, "XP earned"]],
+      LS.names ? "Go back to the list and tap the Names you now know. The next ten will be new ones." : "Questions you knew come back in a few days, then weeks. Ones you missed come back tomorrow.", `<button class="btn" id="cont">Done</button>`);
   } else {
     const pass = pct >= 0.8, u = LS.u;
     if (pass) { S.cert = { ...(S.cert||{}), [u.id]: Date.now() }; touchDay(50 + (LS.xp || 0)); save(); }
     endScreen(pass ? "Test passed" : "Not passed yet", esc(LS.l.title), [[`${Math.round(pct * 100)}%`, "Right first time"], ["80%", "Needed to pass"]],
-      pass ? `Mā shā' Allāh. ${esc(u.title)} is marked complete on your Progress page.` : "Go back over the lessons you found hard, then take the test again. Every test picks different questions.",
+      pass ? `Mā shā' Allāh. ${esc(u.title)} is marked complete on your Progress page.` : "Go back over the lessons below, then take the test again. Every test picks different questions.",
       `${pass ? "" : `<button class="btn" id="again">Try again</button>`}<button class="btn ${pass ? "" : "ghost"}" id="cont">${pass ? "Done" : "Later"}</button>`);
+    const miss = LS.miss || [], ds = $(".done-screen");
+    if (miss.length && ds) { ds.classList.add("ds-list"); ds.insertAdjacentHTML("beforeend", `<div class="miss"><p class="label">${miss.length === 1 ? "The one you missed" : `The ${miss.length} you missed`}</p>${miss.map(m => `<details><summary>${esc(m.q)}<span>${esc(m.from || "")}</span></summary><div class="miss-a">${xqAnswer(m)}<p>${esc(m.why || "")}</p>${m.src ? srcLine(m, "Source:", "eb-src") : ""}</div></details>`).join("")}</div>`); }
     const a = $("#again"); if (a) a.onclick = () => startFinal(u.id);
   }
-  const back = LS.test ? "basics" : "home"; $("#cont").onclick = () => { LS = null; go({ name:back }); };
+  const back = LS.names ? "names" : LS.test ? "basics" : "home"; $("#cont").onclick = () => { LS = null; go({ name:back }); };
 }
 
 // ---- the Today card at the top of Home
@@ -5961,7 +6274,7 @@ async function saveBasicsOffline(btn){
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
   if (!LEARN) await loadLearn();
   const urls = new Set(["data/guides.json", "data/duas.json", "data/salawat.json", "data/stories.json"]), refs = [];
-  LEARN.forEach(u => u.lessons.forEach(l => [...l.cards, ...l.checks].forEach(c => c.ref && refs.push(c.ref))));
+  LEARN.forEach(u => u.lessons.forEach(l => [...l.cards, ...qsOf(l)].forEach(c => c.ref && refs.push(c.ref))));
   const files = {};
   for (const r of refs) { const b = LIBRARY.find(x => x.id === r.b); if (!b) continue; (files[b.file] = files[b.file] || new Set()).add(r.i); }
   for (const [f, set] of Object.entries(files)) { urls.add(`data/texts/${f}.json`);
@@ -5978,7 +6291,7 @@ async function saveBasicsOffline(btn){
 
 // ---- Search across the whole app: lessons, questions, words, salawat, du'as, guides, charts, books and tools
 let APPIDX = null, APPHITS = [];
-const APP_TOOLS = [["Qibla finder", "qibla"], ["Tasbih counter", "tasbih"], ["Zakat calculator", "zakat"], ["Inheritance calculator", "inherit"], ["Qada' prayers", "qada"], ["Arabic dictionary", "dict"], ["Words to know (glossary)", "glossary"], ["Salawat on the Prophet ﷺ", "salawat"], ["Du'as", "duas"], ["The basics, the whole path", "basics"]];
+const APP_TOOLS = [["Joined the prayer late: rak'ahs to make up", "late"], ["Does it break wudu, the fast or the prayer?", "breaks"], ["The 99 Names of Allah", "names"], ["Islamic (Hijri) calendar", "calendar"], ["Fidyah, sadaqat al-fitr and expiations (kaffarah)", "fidyah"], ["Qibla finder", "qibla"], ["Tasbih counter", "tasbih"], ["Zakat calculator", "zakat"], ["Inheritance calculator", "inherit"], ["Qada' prayers", "qada"], ["Arabic dictionary", "dict"], ["Words to know (glossary)", "glossary"], ["Salawat on the Prophet ﷺ", "salawat"], ["Du'as", "duas"], ["The basics, the whole path", "basics"]];
 async function ensureAppIndex(){
   if (APPIDX) return APPIDX;
   await Promise.all([loadLearn(), loadSalawat(), loadDuas(), loadGuides()]);
@@ -5986,7 +6299,7 @@ async function ensureAppIndex(){
   (LEARN || []).forEach(u => u.lessons.forEach((l, k) => {
     add("Lesson", l.title, l.about || "", u.title, "", { a: "learn", u: u.id, k, j: 0 });
     l.cards.forEach((c, j) => add("Lesson card", c.t, c.x, `${u.title} · ${l.title}`, c.src, { a: "learn", u: u.id, k, j }));
-    l.checks.forEach(c => add("Question", c.q, `${c.a}. ${c.why || ""}`, `${u.title} · ${l.title}`, c.src, { a: "learn", u: u.id, k, j: 0 })); }));
+    qsOf(l).forEach(c => add("Question", c.q, `${c.k ? "" : c.a + ". "}${c.why || ""}`, `${u.title} · ${l.title}`, c.src, { a: "learn", u: u.id, k, j: 0 })); }));
   glossAll().forEach(([t, d]) => add("Word", t, d, "Words to know", "", { a: "gloss", t }));
   (SALAWAT && SALAWAT.items || []).forEach(x => add("Salawat", x.name, `${x.en || ""} ${x.ar} ${x.virtue || ""} ${x.story || ""}`, "Salawat on the Prophet ﷺ", x.src, { a: "sal", id: x.id }));
   (DUAS && DUAS.sections || []).forEach(sc => sc.items.forEach(x => add("Du'a", x.t, `${x.en || ""} ${x.ar || ""}`, `Du'as · ${sc.title}`, x.src, { a: "dua", sec: sc.id })));
@@ -6241,10 +6554,14 @@ function pathView(id){
     <p class="label">Other subjects</p><div class="lp-other">${others}</div>`);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-lpath]"); if (!b) return; const v = b.dataset.lpath; go({ name:"lpath", id: v === "1" ? null : v }); });
+// the figures on a finish screen count up; whatever happens, they end on the real number
+function countUp(){ document.querySelectorAll(".done-screen .tile b").forEach(b => { const t = b.textContent, m = /^(\+?)(\d+)(%?)$/.exec(t.trim()); if (!m || +m[2] < 3) return;
+  const t0 = performance.now(), n = +m[2], end = () => { b.textContent = t; }; setTimeout(end, 1100);
+  const step = now => { const p = Math.min(1, (now - t0) / 700); if (p >= 1 || !b.isConnected) return end(); b.textContent = m[1] + Math.round(n * (1 - Math.pow(1 - p, 3))) + m[3]; requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
 // a short burst of colour when a lesson is passed
 function celebrate(){ try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = document.createElement("canvas"), W = c.width = innerWidth, H = c.height = innerHeight, x = c.getContext("2d"); c.className = "confetti"; document.body.appendChild(c);
-  const col = ["#0F5A4A", "#C9A24A", "#14B8A6", "#F2A93B", "#8B5CF6", "#F43F5E"], P = Array.from({ length: 90 }, () => ({ x: W / 2, y: H * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 11 - 4, r: Math.random() * 6 + 3, c: col[Math.floor(Math.random() * col.length)], a: Math.random() * 6 }));
+  countUp(); const col = ["#0F5A4A", "#C9A24A", "#E3CB8F", "#5E9486"], P = Array.from({ length: 60 }, () => ({ x: W / 2, y: H * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 11 - 4, r: Math.random() * 6 + 3, c: col[Math.floor(Math.random() * col.length)], a: Math.random() * 6 }));
   let t = 0; const step = () => { x.clearRect(0, 0, W, H); for (const p of P) { p.vy += .32; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); }
     if (++t < 90) requestAnimationFrame(step); else c.remove(); }; step(); HAPTIC && HAPTIC(); } catch(e){} }
 
@@ -6425,7 +6742,7 @@ function glBuild(){
 }
 function glLookup(w){ glBuild(); const k = w.toLowerCase().replace(/’/g, "'"); return _glMap.get(k) || _glMap.get(k.replace(/s$/, "")) || _glMap.get(k.replace(/'/g, "")) ||
   [..._glMap.entries()].find(([n]) => n.replace(/'/g, "") === k.replace(/'/g, ""))?.[1]; }
-const GL_SEL = ".sw-card h2, .sw-card > p:not(.src), p.q, .explain-box p:not(.eb-h):not(.eb-src), .rc-x, .nsec p, .bp-why";
+const GL_SEL = ".sw-card h2, .sw-card > p:not(.src), p.q-done, .explain-box p:not(.eb-h):not(.eb-src), .rc-x, .nsec p, .bp-why";
 function glDecorate(root){
   if (!root || S.gloss === false) return; glBuild();
   root.querySelectorAll(GL_SEL).forEach(el => {
@@ -8995,7 +9312,7 @@ function goUp(to, id){ const p = NAVK[NAVI - 1]; if (p && p.name === to && (p.id
 function fixBack(){
   const o = TABFROM[view.name];
   document.querySelectorAll("#app .back[data-go]").forEach(b => { let to = b.dataset.go;
-    if (TABROOT[to] && o && o !== to) { to = o; b.dataset.go = o; const t = [...b.childNodes].reverse().find(x => x.nodeType === 3 && x.nodeValue.trim()); if (t) t.nodeValue = " " + TABROOT[o]; }
+    if (o && o !== to && (TABROOT[to] || (NAVK[NAVI - 1] || {}).name === o)) { to = o; b.dataset.go = o; const t = [...b.childNodes].reverse().find(x => x.nodeType === 3 && x.nodeValue.trim()); if (t) t.nodeValue = " " + TABROOT[o]; }
     b.onclick = () => goUp(to); });
   if (o && !TABROOT[view.name]) document.querySelectorAll("nav.tabs button").forEach(b => b.dataset.go === o ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
 }
@@ -9005,5 +9322,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=6784ad58d7").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=75f0db70f1").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
