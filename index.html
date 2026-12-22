@@ -1804,6 +1804,36 @@ main>.card.pad+.card.pad,main>.card.pad+details.card{margin-top:12px}
 .mst{display:flex;align-items:center;gap:14px;padding:11px 0}.mst-i{flex:none;width:34px;height:34px;display:grid;place-items:center}.mst.ok .mst-i{border-radius:50%;background:var(--brand);color:var(--brand-ink)}.mst-t{flex:1;min-width:0}.mst-t b{display:block;font-weight:600}.mst-t span{font-size:.88rem;color:var(--muted);line-height:1.4;display:block}
 .pg-fr>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}.pg-fr>summary::-webkit-details-marker{display:none}.pg-fr>summary::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px}.pg-fr[open]>summary::after{transform:translateY(2px) rotate(225deg)}.pg-fr .lb{margin-top:14px;padding:0;border:0;box-shadow:none;background:none}
 .sub-done h3{margin:0 0 4px;font-size:1.2rem}.sub-done p{margin:0 0 14px}.sub-done .btn+.btn{margin-top:10px}.sub-done .linkbtn{display:block;margin:14px auto 0}
+
+/* ---- the app's surfaces: a quiet tinted page with white cards on it ---- */
+:root{--page:#F3F4F2}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--page:var(--bg)}}:root[data-theme=dark]{--page:var(--bg)}
+body{background:var(--page)}.topbar{background:var(--page);border-bottom-color:transparent}.topbar.inner{padding-top:10px;padding-bottom:10px}.topbar .back{min-height:44px;padding:0 8px 0 0;color:var(--ink);font-size:1rem}
+.card,.item,.tl-c,.hm-tile,.simple-row{border-color:transparent;box-shadow:0 1px 2px rgba(20,30,25,.05),0 1px 8px rgba(20,30,25,.035)}
+:root[data-theme=dark] .card,:root[data-theme=dark] .item{border-color:var(--line);box-shadow:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card,:root:not([data-theme=light]) .item{border-color:var(--line);box-shadow:none}}
+.exbox,.bp-all{background:var(--surface)!important}
+/* ---- Course ---- */
+.yh-c{padding:0;overflow:hidden}.yh-go{display:block;width:100%;padding:0;border:0;background:none;text-align:start;color:inherit}.yh{position:relative;display:block;aspect-ratio:360/178;overflow:hidden}.yh img{position:absolute;left:0;top:-23%;width:126%;height:auto;max-width:none}.yh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,24,0) 30%,rgba(10,30,24,.82) 100%)}
+.yh-t{position:absolute;inset:auto 18px 14px;z-index:1;color:#fff}.yh-t span{font-weight:600;font-size:.92rem;opacity:.92}.yh-t h1,.yh-t h2{margin:1px 0 0;color:#fff;font-size:1.45rem;line-height:1.2}
+.yh-b{padding:16px 18px 18px;display:grid;gap:14px}.yh-p{display:flex;align-items:center;gap:12px;font-size:.86rem;color:var(--muted);white-space:nowrap}.yh-p .bar{flex:1;height:7px;margin:0}.yh-n{display:flex;align-items:center;gap:14px}
+.cr-c{flex:none;display:block;line-height:0;border-radius:4px;overflow:hidden;box-shadow:0 2px 6px rgba(20,30,25,.22)}.cr-m{flex:1;min-width:0;line-height:1.35}.cr-m small,.cr-m span{display:block;font-size:.88rem;color:var(--muted)}.cr-m b{display:block;font-weight:700}
+.cr-k{position:relative;width:44px;height:58px;overflow:visible;box-shadow:none}.cr-k i{position:absolute;display:grid;place-items:center;border-radius:8px;width:38px;height:50px}.cr-k i:first-child{right:0;top:0;background:color-mix(in srgb,var(--kc) 35%,var(--surface));transform:rotate(7deg)}.cr-k i+i{left:0;bottom:0;background:var(--kc);color:#fff;box-shadow:0 2px 5px rgba(20,30,25,.2)}
+.yrs{list-style:none;margin:0;padding:0 16px;overflow:hidden}.yrs li+li{border-top:1px solid var(--line)}.yr{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:11px 0;background:none;border:0;color:var(--ink);text-align:start;font:inherit}.yr-m{flex:1;min-width:0;line-height:1.35}.yr-m b{display:block;font-weight:600}.yr-m small{display:block;font-size:.87rem;color:var(--muted)}.yr-m .bar{display:block;height:5px;margin:7px 0 0;max-width:180px}.yr .chv,.yr>svg{flex:none;color:var(--muted)}.yr-pc{flex:none;font-weight:600;font-size:.9rem;color:var(--brand)}.yr-ok{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--brand-ink)}
+.fan{flex:none;position:relative;width:74px;height:62px;display:block}.fan>span{position:absolute;top:0;line-height:0;border-radius:3px;overflow:hidden;box-shadow:0 1px 5px rgba(20,30,25,.28)}.fan>span svg{width:42px;height:auto;display:block}.fan>span:nth-child(1){left:0;z-index:3}.fan>span:nth-child(2){left:16px;top:3px;z-index:2;transform:scale(.93)}.fan>span:nth-child(3){left:31px;top:6px;z-index:1;transform:scale(.86)}.fan-1 img{width:74px;height:58px;object-fit:cover;border-radius:10px;display:block;margin-top:2px}
+.yo{margin-top:12px}.yo>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:26px}.yo>summary::-webkit-details-marker{display:none}.yo>summary::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px}.yo[open]>summary::after{transform:translateY(2px) rotate(225deg)}.yo .yr-plan{border:0;padding:0;margin:10px 0 0;box-shadow:none;background:none}.yo .yr-plan .ab-h{display:none}.yo .yrs{padding:0}
+.yt{display:flex;gap:4px;margin:18px 0 0;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.yt button{flex:1;min-height:40px;border:0;border-radius:11px;background:none;color:var(--muted);font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px}.yt button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(20,30,25,.14)}.yt-h{margin:18px 2px 8px;font-size:1rem}.yt-t{margin-top:16px}
+main>.simple-row,main>.tutor{margin-top:10px}
+.bkh{display:flex;align-items:center;gap:18px;margin:4px 0 18px}.bkh-c{flex:none;line-height:0;border-radius:6px;overflow:hidden;box-shadow:0 6px 16px rgba(20,30,25,.25)}.bkh h1{margin:0 0 6px;font-size:1.4rem;line-height:1.25}.bkh p{margin:0;line-height:1.45}
+.ls-n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--muted)}.ls-n.ok{background:var(--brand);color:var(--brand-ink)}.ls-n.nx{box-shadow:inset 0 0 0 2px var(--brand);color:var(--brand);background:none}
+.shelf-s{display:flex;gap:14px;overflow-x:auto;padding:12px 2px 8px;scrollbar-width:none}.shelf-s button{flex:0 0 74px;background:none;border:0;padding:0;text-align:start;color:var(--ink);font-size:.8rem;line-height:1.3}.shelf-s svg{display:block;border-radius:4px;margin-bottom:6px}
+.tutor{background:var(--surface)!important;border-color:transparent!important;box-shadow:0 1px 2px rgba(20,30,25,.05),0 1px 8px rgba(20,30,25,.035)}
+.yo>summary b,.pg-fr>summary b{color:var(--ink);font-weight:600}.bp-all{border:0!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(20,30,25,.05),0 1px 8px rgba(20,30,25,.035);margin-top:10px}.bp-all>summary{color:var(--ink);font-weight:600}
+.module.fard{border:0!important;box-shadow:0 1px 2px rgba(20,30,25,.05),0 1px 8px rgba(20,30,25,.035);background:var(--surface);margin-top:10px}.module.fard .t{color:var(--ink)!important;font-weight:700;font-size:1rem}.module.fard .s{font-weight:400!important;color:var(--muted)}.tutor{gap:14px}.tutor .chv{color:var(--muted);flex:none}
+.dlist{display:block!important;background:var(--surface);border-radius:16px;padding:0 14px;margin-top:14px;box-shadow:0 1px 2px rgba(20,30,25,.05),0 1px 8px rgba(20,30,25,.035)}.dlist>*{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding-left:0!important;padding-right:0!important;background:none!important}.dlist>*+*{border-top:1px solid var(--line)!important}
+.shelf-h .label{margin:0 0 10px}.shelf-h{margin-top:18px;align-items:center}.lib-q.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand,#fff)}.b-en{display:inline-block;margin-top:4px;font-size:.72rem;font-weight:600;color:var(--brand)}
+.dlist{clear:both}.rdopt{margin-top:10px}.exbox>summary>b{color:var(--ink);font-weight:600}.item>.chv,.item .chv{color:var(--muted);flex:none}
+.stack:has(>.deck-r){background:var(--surface);border-radius:16px;padding:0 14px;gap:0;box-shadow:0 1px 2px rgba(20,30,25,.05),0 1px 8px rgba(20,30,25,.035)}.stack>.deck-r{border:0;border-radius:0;box-shadow:none;background:none;padding:12px 0}.stack>.deck-r+.deck-r{border-top:1px solid var(--line)}.deck-r .cr-k{flex:none}
+:root[data-theme=dark] .yt button.on,:root[data-theme=dark] .seg button.on{background:color-mix(in srgb,var(--ink) 24%,var(--surface))!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .yt button.on,:root:not([data-theme=light]) .seg button.on{background:color-mix(in srgb,var(--ink) 24%,var(--surface))!important}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -2007,6 +2037,12 @@ const DATA = {};
 let FIXES = null;
 async function loadFixes(){ if (FIXES) return FIXES; try { const r = await fetch("data/fixes.json", { cache:"no-cache" }); FIXES = r.ok ? await r.json() : {}; } catch(e){ FIXES = {}; } return FIXES; }
 const fixAll = (list, kind) => { const F = (FIXES && FIXES[kind]) || {}; return list.map(x => F[x.id] ? { ...x, ...F[x.id] } : x).filter(x => !x.hide); };
+const wordLines = b => { const dk = wordDeck(b); if (dk && dk.cards) b.lines = dk.cards.map(c => ({ id:c.id, ar:c.f, en:c.b, note:c.s || "", ex:c.ex, exr:c.exr, card:c })); };
+// a lesson can be opened before its book has loaded (or when its word deck is optional): fetch just that book
+async function loadLines(b){ if (b.lines) return true; await loadFixes();
+  try { if (b.type === "words") { const dk = wordDeck(b); if (dk && !dk.cards) await loadDeck(dk); wordLines(b); }
+    else { const r = await fetch(`data/lines/${b.id}.json`); if (r.ok) b.lines = fixAll(await r.json(), "lines"); } } catch(e){}
+  return !!b.lines; }
 async function loadYear(n){ INDEX = null; await loadFixes(); if (!yearOf(n)) return {};
   if (DATA[n]) return DATA[n];
   const y = yearOf(n); if (!y.prepared) return (DATA[n] = {});
@@ -2014,7 +2050,7 @@ async function loadYear(n){ INDEX = null; await loadFixes(); if (!yearOf(n)) ret
   await Promise.all([...y.decks.filter(on), ...(n === 1 ? FARD_DECKS.filter(on) : [])].map(d => loadDeck(d).catch(() => {})));
   await Promise.all(y.books.filter(b => b.type === "lines" || b.type === "hadith").map(async b => {
     if (b.lines) return; const r = await fetch(`data/lines/${b.id}.json`); if (r.ok) b.lines = fixAll(await r.json(), "lines"); }));
-  for (const b of y.books) if (b.type === "words") { const dk = wordDeck(b); if (dk && dk.cards) b.lines = dk.cards.map(c => ({ id:c.id, ar:c.f, en:c.b, note:c.s || "", ex:c.ex, exr:c.exr, card:c })); }
+  for (const b of y.books) if (b.type === "words") wordLines(b);
   return (DATA[n] = {});
 }
 const yearOf = n => YEARS[n-1];
@@ -2745,8 +2781,9 @@ function homeView(){
   const y = yearOf(Math.max(...S.unlocked.filter(n => loaded(yearOf(n))))), st = yearStatus(y);
   const nl = nextLesson(), decks = studyDecks(), due = decks.reduce((s,d) => s + deckStats(d).due, 0), cards = due + newAvail(decks);
   const inCourse = S.start === "y1" || S.start === "place" || Object.keys(S.books||{}).some(id => !bookById(id) || bookById(id).type !== "text");
-  const course = inCourse && nl ? `<button class="card simple-row" data-startlesson="${nl.b.id}|${nl.i}">${icFor("course")}
-      <span style="flex:1;min-width:0"><b>Your Course: Year ${y.n}</b><span class="small muted" style="display:block">Next: ${esc(nameOf(nl.b))}, lesson ${nl.i+1}</span></span><span class="pill brand">Continue</span></button>`
+  const cy = yearOf(recYear()), cn = loaded(cy) ? yearNext(cy) : null;
+  const course = inCourse && cn ? `<button class="card simple-row" ${cn.attr}><span class="cr-c">${cover(coverBook(cn.b), 40)}</span>
+      <span style="flex:1;min-width:0"><b>${esc(nameOf(cn.b))}</b><span class="small muted" style="display:block">Course, Year ${cy.n}. ${cn.sub}</span></span><span class="pill brand">Continue</span></button>`
     : "";
   const cardsRow = cards ? `<button class="card simple-row" data-study="all">${icFor("cards")}
       <span style="flex:1"><b>Quick Review</b><span class="small muted" style="display:block">${sessionTxt(cards)}</span></span><span class="pill brand">Review</span></button>` : "";
@@ -2788,8 +2825,8 @@ function cardsView(){
   return shell(`<button class="back" data-go="home">${ICON.back} Home</button><h1 style="margin-bottom:4px">Flashcards</h1>
     <p class="small muted" style="margin:0 0 12px">Cards come back just before you would forget them.</p>
     ${total ? `<button class="btn" data-study="all" style="width:100%">Start a Quick Review (${Math.min(total, SESSION_LEN)} cards)</button>` : `<div class="notice ok"><span>All caught up for today. Come back tomorrow, or open a deck below to study ahead.</span></div>`}
-    <button class="item wm-row" data-go="match"><span class="md-pic" aria-hidden="true"><img src="${artURI(["home", "blocks", "day", 0])}" alt=""></span><span style="flex:1;min-width:0"><span class="t">Word match</span><br><span class="s">A two-minute game: join each word to its meaning</span></span><span aria-hidden="true">›</span></button>
-    <div class="stack" style="margin-top:12px"><button class="item md-deck" data-go="mycards"><span class="md-pic" aria-hidden="true"><img src="${artURI(["study", "lawh", "dusk", 1])}" alt=""></span><span style="flex:1;min-width:0"><span class="t">My flashcards</span><br><span class="s">${mdCount() ? `${mdCount()} card${mdCount() === 1 ? "" : "s"} in ${MD().length} deck${MD().length === 1 ? "" : "s"}` : "Make decks of your own and study them"}</span></span>${mdAllDue() ? `<span class="pill md-due">${mdAllDue()} due</span>` : `<span aria-hidden="true">›</span>`}</button></div>
+    <button class="item wm-row" data-go="match">${icFor("match")}<span style="flex:1;min-width:0"><span class="t">Word match</span><br><span class="s">A two-minute game: join each word to its meaning</span></span>${CHEV}</button>
+    <div class="stack" style="margin-top:12px"><button class="item md-deck" data-go="mycards">${icFor("cards")}<span style="flex:1;min-width:0"><span class="t">My flashcards</span><br><span class="s">${mdCount() ? `${mdCount()} card${mdCount() === 1 ? "" : "s"} in ${MD().length} deck${MD().length === 1 ? "" : "s"}` : "Make decks of your own and study them"}</span></span>${mdAllDue() ? `<span class="pill md-due">${mdAllDue()} due</span>` : CHEV}</button></div>
     ${learn.length ? `<p class="label">From Learn the basics</p><div class="stack">${learn.map(d => itemDeck(d, true)).join("")}</div>` : ""}
     ${course.length ? `<p class="label">From your Course</p><div class="stack">${shown.map(d => itemDeck(d, true)).join("")}</div>${rest.length ? `<details class="fold"><summary>${rest.length} more decks</summary><div class="stack">${rest.map(d => itemDeck(d, true)).join("")}</div></details>` : ""}` : ""}
     <details class="exbox" style="margin-top:14px"><summary><b>How flashcards work</b></summary><p class="small" style="margin:8px 0 0;line-height:1.6">Read the question, think of the answer, then tap to see it. Say how well you knew it: cards you found hard come back sooner, easy ones later. New cards are added a few each day so it never piles up.</p></details>`);
@@ -2812,7 +2849,7 @@ const allDecks = () => [...YEARS.flatMap(y=>y.decks), ...FARD_DECKS];
 const studyDecks = () => [...activeYears().flatMap(y=>y.decks), ...FARD_DECKS].filter(d => d.cards);
 function historyCard(){                    // extra study, alongside any year: doesn't count towards passing
   const d = FARD_DECKS.find(x => x.id === "history"), books = ["t_qisas", "t_ibnhisham", "t_tarikh_khulafa"].map(bookById).filter(Boolean);
-  return `<details class="module fard" ${S.openHist?"open":""} id="hist"><summary><span class="yr-badge" style="width:44px;height:44px;background:#6B4E2E;color:#fff">${ICON.shelf}</span>
+  return `<details class="module fard" ${S.openHist?"open":""} id="hist"><summary>${icFor("stories")}
       <span class="m-txt"><span class="t">Islamic history</span>
       <span class="s">Extra study for anyone who wants it, alongside any year.</span></span></summary>
     <div class="stack"><p class="sublabel">Questions and answers</p>${itemDeck(d, true)}
@@ -2829,24 +2866,42 @@ function fardAynCard(){                     // Fard al-'Ayn: optional, for anyon
       <p class="sublabel">Tasawwuf</p>${ayy ? `<button class="item" data-read="t_ayyuha|0"><span class="libthumb">${cover(ayy, 34)}</span><span style="flex:1"><span class="t">Ayyuha al-Walad</span><br><span class="s">Imam al-Ghazali's رحمه الله letter of advice to a student</span></span><span class="pill gold">Read</span></button>` : ""}
       <p class="sublabel">The End Times</p>${signs ? itemBook(signs, true) : ""}</div></details>`;
 }
+// ---- the Course: a picture for each year, the real covers of its books, and one clear next step
+const YEAR_ART = { 1:["study", "books", "gold", 0], 2:["masjid", "mushafOpen", "day", 0], 3:["study", "scrollRack", "dawn", 0], 4:["courtyard", "garland", "dusk", 0], 5:["home", "bookcase", "gold", 0], 6:["oasis", "dome", "dusk", 0] };
+const coverBook = b => b.type === "text" ? b : bookById("t_" + b.id) || b;   // a lesson book wears the cover of the text it teaches
+const yearBooks = y => { const seen = new Set(); return [...(y.read || []).map(bookById), ...lessonBooks(y).map(coverBook)].filter(b => b && b.type === "text" && !seen.has(b.id) && seen.add(b.id)); };
+const coverFan = y => `<span class="fan" aria-hidden="true">${yearBooks(y).slice(0, 3).map(b => `<span>${cover(b, 44)}</span>`).join("")}</span>`;
+const yearPct = y => { const st = yearStatus(y), n = st.lt + st.rt; return { d:st.ld + st.rd, n, f:n ? (st.ld + st.rd) / n : 0 }; };
+// what to open next in a year, term by term: in each term its guided lessons (belief first, word sets last), then its books
+function yearNext(y){ const ord = b => (b.type === "words" ? 100 : 0) + MODULES.findIndex(m => m.name === b.subject), left = b => { const d = S.books[b.id] || []; return [...Array(lessonsOf(b)).keys()].find(i => !d.includes(i)); };
+  const reads = (y.read || []).map(bookById).filter(Boolean);
+  for (const t of [1, 2, 3]) {
+    for (const b of lessonBooks(y).filter(b => termOf(y, b) === t).sort((p, q) => ord(p) - ord(q))) { const i = left(b); if (i !== undefined) return { b, i, t, attr:`data-startlesson="${b.id}|${i}"`, sub:`Lesson ${i + 1} of ${lessonsOf(b)}` }; }
+    for (const b of reads.filter(b => termOf(y, b) === t)) { const i = left(b); if (i !== undefined) return { b, i, t, attr:`data-read="${b.id}|${i}"`, sub:`Section ${i + 1} of ${lessonsOf(b)}` }; } }
+  return null; }
+const yearHero = (y, small) => { const q = yearPct(y);
+  return `<div class="yh"><img src="${artURI(YEAR_ART[y.n] || YEAR_ART[1])}" alt=""><div class="yh-t"><span>Year ${y.n}</span><h${small ? 2 : 1}>${esc(y.title)}</h${small ? 2 : 1}></div></div>`; };
+const nextCard = (y, go) => { const nx = loaded(y) ? yearNext(y) : null, q = yearPct(y);
+  return `<div class="yh-b"><div class="yh-p"><span class="bar"><i style="width:${q.d ? Math.max(3, q.f * 100) : 0}%"></i></span><span>${q.d} of ${q.n}</span></div>${nx ? `<div class="yh-n"><span class="cr-c">${cover(coverBook(nx.b), 40)}</span><span class="cr-m"><small>${q.d ? "Up next" : "Start with"}</small><b>${esc(nameOf(nx.b))}</b><span>${nx.sub}</span></span></div><button class="btn" ${nx.attr}>${q.d ? "Continue" : "Start"}</button>` : go || ""}</div>`; };
 function syllabusView(){
+  if (!LEARN) loadLearn().then(() => { if (view.name === "syllabus") render(); });
   const fresh0 = !["y1","place"].includes(S.start) && !Object.keys(S.books||{}).length, rec = recYear(), doneY = y => loaded(y) && y.prepared && yearStatus(y).open;
-  const node = (cls, attr, badge, t, sub, right) => `<li class="tr-node ${cls}"><button class="tr-btn" ${attr}><span class="tr-dot">${badge}</span><span class="tr-txt"><b>${t}</b><span class="small muted">${sub}</span></span>${right || ""}</button></li>`;
-  const fardDone = LEARN && LEARN.length && LEARN.every(u => u.lessons.every(l => learnDone(l.id)));
-  const newHere = fresh0 && !fardDone, chev = `<svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
-  const fard = node(newHere ? "cur" : "", 'data-go="basics"', fardDone ? ICON.check.replace("<svg",'<svg width="14" height="14"') : `<span aria-hidden="true" style="font-weight:800">0</span>`, "The basics (Fard al-'Ayn)", "What every Muslim must know", fardDone ? `<span class="pill ok">Done</span>` : newHere ? `<span class="pill gold">Start here</span>` : chev);
-  const years = YEARS.map(y => { const dn = doneY(y), cur = y.n === rec && !newHere;
-    return node(dn ? "done" : cur ? "cur" : "", `data-year="${y.n}"`, dn ? ICON.check.replace("<svg",'<svg width="14" height="14"') : y.n, `Year ${y.n}`, esc(y.title),
-      dn ? `<span class="pill ok">Done</span>` : cur ? `<span class="pill gold">You are here</span>` : y.prepared ? chev : `<span class="pill">Soon</span>`); }).join("");
-  const m = MODULES.find(x => x.name === S.spec);
-  const spec = node(m ? "done" : "", 'data-spec="1"', ICON.star.replace("<svg",'<svg width="14" height="14"'), "Specialisation", m ? esc(m.name) : "One subject in depth, after the Dawrah", m ? `<span class="pill">Chosen</span>` : chev);
-  return shell(`<h1>Course</h1><p class="muted" style="margin:0 0 4px">The 'alimiyyah course: the classical books, year by year.</p><details class="more" style="margin:0 0 14px"><summary class="small">How the course works</summary><p class="small muted" style="margin:6px 0 0">Five years of the classical texts, then a final year of hadith. Each year has three terms, a test at the end of each, and a plan of what you will know by the end. Study at your own pace. Nothing is locked: the path is a recommendation, and you are free to study any year or book.</p></details>
-    <ol class="tree">${fard}${years}${spec}</ol>
-    ${Object.keys(S.known || {}).length < 30 && !S.placed ? `<button class="card simple-row" data-go="placement">${icFor("qaida")}<span style="flex:1"><b>Already know some Arabic?</b><span class="small muted" style="display:block">Tap the words you know and we'll skip them</span></span>${chev}</button>` : ""}
+  const bn = LEARN && LEARN.length ? LEARN.flatMap(u => u.lessons) : [], bd = bn.filter(l => learnDone(l.id)).length, fardDone = bn.length && bd === bn.length, cur = yearOf(rec), m = MODULES.find(x => x.name === S.spec);
+  const row = (attr, pic, k, t, right, cls = "") => `<li><button class="yr ${cls}" ${attr}>${pic}<span class="yr-m"><small>${k}</small><b>${t}</b></span>${right || CHEV}</button></li>`;
+  const tick = `<span class="yr-ok" role="img" aria-label="Done">${ICON.check.replace("<svg", '<svg width="16" height="16"')}</span>`, thumb = e => `<span class="fan fan-1"><img src="${artURI(e)}" alt=""></span>`;
+  return shell(`<h1>Course</h1><p class="muted" style="margin:0 0 14px">The classical books, year by year, up to the great collections of hadith.</p>
+    <section class="card yh-c"><button class="yh-go" data-year="${cur.n}" aria-label="Open Year ${cur.n}: ${esc(cur.title)}">${yearHero(cur, 1)}</button>${nextCard(cur, `<button class="btn" data-year="${cur.n}">Open Year ${cur.n}</button>`)}</section>
+    <p class="label">The whole path</p><ol class="yrs card">
+      ${row('data-go="basics"', thumb(["masjid", "rug", "dawn", 0]), "Before Year 1", "The basics", fardDone ? tick : fresh0 ? `<span class="pill gold">Start here</span>` : bd ? `<span class="yr-pc">${Math.floor(bd / bn.length * 100)}%</span>` : "")}
+      ${YEARS.map(y => { const q = yearPct(y); return row(`data-year="${y.n}"`, coverFan(y), `Year ${y.n}`, esc(y.title), doneY(y) ? tick : y.n === rec ? `<span class="pill brand">Now</span>` : q.d ? `<span class="yr-pc">${Math.max(1, Math.floor(q.f * 100))}%</span>` : "", y.n === rec ? "cur" : ""); }).join("")}
+      ${row('data-spec="1"', thumb(["nightsky", "starBright", "night", 0]), "After Year 6", m ? `Specialisation: ${esc(m.name)}` : "Specialise in one subject")}</ol>
+    <p class="small muted" style="margin:10px 2px 0">Nothing is locked. The order is a recommendation, and you may open any year or book.</p>
+    <p class="label">Study in other ways</p>
     ${liveBox("", "the classical books")}
-    <p class="label">Extra study</p>${historyCard()}
-    <details class="bp-all"><summary>Reading order for each subject</summary><p class="small muted" style="margin:8px 0">A suggested order of books in each subject. Every book stays open.</p>
-    <div class="stack">${BOOK_PATHS.map(([sub, ids]) => { const bs = ids.map(bookById).filter(Boolean); return bs.length ? `<details class="kitab"><summary><span style="flex:1">${esc(sub)}</span><span class="small muted">${bs.length} books</span></summary><ol class="bpath">${bs.map((b, i) => `<li><button class="linkbtn" data-book="${b.id}">${esc(b.title)}</button>${i === 0 ? ` <span class="pill">Start here</span>` : ""}</li>`).join("")}</ol></details>` : ""; }).join("")}</div></details>`);
+    ${Object.keys(S.known || {}).length < 30 && !S.placed ? `<button class="card simple-row" data-go="placement">${icFor("qaida")}<span style="flex:1"><b>Already know some Arabic?</b><span class="small muted" style="display:block">Tap the words you know and we'll skip them</span></span>${CHEV}</button>` : ""}
+    ${historyCard()}
+    <details class="bp-all"><summary>Reading order for each subject</summary><p class="small muted" style="margin:8px 0">A suggested order of books in each subject.</p>
+    <div class="stack">${BOOK_PATHS.map(([sub, ids]) => { const bs = ids.map(bookById).filter(Boolean); return bs.length ? `<details class="kitab"><summary><span style="flex:1">${esc(sub)}</span><span class="small muted">${bs.length} books</span></summary><div class="shelf-s">${bs.map(b => `<button data-book="${b.id}">${cover(b, 74)}<span>${esc(b.title)}</span></button>`).join("")}</div></details>` : ""; }).join("")}</div></details>`);
 }
 // Recommended order of books in each subject. Only a suggestion: every book stays open.
 const BOOK_PATHS = [
@@ -2892,15 +2947,16 @@ function itemBook(b, open){
     <span><span class="t">${esc(nameOf(b))}</span>${classicOf(b)}<span class="s">${b.type==="words" ? `${L} sets of ${b.per} words` : `${L} short lessons`}</span></span>
     ${!open?ICON.lock:d>=L?`<span class="pill ok">Done</span>`:`<span class="pill">${d}/${L}</span>`}</button>`;
 }
+const cardPic = d => `<span class="cr-c cr-k" style="--kc:${d.color || "var(--brand)"}" aria-hidden="true"><i></i><i>${icP(/vocab|Sarf|Nahw|Arabic/i.test(d.subject || "") ? "alif" : "cards")}</i></span>`;
 function itemDeck(d, open){
   const s = deckStats(d), avail = s.due + Math.min(newLeft(d), s.nw);
-  if (d.opt && !d.cards) return `<button class="item" ${open?`data-deck="${d.id}"`:"disabled"}><span class="ico art-ico">${artFor(d,40)}</span>
-    <span><span class="t">${esc(nameOf(d))}</span>${classicOf(d)}<span class="s">${s.total.toLocaleString()} cards</span></span>
+  if (d.opt && !d.cards) return `<button class="item deck-r" ${open?`data-deck="${d.id}"`:"disabled"}>${cardPic(d)}
+    <span><span class="t">${esc(nameOf(d))}</span><br><span class="s">${s.total.toLocaleString()} cards</span></span>
     ${open?(d.fard?`<span class="pill brand">Start</span>`:`<span class="pill">Optional</span>`):ICON.lock}</button>`;
-  return `<button class="item" ${open?`data-deck="${d.id}"`:"disabled"}><span class="ico art-ico">${artFor(d,40)}</span>
-    <span><span class="t">${esc(nameOf(d))}</span>${classicOf(d)}<span class="s">${s.total.toLocaleString()} cards${open && s.mastered?`, ${s.mastered.toLocaleString()} learnt`:""}</span>
+  return `<button class="item deck-r" ${open?`data-deck="${d.id}"`:"disabled"}>${cardPic(d)}
+    <span><span class="t">${esc(nameOf(d))}</span><br><span class="s">${s.total.toLocaleString()} cards${open && s.mastered?`, ${s.mastered.toLocaleString()} learnt`:""}</span>
     ${open?`<span class="bar" style="display:block;margin-top:6px"><i style="width:${s.mastered/s.total*100}%;background:${d.color}"></i></span>`:""}</span>
-    ${!open?ICON.lock:avail?`<span class="pill brand">${avail} to study</span>`:`<span class="pill ok">Done today</span>`}${d.opt && !d.fard?`<span class="pill" style="margin-left:4px">Optional</span>`:""}</button>`;
+    ${!open?ICON.lock:avail?`<span class="pill brand">${avail} today</span>`:`<span class="pill ok">Done today</span>`}${d.opt && !d.fard?`<span class="pill" style="margin-left:4px">Optional</span>`:""}</button>`;
 }
 function studyTime(h){ const m = (pace) => { const w = h / pace; return w < 9 ? `${Math.max(1, Math.round(w))} weeks` : w < 104 ? `${Math.round(w / 4.3)} months` : `${(w / 52).toFixed(1).replace(/\.0$/, "")} years`; };
   return `About <b>${h.toLocaleString()} hours</b> of study: ${m(5)} at 5 hours a week, ${m(10)} at 10, or ${m(20)} at 20.`; }
@@ -2917,41 +2973,33 @@ function yearView(n){
   const y = yearOf(n), open = loaded(y), st = yearStatus(y);
   const lessons = lessonBooks(y), reads = (y.read||[]).map(id => bookById(id)).filter(Boolean);
   const decks = core(y.decks), extra = [...y.decks.filter(d => d.opt), ...y.books.filter(b => b.opt)], ready = open ? decks.filter(d=>d.cards).reduce((s,d)=>s+deckStats(d).due,0) + newAvail(decks.filter(d=>d.cards)) : 0;
-  const lessonRow = b => { const L = lessonsOf(b), d = bookDone(b); return `<button class="item" ${open?`data-book="${b.id}"`:"disabled"}><span class="ico art-ico">${artFor(b,36)}</span>
-      <span style="flex:1;min-width:0"><span class="kicker" style="margin:0">${esc(b.subject)} · Lessons</span><span class="t" style="display:block">${esc(nameOf(b))}</span></span>
-      ${!open?ICON.lock:d>=L?`<span class="pill ok">Done</span>`:`<span class="pill">${d}/${L}</span>`}</button>`; };
-  const readRow = b => { const L = lessonsOf(b), d = bookDone(b), nxt = Math.min(d, L-1);
-    return `<button class="item" ${open?`data-read="${b.id}|${S.lastRead && S.lastRead.id === b.id ? S.lastRead.i : nxt}"`:"disabled"}><span class="libthumb">${cover(b, 34)}</span>
-      <span style="flex:1;min-width:0"><span class="kicker" style="margin:0">${esc(libSubject(b))} · Read</span><span class="t" style="display:block">${esc(b.title)}</span></span>${!open?ICON.lock:d>=L?`<span class="pill ok">Read</span>`:`<span class="pill">${Math.round(d/L*100)}%</span>`}</button>`; };
-  const terms = [1, 2, 3].map(t => {
-    const ls = lessons.filter(b => termOf(y, b) === t), ds = decks.filter(d => termOf(y, d) === t), rs = reads.filter(b => termOf(y, b) === t);
-    if (!ls.length && !ds.length && !rs.length) return "";
-    const done = ls.every(b => bookDone(b) >= lessonsOf(b)) && rs.every(b => bookDone(b) >= lessonsOf(b)), tt = (S.termTests || {})[`${n}.${t}`];
-    const canTest = ls.some(b => b.type !== "text") || ds.length;
-    return `<section class="stepsec term ${done ? "done" : ""}"><div class="stephead"><span class="s3n">${done ? ICON.check.replace("<svg",'<svg width="13" height="13"') : t}</span><div style="flex:1"><h2>Term ${t}</h2><p class="small muted">${[ls.length && `${ls.length} lesson book${ls.length>1?"s":""}`, ds.length && `${ds.length} flashcard set${ds.length>1?"s":""}`, rs.length && `${rs.length} book${rs.length>1?"s":""} to read`].filter(Boolean).join(", ")}</p></div></div>
-      <div class="stack">${ls.map(lessonRow).join("")}${ds.map(d => itemDeck(d, open)).join("")}${rs.map(readRow).join("")}</div>
-      ${canTest && open ? `<div class="term-test"><span class="small muted">${tt ? `End-of-term test: best <b>${pct(tt.best)}</b>${tt.passed ? " · passed" : ""}` : "End-of-term test: 20 questions on this term's lessons and flashcards."}</span><button class="btn ghost small-btn" data-ttest="${n}.${t}">${tt ? "Retake" : "Take the test"}</button></div>` : ""}</section>`; }).join("");
+  const ring = (f, done) => done ? `<span class="yr-ok" role="img" aria-label="Done">${ICON.check.replace("<svg", '<svg width="16" height="16"')}</span>` : f > 0 ? `<span class="yr-pc">${Math.max(1, Math.floor(f * 100))}%</span>` : CHEV;
+  const row = (attr, pic, t, sub, f, done) => `<li><button class="yr" ${open ? attr : "disabled"}>${pic}<span class="yr-m"><b>${t}</b><small>${sub}</small>${f > 0 && !done ? `<span class="bar"><i style="width:${Math.max(3, f * 100)}%"></i></span>` : ""}</span>${ring(f, done)}</button></li>`;
+  const lessonRow = b => { const L = lessonsOf(b), d = bookDone(b); return row(`data-book="${b.id}"`, `<span class="cr-c">${cover(coverBook(b), 44)}</span>`, esc(nameOf(b)), b.type === "words" ? `${L} word lessons` : `${L} lessons`, d / L, d >= L); };
+  const deckRow = d => { const q = deckStats(d), n = Math.min(q.due + Math.min(newLeft(d), q.nw), 999); return row(`data-deck="${d.id}"`, cardPic(d), esc(nameOf(d)), `${q.total.toLocaleString()} flashcards${open && d.cards && q.mastered && n ? `, ${n} for today` : ""}`, q.mastered / q.total, q.mastered >= q.total); };
+  const readRow = b => { const L = lessonsOf(b), d = bookDone(b); return row(`data-read="${b.id}|${S.lastRead && S.lastRead.id === b.id ? S.lastRead.i : Math.min(d, L - 1)}"`, `<span class="cr-c">${cover(b, 44)}</span>`, esc(b.title), `Read the book, ${L} section${L > 1 ? "s" : ""}`, d / L, d >= L); };
+  const of = t => ({ ls:lessons.filter(b => termOf(y, b) === t), ds:decks.filter(d => termOf(y, d) === t), rs:reads.filter(b => termOf(y, b) === t) }), has = [1, 2, 3].filter(t => { const o = of(t); return o.ls.length + o.ds.length + o.rs.length; });
+  const nx = open ? yearNext(y) : null, t = has.includes(YTERM[n]) ? YTERM[n] : nx ? nx.t : has[0], o = of(t), tt = (S.termTests || {})[`${n}.${t}`], canTest = o.ls.some(b => b.type !== "text") || o.ds.length;
+  const grp = (h, rows) => rows.length ? `<h3 class="yt-h">${h}</h3><ol class="yrs card">${rows.join("")}</ol>` : "";
   return shell(`<button class="back" data-go="syllabus">${ICON.back} Course</button>
-    <p class="kicker" style="margin:0">Year ${n}${y.ar ? ` · <span lang="ar" dir="rtl">${y.ar}</span>` : ""}</p>
-    <h1 style="margin:2px 0 6px">${esc(y.title)}</h1><p class="muted" style="margin:0 0 12px">${esc(y.desc)}</p>
-    ${n > recYear() ? `<div class="notice"><span>We recommend finishing Year ${recYear()} first, but every year is open. Go ahead if you're ready.</span></div>` : ""}
-    <section class="yr-plan"><p class="ab-h">By the end of this year you will</p><ul class="yr-out">${(y.outcomes||[]).map(o => `<li>${esc(o)}</li>`).join("")}</ul>
-      ${y.hours ? `<p class="small muted yr-time">${studyTime(y.hours)}${n === YEARS.length ? " In a madrasa the Dawrah is a full-time year." : ""}</p>` : ""}
-      <div class="yr-prog"><span class="small muted">${st.ld + st.rd} of ${st.lt + st.rt} lessons and sections done</span><div class="bar"><i style="width:${(st.lt + st.rt) ? (st.ld + st.rd) / (st.lt + st.rt) * 100 : 0}%"></i></div></div></section>
-    ${vocabPlan(y)}
+    <section class="card yh-c">${yearHero(y)}${nextCard(y, `<p style="margin:0">${n < YEARS.length ? `Year ${n} is finished. Year ${n + 1} is next.` : "The course is finished, al-hamdu lillah."}</p>${n < YEARS.length ? `<button class="btn" data-year="${n + 1}">Go to Year ${n + 1}</button>` : ""}`)}</section>
+    ${n > recYear() ? `<p class="small muted" style="margin:12px 2px 0">We recommend finishing Year ${recYear()} first, but you may start here if you are ready.</p>` : ""}
+    <details class="card pad yo"><summary><b>What you will know by the end</b></summary><ul class="yr-out">${(y.outcomes||[]).map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+      ${y.hours ? `<p class="small muted" style="margin:10px 0 0">${studyTime(y.hours)}${n === YEARS.length ? " In a madrasa the Dawrah is a full-time year." : ""}</p>` : ""}</details>
+    ${has.length > 1 ? `<div class="yt" role="tablist" aria-label="Terms">${has.map(k => { const q = of(k), dn = q.ls.concat(q.rs).length && q.ls.concat(q.rs).every(b => bookDone(b) >= lessonsOf(b)); return `<button role="tab" aria-selected="${k === t}" class="${k === t ? "on" : ""}" data-yterm="${n}|${k}">Term ${k}${dn ? ICON.check.replace("<svg", '<svg width="14" height="14"') : ""}</button>`; }).join("")}</div>` : ""}
+    <div class="yt-b">${grp("Lessons", o.ls.map(lessonRow))}${grp("Books to read", o.rs.map(readRow))}${grp("Flashcards", o.ds.map(deckRow))}
+    ${canTest && open ? `<button class="card simple-row yt-t" data-ttest="${n}.${t}">${icTile("award", tt && tt.passed ? "green" : "amber")}<span style="flex:1;min-width:0"><b>Term ${t} test</b><span class="small muted" style="display:block">${tt ? `${tt.passed ? "Passed" : "Not passed yet"}, best ${pct(tt.best)}` : "20 questions on this term"}</span></span>${CHEV}</button>` : ""}</div>
+    <p class="label">For the whole year</p>
+    ${open && ct_(st) ? `<button class="card simple-row" data-study="all" ${ready ? "" : "disabled"}>${icFor("cards")}<span style="flex:1;min-width:0"><b>Quick review</b><span class="small muted" style="display:block">${ready ? sessionTxt(ready) : "All done for today"}</span></span>${ready ? CHEV : ""}</button>` : ""}
+    <button class="card simple-row" data-test="${n}" ${open?"":"disabled"}>${icTile("cap", "indigo")}<span style="flex:1;min-width:0"><b>Year ${n} test</b><span class="small muted" style="display:block">${st.best !== null ? `Best so far ${pct(st.best)}` : `${TEST_LEN} questions from the whole year`}</span></span>${CHEV}</button>
     ${liveBox("", `the Year ${n} books`)}
-    ${terms}
-    ${(y.planned || []).length ? `<section class="stepsec yr-planned"><div class="stephead"><div style="flex:1"><h2>Still being added</h2><p class="small muted">Also on this year's curriculum. These will appear here as they are prepared.</p></div></div><div class="stack">${y.planned.map(([sub, t]) => `<div class="item" aria-disabled="true"><span class="ico">${ICON.book || ""}</span><span style="flex:1;min-width:0"><span class="kicker" style="margin:0">${esc(sub)}</span><span class="t" style="display:block">${esc(t)}</span></span><span class="pill">Coming</span></div>`).join("")}</div></section>` : ""}
-    ${extra.length ? `<details class="more yr-extra"><summary>Go further (optional)</summary><p class="small muted" style="margin:8px 0">For students who want more. These never hold up the year.</p><div class="stack">${extra.map(d => d.type === "lines" || d.type === "words" ? lessonRow(d) : itemDeck(d, open)).join("")}</div></details>` : ""}
-    <p class="small muted" style="margin:14px 2px 0">${n < YEARS.length ? `When every term is done, Year ${n+1} is recommended next.` : "When every term is done, the course is complete."}</p>
-    <p class="label" style="margin-top:22px">Revision</p>
-    <section class="stepsec" style="margin-top:6px"><div class="stephead"><div style="flex:1"><h2>Flashcards</h2><p class="small muted">Today's reviews from all of this year's sets.</p></div><span class="small muted">${st.cm.toLocaleString()} of ${st.ct.toLocaleString()} learnt</span></div>
-      ${open ? `<button class="btn" data-study="all" ${ready?"":"disabled"}>${ready ? `Quick Review (${Math.min(ready, SESSION_LEN)} cards)` : "All done for today"}</button>` : ""}</section>
-    <section class="stepsec"><div class="stephead"><div style="flex:1"><h2>End-of-year test</h2><p class="small muted">${TEST_LEN} questions from the whole year.</p></div></div>
-      ${st.best!==null?`<p class="small muted" style="margin:0 0 10px">Best so far: <b>${pct(st.best)}</b></p>`:""}
-      <button class="btn ghost" data-test="${n}" ${open?"":"disabled"}>${st.best!==null?"Try it again":"Take the test"}</button></section>
+    ${vocabPlan(y) ? `<details class="card pad yo"><summary><b>Vocabulary plan</b></summary>${vocabPlan(y)}</details>` : ""}
+    ${extra.length ? `<details class="card pad yo"><summary><b>Go further</b></summary><p class="small muted" style="margin:8px 0">Optional. These never hold up the year.</p><ol class="yrs">${extra.map(d => d.type === "lines" || d.type === "words" ? lessonRow(d) : deckRow(d)).join("")}</ol></details>` : ""}
+    ${(y.planned || []).length ? `<details class="card pad yo"><summary><b>Still being added</b></summary><ul class="yr-out">${y.planned.map(([sub, t]) => `<li>${esc(t)} (${esc(sub)})</li>`).join("")}</ul></details>` : ""}
 `);
 }
+const YTERM = {}, ct_ = st => st.ct > 0, icP = k => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC_P[k]}</svg>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-yterm]"); if (!b) return; const [n, k] = b.dataset.yterm.split("|").map(Number); YTERM[n] = k; HAPTIC(); const y = window.scrollY; render(); window.scrollTo(0, y); });
 function bookView(id){
   const b = YEARS.flatMap(y=>y.books).find(x=>x.id===id); if (b.type === "text") return textView(b);
   const L = lessonsOf(b), done = S.books[id]||[];
@@ -2959,13 +3007,12 @@ function bookView(id){
   const items = [...Array(L).keys()].map(i => {
     const first = b.lines[i*b.per], isDone = done.includes(i), locked = false;
     const label = b.type === "hadith" ? `<span class="t" style="display:block">${esc(snip(first.en, 70))}</span>` : `<span class="t ar" style="display:block;font-weight:700;font-size:1.1rem">${esc(snip(first.ar, 48))}</span>`;
-    return `<button class="item" data-lesson="${i}" ${locked?'disabled style="opacity:.55"':""}>
-      <span class="ico" style="background:${isDone?"var(--ok)":locked?"var(--line)":b.color};font-family:var(--body);font-size:1rem;font-weight:800">${isDone?ICON.check.replace("<svg",'<svg width="20" height="20"'):i+1}</span>
-      <span>${label}<span class="s">Lesson ${i+1} · ${Math.min(b.per, b.lines.length-i*b.per)} ${b.type==="hadith"?"hadith":"lines"}</span></span>
-      ${isDone?`<span class="pill ok">Review</span>`:i === nextIdx?`<span class="pill gold">Next</span>`:""}</button>`; }).join("");
+    return `<li><button class="yr ls" data-lesson="${i}"><span class="ls-n ${isDone ? "ok" : i === nextIdx ? "nx" : ""}">${isDone ? ICON.check.replace("<svg", '<svg width="16" height="16"') : i + 1}</span><span class="yr-m">${label}<small>${Math.min(b.per, b.lines.length - i*b.per)} ${b.type === "hadith" ? "hadith" : b.type === "words" ? "words" : "lines"}</small></span>${CHEV}</button></li>`; }).join("");
   return shell(`<button class="back" data-year="${b.year}">${ICON.back} Year ${b.year}</button>
-    <section class="hero" style="--c:${b.color}"><div class="hero-art">${art(ART_OF[b.id]||"star",b.color,84)}</div><h1>${esc(b.title)}</h1><p>${esc(b.sub)}. ${b.type==="hadith"?"Read each hadith in Arabic and English, then check what you remember.":"Read each line in Arabic and English, then check your understanding."}</p></section>
-    <p class="label">${done.length} of ${L} lessons done</p><div class="stack">${items}</div>`);
+    <section class="bkh"><span class="bkh-c">${cover(coverBook(b), 92)}</span><div><h1>${esc(nameOf(b))}</h1><p class="muted">${esc(b.sub)}</p></div></section>
+    <div class="yh-p" style="margin:0 0 14px"><span class="bar"><i style="width:${done.length ? Math.max(3, done.length / L * 100) : 0}%"></i></span><span>${done.length} of ${L}</span></div>
+    ${nextIdx !== undefined ? `<button class="btn" data-lesson="${nextIdx}" style="margin-bottom:18px">${done.length ? "Continue" : "Start"}: lesson ${nextIdx + 1}</button>` : ""}
+    <ol class="yrs card">${items}</ol>`);
 }
 /* ---- Progress: a clear picture of how you are doing, and what to do next ---- */
 const LEVEL_XP = n => 50 * n * (n - 1);                          // level 1 at 0, 2 at 100, 3 at 300, 4 at 600, 5 at 1000…
@@ -3195,13 +3242,14 @@ function cover(b, w=120){
     <rect width="200" height="290" rx="5" fill="url(#${id}g)"/></svg>`;
 }
 const byline = b => `${esc(b.author)}${b.honor?` <span class="ar">${b.honor}</span>`:""}`;
-const hasEn = b => (META.textsEn||{})[b.file];
+const EN_ONLY = { t_kashf:1 };   // read here in English translation alone
+const hasEn = b => !!((META.textsEn||{})[b.file] || EN_ONLY[b.id]);
 const BOOK_DECK = { t_tahawiyya:"tah_cards", tahawiyya:"tah_cards" };   // a book with flashcards shows a small card badge and a Read / Flashcards choice
 const FC_BADGE = `<span class="fc-badge" title="Flashcards available" aria-label="Flashcards available"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg></span>`;
 function bookCard(b){
   const d = bookDone(b), L = lessonsOf(b);
   return `<button class="bookcard" data-book="${b.id}"><span class="cv">${BOOK_DECK[b.id] ? FC_BADGE : ""}${cover(b, 140)}${d?`<span class="cvbar"><i style="width:${Math.max(4,d/L*100)}%"></i></span>`:""}</span>
-    <span class="bt">${esc(b.title)}</span><span class="ba">${esc(b.author.replace(/^Imams? /,""))}</span></button>`;
+    <span class="bt">${esc(b.title)}</span><span class="ba">${esc(b.author.replace(/^Imams? /,""))}</span>${hasEn(b) ? `<span class="b-en">English</span>` : ""}</button>`;
 }
 // Which school of creed each book follows. Both schools are Ahl al-Sunnah; they differ only in a few secondary questions.
 const SCHOOL = { t_tahawiyya:"Both", t_fiqhakbar:"Maturidi", t_nasafi:"Maturidi", t_umm:"Ash'ari", t_jawhara:"Ash'ari", t_iqtisad:"Ash'ari", t_milal:"Ash'ari", t_munqidh:"Ash'ari", t_ihya:"Ash'ari" };
@@ -3210,7 +3258,7 @@ const SCHOOL_NOTE = { Maturidi:"Maturidi: the school of Imam Abu Mansur al-Matur
 const LIB_SUBJECTS = ["Aqeedah","Fiqh","Usul al-Fiqh","Tasawwuf","Hadith","Tafsir","Tajweed","Seerah","History","Signs of the Hour","Arabic","Mantiq"];
 const libSubject = b => b.subject === "Comparative Aqeedah" ? "Aqeedah" : b.subject;
 function libraryView(){
-  const books = LIB(), last = S.lastRead && bookById(S.lastRead.id), f = LIB_SUBJECTS.includes(S.libSub) ? S.libSub : "";
+  const books = LIB().filter(b => !S.libEn || hasEn(b)), last = S.lastRead && bookById(S.lastRead.id), f = LIB_SUBJECTS.includes(S.libSub) ? S.libSub : "";
   const cont = last ? `<section class="continue lib-cont"><span class="cv">${cover(last, 74)}</span><span style="flex:1;min-width:0"><span class="kicker" style="margin:0">Continue reading</span><b style="display:block">${esc(last.title)}</b>
       <span class="small muted">Section ${S.lastRead.i+1} of ${lessonsOf(last)}</span></span><button class="btn small-btn" data-read="${last.id}|${S.lastRead.i}">Read</button></section>` : "";
   const chips = `<div class="ychips" role="group" aria-label="Subject">${["", ...LIB_SUBJECTS].map(x => `<button class="ychip ${f===x?"on":""}" data-libsub="${x}" aria-pressed="${f===x}">${x||"All"}</button>`).join("")}</div>`;
@@ -3218,12 +3266,12 @@ function libraryView(){
   const shelves = LIB_SUBJECTS.filter(x => !f || x === f).map(x => { const bs = books.filter(b => libSubject(b) === x).sort((a, c) => a.year - c.year);
     return !bs.length ? "" : f ? `<p class="label">${esc(x)} <span class="muted small">${bs.length} books</span></p><div class="shelf">${bs.map(bookCard).join("")}</div>`
       : `<div class="shelf-h"><p class="label">${esc(x)}</p><button class="linkbtn" data-libsub="${esc(x)}">See all ${bs.length}</button></div><div class="shelf row">${bs.map(bookCard).join("")}</div>`; }).join("");
-  const quick = [`<button class="lib-q" data-go="stories">Stories</button>`, hlEntries().length ? `<button class="lib-q" data-go="notes">Your notes · ${hlEntries().length}</button>` : ""].join("");
+  const quick = [`<button class="lib-q ${S.libEn ? "on" : ""}" id="liben" aria-pressed="${!!S.libEn}">With English</button>`, `<button class="lib-q" data-go="stories">Stories</button>`, hlEntries().length ? `<button class="lib-q" data-go="notes">Your notes · ${hlEntries().length}</button>` : ""].join("");
   return shell(`<h1>Library</h1>
     <div class="lib-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="libq" type="search" placeholder="Search books, authors, subjects" value="${esc(S.libQ || "")}" aria-label="Search the Library" autocomplete="off"></div>
     <div class="lib-quick">${quick}</div>
-    <div id="libres">${S.libQ ? libSearch(S.libQ) : `${cont}${chips}${shelves}`}</div>
+    <div id="libres">${S.libQ ? libSearch(S.libQ) : `${cont}${chips}${shelves || `<p class="muted" style="margin-top:20px">No book in this subject has English yet.</p>`}`}</div>
     <p class="small muted" style="margin-top:22px">Arabic texts from the OpenITI corpus.</p>`);
 }
 // Library search: title, Arabic title, author, subject and description, in English or Arabic
@@ -3252,11 +3300,11 @@ function textView(b){
       <h1>${esc(b.title)}</h1><p class="ar booktitle-ar">${esc(b.ar||"")}</p>
       <p class="byline">${byline(b)}</p><p class="small muted" style="margin:0">${esc(b.when||"")}</p></div></section>
     <p style="margin:12px 0 8px">${esc(b.sub)}.</p>${BOOK_NOTE[b.id] ? `<div class="notice book-note"><span>${esc(BOOK_NOTE[b.id])}</span></div>` : ""}
-    <div class="tags" style="margin-bottom:12px"><span class="pill">${esc(b.subject)}</span>${SCHOOL[b.id] ? `<span class="pill gold" title="${esc(SCHOOL_NOTE[SCHOOL[b.id]])}">${SCHOOL[b.id] === "Both" ? "Ash'ari and Maturidi" : esc(SCHOOL[b.id])}</span>` : ""}<span class="pill">${n} chapter${n === 1 ? "" : "s"}</span>${hasEn(b)?`<span class="pill gold">Arabic + English</span>`:`<span class="pill">Arabic</span>`}${(META.textsAudio||{})[b.file]?`<span class="pill ok">${ICON.ear} Narrated</span>`:""}</div>
+    <div class="tags" style="margin-bottom:12px"><span class="pill">${esc(b.subject)}</span>${SCHOOL[b.id] ? `<span class="pill gold" title="${esc(SCHOOL_NOTE[SCHOOL[b.id]])}">${SCHOOL[b.id] === "Both" ? "Ash'ari and Maturidi" : esc(SCHOOL[b.id])}</span>` : ""}<span class="pill">${n} chapter${n === 1 ? "" : "s"}</span>${EN_ONLY[b.id]?`<span class="pill gold">English</span>`:hasEn(b)?`<span class="pill gold">Arabic + English</span>`:`<span class="pill">Arabic only</span>`}${(META.textsAudio||{})[b.file]?`<span class="pill ok">${ICON.ear} Narrated</span>`:""}</div>
     ${done.length?`<div class="spread small muted"><span>${done.length} of ${n} read</span><span>${Math.round(done.length/n*100)}%</span></div><span class="bar" style="display:block;margin:4px 0 10px"><i style="width:${done.length/n*100}%;background:var(--brand)"></i></span>`:""}
     ${next>=0?`${BOOK_DECK[b.id] ? `<div class="rf-choice" role="group" aria-label="How to study this book"><button class="btn" data-read="${b.id}|${next}">${done.length||(S.bkPos||{})[b.id]?"Continue reading":"Open the book"}</button><button class="btn ghost" data-deck="${BOOK_DECK[b.id]}">Flashcards</button></div>` : `<button class="btn" data-read="${b.id}|${next}" style="margin:4px 0 6px">${done.length||(S.bkPos||{})[b.id]?"Continue reading":"Open the book"}</button>`}
       <button class="linkbtn small" id="markread" data-mark="${b.id}" style="display:block;margin:2px 0 8px">I've already read this book</button>`:`<div class="notice">${ICON.check}<span>You've read the whole book, alhamdulillah.</span></div>`}
-    <button class="item notesrow bw-entry" data-go-bw="${b.id}"><span class="mw-ic" aria-hidden="true">ع</span><span style="flex:1;min-width:0"><span class="t">Words in this book</span><br><span class="s">Learn its most common words before you read</span></span><span aria-hidden="true">›</span></button>
+    <button class="item notesrow bw-entry" data-go-bw="${b.id}"><span class="mw-ic" aria-hidden="true">ع</span><span style="flex:1;min-width:0"><span class="t">Words in this book</span><br><span class="s">Learn its most common words before you read</span></span>${CHEV}</button>
     ${(() => { const P = bookPath(b.id); if (!P) return ""; const unread = P.before.filter(x => (S.books[x.id]||[]).length < 1);
       return `<section class="pathbox"><p class="pb-h">${esc(P.sub)} path · book ${P.i+1} of ${P.n}</p>
         ${P.before.length ? `<p class="small" style="margin:0 0 6px">${unread.length ? "Recommended before this book:" : "You've started the books before this one. Good."}</p><div class="pb-chips">${P.before.map(x => `<button class="pb-chip ${(S.books[x.id]||[]).length ? "on" : ""}" data-book="${x.id}">${esc(x.title)}</button>`).join("")}</div>` : `<p class="small" style="margin:0">A good first book in ${esc(P.sub)}.</p>`}
@@ -3265,7 +3313,7 @@ function textView(b){
     ${liveBox(b.id, b.title)}
     ${hlEntries(b.id).length ? `<p class="label">Your highlights and notes</p>${hlListHtml(hlEntries(b.id), false)}` : ""}
     <p class="label">Contents</p>${toc}
-    <p class="small muted" style="margin-top:14px">${T.ai?"The harakat and English are awaiting a teacher's check. ":T.ai_harakat?"The harakat were added by computer and are awaiting a teacher's check. ":""}${T.ai_en?"The English is our own translation and is awaiting a teacher's check. ":""}${hasEn(b)?"":"Arabic text from the OpenITI corpus; English will be added."}</p>`);
+    <p class="small muted" style="margin-top:14px">${T.ai?"The harakat and English are awaiting a teacher's check. ":T.ai_harakat?"The harakat were added by computer and are awaiting a teacher's check. ":""}${T.ai_en?"The English is our own translation and is awaiting a teacher's check. ":""}${hasEn(b)?"":"Arabic text from the OpenITI corpus. This book has no English yet."}</p>`);
 }
 /* Fatḥ al-Bārī: Imam Ibn Ḥajar's commentary on each hadith of Ṣaḥīḥ al-Bukhārī, by the hadith's number (data/sharh/fath/<n/100>.json) */
 const FATH = {};
@@ -3881,7 +3929,9 @@ function lineOrder(b, l){
   return mkQ({ k:"order", q:"Put this line back in order", items, why:l.en }, { rtl:true });
 }
 function startLesson(bookId, idx){
-  const b = YEARS.flatMap(y=>y.books).find(x=>x.id===bookId), lines = b.lines.slice(idx*b.per, idx*b.per+b.per);
+  const b = YEARS.flatMap(y=>y.books).find(x=>x.id===bookId); if (!b) return;
+  if (!b.lines) { const v = view; loadLines(b).then(ok => { if (view !== v || B) return; ok ? startLesson(bookId, idx) : toast("Could not load this lesson. Check your connection."); }); return; }
+  const lines = b.lines.slice(idx*b.per, idx*b.per+b.per); if (!lines.length) return;
   if (b.type === "words") {
     const quiz = shuffle(lines.map((l,k) => wordQuiz(b, l, k)).filter(Boolean)).map(q => ({ kind:"mcq", ...q }));
     const four = shuffle(lines.filter(l => l.ar.length < 24 && l.en.length < 44)).filter((l, i, a) => a.findIndex(x => x.en === l.en || x.ar === l.ar) === i).slice(0, 4);   // last, four pairs at once
@@ -4086,7 +4136,7 @@ function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBa
   app.querySelectorAll("[data-go-bw]").forEach(b => b.onclick = () => { BW = null; go({ name:"bookwords", id:b.dataset.goBw }); });
   app.querySelectorAll("[data-lesson]").forEach(b => b.onclick = () => { if (!b.disabled) startLesson(view.id, +b.dataset.lesson); });
   app.querySelectorAll("[data-deck]").forEach(b => b.onclick = async () => { const d = allDecks().find(d=>d.id===b.dataset.deck);
-    if (d.opt && !d.cards) { b.disabled = true; b.querySelector(".s").textContent = "Loading…"; try { await loadDeck(d); } catch(e){ toast("Could not load this deck. Check your connection."); b.disabled = false; return; } }
+    if (d.opt && !d.cards) { b.disabled = true; const lb = b.querySelector(".s, .small"); if (lb) lb.textContent = "Loading…"; try { await loadDeck(d); } catch(e){ toast("Could not load this deck. Check your connection."); b.disabled = false; return; } }
     if (d.opt) { S.optOn = S.optOn||{}; S.optOn[d.id] = true; save(); }
     startStudy([d]); });
   app.querySelectorAll("[data-study]").forEach(b => b.onclick = () => startStudy(studyDecks()));
@@ -4103,6 +4153,7 @@ function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBa
   const cs = $("#changespec"); if (cs) cs.onclick = () => confirmBox("Change your specialisation? Your progress in the course is kept.", () => { S.spec = null; save(); render(); });
   const cn = $("#continue"); if (cn) cn.onclick = () => { const nl = nextLesson(); if (nl) startLesson(nl.b.id, nl.i); };
   app.querySelectorAll("[data-place]").forEach(b => b.onclick = () => { const n = +b.dataset.place; b.disabled = true; b.textContent = "Preparing the test…"; loadYear(n).then(() => startTest(n, true), () => { toast("Could not load the test. Check your connection."); b.disabled = false; }); });
+  const le = $("#liben"); if (le) le.onclick = () => { S.libEn = !S.libEn; S.libQ = ""; save(); render(); };
   app.querySelectorAll("[data-libsub]").forEach(c => c.onclick = () => { S.libSub = c.dataset.libsub; save(); render(); });
   const la = $("#loadall"); if (la) la.onclick = async () => { la.disabled = true; la.textContent = "Loading the books…"; try { await Promise.all(LIB().map(b => loadText(b.file))); } catch(e){ toast("Some books could not load"); } INDEX = null; render(); };
   const sq = $("#sq"); if (sq && typeof ensureAppIndex === "function" && !APPIDX) ensureAppIndex().then(() => { const x = $("#sq"); if (x && view.name === "search" && norm(x.value).trim().length >= 2) { $("#sres").innerHTML = searchResults(x.value); bindResults(); } });
@@ -4282,7 +4333,7 @@ const IC_P = {
 const IC_COL = ["emerald","teal","cyan","blue","indigo","violet","purple","fuchsia","rose","red","orange","amber","lime","green"];
 const icTile = (name, col, cls = "") => `<span class="it it-${col} ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC_P[name] || IC_P.book}</svg></span>`;
 // each tool's icon and colour, used wherever the tool appears
-const IC_OF = { match:["star","amber"], late:["clock","blue"], breaks:["help","teal"], names:["star","emerald"], calendar:["calendar","green"], fidyah:["coins","rose"], quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
+const IC_OF = { live:["users","teal"], match:["star","amber"], late:["clock","blue"], breaks:["help","teal"], names:["star","emerald"], calendar:["calendar","green"], fidyah:["coins","rose"], quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
   khatam:["users","fuchsia"], wudu:["drop","cyan"], ghusl:["shower","blue"], salah:["rug","indigo"], qadaguide:["history","violet"], umrah:["kaaba","purple"], pilgrim:["kaaba","purple"], hajj:["kaaba","fuchsia"],
   qibla:["compass","rose"], qada:["calendar","red"], zakat:["coins","orange"], inherit:["scale","amber"], stories:["scroll","orange"], lineage:["tree","amber"], family:["home","lime"],
   prophets:["star","green"], cards:["refresh","emerald"], mycards:["cards","teal"], qaida:["alif","blue"], dict:["search","indigo"], techdict:["bookclosed","violet"], glossary:["words","purple"],
@@ -4574,7 +4625,7 @@ function qadaView(){
   const days = c.from && c.to ? qadaCount(c.from, c.to, c.female, c.hayd, c.nifas) : null;
   return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>Qada' prayers</h1>
     <p class="muted" style="margin:0 0 12px">Every missed fard prayer, and witr (wajib in the Hanafi school), stays owed until it is made up. <span class="small">Nur al-Idah, making up missed prayers.</span></p>
-    <button class="item noico" data-guide="qada" style="margin-bottom:12px"><span style="flex:1;min-width:0"><span class="t">How to make them up quickly</span><br><span class="s">The easy intention and the short way to pray each one</span></span><span aria-hidden="true">›</span></button>
+    <button class="item noico" data-guide="qada" style="margin-bottom:12px"><span style="flex:1;min-width:0"><span class="t">How to make them up quickly</span><br><span class="s">The easy intention and the short way to pray each one</span></span>${CHEV}</button>
     ${exBox(QADA_EX, "qad")}
     <section class="card pad"><h2 style="margin-top:0">Work it out</h2>
       <div class="frow"><label>From (when you reached puberty)<input type="date" id="qf" value="${esc(c.from||"")}"></label><label>To (when you began praying regularly)<input type="date" id="qt" value="${esc(c.to||"")}"></label></div>
@@ -4847,7 +4898,7 @@ function salawatView(){
       ${x.story ? `<details class="sal-story"><summary>The story</summary><p>${esc(x.story)}</p></details>` : ""}
       <details class="fold sal-more"><summary>Virtue and source</summary><div class="sal-src">${x.virtue ? `<p><b>Virtue:</b> ${esc(x.virtue)}</p>` : ""}<p><b>Source:</b> ${esc(x.src)}</p>${x.grade ? `<p class="small muted">${esc(x.grade)}</p>` : ""}</div></details></section>`).join("")}
     ${f === "all" && !view.all && list.length > 6 ? `<button class="btn ghost" id="sal-more" style="margin:0 0 14px">Show all ${list.length} salawat</button>` : ""}
-    <button class="item dl-entry" data-go="dalail"><span class="dl-ico ar" aria-hidden="true">د</span><span style="flex:1;min-width:0"><span class="t">Dala'il al-Khayrat</span><br><span class="s">Imam al-Jazuli's salawat, one hizb a day</span></span><span aria-hidden="true">›</span></button>
+    <button class="item dl-entry" data-go="dalail"><span class="dl-ico ar" aria-hidden="true">د</span><span style="flex:1;min-width:0"><span class="t">Dala'il al-Khayrat</span><br><span class="s">Imam al-Jazuli's salawat, one hizb a day</span></span>${CHEV}</button>
     ${SALAWAT.pending ? `<p class="small muted">${esc(SALAWAT.pending)}</p>` : ""}`);
 }
 function bindSalawat(){
@@ -5069,8 +5120,8 @@ function toolsRender(app){
   if (view.name === "duel") { app.innerHTML = duelView(); return true; }
   if (view.name === "pilgrim") { app.innerHTML = shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>Hajj and 'Umrah</h1>
     <p class="muted" style="margin:-4px 0 16px">Which are you performing?</p>
-    <div class="kh-opts"><button class="item tool" data-guide="hajj">${icFor("hajj")}<span style="min-width:0"><span class="t">Hajj</span><br><span class="s">Tamattu', day by day</span></span><span aria-hidden="true">›</span></button>
-    <button class="item tool" data-guide="umrah">${icFor("umrah")}<span style="min-width:0"><span class="t">'Umrah</span><br><span class="s">Step by step, with the du'as</span></span><span aria-hidden="true">›</span></button></div>`); return true; }
+    <div class="kh-opts"><button class="item tool" data-guide="hajj">${icFor("hajj")}<span style="min-width:0"><span class="t">Hajj</span><br><span class="s">Tamattu', day by day</span></span>${CHEV}</button>
+    <button class="item tool" data-guide="umrah">${icFor("umrah")}<span style="min-width:0"><span class="t">'Umrah</span><br><span class="s">Step by step, with the du'as</span></span>${CHEV}</button></div>`); return true; }
   if (view.name === "placement") { app.innerHTML = placementView(); return true; }
   if (view.name === "techdict") { app.innerHTML = techView(); return true; }
   if (view.name === "duas") { app.innerHTML = duasView(view.sec); return true; }
@@ -5137,7 +5188,7 @@ function qaidaView(){
     <span class="bar" style="display:block;margin-bottom:12px"><i style="width:${done.length / QAIDA.lessons.length * 100}%"></i></span>
     <button class="btn" data-qd="${next.n}" style="width:100%;margin-bottom:16px">${done.length ? `Continue: lesson ${next.n}` : "Start lesson 1"}</button>
     <ol class="qd-list">${QAIDA.lessons.map(l => `<li><button class="item qd-row ${done.includes(l.n) ? "on" : ""}" data-qd="${l.n}"><span class="num ${done.includes(l.n) ? "on" : ""}">${done.includes(l.n) ? ICON.check.replace("<svg",'<svg width="14" height="14"') : l.n}</span>
-      <span style="flex:1;min-width:0"><span class="t">${esc(l.t)}</span><span class="s qd-ar" lang="ur" dir="rtl">${esc(l.ar)}</span></span><span aria-hidden="true">›</span></button></li>`).join("")}</ol>
+      <span style="flex:1;min-width:0"><span class="t">${esc(l.t)}</span><span class="s qd-ar" lang="ur" dir="rtl">${esc(l.ar)}</span></span>${CHEV}</button></li>`).join("")}</ol>
     <p class="small muted" style="margin-top:14px">${esc(QAIDA.credit)} Font: KFGQPC Nastaleeq, King Fahd Glorious Qur'an Printing Complex.</p>`);
 }
 function qaidaLesson(n){
@@ -5377,7 +5428,7 @@ function mwAddBox(box, word, rr, ctx){
   draw(); box.appendChild(el);
 }
 function myWordsCard(){ const n = MW().length; if (!n) return ""; const d = mwDue().length;
-  return `<button class="item notesrow" data-go="mywords"><span class="mw-ic" aria-hidden="true">ع</span><span style="flex:1;min-width:0"><span class="t">My words</span><br><span class="s">${n} saved${d ? ` · ${d} to review` : ""}</span></span><span aria-hidden="true">›</span></button>`; }
+  return `<button class="item notesrow" data-go="mywords"><span class="mw-ic" aria-hidden="true">ع</span><span style="flex:1;min-width:0"><span class="t">My words</span><br><span class="s">${n} saved${d ? ` · ${d} to review` : ""}</span></span>${CHEV}</button>`; }
 function myWordsView(){
   if (view.rev) return mwReview();
   const L = MW(), d = mwDue().length;
@@ -5497,7 +5548,7 @@ function myCardsView(){
   if (view.rev) return mdReview();
   if (view.deck) return mdDeckView(mdDeck(view.deck));
   const L = MD(), mw = MW(), due = mdAllDue();
-  const row = (attr, pic, t, s, n) => `<button class="item md-deck" ${attr}><span class="md-pic" aria-hidden="true">${pic}</span><span style="flex:1;min-width:0"><span class="t">${esc(t)}</span><br><span class="s">${s}</span></span>${n ? `<span class="pill md-due">${n} due</span>` : `<span aria-hidden="true">›</span>`}</button>`;
+  const row = (attr, pic, t, s, n) => `<button class="item md-deck" ${attr}><span class="md-pic" aria-hidden="true">${pic}</span><span style="flex:1;min-width:0"><span class="t">${esc(t)}</span><br><span class="s">${s}</span></span>${n ? `<span class="pill md-due">${n} due</span>` : CHEV}</button>`;
   const pics = [["study", "lawh"], ["study", "inkpot"], ["home", "bookcase"], ["study", "pen"], ["study", "scrollsTied"], ["study", "folio"]];
   return shell(`<button class="back" data-go="cards">${ICON.back} Flashcards</button><h1 style="margin-bottom:4px">My flashcards</h1>
     <p class="muted" style="margin:0 0 14px">Make your own cards for anything you want to learn: a du'a, a ruling, a verse, a word. Each card comes back for review just before you would forget it.</p>
@@ -5577,7 +5628,7 @@ const stPic = (s, cls) => `<img class="${cls}" src="${artURI(s.art)}" alt="" dec
 const stThemes = () => { const c = {}; STORIES.stories.forEach(s => s.themes.forEach(t => c[t] = (c[t] || 0) + 1)); return Object.entries(c).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([t]) => t); };
 const stCap = t => t[0].toUpperCase() + t.slice(1);
 function stRow(s){ const r = stRead().includes(s.id);
-  return `<button class="item st-row" data-story="${s.id}"><span class="st-thumb" aria-hidden="true">${stPic(s, "")}</span><span style="flex:1;min-width:0"><span class="t">${esc(s.title)}</span><br><span class="s">${esc(s.person)}</span></span>${r ? `<span class="st-read" aria-label="Read">${ICON.check.replace("<svg", '<svg width="16" height="16"')}</span>` : `<span aria-hidden="true">›</span>`}</button>`; }
+  return `<button class="item st-row" data-story="${s.id}"><span class="st-thumb" aria-hidden="true">${stPic(s, "")}</span><span style="flex:1;min-width:0"><span class="t">${esc(s.title)}</span><br><span class="s">${esc(s.person)}</span></span>${r ? `<span class="st-read" aria-label="Read">${ICON.check.replace("<svg", '<svg width="16" height="16"')}</span>` : CHEV}</button>`; }
 function storiesView(){
   if (!STORIES) { loadStories().then(() => { if (view.name === "stories" || view.name === "story") render(); }); return shell(`<p class="muted">Loading…</p>`); }
   const col = view.col || "all", th = view.theme || "", L = STORIES.stories.filter(s => (col === "all" || s.col === col) && (!th || s.themes.includes(th)));
@@ -5681,7 +5732,7 @@ function termsView(){
     <div id="tm-top" ${TMV.q ? "hidden" : ""}><div class="tm-subs">${TECH_SUBJ.slice(1).map(([id, n]) => `<button class="pb-chip ${TMV.s === id ? "on" : ""}" data-tms="${id}" aria-pressed="${TMV.s === id}">${n}</button>`).join("")}</div>
       <div class="card pad nm-top"><div><b id="tm-n">${k} of ${L.length} known</b><div class="bar" style="margin-top:8px"><i id="tm-b" style="width:${k / L.length * 100}%"></i></div></div><button class="btn small-btn" id="tmtest">Practise</button></div></div>
     <div id="tml">${tmRows()}</div>
-    <button class="item" id="tmfull2" style="margin-top:16px"><span style="flex:1"><span class="t">Full dictionaries, in Arabic</span><br><span class="s">Thousands of terms from al-Jurjani, al-Nasafi and al-Qunawi, for advanced students</span></span><span aria-hidden="true">›</span></button>`);
+    <button class="item" id="tmfull2" style="margin-top:16px"><span style="flex:1"><span class="t">Full dictionaries, in Arabic</span><br><span class="s">Thousands of terms from al-Jurjani, al-Nasafi and al-Qunawi, for advanced students</span></span>${CHEV}</button>`);
 }
 function tmTest(){
   const K = S.terms || {}, all = TERMS.filter(t => t[0] === TMV.s), un = shuffle(all.filter(t => !K[tmKey(t)])), ten = [...un, ...shuffle(all.filter(t => K[tmKey(t)]))].slice(0, 10), wr = (t, i) => shuffle(all.filter(x => x !== t && x[i] !== t[i])).slice(0, 3).map(x => x[i]);
@@ -5941,8 +5992,8 @@ function bindLive(){
 function liveBox(bookId, label){
   const s = LIVE ? liveSplit(LIVE, bookId) : null, n = s ? s.live.length + s.next.length : 0;
   if (!LIVE) loadLive().then(() => { const el = document.querySelector(`[data-livebox="${bookId || ""}"]`); if (el) el.outerHTML = liveBox(bookId, label); });
-  return `<button class="tutor" data-livebox="${bookId || ""}" data-golive="${bookId || ""}"><div style="flex:1;min-width:0;text-align:left"><b>${s && s.live.length ? `<span class="live-dot" aria-hidden="true"></span>Live now: ` : ""}Study with a teacher</b>
-    <span class="small muted" style="display:block">${n ? `${n} live or upcoming class${n > 1 ? "es" : ""}${bookId ? " on this book" : ""}, and recordings.` : `Live classes on ${esc(label)} from our madrasa, and recordings.`}</span></div><span class="pill">Open</span></button>`;
+  return `<button class="tutor" data-livebox="${bookId || ""}" data-golive="${bookId || ""}">${icFor("live")}<div style="flex:1;min-width:0;text-align:left"><b>${s && s.live.length ? `<span class="live-dot" aria-hidden="true"></span>Live now: ` : ""}Study with a teacher</b>
+    <span class="small muted" style="display:block">${n ? `${n} live or upcoming class${n > 1 ? "es" : ""}${bookId ? " on this book" : ""}, and recordings.` : `Live classes on ${esc(label)} from our madrasa, and recordings.`}</span></div>${CHEV}</button>`;
 }
 
 /* ============================ TRANSLITERATION ============================
@@ -6175,8 +6226,8 @@ function basicsView(){
           ${nxt < 0 ? `<button class="btn small-btn ${cert ? "ghost" : ""}" data-final="${u.id}">${cert ? "Retake the final test" : "Take the final test"}</button>` : ""}
           <div class="bp-lk"><button class="linkbtn small" data-lpath="${u.id}">All ${n} lessons</button><button class="linkbtn small" data-notes="${u.id}">Notes to revise</button></div>
           <p class="small muted">${esc(u.book || "")}</p></div></details></li>`; }).join("")}</ol>
-    <button class="item noico" data-go="glossary" style="margin-top:14px"><span style="flex:1"><span class="t">Words to know</span><br><span class="s">Wudu, fard, sunnah, najasah… every term from the lessons, explained simply</span></span><span class="pill">Open</span></button>
-    <button class="item noico" data-go="syllabus" style="margin-top:8px"><span style="flex:1"><span class="t">After the basics: the Course</span><br><span class="s">The classical books year by year, for students of knowledge</span></span><span class="pill">Open</span></button>`);
+    <button class="item noico" data-go="glossary" style="margin-top:14px"><span style="flex:1"><span class="t">Words to know</span><br><span class="s">Wudu, fard, sunnah, najasah… every term from the lessons, explained simply</span></span>${CHEV}</button>
+    <button class="item noico" data-go="syllabus" style="margin-top:8px"><span style="flex:1"><span class="t">After the basics: the Course</span><br><span class="s">The classical books year by year, for students of knowledge</span></span>${CHEV}</button>`);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-final]"); if (b) startFinal(b.dataset.final); });
 
@@ -6416,7 +6467,7 @@ function askAnswer(q){
     <p class="ask-t">${esc(top.t)}</p><p class="ask-x">${esc(top.x.replace(/^.*?\. /, m => top.kind === "Question" ? `${m}` : m))}</p>
     <p class="small muted" style="margin:6px 0 0">${esc(top.where)}${top.src && top.src !== top.where ? ` · Source: ${esc(top.src)}` : ""}</p>
     <button class="linkbtn small" data-ask="0">${top.open.a === "card" ? "See it in the flashcards" : "Open it"}</button>
-    ${more.length ? `<p class="small muted" style="margin:12px 0 4px"><b>Also in our sources</b></p>${more.map((h, i) => `<button class="item ah" data-ask="${i + 1}"><span style="min-width:0"><span class="t" style="display:block">${esc(snip(h.t, 90))}</span><span class="s" style="display:block">${esc(snip(h.x, 110))}</span><span class="s ah-w">${esc(h.where)}</span></span><span aria-hidden="true">›</span></button>`).join("")}` : ""}
+    ${more.length ? `<p class="small muted" style="margin:12px 0 4px"><b>Also in our sources</b></p>${more.map((h, i) => `<button class="item ah" data-ask="${i + 1}"><span style="min-width:0"><span class="t" style="display:block">${esc(snip(h.t, 90))}</span><span class="s" style="display:block">${esc(snip(h.x, 110))}</span><span class="s ah-w">${esc(h.where)}</span></span>${CHEV}</button>`).join("")}` : ""}
     ${askTopicHTML(q, true)}
     <p class="small muted ask-note">These are the words of our lessons and books, found by matching your question. For your own situation, ask a scholar you trust.</p></section>`;
 }
@@ -6434,7 +6485,7 @@ function appResults(q){
   if (!APPHITS.length) return "";
   return `<p class="label">In the app (${APPHITS.length === 40 ? "first 40" : APPHITS.length})</p><div class="stack">${APPHITS.map((h, i) => `<button class="item ah" data-ah="${i}">
     <span style="min-width:0"><span class="ah-k">${esc(h.kind)}</span><span class="t" style="display:block">${esc(h.t)}</span>${h.x ? `<span class="s" style="display:block">${esc(snip(h.x, 120))}</span>` : ""}
-    <span class="s ah-w">${esc(h.where)}${h.src ? ` · Source: ${esc(h.src)}` : ""}</span></span><span aria-hidden="true">›</span></button>`).join("")}</div>`;
+    <span class="s ah-w">${esc(h.where)}${h.src ? ` · Source: ${esc(h.src)}` : ""}</span></span>${CHEV}</button>`).join("")}</div>`;
 }
 function openAppHit(h){
   const o = h.open;
@@ -6527,8 +6578,8 @@ function askTopicHTML(q, hasAnswer){
   const lib = id => LIBRARY.find(x => x.file === id);
   const intro = !hasAnswer && L[0] ? `<p class="ask-t">${esc(L[0].l.title)}</p><p class="ask-x">${esc(L[0].l.cards.slice(0, 2).map(c => c.x).join(" "))}</p><p class="small muted" style="margin:6px 0 0">${esc(L[0].u.title)} · Source: ${esc(L[0].l.cards[0].src || "")}</p>` : "";
   return `<div id="asktopic">${intro}
-    ${L.length ? `<p class="small muted" style="margin:12px 0 4px"><b>Lessons on ${esc(T[0][1])}</b></p>${L.map((x, i) => `<button class="item ah" data-askl="${i}"><span style="min-width:0"><span class="t" style="display:block">${esc(x.l.title)}</span><span class="s" style="display:block">${esc(snip(x.l.about || "", 110))}</span><span class="s ah-w">${esc(x.u.title)}</span></span><span aria-hidden="true">›</span></button>`).join("")}` : ""}
-    ${H.length ? `<p class="small muted" style="margin:12px 0 4px"><b>Read more in our books</b></p>${H.map((h, i) => { const b = lib(h.bid); return b ? `<button class="item ah" data-askh="${i}"><span style="min-width:0"><span class="t ${hasAr(h.h) ? "ar" : ""}" style="display:block;${hasAr(h.h) ? "text-align:right" : ""}">${esc(h.h)}</span>${h.he ? `<span class="s" style="display:block">${esc(h.he)}</span>` : ""}<span class="s ah-w">${esc(b.title)}</span></span><span aria-hidden="true">›</span></button>` : ""; }).join("")}` : ""}</div>`;
+    ${L.length ? `<p class="small muted" style="margin:12px 0 4px"><b>Lessons on ${esc(T[0][1])}</b></p>${L.map((x, i) => `<button class="item ah" data-askl="${i}"><span style="min-width:0"><span class="t" style="display:block">${esc(x.l.title)}</span><span class="s" style="display:block">${esc(snip(x.l.about || "", 110))}</span><span class="s ah-w">${esc(x.u.title)}</span></span>${CHEV}</button>`).join("")}` : ""}
+    ${H.length ? `<p class="small muted" style="margin:12px 0 4px"><b>Read more in our books</b></p>${H.map((h, i) => { const b = lib(h.bid); return b ? `<button class="item ah" data-askh="${i}"><span style="min-width:0"><span class="t ${hasAr(h.h) ? "ar" : ""}" style="display:block;${hasAr(h.h) ? "text-align:right" : ""}">${esc(h.h)}</span>${h.he ? `<span class="s" style="display:block">${esc(h.he)}</span>` : ""}<span class="s ah-w">${esc(b.title)}</span></span>${CHEV}</button>` : ""; }).join("")}` : ""}</div>`;
 }
 document.addEventListener("click", e => {
   const l = e.target.closest("[data-askl]"), h = e.target.closest("[data-askh]"); if (!ASK_TOPIC || (!l && !h)) return;
@@ -9088,7 +9139,7 @@ function qasaidView(id){
   const P = QSD.poems;
   if (!id) return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1 style="margin-bottom:4px">Qasida Collection</h1>
     <p class="muted" style="margin:0 0 14px">Poems in praise of the Prophet ﷺ to read and recite, each with an English translation.</p>
-    ${QSD.langs.map(([l, name]) => { const ps = P.filter(p => p.lang === l); return ps.length ? `<p class="label">${esc(name)}</p><div class="stack">${ps.map(p => `<button class="item qsd-row" data-qsd="${p.id}"><span class="qsd-tx"><span class="t">${esc(p.t)}</span><span class="qsd-arl" lang="${p.lang === "tr" ? "tr" : p.lang}" dir="${p.lang === "tr" ? "ltr" : "rtl"}">${esc(p.ar)}</span><span class="s">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""}${(n => n ? ` · ${n} verses` : "")(p.parts.reduce((n, x) => n + x.v.length, 0))}</span></span><span aria-hidden="true">›</span></button>`).join("")}</div>` : ""; }).join("")}
+    ${QSD.langs.map(([l, name]) => { const ps = P.filter(p => p.lang === l); return ps.length ? `<p class="label">${esc(name)}</p><div class="stack">${ps.map(p => `<button class="item qsd-row" data-qsd="${p.id}"><span class="qsd-tx"><span class="t">${esc(p.t)}</span><span class="qsd-arl" lang="${p.lang === "tr" ? "tr" : p.lang}" dir="${p.lang === "tr" ? "ltr" : "rtl"}">${esc(p.ar)}</span><span class="s">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""}${(n => n ? ` · ${n} verses` : "")(p.parts.reduce((n, x) => n + x.v.length, 0))}</span></span>${CHEV}</button>`).join("")}</div>` : ""; }).join("")}
     <p class="small muted" style="margin-top:18px">The Qasida Collection Library is shared with permission from qasidacollection.com. The other English translations are our own.</p>`);
   const p = P.find(x => x.id === id); if (!p) return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button><p class="muted">This poem isn't in the collection.</p>`);
   if (p.src) return qsdDiwan(p);
@@ -9261,7 +9312,7 @@ function khatamView(){
   return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>Esaal-e-Sawaab</h1>
     <p class="muted" style="margin:0 0 16px">Start a khatam for someone and send the link. Each person picks what they will read, and everyone sees what is left.</p>
     <button class="btn" id="khnew">Start a New Khatam</button>
-    ${mine.length ? `<p class="label">Your Khatams</p><div class="stack">${mine.map(k => `<div class="kh-swipe"><button class="kh-del" data-kdel="${esc(k.id)}" tabindex="-1">Remove</button><button class="item kh-it" data-kh="${esc(k.id)}">${icFor("khatam")}<span style="min-width:0"><span class="t">${esc(k.f || k.t)}</span><br><span class="s">${esc(k.t)}</span></span><span aria-hidden="true">›</span></button></div>`).join("")}</div><p class="small muted" style="margin:8px 2px 0">Swipe left on a khatam to remove it from this list.</p>` : ""}
+    ${mine.length ? `<p class="label">Your Khatams</p><div class="stack">${mine.map(k => `<div class="kh-swipe"><button class="kh-del" data-kdel="${esc(k.id)}" tabindex="-1">Remove</button><button class="item kh-it" data-kh="${esc(k.id)}">${icFor("khatam")}<span style="min-width:0"><span class="t">${esc(k.f || k.t)}</span><br><span class="s">${esc(k.t)}</span></span>${CHEV}</button></div>`).join("")}</div><p class="small muted" style="margin:8px 2px 0">Swipe left on a khatam to remove it from this list.</p>` : ""}
     <p class="small muted" style="margin-top:18px">Your name shows beside what you choose to read. Nothing else about you is stored.</p>`);
 }
 const AR_NUM = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
@@ -9485,6 +9536,7 @@ window.addEventListener("popstate", e => {
   if (st.y) { const y = st.y; requestAnimationFrame(() => window.scrollTo(0, y)); setTimeout(() => { if (Math.abs(window.scrollY - y) > 40 && window.scrollY < 5) window.scrollTo(0, y); }, 250); }
 });
 function goUp(to, id){ const p = NAVK[NAVI - 1]; if (p && p.name === to && (p.id || "") === (id || "") && (history.state || {}).i === NAVI && NAVI > 0) history.back(); else go(id ? { name:to, id } : { name:to }); }
+function appBar(){ const bar = document.querySelector("#app > .topbar"), bk = document.querySelector("#app > main > .back:first-child"), br = bar && bar.querySelector(".brandmark"); if (bk && br) { br.replaceWith(bk); bar.classList.add("inner"); } }
 function fixBack(){
   const o = TABFROM[view.name];
   document.querySelectorAll("#app .back[data-go]").forEach(b => { let to = b.dataset.go;
@@ -9492,11 +9544,11 @@ function fixBack(){
     b.onclick = () => goUp(to); });
   if (o && !TABROOT[view.name]) document.querySelectorAll("nav.tabs button").forEach(b => b.dataset.go === o ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
 }
-{ const base = render; render = function(){ const r = base.apply(this, arguments); fixBack(); return r; };
+{ const base = render; render = function(){ const r = base.apply(this, arguments); fixBack(); appBar(); return r; };
   let had = false; new MutationObserver(() => { const now = !!document.querySelector("#app .player #quit"); if (now && !had) navGuard(); had = now; }).observe(document.getElementById("app"), { childList:true }); }
 
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=450b1f1db8").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=603c93d2ae").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
