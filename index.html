@@ -1911,7 +1911,6 @@ main>.simple-row,main>.tutor{margin-top:10px}
 .yc-t b{-webkit-line-clamp:3}
 .today .btn.ts-b{width:100%;margin:4px 0 12px;background:var(--brand);color:var(--on-brand,#fff);box-shadow:0 4px 0 color-mix(in srgb,var(--brand) 70%,#000)}
 .shelf.row{content-visibility:auto;contain-intrinsic-size:auto 250px}.pr,.pring{will-change:transform}
-.card.fq{padding:0;margin:0 0 18px}.fq details{margin:0;padding:0 16px;border:0;border-top:1px solid var(--line)}.fq details:first-child{border-top:0}.fq summary{display:flex;align-items:center;gap:12px;margin:0;padding:15px 0;color:var(--ink);font-weight:600;font-size:1rem;line-height:1.4;cursor:pointer;list-style:none}.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.fq [open]>summary::after{transform:translateY(2px) rotate(225deg)}.fq p{margin:0 0 12px;line-height:1.55}.rw .sec-h{margin-top:28px}
 .yc-b .cover:nth-child(1):nth-last-child(2){left:44px}.yc-b .cover:nth-child(2):last-child{left:98px}
 .yc-e .yc-i{position:absolute;width:88px;height:88px;border-radius:24px;box-shadow:0 8px 18px rgba(0,0,0,.35)}.yc-e .yc-i svg{width:74%;height:74%}.yc-e .yc-i:nth-child(1){left:58px;bottom:34px;z-index:3}.yc-e .yc-i:nth-child(2){left:112px;bottom:16px;z-index:2;transform:rotate(9deg)}.yc-e .yc-i:nth-child(3){left:4px;bottom:16px;z-index:1;transform:rotate(-9deg)}
 /* speed: one light movement as a page opens, nothing looping behind the scenes, and rows below the screen are drawn only when reached */
@@ -1921,6 +1920,7 @@ nav.tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;b
 #app>main.ent{animation:pg-in .2s ease-out}@keyframes pg-in{from{opacity:0;transform:translateY(8px)}}
 .bp-p .bar i,.lc-bar i,.lc-ill{animation:none}
 .ent .sbts .bar i{animation:none}.ent .pring circle+circle{animation-duration:.5s}.streak.on svg,.chip.streak.on svg{animation:none}.lcard.up-next .lc-emi{animation:fn-bob 2.2s ease-in-out 2}.md.ok .md-a,.st-day-img{animation:none}.mdl-r{animation:md-fade .8s .5s backwards}.mdl-s{animation:md-sp .5s backwards}}
+.askbox .ask-t{font-size:1.12rem;line-height:1.4;font-weight:700}.ask-a{display:flex;align-items:center;gap:16px;margin:14px 0 0}.ask-a .btn{width:auto}.ask-m{margin-top:14px;border-top:1px solid var(--line)}.ask-m>summary{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-weight:600;color:var(--ink);cursor:pointer;list-style:none}.ask-m>summary::-webkit-details-marker{display:none}.ask-m>summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}.ask-m[open]>summary::after{transform:rotate(225deg)}.sq-q .item{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}.sq-q{grid-template-columns:minmax(0,1fr)}.sq-q .item{width:100%;min-width:0}.sq-q .item>svg{flex:none;margin:0;position:static;transform:none}.sq-q .sq-l{flex:1 1 0;min-width:0;white-space:normal;font-weight:600;font-size:1rem;line-height:1.35;text-align:start}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -1928,7 +1928,7 @@ nav.tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;b
 <script>
 "use strict";
 /* ============================ SYLLABUS ============================ */
-const META = {"decks": {"n_a1": 483, "hidaya1": 6454, "burda": 336, "n_a2": 513, "proofs": 228, "nuqaya": 2519, "qatr": 1875, "poetry": 4971, "tah_cards": 86, "ajr": 150, "hidaya3": 6490, "roots": 1000, "themed": 6012, "iqtisad": 1413, "mufradat": 1630, "msa2": 3372, "ghawth": 232, "mercy": 770, "quran": 500, "fard_aqeedah": 57, "jalalayn_amma": 527, "fard_zakat": 92, "hidaya2": 5901, "qushayri": 578, "v_a1": 150, "msa1": 3400, "fard_halal": 50, "v_a2": 300, "v_b1": 550, "verbs1": 700, "tajwid": 80, "n_b2": 506, "fard_salah": 432, "mughni": 751, "quduri": 2441, "seerah1": 74, "qasaid": 4090, "jalalayn": 6121, "philosophy": 3699, "izzi": 471, "fard_words": 231, "alfiyya": 1257, "nouns1k": 694, "bina": 241, "naqsh": 1391, "fard_tahara": 206, "v_b2": 304, "mantiq": 54, "kanz": 1433, "n_b1": 521, "verbs2": 700, "nur": 1083, "history": 52, "hidaya4": 6376, "fuqaha": 3548, "shamail_qa": 49, "ithaf": 311, "sharhizzi": 2488, "nasafiyyah": 1401, "sirr": 536, "fard_sawm": 74}, "lines": {"irab": 78, "tahawiyya": 108, "jazariyya": 108, "signs2": 179, "arbain": 137, "signs": 83, "jawhara": 142, "juz_amma": 527, "majalla": 99, "bayquniyya": 34, "umm": 57}, "texts": {"tahawiyya_full": 11, "mukhtar": 154, "ayyuha": 5, "lubb": 32, "burda": 17, "bidaya": 48, "radd": 2967, "nuzha": 72, "shamail": 58, "fusul": 95, "ghunya": 400, "qatr": 92, "ibnmajah": 1424, "ihya": 997, "abudawud": 1882, "mabsut": 2650, "milal": 256, "kafiya": 103, "kashf": 156, "riyad": 373, "adhkar": 365, "fiqh_akbar": 27, "maraqi": 92, "muwatta": 703, "nawawi_seerah": 17, "iqtisad": 63, "usul_sarakhsi": 242, "azhari": 33, "jazariyya": 19, "miatamil": 61, "tuhfa": 217, "nuryaqin": 246, "nasafi": 561, "risala": 105, "maqamat": 60, "tirmidhi": 2265, "maqayis": 206, "arbain": 45, "tawdih": 117, "ajurrumiyya": 25, "shifa": 185, "mughni": 138, "quduri": 119, "manar": 4, "jalalayn": 252, "isaghuji": 36, "muslim": 758, "tarifat": 59, "alfiyya": 82, "talkhis": 33, "jawhara": 12, "husn_maqsid": 4, "tamhid": 49, "hikam": 19, "qut": 492, "qisas": 173, "hidayatnahw": 325, "tabyin": 885, "kanz": 200, "mukhtasar_maani": 73, "baydawi": 3458, "mizan_usul": 148, "hidaya": 456, "tarikh_khulafa": 190, "nihaya_fitan": 431, "nahwmir": 144, "sharh_maani": 597, "nasai": 2514, "mishkat": 847, "taarruf": 60, "nur_idah": 263, "usul_shashi": 103, "fitan": 131, "badai": 1738, "majalla": 74, "ikhtiyar": 1049, "bayquniyya": 1, "tadhkira": 356, "shatibiyya": 77, "tajrid": 243, "tibyan": 25, "umm": 6, "bukhari": 780, "munqidh": 16, "ibnhisham": 2164}, "textsAudio": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": false, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": false, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsAi": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": true, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": true, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": true, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsEn": {"tahawiyya_full": true, "mukhtar": false, "ayyuha": true, "lubb": false, "burda": true, "bidaya": true, "radd": false, "nuzha": false, "shamail": true, "fusul": false, "ghunya": false, "qatr": true, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": true, "iqtisad": false, "usul_sarakhsi": false, "azhari": true, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": true, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": true, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": true, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": true, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": true, "bukhari": true, "munqidh": false, "ibnhisham": false}};
+const META = {"decks": {"n_a1": 483, "hidaya1": 6454, "burda": 336, "n_a2": 513, "proofs": 228, "nuqaya": 2519, "qatr": 1875, "poetry": 4971, "tah_cards": 86, "ajr": 150, "hidaya3": 6490, "roots": 1000, "themed": 6012, "iqtisad": 1413, "mufradat": 1630, "msa2": 3372, "ghawth": 232, "mercy": 770, "quran": 500, "fard_aqeedah": 57, "jalalayn_amma": 527, "fard_zakat": 92, "hidaya2": 5901, "qushayri": 578, "v_a1": 150, "msa1": 3400, "fard_halal": 50, "v_a2": 300, "v_b1": 550, "verbs1": 700, "tajwid": 80, "n_b2": 506, "fard_salah": 432, "mughni": 751, "quduri": 2441, "seerah1": 74, "qasaid": 4090, "jalalayn": 6121, "philosophy": 3699, "izzi": 471, "fard_words": 231, "alfiyya": 1257, "nouns1k": 694, "bina": 241, "naqsh": 1391, "fard_tahara": 206, "v_b2": 304, "mantiq": 54, "kanz": 1433, "n_b1": 521, "verbs2": 700, "nur": 1083, "history": 52, "hidaya4": 6376, "fuqaha": 3548, "shamail_qa": 49, "ithaf": 311, "sharhizzi": 2488, "nasafiyyah": 1401, "sirr": 536, "fard_sawm": 74}, "lines": {"irab": 78, "tahawiyya": 108, "jazariyya": 108, "signs2": 179, "arbain": 137, "signs": 83, "jawhara": 142, "juz_amma": 527, "majalla": 99, "bayquniyya": 34, "umm": 57}, "texts": {"tahawiyya_full": 11, "mukhtar": 154, "ayyuha": 5, "lubb": 32, "burda": 17, "bidaya": 48, "radd": 2967, "nuzha": 72, "shamail": 58, "fusul": 95, "ghunya": 400, "qatr": 92, "ibnmajah": 1424, "ihya": 997, "abudawud": 1882, "mabsut": 2650, "milal": 256, "kafiya": 103, "kashf": 156, "riyad": 373, "adhkar": 365, "fiqh_akbar": 27, "maraqi": 92, "muwatta": 703, "nawawi_seerah": 17, "iqtisad": 63, "usul_sarakhsi": 242, "azhari": 33, "jazariyya": 19, "miatamil": 61, "tuhfa": 217, "nuryaqin": 246, "nasafi": 561, "risala": 105, "maqamat": 60, "tirmidhi": 2265, "maqayis": 206, "arbain": 45, "tawdih": 117, "ajurrumiyya": 25, "shifa": 185, "mughni": 138, "quduri": 119, "manar": 4, "jalalayn": 252, "isaghuji": 36, "muslim": 758, "tarifat": 59, "alfiyya": 82, "talkhis": 33, "jawhara": 12, "husn_maqsid": 4, "tamhid": 49, "hikam": 19, "qut": 492, "qisas": 173, "hidayatnahw": 325, "tabyin": 885, "kanz": 200, "mukhtasar_maani": 73, "baydawi": 3458, "mizan_usul": 148, "hidaya": 456, "tarikh_khulafa": 190, "nihaya_fitan": 431, "nahwmir": 144, "sharh_maani": 597, "nasai": 2514, "mishkat": 847, "taarruf": 60, "nur_idah": 263, "usul_shashi": 103, "fitan": 131, "badai": 1738, "majalla": 74, "ikhtiyar": 1049, "bayquniyya": 1, "tadhkira": 356, "shatibiyya": 77, "tajrid": 243, "tibyan": 25, "umm": 6, "bukhari": 780, "munqidh": 16, "ibnhisham": 2164, "ridwi": 12}, "textsAudio": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": false, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": false, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsAi": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": true, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": true, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": true, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false, "ridwi": false}, "textsEn": {"tahawiyya_full": true, "mukhtar": false, "ayyuha": true, "lubb": false, "burda": true, "bidaya": true, "radd": false, "nuzha": false, "shamail": true, "fusul": false, "ghunya": false, "qatr": true, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": true, "iqtisad": false, "usul_sarakhsi": false, "azhari": true, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": true, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": true, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": true, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": true, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": true, "bukhari": true, "munqidh": false, "ibnhisham": false, "ridwi": false}};
 const YEARS = [   // THE COURSE PLAN: the six-year madrasa curriculum. To move or add something, edit this list only: decks are in data/decks/<id>.json, lesson books in data/lines/<id>.json, full texts are LIBRARY ids (read:[...]). term: 1-3. opt: optional, never gates a year. planned: [subject, title] still being added.
  { n:1, hours:140, title:"Foundations", ar:"السَّنَةُ الْأُولَى", desc:"How Arabic verbs are built, the first book of nahw, everyday Arabic, the fiqh of worship from Nur al-Idah, the creed of al-Tahawi, the Forty Hadith, Ayyuha al-Walad and the life of the Prophet ﷺ.",
    outcomes:["Build any regular verb in its past, present and verbal-noun forms (Bina' al-Af'al)", "Parse a simple sentence with al-Ajurrumiyyah and its commentary", "Know the fiqh of purification, prayer and fasting from Nur al-Idah", "State the creed of Ahl al-Sunnah with al-'Aqidah al-Tahawiyyah", "Know the Forty Hadith of Imam al-Nawawi and the life of the Prophet ﷺ", "Know about 2,500 everyday Arabic words: 1,500 nouns and 1,000 verbs (CEFR A1 to B1)"],
@@ -2060,6 +2060,7 @@ const LIBRARY = [
   [3,"t_tarikh_khulafa","tarikh_khulafa","History","Tārīkh al-Khulafāʾ","تَارِيخُ الْخُلَفَاءِ","Imam Jalāl al-Dīn al-Suyūṭī","الْإِمَامُ جَلَالُ الدِّينِ السُّيُوطِيُّ","d. 911 AH","The caliphs from Abu Bakr رضي الله عنه to the author's own time"],
   [1,"t_bidaya","bidaya","Tasawwuf","Bidāyat al-Hidāyah","بِدَايَةُ الْهِدَايَةِ","Imam Abū Ḥāmid al-Ghazālī","الْإِمَامُ أَبُو حَامِدٍ الْغَزَالِيُّ","d. 505 AH","The beginning of guidance: a day of worship, and keeping away from sin. Its fiqh details follow the Shāfiʿī school; for Hanafi rulings see Nūr al-Īḍāḥ"],
   [3,"t_taarruf","taarruf","Tasawwuf","al-Taʿarruf li-Madhhab Ahl al-Taṣawwuf","التَّعَرُّفُ لِمَذْهَبِ أَهْلِ التَّصَوُّفِ","Imam Abū Bakr al-Kalābādhī","الْإِمَامُ أَبُو بَكْرٍ الْكَلَابَاذِيُّ","d. 380 AH","What the early Sufis believed and taught"],
+  [4,"t_ridwi","ridwi","Fiqh","Selected Fatwas of Aʿlā Ḥaḍrat","مِنَ الْفَتَاوَى الرِّضَوِيَّةِ","Imam Aḥmad Riḍā Khān","الْإِمَامُ أَحْمَدُ رِضَا خَانْ","d. 1340 AH","Twelve of his rulings, summed up in plain English. The summaries are waiting for a teacher's check"],
   [4,"t_kashf","kashf","Tasawwuf","Kashf al-Maḥjūb (English)","كَشْفُ الْمَحْجُوبِ","Shaykh ʿAlī al-Hujwīrī (Dātā Ganj Bakhsh)","الشَّيْخُ عَلِيٌّ الْهُجْوِيرِيُّ","d. c. 465 AH","The oldest Persian work on tasawwuf, in R. A. Nicholson's 1911 English translation"],
   [4,"t_qut","qut","Tasawwuf","Qūt al-Qulūb","قُوتُ الْقُلُوبِ","Imam Abū Ṭālib al-Makkī","الْإِمَامُ أَبُو طَالِبٍ الْمَكِّيُّ","d. 386 AH","Nourishment of the hearts: the inner life of worship"],
   [5,"t_ghunya","ghunya","Tasawwuf","al-Ghunyah li-Ṭālibī Ṭarīq al-Ḥaqq","الْغُنْيَةُ لِطَالِبِي طَرِيقِ الْحَقِّ","Shaykh ʿAbd al-Qādir al-Jīlānī قدس سره","الشَّيْخُ عَبْدُ الْقَادِرِ الْجِيلَانِيُّ","d. 561 AH","Belief, worship, manners and the path, for seekers of the truth"],
@@ -2999,7 +3000,7 @@ document.addEventListener("click", e => { const c = e.target.closest("[data-cx]"
 const BOOK_PATHS = [
   ["Aqeedah (Maturidi)", ["t_tahawiyya","t_fiqhakbar"]],
   ["Aqeedah (Ash'ari)", ["t_umm","t_jawhara","t_iqtisad","t_milal"]],
-  ["Hanafi Fiqh", ["t_nur","t_maraqi","t_quduri","t_kanz","t_ikhtiyar","t_majalla","t_hidaya","t_tabyin","t_badai","t_mabsut","t_radd"]],
+  ["Hanafi Fiqh", ["t_nur","t_maraqi","t_quduri","t_kanz","t_ikhtiyar","t_majalla","t_hidaya","t_tabyin","t_badai","t_mabsut","t_radd","t_ridwi"]],
   ["Usul al-Fiqh", ["t_shashi","t_manar","t_mizan_usul","t_tawdih","t_usul_sarakhsi"]],
   ["Hadith", ["t_arbain","t_riyad","t_bayquniyya","t_nuzha","t_mishkat","t_shamail","t_muwatta","t_bukhari","t_muslim","t_abudawud","t_tirmidhi","t_nasai","t_ibnmajah","t_sharhmaani"]],
   ["Tafsir", ["t_jalalayn","t_baydawi"]],
@@ -3237,14 +3238,15 @@ function buildIndex(){
 function searchResults(q){
   const n = norm(q).trim(); if (n.length < 2) return savedList();
   if (!INDEX) buildIndex();
-  const words = n.split(/\s+/), hits = INDEX.filter(x => words.every(w => x.k.includes(w))).slice(0, 60), app = (typeof askAnswer === "function" ? askAnswer(q) : "") + (typeof appResults === "function" ? appResults(q) : "");
-  if (!hits.length) return app || `<p class="muted">No matches for “${esc(q)}”. Try another spelling, e.g. wudu or wudoo, or search in Arabic.</p>`;
-  return `${app}<p class="label">In the books and flashcards (${hits.length===60?"first 60":hits.length})</p><div class="stack">${hits.map((h,j)=>`<button class="item" data-hit="${j}"><span class="ico art-ico">${artFor(h.src,36)}</span><span style="min-width:0">${h.a?`<span class="t ar" style="display:block;font-size:1.1rem">${esc(snip(h.a,70))}</span>`:""}<span class="s" style="display:block">${esc(snip(h.e.replace(/^ — /,""),110))}</span><span class="s">${esc(h.src.title)} · Year ${h.y}</span></span></button>`).join("")}</div>`;
+  const words = n.split(/\s+/), hits = INDEX.filter(x => words.every(w => x.k.includes(w))).slice(0, 60), ans = askAnswer(q), app = appResults(q);
+  if (!hits.length && !app) return ans || `<p class="muted">No matches for “${esc(q)}”. Try another spelling, or search in Arabic.</p>`;
+  return `${ans}${app}${hits.length ? `<details class="ask-m sr-b"><summary>In your Course books and flashcards (${hits.length === 60 ? "60+" : hits.length})</summary><div class="stack">${hits.map((h,j)=>`<button class="item" data-hit="${j}"><span class="ico art-ico">${artFor(h.src,36)}</span><span style="min-width:0">${h.a?`<span class="t ar" style="display:block;font-size:1.1rem">${esc(snip(h.a,70))}</span>`:""}<span class="s" style="display:block">${esc(snip(h.e.replace(/^ — /,""),110))}</span><span class="s">${esc(h.src.title)} · Year ${h.y}</span></span></button>`).join("")}</div></details>` : ""}`;
 }
 function savedList(){
   const items = (S.saved||[]).map(k => ({ k, it:itemByKey(k) })).filter(x => x.it && x.it.kind !== "sec");
   const secs = (S.saved||[]).map(k => ({ k, it:itemByKey(k) })).filter(x => x.it && x.it.kind === "sec");
-  return `<p class="small muted" style="margin:0 0 8px">Try one of these, or type in English or Arabic.</p><div class="sq-try">${["wudu","missed prayers","travelling","Dajjal","sincerity","zakat","رحمة"].map(x => `<button class="chip" data-sqtry="${x}">${x}</button>`).join("")}</div>
+  return `<p class="label" style="margin-top:4px">People often ask</p><div class="stack sq-q">${["Does bleeding break wudu?", "How do I make up missed prayers?", "Can I combine prayers when travelling?", "How much zakat do I pay?", "What happens after we die?", "When is Ramadan?"].map(x => `<button class="item" data-sqtry="${x}"><b class="sq-l">${x}</b>${CHEV}</button>`).join("")}</div>
+    <p class="label">Or search a word</p><div class="sq-try">${["Wudu", "Tawassul", "Dajjal", "Sincerity", "رحمة"].map(x => `<button class="chip" data-sqtry="${x}">${x}</button>`).join("")}</div>
     ${!(S.saved||[]).length ? "" : `<p class="label">${ICON.saved.replace("<svg",'<svg width="14" height="14" style="vertical-align:-2px"')} Saved (${items.length + secs.length})</p>`}
     ${savedSecs() ? `<div class="stack" style="margin-bottom:8px">${savedSecs()}</div>` : ""}
     ${items.length ? `<div class="stack">${items.map(({k,it})=>{ const a = it.kind==="card" ? (it.c.fa?it.c.f:it.c.ba?it.c.b:"") : it.l.ar||"", e = it.kind==="card" ? (it.c.fa?"":it.c.f) : it.l.en;
@@ -3275,10 +3277,10 @@ function bindResults(){
     modal(`<div style="max-height:70vh;overflow:auto">${body}</div><div class="btnrow" style="margin-top:12px"><button class="btn" id="mok">Close</button></div>`, (d,c)=>d.querySelector("#mok").onclick=c); });
 }
 function searchView(){
-  return shell(`<h1 style="margin-bottom:10px">Search</h1>
-    <input id="sq" class="search" type="search" placeholder="Lessons, du'as, words, books" value="${esc(view.q||"")}" autocomplete="off" aria-label="Search">
-    ${LIB().every(b => TEXTS[b.file]) ? "" : `<button class="btn ghost" id="loadall" style="margin-top:10px">Also search the full books in the Library</button>`}
-    <div id="sres" style="margin-top:12px">${searchResults(view.q||"")}</div>`);
+  return shell(`<h1 style="margin-bottom:10px">Ask or search</h1>
+    <input id="sq" class="search" type="search" enterkeyhint="search" placeholder="Ask a question, or search a word" value="${esc(view.q||"")}" autocomplete="off" aria-label="Search">
+    <div id="sres" style="margin-top:12px">${searchResults(view.q||"")}</div>
+    ${LIB().every(b => TEXTS[b.file]) ? "" : `<button class="linkbtn small" id="loadall" style="margin:18px 0 0">Also search inside the full Library books</button>`}`);
 }
 
 /* ---- Library: every full text, open to all ---- */
@@ -3288,7 +3290,7 @@ const hasAr = t => /[\u0621-\u064A]/.test(t||"");
    the small copies in data/covers/s are kept for offline, and stand in if the large one cannot load. */
 const cover = (b, w = 120) => { const f = `data/covers/s/${b.id}.webp`; return `<img class="cover" src="${w > 150 ? `data/covers/${b.id}.webp` : w > 60 ? `data/covers/m/${b.id}.webp` : f}" width="${w}" height="${Math.round(w * 1.45)}" alt="${esc(b.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${f}'">`; };
 const byline = b => `${esc(b.author)}${b.honor?` <span class="ar">${b.honor}</span>`:""}`;
-const EN_ONLY = { t_kashf:1 };   // read here in English translation alone
+const EN_ONLY = { t_kashf:1, t_ridwi:1 };   // read here in English translation alone
 const hasEn = b => !!((META.textsEn||{})[b.file] || EN_ONLY[b.id]);
 const BOOK_DECK = { t_tahawiyya:"tah_cards", tahawiyya:"tah_cards" };   // a book with flashcards shows a small card badge and a Read / Flashcards choice
 const FC_BADGE = `<span class="fc-badge" title="Flashcards available" aria-label="Flashcards available"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg></span>`;
@@ -3350,7 +3352,7 @@ function textView(b){
     ${done.length?`<div class="spread small muted"><span>${done.length} of ${n} read</span><span>${Math.round(done.length/n*100)}%</span></div><span class="bar" style="display:block;margin:4px 0 10px"><i style="width:${done.length/n*100}%;background:var(--brand)"></i></span>`:""}
     ${next>=0?`${BOOK_DECK[b.id] ? `<div class="rf-choice" role="group" aria-label="How to study this book"><button class="btn" data-read="${b.id}|${next}">${done.length||(S.bkPos||{})[b.id]?"Continue reading":"Open the book"}</button><button class="btn ghost" data-deck="${BOOK_DECK[b.id]}">Flashcards</button></div>` : `<button class="btn" data-read="${b.id}|${next}" style="margin:4px 0 6px">${done.length||(S.bkPos||{})[b.id]?"Continue reading":"Open the book"}</button>`}
       <button class="linkbtn small" id="markread" data-mark="${b.id}" style="display:block;margin:2px 0 8px">I've already read this book</button>`:`<div class="notice">${ICON.check}<span>You've read the whole book, alhamdulillah.</span></div>`}
-    <button class="item notesrow bw-entry" data-go-bw="${b.id}"><span class="mw-ic" aria-hidden="true">ع</span><span style="flex:1;min-width:0"><span class="t">Words in this book</span><br><span class="s">Learn its most common words before you read</span></span>${CHEV}</button>
+    ${EN_ONLY[b.id] ? "" : `<button class="item notesrow bw-entry" data-go-bw="${b.id}"><span class="mw-ic" aria-hidden="true">ع</span><span style="flex:1;min-width:0"><span class="t">Words in this book</span><br><span class="s">Learn its most common words before you read</span></span>${CHEV}</button>`}
     ${(() => { const P = bookPath(b.id); if (!P) return ""; const unread = P.before.filter(x => (S.books[x.id]||[]).length < 1);
       return `<section class="pathbox"><p class="pb-h">${esc(P.sub)} path · book ${P.i+1} of ${P.n}</p>
         ${P.before.length ? `<p class="small" style="margin:0 0 6px">${unread.length ? "Recommended before this book:" : "You've started the books before this one. Good."}</p><div class="pb-chips">${P.before.map(x => `<button class="pb-chip ${(S.books[x.id]||[]).length ? "on" : ""}" data-book="${x.id}">${esc(x.title)}</button>`).join("")}</div>` : `<p class="small" style="margin:0">A good first book in ${esc(P.sub)}.</p>`}
@@ -3459,7 +3461,7 @@ const bkVerse = t => { const h = t.split(/\s*(?:\.{3}|…|\*{1,3}|؟؟؟)\s*/); 
 function readView(b, i){
   const T = TEXTS[b.file]; if (!T) return `<p class="muted">Loading…</p>`;
   const s = T.sections[i], P = S.readPrefs = Object.assign({ harakat:true, english:true, size:2, rate:1 }, S.readPrefs||{}), key = `t|${b.id}|${i}`, N = T.sections.length;
-  const ar = s.v || s.p, enBook = !hasAr(ar.slice(0, 3).join(" ")), book = P.book !== false;
+  const ar = s.v || s.p, enBook = !!EN_ONLY[b.id] || !hasAr(ar.slice(0, 3).join(" ")), book = P.book !== false;
   const paras = ar.map((t,j) => { if (enBook) return `<div class="para" data-pj="${j}"><p class="en-read en-only" dir="ltr">${esc(t)}</p></div>`;
     return `<div class="para" data-pj="${j}"><p class="ar-read${book && bkVerse(t) ? " bayt" : ""}">${book && bkVerse(t) ? esc(t).replace(/\s*(?:\.{3}|…|\*{1,3})\s*/, m => `<span class="caes">${m}</span>`) : esc(t)}</p>${tlLine(t, "tl-read")}${P.english && s.en && s.en[j] ? `<p class="en-read" dir="ltr">${esc(s.en[j])}</p>` : ""}${fathBtn(b, s, j)}</div>`; }).join("");
   const notes = ((S.sticky||{})[`${b.id}|${i}`] || []).map(n => `<button class="sticky st-${n.c||"y"}" data-sticky="${n.id}"><span class="st-pin" aria-hidden="true"></span>${esc(snip(n.t, 140))}</button>`).join("");
@@ -4206,7 +4208,7 @@ function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBa
   app.querySelectorAll("[data-libsub]").forEach(c => c.onclick = () => { S.libSub = c.dataset.libsub; save(); render(); });
   const la = $("#loadall"); if (la) la.onclick = async () => { la.disabled = true; la.textContent = "Loading the books…"; try { await Promise.all(LIB().map(b => loadText(b.file))); } catch(e){ toast("Some books could not load"); } INDEX = null; render(); };
   const sq = $("#sq"); if (sq && typeof ensureAppIndex === "function" && !APPIDX) ensureAppIndex().then(() => { const x = $("#sq"); if (x && view.name === "search" && norm(x.value).trim().length >= 2) { $("#sres").innerHTML = searchResults(x.value); bindResults(); } });
-  if (sq){ sq.oninput = () => { view.q = sq.value; $("#sres").innerHTML = searchResults(sq.value); bindResults(); }; bindResults(); { sq.focus({ preventScroll:true }); sq.setSelectionRange(sq.value.length, sq.value.length); } }
+  if (sq){ let sqT = 0; sq.oninput = () => { view.q = sq.value; clearTimeout(sqT); sqT = setTimeout(() => { if (view.name !== "search" || !$("#sres")) return; $("#sres").innerHTML = searchResults(sq.value); bindResults(); }, 220); }; bindResults(); { sq.focus({ preventScroll:true }); sq.setSelectionRange(sq.value.length, sq.value.length); } }
   const sd = $("#sendall"); if (sd) sd.onclick = async () => { const ok = await sendReports(S.reports.filter(r=>!r.sent)); if (ok) { toast("Thank you, jazak Allahu khayran"); render(); } };
   ["en","ar"].forEach(l => { const sel = $(`#v-${l}`); if (sel) sel.onchange = () => { S.voices = S.voices||{}; S.voices[l] = sel.value; save(); }; });
   app.querySelectorAll("[data-vtest]").forEach(b => b.onclick = () => { if (!hasTTS()) return toast("This device can't read aloud"); const l = b.dataset.vtest; speechSynthesis.cancel(); AUD.token++;
@@ -4384,7 +4386,7 @@ const icTile = (name, col, cls = "") => `<span class="it it-${col} ${cls}" aria-
 // each tool's icon and colour, used wherever the tool appears
 const IC_OF = { live:["users","teal"], match:["star","amber"], late:["clock","blue"], breaks:["help","teal"], names:["star","emerald"], calendar:["calendar","green"], fidyah:["coins","rose"], quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
   khatam:["users","fuchsia"], wudu:["drop","cyan"], ghusl:["shower","blue"], salah:["rug","indigo"], qadaguide:["history","violet"], umrah:["kaaba","purple"], pilgrim:["kaaba","purple"], hajj:["kaaba","fuchsia"],
-  qibla:["compass","rose"], qada:["calendar","red"], zakat:["coins","orange"], inherit:["scale","amber"], stories:["scroll","orange"], ridwi:["pen","emerald"], lineage:["tree","amber"], family:["home","lime"],
+  qibla:["compass","rose"], qada:["calendar","red"], zakat:["coins","orange"], inherit:["scale","amber"], stories:["scroll","orange"], lineage:["tree","amber"], family:["home","lime"],
   prophets:["star","green"], cards:["refresh","emerald"], mycards:["cards","teal"], qaida:["alif","blue"], dict:["search","indigo"], techdict:["bookclosed","violet"], glossary:["words","purple"],
   tools:["grid","blue"], mywords:["pen","orange"], course:["cap","indigo"], share:["share","teal"], settings:["gear","slate"], read:["book","amber"] };
 const icFor = (id, cls) => { const x = IC_OF[id] || ["book", "slate"]; return icTile(x[0], x[1], cls); };
@@ -4438,7 +4440,6 @@ const TOOL_CATS = [
     ['inherit', 'data-go="inherit"', "Inheritance", "Shares by the Hanafi school"]] },
   { id:"read", t:"Read and Study", s:"Stories, the Prophets عليهم السلام and Flashcards", c:"#5A2E63", art:["study", "bookStack", "dusk", 0], L:[
     ['stories', 'data-go="stories"', "Stories", "The Prophets عليهم السلام and the Awliya"],
-    ['ridwi', 'data-go="ridwi"', "A'la Hazrat", "His life, fatwas and naats"],
     ['lineage', 'data-golin="lineage"', "His ﷺ lineage", "Back to Adam عليه السلام"],
     ['family', 'data-golin="family"', "His ﷺ family", "Wives, children and grandchildren"],
     ['prophets', 'data-golin="prophets"', "The Prophets عليهم السلام", "All of them, with their stories"],
@@ -5206,14 +5207,12 @@ function toolsRender(app){
   else if (view.name === "quran") app.innerHTML = quranView();
   else if (view.name === "mycards") app.innerHTML = myCardsView();
   else if (view.name === "stories") app.innerHTML = storiesView();
-  else if (view.name === "ridwi") app.innerHTML = ridwiView();
   else if (view.name === "story") app.innerHTML = STORIES ? storyView(view.id) : storiesView();
   else return false;
   return true;
 }
 function toolsBind(app){
   if (view.name === "qasaid") bindQasaid(app);
-  if (view.name === "ridwi") { bindStories(app); app.querySelectorAll("[data-qsd]").forEach(b => b.onclick = () => go({ name:"qasaid", id:b.dataset.qsd })); }
   if (view.name === "amal") bindAmal(app);
   if (view.name === "placement") bindPlacement(app);
   if (view.name === "techdict") bindTech(app);
@@ -5708,18 +5707,6 @@ function storiesView(){
 }
 // a real photograph of a recent shaykh, only where we have one we may use
 const stWho = s => { const w = s.who && (STORIES.people || {})[s.who]; return !w || !w.pic ? "" : `<div class="st-who"><img src="${w.pic}" alt="${esc(w.name.replace(/[\u0600-\u06FF]/g, "").trim())}" width="84" height="105" onerror="this.parentNode.remove()"><div><b>${esc(w.name)}</b><small>${esc(w.when)}</small><small>${esc(w.place)}</small></div></div>`; };
-// A'la Hazrat Imam Ahmad Rida Khan: his stories, a choice of his fatwas and his naʿts, in one place
-function ridwiView(){
-  if (!STORIES || !QSD) { Promise.all([loadStories(), loadQasaid().catch(() => null)]).then(() => { if (view.name === "ridwi" && STORIES && QSD) render(); }); return shell(`<p class="muted">Loading…</p>`); }
-  const st = STORIES.stories.filter(x => x.id.startsWith("w_ridwi")), po = QSD.poems.filter(p => /Riḍā Khān/.test(p.by));
-  return shell(`<div class="rw"><button class="back" data-go="tools">${ICON.back} Tools</button><h1 style="margin-bottom:4px">A'la Hazrat</h1>
-    <p class="muted" style="margin:0 0 6px"><b>Imam Ahmad Rida Khan</b> <bdi class="hon" lang="ar">رحمه الله</bdi>, 1272 to 1340 AH (1856 to 1921), of Bareilly. Hanafi jurist, Qadiri shaykh and poet of the Prophet ﷺ.</p>
-    <h2 class="sec-h">Stories</h2><div class="stack">${st.map(x => `<button class="item st-row" data-story="${x.id}">${stPic(x, "st-thumb")}<span class="st-rowt"><span class="t">${esc(x.title)}</span></span>${CHEV}</button>`).join("")}</div>
-    <h2 class="sec-h">Fatwas</h2><p class="small muted" style="margin:-4px 0 8px">What he ruled, in short and in plain English. For your own situation, ask a scholar.</p>
-    ${(STORIES.ridwi || []).map(([h, L]) => `<p class="label">${esc(h)}</p><section class="card fq">${L.map(([a, b, c]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p><p class="small muted">${esc(c)}</p></details>`).join("")}</section>`).join("")}
-    <h2 class="sec-h">Naats</h2><div class="stack">${po.map(p => `<button class="item qsd-row" data-qsd="${p.id}"><span class="qsd-tx"><span class="t">${esc(p.t)}</span><span class="qsd-arl" lang="ur" dir="rtl">${esc(p.ar)}</span></span>${CHEV}</button>`).join("")}</div>
-    <p class="small muted" style="margin-top:18px">These summaries are waiting for a teacher's check against the books named.</p></div>`);
-}
 function storyView(id){
   if (!STORIES) return storiesView();
   const L = STORIES.stories, k = L.findIndex(s => s.id === id), s = L[k]; if (!s) return shell(`<button class="back" data-go="stories">${ICON.back} Stories</button><p>Story not found.</p>`);
@@ -6482,67 +6469,80 @@ async function ensureAppIndex(){
 /* ---- Ask: a question typed into search is answered from our own sources, never from guesswork. The words of the question are
    widened with the terms the books use (a raffle is a kind of gambling, a mortgage involves riba), the lessons, flashcards and guides are
    scored, and the best passages are shown with their sources. ---- */
-const ASK_STOP = new Set("is it are a an the to of in on for and or can i we you my do does did what how why when where which who should would could will be been being was were am this that these those there any some with without about allowed permissible permitted haram halal ok okay fine legal rule ruling islam islamic muslim muslims according hanafi madhab please tell me".split(" "));
-const ASK_CONCEPTS = [
-  [/gambl|bet|wager|lotter|raffl|scratch|casino|poker|sweepstak|prize|draw|bingo|slot|odds|bookie/, ["gambl", "lotter", "betting", "scratchcard", "maysir", "wager", "paid entries"]],
-  [/interest|riba|usur|mortgag|loan|credit|bank|isa\b|saving/, ["riba", "usur", "interest", "loan", "mortgag"]],
-  [/alcohol|beer|wine|drunk|vodka|liquor|intoxic|cocktail|khamr/, ["wine", "intoxic", "khamr", "alcohol"]],
-  [/pork|pig|bacon|ham\b|gelatin|swine/, ["pork", "swine", "pig"]],
-  [/meat|chicken|slaughter|zabih|dhabih|mcdonald|kfc|restaurant|takeaway/, ["slaughter", "meat", "halal food", "dhabih", "zabih"]],
-  [/music|song|sing|instrument|guitar|drum|nasheed/, ["music", "instrument", "sing", "song", "duff"]],
-  [/miss|qada|late|forgot/, ["qada", "missed", "make up"]],
-  [/wudu|wudhu|ablution/, ["wudu"]], [/ghusl|bath|shower|janab/, ["ghusl", "janabah"]],
-  [/fast|sawm|ramadan|roza/, ["fast", "sawm", "ramadan"]], [/zakat|zakah|nisab/, ["zakat", "nisab"]], [/pray|salah|salat|namaz/, ["prayer", "salah"]],
-  [/period|menstru|hayd|haid/, ["menstru", "hayd"]], [/tattoo/, ["tattoo"]], [/smok|cigar|vap|shisha/, ["smok", "tobacco"]],
-  [/insur/, ["insurance", "gharar"]], [/stock|share|crypto|bitcoin|trad/, ["trade", "sale", "gharar"]],
-  [/mawlid|milad|birthday of the prophet/, ["mawlid"]], [/tawassul|intercess|wasil/, ["tawassul", "intercession"]], [/istighath|ya rasul|calling on/, ["istighathah"]],
-  [/dog/, ["dog"]], [/gold|silver|ring|jewel/, ["gold", "silver"]], [/beard/, ["beard"]], [/divorc|talaq/, ["divorce", "talaq"]], [/marr|nikah|wedding/, ["marriage", "nikah"]]];
-const askStem = w => w.replace(/(?:ing|ings|ers|er|ed|es|s)$/, "").replace(/(.)\1$/, "$1");
-function askTerms(q){
-  const words = norm(q).replace(/[^a-zء-ي\s']/g, " ").split(/\s+/).filter(w => w.length > 2 && !ASK_STOP.has(w));
-  const groups = words.map(w => { const c = ASK_CONCEPTS.find(([re]) => re.test(w)); return { w, terms: c ? c[1] : [askStem(w)] }; });
-  // merge groups that point at the same concept ("raffle tickets" -> gambling + ticket)
-  const seen = new Set(); return groups.filter(g => { const k = g.terms.join("|"); if (seen.has(k)) return false; seen.add(k); return true; });
-}
+const ASK_STOP = new Set("is it are a an the to of in on for and or can i we you he she they him her his their them my me your our us do does did done what how why when where which who whom should would could will shall may might must be been being was were am this that these those there here any some with without about have has had if as at by from up out so than then too very just also please tell know want need get got please explain im ive id dont doesnt cant isnt arent whats whos hows allowed permissible permitted haram halal ok okay fine legal rule ruling islam islamic muslim muslims according hanafi mean meaning means called someone something anything thing things during using use way".split(" "));
+// one word for each idea, so that "namaz", "salah" and "pray" all find the same answers
+const ASK_SAME = [[/^(salah|salat|salaah|salaat|namaz|namaaz|pray|prays|prayer|prayers|praying|prayed)$/, "pray"], [/^(wudu|wudhu|wudoo|wuzu|wuduh|ablution|wadu)$/, "wudu"], [/^(ghusl|gusl|janabah|janaba|janabat)$/, "ghusl"], [/^(fast|fasts|fasting|fasted|sawm|siyam|roza|rozas|roze)$/, "fast"],
+  [/^(ramadan|ramadhan|ramzan|ramazan)$/, "ramadan"], [/^(zakat|zakah|zakaat)$/, "zakat"], [/^(rakat|rakats|rakah|rakahs|rakaat|rakaats|rakaah|rakat)$/, "rakah"], [/^(jumuah|jumah|jummah|juma|friday)$/, "jumuah"], [/^(tarawih|taraweeh|tarawee|taraweh)$/, "tarawih"], [/^(tahajjud|tahajud)$/, "tahajjud"],
+  [/^(period|periods|menstruation|menstruating|menses|hayd|haid|hayz)$/, "hayd"], [/^(janazah|janaza|janazas|funeral|funerals)$/, "janazah"], [/^(quran|koran|quraan|mushaf)$/, "quran"], [/^(dua|duas|supplication|dua)$/, "dua"], [/^(interest|riba|usury)$/, "riba"], [/^(mortgage|mortgages)$/, "mortgage"],
+  [/^(bleed|bleeding|bleeds|blood|bled)$/, "blood"], [/^(fart|farting|farted|wind|gas|flatulence)$/, "wind"], [/^(break|breaks|broke|broken|breaking|invalidate|invalidates|nullify|nullifies|invalid)$/, "break"], [/^(travel|travelling|traveling|traveller|traveler|journey|travelled)$/, "travel"], [/^(combine|combining|join|together|joining)$/, "combine"], [/^(shorten|shortening|qasr|qasar)$/, "shorten"],
+  [/^(miss|missed|missing|qada|qadha|qaza|overslept|slept)$/, "miss"], [/^(forget|forgot|forgotten|forgetting)$/, "forget"], [/^(women|woman|female|females|girl|girls|lady|ladies|sister|sisters)$/, "woman"], [/^(men|man|male|males)$/, "man"], [/^(kid|kids|child|children|sons|daughters)$/, "child"], [/^(prophet|prophets|nabi|rasul|messenger|messengers|muhammad|mohammed|mohammad|muhammed)$/, "prophet"],
+  [/^(jesus|isa|eesa)$/, "isa"], [/^(mary|maryam)$/, "maryam"], [/^(noah|nuh)$/, "nuh"], [/^(abraham|ibrahim)$/, "ibrahim"], [/^(moses|musa)$/, "musa"], [/^(joseph|yusuf)$/, "yusuf"], [/^(umar|omar|umer)$/, "umar"], [/^(uthman|usman|osman)$/, "uthman"], [/^(dajjal|dajal|antichrist)$/, "dajjal"], [/^(mahdi|mehdi)$/, "mahdi"],
+  [/^(die|died|dies|dead|death|dying|passed)$/, "die"], [/^(born|birth|birthday)$/, "born"], [/^(mawlid|milad|mawlud|maulid|meelad|moulid)$/, "mawlid"], [/^(prawn|prawns|shrimp|shrimps)$/, "prawn"], [/^(alcohol|beer|wine|drunk|vodka|khamr|whisky)$/, "alcohol"], [/^(smoke|smoking|cigarette|cigarettes|tobacco)$/, "smoke"], [/^(vape|vaping|vapes)$/, "vaping"], [/^(weed|cannabis|marijuana|drug|drugs)$/, "drug"],
+  [/^(music|song|songs|singing|instrument|instruments|guitar)$/, "music"], [/^(lottery|lotto|gamble|gambling|bet|betting|raffle|casino|scratchcard)$/, "gambl"], [/^(dog|dogs|puppy)$/, "dog"], [/^(cat|cats|kitten)$/, "cat"], [/^(anxiety|anxious|worry|worried|stress|stressed|depressed|depression|sad|sadness|grief)$/, "worry"], [/^(teeth|tooth|toothpaste|toothbrush|miswak|siwak)$/, "teeth"], [/^(brush|brushing)$/, "brush"],
+  [/^(jewellery|jewelry|jewellry)$/, "jewel"], [/^(repent|repentance|tawbah|tawba|tauba)$/, "repent"], [/^(forgive|forgiveness|forgiven|forgives|astaghfirullah)$/, "forgive"], [/^(marry|marriage|nikah|nikkah|wedding|married)$/, "nikah"], [/^(divorce|talaq|talak|divorced)$/, "talaq"], [/^(sufism|sufi|tasawwuf|tasawuf|sufis)$/, "tasawwuf"], [/^(tariqa|tariqah|tariqat|silsila)$/, "tariqah"], [/^(umrah|umra)$/, "umrah"], [/^(hajj|haj|pilgrimage)$/, "hajj"],
+  [/^(eid|eed)$/, "eid"], [/^(qiblah|qibla|kiblah)$/, "qiblah"], [/^(swear|swearing|cursing|swore|curse)$/, "swear"], [/^(mother|mum|mom|mothers)$/, "mother"], [/^(father|dad|fathers)$/, "father"], [/^(god|allah)$/, "allah"], [/^(sick|ill|illness|sickness|unwell)$/, "ill"], [/^(eat|eating|ate|food|eaten)$/, "eat"], [/^(money|cash|savings|saving)$/, "money"], [/^(convert|revert|converting|become)$/, "become"], [/^(jinn|jinns|djinn)$/, "jinn"], [/^(tattoo|tattoos)$/, "tattoo"], [/^(hijab|headscarf|scarf)$/, "hijab"]];
+const askStem = w => { const c = ASK_SAME.find(([re]) => re.test(w)); if (c) return c[1]; const t = w.length > 4 ? w.replace(/(?:ings|ing|ies|ers|er|ed|es|s)$/, "") : w.replace(/s$/, ""); return (t.length > 2 ? t : w).replace(/(.)\1$/, "$1"); };
+const askNorm = s => norm(s).replace(/['’`]s\b/g, "").replace(/['’`]/g, "").replace(/[^a-z0-9ء-ي\s]/g, " ");
+const askTok = s => [...new Set(askNorm(s).split(/\s+/).filter(w => w.length > 1 && !ASK_STOP.has(w)).map(askStem))];
 let ASK_POOL = null;
+let ASK_FAQ = [], ASK_DF = new Map(), ASK_N = 1;
 async function askPool(){
   if (ASK_POOL) return ASK_POOL;
   await ensureAppIndex();
-  const P = APPIDX.filter(x => ["Lesson card", "Question", "Guide step", "Word", "Guide", "Lesson"].includes(x.kind)).map(x => ({ ...x, w: { "Lesson card":3, "Question":2, "Guide step":2, "Word":2, "Guide":1, "Lesson":1 }[x.kind] }));
-  const decks = [...FARD_DECKS, ...allDecks().filter(d => ["nur", "quduri", "kanz", "nuqaya", "nasafiyyah"].includes(d.id))];
+  const [faq, , fat] = await Promise.all([fetchJSON("data/answers.json").catch(() => []), loadStories().catch(() => null), loadText("ridwi").catch(() => null)]);
+  const P = APPIDX.filter(x => ["Lesson card", "Question", "Guide step", "Word", "Guide", "Lesson", "Du'a"].includes(x.kind)).map(x => ({ ...x, w: { "Lesson card":1.15, "Question":1.1, "Guide step":.85, "Word":1.1, "Guide":1, "Lesson":.8, "Du'a":1 }[x.kind] }));
+  Object.values(BRK).forEach(b => b.i.forEach(([t, v, n]) => P.push({ kind:"Tool", t:`Does it break ${b.t.toLowerCase()}? ${t}`, x:`${["No.", "Yes.", "It can be repaired."][v]} ${n || ""}`, where:"Does it break it?", src:"Nur al-Idah", w:1.35, open:{ a:"go", v:"breaks" } })));
+  if (fat) fat.sections.forEach((x, i) => P.push({ kind:"Fatwa", t:x.h, x:x.p[0], where:"Selected Fatwas of A'la Hazrat", src:x.p[1].replace(/^Source: |\.$/g, ""), w:1.2, open:{ a:"sec", b:"t_ridwi", i } }));
+  (STORIES && STORIES.stories || []).forEach(x => P.push({ kind:"Story", t:`${x.person || ""}: ${x.title}`, x:x.text[0], where:"Stories", src:x.src, w:.75, open:{ a:"story", id:x.id } }));
+  const decks = [...FARD_DECKS, ...allDecks().filter(d => ["nur", "quduri", "nasafiyyah"].includes(d.id))];
   await Promise.all(decks.map(d => loadDeck(d).catch(() => null)));
-  for (const d of decks) (d.cards || []).forEach(c => { if (/[A-Za-z]/.test(c.f + c.b)) P.push({ kind:"Flashcard", t:c.f, x:c.b, where:d.title, src:d.title, kt:norm(c.f), k:norm(c.f + " " + c.b), w: d.fard ? 2 : 1.5, open:{ a:"card", d:d.id, id:c.id } }); });
+  for (const d of decks) (d.cards || []).forEach(c => { if (/[A-Za-z]/.test(c.f + c.b)) P.push({ kind:"Flashcard", t:c.f, x:c.b, where:d.title, src:d.title, w: d.fard ? .9 : .8, open:{ a:"card", d:d.id, id:c.id } }); });
+  const df = new Map(); for (const x of P) { x.tt = new Set(askTok(x.t)); x.ta = new Set([...x.tt, ...askTok(x.x + " " + x.where)]); for (const t of x.ta) df.set(t, (df.get(t) || 0) + 1); }
+  ASK_FAQ = faq.map(([qs, a, m, src, o]) => ({ qs:qs.map(askTok), q:qs[0], a, m, src, o })); for (const f of ASK_FAQ) for (const t of new Set(f.qs.flat())) df.set(t, (df.get(t) || 0) + 1);
+  ASK_DF = df; ASK_N = P.length;
   return (ASK_POOL = P);
 }
-function askRank(q){
-  const G = askTerms(q); if (!G.length || !ASK_POOL) return [];
-  const sc = x => { let s = 0, hit = 0;
-    for (const g of G) { const t = g.terms.some(z => x.kt.includes(z)), b = g.terms.some(z => x.k.includes(z)); if (t || b) hit++; s += t ? 3 : b ? 1 : 0; }
-    return { s: s * x.w * (hit / G.length) ** 2, hit }; };
-  const need = G.length <= 2 ? G.length : G.length - 1;
-  return ASK_POOL.map(x => ({ x, ...sc(x) })).filter(r => r.hit >= need && r.s > 0).sort((a, b) => b.s - a.s || a.x.k.length - b.x.k.length).slice(0, 4).map(r => r.x);
+const askW = t => Math.log(1 + ASK_N / (1 + (ASK_DF.get(t) || 0)));
+// a word the books do not know: the closest one, if it is only a slip of one letter
+function askFix(t){ if (ASK_DF.has(t) || t.length < 4) return t; let best = null, bn = 0;
+  for (const [w, n] of ASK_DF) { if (Math.abs(w.length - t.length) > 1 || w[0] !== t[0] || n <= bn) continue; if (askNear(w, t)) { best = w; bn = n; } } return best || t; }
+function askNear(a, b){ if (a.length > b.length) [a, b] = [b, a]; let i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length === b.length) { if (a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; continue; } i++; } j++; } return e + (b.length - j) + (a.length - i) <= 1; }
+// the best ready answer, and the best passages; an answer is only given when it covers what was really asked
+function askFind(q){
+  const T = askTok(q).map(askFix); if (!T.length || !ASK_POOL) return { T, faq:null, R:[] };
+  const all = T.reduce((a, t) => a + askW(t), 0), raw = " " + askNorm(q).replace(/\s+/g, " ").trim() + " "; let faq = null, fs = 0;
+  for (const f of ASK_FAQ) for (const k of f.qs) { if (!k.length) continue; const hit = T.filter(t => k.includes(t)).reduce((a, t) => a + askW(t), 0), kw = k.reduce((a, t) => a + askW(t), 0), cq = hit / all, ck = hit / kw, v = cq * .6 + ck * .4; if (cq >= .72 && ck >= .6 && v > fs) { fs = v; faq = f; } }
+  const R = ASK_POOL.map(x => { let h = 0, ht = 0; for (const t of T) { const w = askW(t); if (x.tt.has(t)) { ht += w; h += w; } else if (x.ta.has(t)) h += w; }
+    const cov = h / all, ct = ht / all; return { x, cov, ct, s:(cov * 1.2 + ct * 1.4) * x.w - Math.min(x.ta.size, 120) / 900 }; }).filter(r => r.cov >= .55).sort((a, b) => b.s - a.s);
+  return { T, faq, R };
 }
 const isQuestion = q => /\?|^\s*(is|are|can|what|how|why|do|does|may|should|when|who|tell)\b/i.test(q) || q.trim().split(/\s+/).length >= 3 || askTopics(q).length > 0;
+// dates are worked out on the day they are asked for
+function askDyn(a){ if (a[0] !== "@") return a; const t0 = new Date(), f = d => d ? d.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long", year:"numeric" }) : "", find = (m, d) => { for (let i = 0; i < 400; i++) { const x = dayAdd(t0, i), h = hijri(x); if (h.m === m && h.d === d) return x; } return null; }, h = hijri(t0);
+  if (a === "@today") return `Today is ${h.d} ${HM_EN[h.m - 1]} ${h.y} AH.`; if (a === "@ramadan") return h.m === 9 ? `It is Ramadan now: today is ${h.d} Ramadan.` : `The first fast is expected on ${f(find(9, 1))}.`;
+  const x = find(10, 1), y = find(12, 10); return `Eid al-Fitr is expected on ${f(x)}, and Eid al-Adha on ${f(y)}.`; }
+const askOpen = o => { const [k, a, b] = (o || "").split(":"); return k === "L" ? { a:"learn", u:a, k:+b, j:0, l:"Read the lesson" } : k === "G" ? { a:"guide", id:a, l:"Open the guide" } : k === "V" ? { a:"go", v:a, l:"Open it" } : null; };
+const ASK_SOS = /suicid|kill (my|me)|end my life|want to die|self.?harm|hurt myself|don.?t want to (live|be alive)/i;
+const askTeacher = `<button class="linkbtn small" data-golive="">Ask a teacher</button>`;
+const askRow = (h, i) => `<button class="item ah" data-ask="${i}"><span style="min-width:0"><span class="t" style="display:block">${esc(snip(h.t, 90))}</span><span class="s" style="display:block">${esc(snip(h.x, 110))}</span><span class="s ah-w">${esc(h.where)}</span></span>${CHEV}</button>`;
 function askAnswer(q){
-  if (!isQuestion(q)) return "";
-  if (!ASK_POOL) { askPool().then(() => { const box = document.getElementById("askbox"); if (box && view.name === "search") { box.outerHTML = askAnswer(q) || ""; } }); return `<div id="askbox" class="askbox"><p class="small muted" style="margin:0">Looking through the books…</p></div>`; }
-  let R = askRank(q); const TP = askTopics(q);
-  if (TP.length) { const en = TP.flatMap(t => t[2]); R = R.filter(x => en.some(w => (" " + x.k).includes(w))); }
-  const dm = norm(q).replace(/[?.!]/g, "").trim().match(/^(?:what|who) (?:is|are|was|were|does|do) (?:an? |the )?([a-z' -]{2,40}?)(?: mean| means)?$/);
-  if (dm) { const g = typeof glLookup === "function" && glLookup(dm[1].trim()); const w = g && ASK_POOL.find(x => x.kind === "Word" && x.t === g[0]);
-    if (w) R = [w, ...R.filter(x => x !== w)].slice(0, 4); }
-  ASK_HITS = R;
-  if (!R.length) { const tp = askTopicHTML(q, false);
-    return tp ? `<section id="askbox" class="askbox"><p class="ab-h">From our sources</p>${tp}<p class="small muted ask-note">These are our lessons and books on this subject. For your own situation, ask a scholar you trust.</p></section>`
-      : `<div id="askbox" class="askbox"><p class="ab-h">From our sources</p><p class="small" style="margin:0">Nothing in our lessons and books answers this directly yet. Try other words, or ask a scholar.</p></div>`; }
-  const [top, ...more] = R;
-  return `<section id="askbox" class="askbox"><p class="ab-h">From our sources</p>
-    <p class="ask-t">${esc(top.t)}</p><p class="ask-x">${esc(top.x.replace(/^.*?\. /, m => top.kind === "Question" ? `${m}` : m))}</p>
-    <p class="small muted" style="margin:6px 0 0">${esc(top.where)}${top.src && top.src !== top.where ? ` · Source: ${esc(top.src)}` : ""}</p>
-    <button class="linkbtn small" data-ask="0">${top.open.a === "card" ? "See it in the flashcards" : "Open it"}</button>
-    ${more.length ? `<p class="small muted" style="margin:12px 0 4px"><b>Also in our sources</b></p>${more.map((h, i) => `<button class="item ah" data-ask="${i + 1}"><span style="min-width:0"><span class="t" style="display:block">${esc(snip(h.t, 90))}</span><span class="s" style="display:block">${esc(snip(h.x, 110))}</span><span class="s ah-w">${esc(h.where)}</span></span>${CHEV}</button>`).join("")}` : ""}
-    ${askTopicHTML(q, true)}
-    <p class="small muted ask-note">These are the words of our lessons and books, found by matching your question. For your own situation, ask a scholar you trust.</p></section>`;
+  if (ASK_SOS.test(q)) return `<section id="askbox" class="askbox"><p class="ask-t">Please talk to someone now. You matter.</p><p class="ask-x">Whatever you are carrying, you do not have to carry it alone, and Allah's mercy has not left you. If you are in danger, call 999, or your local emergency number. In the UK you can call Samaritans free on <a href="tel:116123">116 123</a>, day or night, or the Muslim Youth Helpline on <a href="tel:08088082008">0808 808 2008</a>. If you can, tell someone near you how you feel right now.</p></section>`;
+  if (norm(q).trim().length < 2) return "";
+  if (!ASK_POOL) { askPool().then(() => { const box = document.getElementById("askbox"); if (box && view.name === "search") { const v = ($("#sq") || {}).value || q; $("#sres").innerHTML = searchResults(v); bindResults(); } }); return `<div id="askbox" class="askbox"><p class="small muted" style="margin:0">Looking through the lessons and books…</p></div>`; }
+  const { T, faq, R } = askFind(q), n = askNorm(q).trim(), g = !faq && T.length <= 3 && typeof glLookup === "function" && glLookup(n.replace(/^(what|who)( is| are| was| does| do|s)? (an? |the )?/, "").replace(/ mean(s|ing)?$/, "").trim()), W = g && ASK_POOL.find(x => x.kind === "Word" && x.t === g[0]);
+  const asks = /\?|^\s*(is|are|can|what|how|why|do|does|did|may|should|when|where|who|tell|which|i|if|am)\b/i.test(q);
+  const best = R[0], tp1 = best && (() => { let a = 0, b = 0; for (const t of best.x.tt) { const w = askW(t); a += w; if (T.includes(t)) b += w; } return a ? b / a : 0; })(), ok = best && best.cov >= .86 && best.ct >= .5 && tp1 >= .55 && (T.length > 1 || best.ct > .99);
+  const top = faq ? { b:askDyn(faq.a), x:faq.m, src:faq.src, o:askOpen(faq.o) } : W ? { b:W.t, x:W.x, src:"", o:null, h:W } : ok && (asks || T.length > 1) ? { b:best.x.t, x:best.x.x, src:[best.x.where, best.x.src !== best.x.where ? best.x.src : ""].filter(Boolean).join(" · "), o:{ ...best.x.open, l:best.x.open.a === "card" ? "See the flashcard" : "Open it" }, h:best.x } : null;
+  const seen = new Set([top && top.h && top.h.t]), more = R.map(r => r.x).filter(x => !seen.has(x.t) && seen.add(x.t)).slice(0, 4);
+  ASK_HITS = more; if (top && top.o) { ASK_HITS = [...more, { open:top.o }]; }
+  const tp = asks || T.length > 1 ? askTopicHTML(q, true) : "";
+  if (!top && !asks && !more.length) return "";
+  if (!top) return `<section id="askbox" class="askbox"><p class="ask-t">${more.length ? "I don't have a clear answer to that." : "That isn't in the app yet."}</p><p class="ask-x">${more.length ? "These are the closest things in the lessons and books. " : "Try it in other words. "}For a ruling on your own situation, ask a scholar you trust.</p><p style="margin:8px 0 0">${askTeacher}</p>
+    ${more.length ? `<p class="small muted" style="margin:12px 0 4px"><b>Closest matches</b></p>${more.map(askRow).join("")}` : ""}${tp}</section>`;
+  return `<section id="askbox" class="askbox"><p class="ask-t">${esc(top.b)}</p>${top.x ? `<p class="ask-x">${esc(top.x)}</p>` : ""}
+    ${top.src ? `<p class="small muted" style="margin:8px 0 0">Source: ${esc(top.src)}</p>` : ""}<p class="ask-a">${top.o ? `<button class="btn small-btn" data-ask="${more.length}">${top.o.l || "Open it"}</button>` : ""}${askTeacher}</p>
+    ${more.length ? `<details class="ask-m"><summary>More on this</summary>${more.map(askRow).join("")}${tp}</details>` : tp}
+    <p class="small muted ask-note">Hanafi school. These answers are waiting for a teacher's check. For your own situation, ask a scholar you trust.</p></section>`;
 }
 let ASK_HITS = [];
 document.addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (!b) return; const h = ASK_HITS[+b.dataset.ask]; if (!h) return;
@@ -6556,10 +6556,11 @@ function appResults(q){
   const score = x => (x.kt === n ? 0 : x.kt.startsWith(n) ? 1 : words.every(w => x.kt.includes(w)) ? 2 : 3) * 10 + ["Lesson", "Word", "Chart", "Tool", "Book", "Salawat", "Guide", "Lesson card", "Du'a", "Guide step", "Question"].indexOf(x.kind);
   APPHITS = hits.sort((a, b) => score(a) - score(b)).slice(0, 40);
   if (!APPHITS.length) return "";
-  return `<p class="label">In the app (${APPHITS.length === 40 ? "first 40" : APPHITS.length})</p><div class="stack">${APPHITS.map((h, i) => `<button class="item ah" data-ah="${i}">
+  return `<p class="label">In the app</p><div class="stack sr-app">${APPHITS.map((h, i) => `<button class="item ah" data-ah="${i}" ${i > 4 ? "hidden" : ""}>
     <span style="min-width:0"><span class="ah-k">${esc(h.kind)}</span><span class="t" style="display:block">${esc(h.t)}</span>${h.x ? `<span class="s" style="display:block">${esc(snip(h.x, 120))}</span>` : ""}
-    <span class="s ah-w">${esc(h.where)}${h.src ? ` · Source: ${esc(h.src)}` : ""}</span></span>${CHEV}</button>`).join("")}</div>`;
+    <span class="s ah-w">${esc(h.where)}${h.src ? ` · Source: ${esc(h.src)}` : ""}</span></span>${CHEV}</button>`).join("")}</div>${APPHITS.length > 5 ? `<button class="btn ghost" data-srmore style="margin-top:10px">Show ${APPHITS.length - 5} more</button>` : ""}`;
 }
+document.addEventListener("click", e => { const b = e.target.closest("[data-srmore]"); if (b) { document.querySelectorAll(".sr-app [hidden]").forEach(x => x.hidden = false); b.remove(); } });
 function openAppHit(h){
   const o = h.open;
   if (o.a === "learn") { startLearn(o.u, o.k); if (o.j && LS) { LS.i = o.j; renderLearn(); } return; }
@@ -6570,6 +6571,8 @@ function openAppHit(h){
   if (o.a === "chart") { REF_BACK = { view: { ...view }, ls: null, y: window.scrollY }; return go({ name: o.v }); }
   if (o.a === "book") return go({ name: "book", id: o.id });
   if (o.a === "go") return go({ name: o.v });
+  if (o.a === "story") return go({ name:"story", id:o.id });
+  if (o.a === "sec") return openRead(o.b, o.i);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ah]"); if (!b) return; const h = APPHITS[+b.dataset.ah]; if (h) openAppHit(h); });
 
@@ -9649,5 +9652,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=976d1710bd").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=0a4295b2e7").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>

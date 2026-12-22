@@ -21,7 +21,7 @@ PLAN = {
  # Aqeedah
  "t_tahawiyya":("medallion","green",0), "t_umm":("mihrab","teal",1), "t_jawhara":("shamsa","navy",0), "t_fiqhakbar":("opus","maroon",1), "t_iqtisad":("girih","bottle",0), "t_milal":("marble","indigo",1),
  # Fiqh
- "t_nur":("mihrab","navy",0), "t_maraqi":("page","royal",0), "t_quduri":("girih","crimson",1), "t_majalla":("tooled","umber",0), "t_ikhtiyar":("medallion","bottle",1), "t_tuhfa":("tile","royal",1), "t_kanz":("shamsa","maroon",1), "t_hidaya":("opus","green",0), "t_tabyin":("band","navy",0), "t_badai":("girih","wine",2), "t_radd":("opus","midnight",1), "t_mabsut":("tooled","crimson",1),
+ "t_nur":("mihrab","navy",0), "t_maraqi":("page","royal",0), "t_quduri":("girih","crimson",1), "t_majalla":("tooled","umber",0), "t_ikhtiyar":("medallion","bottle",1), "t_tuhfa":("tile","royal",1), "t_kanz":("shamsa","maroon",1), "t_hidaya":("opus","green",0), "t_tabyin":("band","navy",0), "t_badai":("girih","wine",2), "t_radd":("opus","midnight",1), "t_mabsut":("tooled","crimson",1), "t_ridwi":("shamsa","emerald",1),
  # Hadith
  "t_arbain":("shamsa","maroon",2), "t_riyad":("mihrab","emerald",2), "t_nuzha":("marble","crimson",0), "t_bayquniyya":("page","maroon",1), "t_tajrid":("girih","navy",0), "t_muwatta":("opus","chestnut",0), "t_sharhmaani":("band","wine",1), "t_muslim":("medallion","maroon",2), "t_bukhari":("opus","navy",1), "t_abudawud":("tile","emerald",0), "t_tirmidhi":("shamsa","plum",0), "t_nasai":("tooled","teal",2), "t_ibnmajah":("girih","tan",1), "t_mishkat":("mihrab","midnight",0),
  # Tafsir
