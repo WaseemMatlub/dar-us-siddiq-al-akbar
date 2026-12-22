@@ -1796,6 +1796,16 @@ nav.tabs .in{grid-template-columns:repeat(4,1fr)}
 .tm{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 16px 10px;margin-bottom:10px}.tm-h{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.tm-h b{display:block;font-size:1.08rem;line-height:1.3}.tm-h div span{color:var(--brand);font-weight:600;font-size:.95rem}.tm-h .ar{font-size:1.5rem;line-height:1.6;text-align:right;direction:rtl}
 .tm p{margin:8px 0 0;line-height:1.55}.tm-x{color:var(--muted);font-size:.93rem}.tm-x>span{font-weight:600;margin-inline-end:7px}.tm-f{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.tm-k{min-height:38px;padding:6px 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:.88rem}.tm.on .tm-k{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .tm-ar:not(:empty){border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
+
+/* ---- Progress ---- */
+.pg-now-t{display:flex;align-items:center;gap:18px;margin-bottom:16px}.pg-now-t h2{margin:0 0 3px;font-size:1.25rem}.pg-now-t p{margin:0;line-height:1.45}.pg-now-t p.small{margin-top:4px}.pg-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}.pg-h h2{margin:0;font-size:1.1rem}
+main>.card.pad+.card.pad,main>.card.pad+details.card{margin-top:12px}
+.wkd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wkd span{display:grid;justify-items:center;gap:6px;font-size:.8rem;color:var(--muted);font-weight:600}.wkd i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brand-ink)}.wkd .on i{background:var(--brand)}.wkd .now{color:var(--ink)}.wkd .now:not(.on) i{box-shadow:inset 0 0 0 2px var(--brand)}.wkd .fut i{opacity:.6}
+.sj-l,.wk-l,.mst-l{list-style:none;margin:0;padding:0}.sj{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;padding:11px 0;text-align:start;color:var(--ink);font:inherit}.sj-l li+li,.wk-l li+li,.mst-l li+li,.sj-y+.sj-l{border-top:1px solid var(--line)}.sj-m{flex:1;min-width:0;display:grid;gap:7px}.sj-m b{font-weight:600}.sj-n{flex:none;min-width:78px;text-align:end;font-size:.88rem;color:var(--muted)}.sj .bar{height:6px;margin:0}
+.wk-l button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:46px;background:none;border:0;padding:8px 0;color:var(--ink);font:inherit;text-align:start}.wk-l small{flex:none;color:var(--muted);font-size:.88rem}.wk-l+.btn{margin-top:12px}
+.mst{display:flex;align-items:center;gap:14px;padding:11px 0}.mst-i{flex:none;width:34px;height:34px;display:grid;place-items:center}.mst.ok .mst-i{border-radius:50%;background:var(--brand);color:var(--brand-ink)}.mst-t{flex:1;min-width:0}.mst-t b{display:block;font-weight:600}.mst-t span{font-size:.88rem;color:var(--muted);line-height:1.4;display:block}
+.pg-fr>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}.pg-fr>summary::-webkit-details-marker{display:none}.pg-fr>summary::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px}.pg-fr[open]>summary::after{transform:translateY(2px) rotate(225deg)}.pg-fr .lb{margin-top:14px;padding:0;border:0;box-shadow:none;background:none}
+.sub-done h3{margin:0 0 4px;font-size:1.2rem}.sub-done p{margin:0 0 14px}.sub-done .btn+.btn{margin-top:10px}.sub-done .linkbtn{display:block;margin:14px auto 0}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -2374,7 +2384,7 @@ function go(v){ RD_OPEN = false; navNote(view, v); if (typeof stopAudio === "fun
 function fadeIn(){ try { const m = document.querySelector("#app > main"); if (m && m.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) m.animate([{ opacity:.25 }, { opacity:1 }], { duration:180, easing:"ease-out" }); } catch(e){} }
 function shell(inner){
   return `<header class="topbar"><button class="brandmark" data-go="home" aria-label="Dār-uṣ-Ṣiddīq al-Akbar, go to home">${ICON.logo}<span>Dār-uṣ-Ṣiddīq<small>al-Akbar</small></span></button>
-    <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip iconbtn" data-go="settings" aria-label="Settings">${ICON.gear}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button>${S.xp ? "" : "<!--"}<button class="chip mini xp" data-golb="1" aria-label="${S.xp} XP, open the leaderboard">${S.xp >= 10000 ? (S.xp/1000).toFixed(0)+"k" : S.xp}<span class="xp-l" aria-hidden="true">XP</span></button>${S.xp ? "" : "-->"}</div></header>
+    <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip iconbtn" data-go="settings" aria-label="Settings">${ICON.gear}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button></div></header>
     <main>${inner}</main>
     <nav class="tabs"><div class="in"><button data-go="home" ${["home","unit","duas","salawat","dalail","basics","lpath","glossary","cards","notes","lineage","family","prophets"].includes(view.name)?'aria-current="page"':""}>${ICON.home}Learn</button><button data-go="syllabus" ${["syllabus","year","spec","live"].includes(view.name)||(view.name==="book"&&!isLibBook())?'aria-current="page"':""}>${ICON.learn}Course</button><button data-go="library" ${view.name==="library"||isLibBook()?'aria-current="page"':""}>${ICON.shelf}Library</button><button data-go="tools" ${["tools","guide","qibla","qada","zakat","inherit","qaida"].includes(view.name)?'aria-current="page"':""}>${ICON.tools}Tools</button><button data-go="profile" ${view.name==="profile"?'aria-current="page"':""}>${ICON.user}Progress</button></div></nav>`;
 }
@@ -2455,8 +2465,12 @@ function learnHome(){
       ${ok ? `<button class="lc-btn done" data-learn="${u.id}|${k}">${ICON.check.replace("<svg",'<svg width="16" height="16"')} Lesson complete<span class="small"> · go over it again</span></button>`
            : `<button class="lc-btn" data-learn="${u.id}|${k}">Start lesson</button>`}</article>`; };
   const decks = (LEARN_DECK[u.id] || []).map(id => FARD_DECKS.find(x => x.id === id)).filter(Boolean);
+  if (upNext < 0) { const nx2 = basicsNow(), passed = (S.cert || {})[u.id];
+    return `${head}<section class="card pad sub-done"><h3>${nx2 ? `${esc(u.title)} is finished` : "The basics are finished"}</h3><p class="muted">${passed ? (nx2 ? "You have passed its final test too. Mā shā' Allāh." : "Every subject is done, mā shā' Allāh. The Course is your next step.") : "Take the final test to see how much has stayed with you."}</p>
+      ${passed ? "" : `<button class="btn ${nx2 ? "ghost" : ""}" data-final="${u.id}">Take the final test</button>`}${nx2 ? `<button class="btn" data-topicgo="${nx2.u.id}">Next subject: ${esc(nx2.u.title)}</button>` : `<button class="btn ${passed ? "" : "ghost"}" data-go="syllabus">Open the Course</button>`}<button class="linkbtn small" data-lpath="${u.id}">Go over a lesson again</button></section>`; }
   return `${head}<div class="lcards" id="lcards" data-topic="${u.id}" aria-label="${esc(u.title)} lessons, swipe to see more">${u.lessons.map(card).join("")}</div>`;
 }
+document.addEventListener("click", e => { const b = e.target.closest("[data-topicgo]"); if (b) { S.topic = b.dataset.topicgo; save(); render(); window.scrollTo(0, 0); } });
 function learnDecks(){
   if (!LEARN || !LEARN.length) return "";
   const u = LEARN.find(x => x.id === (OLD_TOPIC[S.topic] || S.topic)) || (nextLearn() || {u:LEARN[0]}).u;
@@ -2763,7 +2777,6 @@ function homeView(){
         const pic = homeArt(id) || `<span class="hm-fallback">${ico()}</span>`;
         return `<button class="hm-tile hm-art" ${attr} aria-label="${esc(t.replace(/ﷺ/g, ""))}${sub ? `, ${esc(sub)}` : ""}">${icFor(id, "it-sm")}${n ? `<i class="hm-badge">${n}</i>` : ""}<span class="hm-txt"><span class="hm-t">${t}</span>${sub && /\d/.test(sub) ? `<span class="hm-s">${sub}</span>` : ""}</span></button>`; }).join("")}
     </div>
-    <button class="card simple-row slim" data-go="match" style="margin-top:12px">${icFor("match")}<span style="flex:1;min-width:0"><b>Word match</b><span class="small muted" style="display:block">${(S.wmBest || {}).quran ? `Qur'an words, best ${wmFmt(S.wmBest.quran)}` : "A two-minute game of words and meanings"}</span></span>${CHEV}</button>
     <section class="card hotd" id="hotd" hidden></section>
     ${installCard()}`);
 }
@@ -2992,43 +3005,49 @@ function milestones(){
     ["Firm foundations", "Finish 100 lessons", lessons, 100, ["masjid", "mihrab", "dawn", 0]],
     ["Flashcard learner", "Start 100 flashcards", cards, 100, ["study", "scrollsTied", "day", 0]],
   ];
-  const got = M.filter(m => m[2] >= m[3]).length;
-  return `<section class="card pad pg-sec"><div class="pg-h"><h2>Milestones</h2><span class="small muted">${got} of ${M.length}</span></div>
-    ${((cells) => `<div class="ms-grid">${cells.slice(0, 3).join("")}</div><details class="fold"><summary>All ${M.length} milestones</summary><div class="ms-grid">${cells.slice(3).join("")}</div></details>`)([...M].sort((a, b) => (b[0] === "First step" && !lessons) - (a[0] === "First step" && !lessons) || (a[2] >= a[3]) - (b[2] >= b[3]) || b[2] / b[3] - a[2] / a[3]).map(([t, d, v, n, art]) => { const ok = v >= n, f = Math.min(1, v / n);
-      return `<div class="ms ${ok ? "ok" : ""}" aria-label="${esc(t.replace(" ﷺ", ""))}: ${ok ? "earned" : `${Math.min(v, n).toLocaleString()} of ${n.toLocaleString()}`}">
-        
-        ${icTile(({["First step"]:"star",["Seven days"]:"flame",["Thirty days"]:"flame",["A thousand salawat"]:"heart",Remembrance:"beads",Storyteller:"read",["Guide to good"]:"share",Reciter:"quran",["Subject complete"]:"cap",Student:"book",["Firm foundations"]:"award",["Flashcard learner"]:"cards"})[t] || "award", ok ? IC_COL[M.findIndex(m => m[0] === t) % IC_COL.length] : "slate", "it-sm")}<span class="ms-t">${t}${ok ? ` <span class="ms-earned">✓</span>` : ""}</span><span class="ms-d">${d}</span>${ok ? "" : `<span class="ms-bar"><i style="width:${Math.max(3, f * 100)}%"></i></span>`}</div>`; }))}</section>`;
+  const got = M.filter(m => m[2] >= m[3]), left = M.filter(m => m[2] < m[3]).sort((a, b) => b[2] / b[3] - a[2] / a[3]);
+  const row = ([t, d, v, n]) => { const ok = v >= n; return `<li class="mst ${ok ? "ok" : ""}"><span class="mst-i" aria-hidden="true">${ok ? ICON.check.replace("<svg", '<svg width="16" height="16"') : `<svg viewBox="0 0 36 36" width="34" height="34"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(v ? 4 : 0, v / n * 100)} 100" transform="rotate(-90 18 18)"/></svg>`}</span><span class="mst-t"><b>${t}</b><span>${d}</span></span>${ok ? "" : `<span class="sj-n">${Math.min(v, n).toLocaleString()} of ${n.toLocaleString()}</span>`}</li>`; };
+  return `<section class="card pad"><div class="pg-h"><h2>${left.length ? "Next milestone" : "Milestones"}</h2>${got.length ? `<span class="small muted">${got.length} reached</span>` : ""}</div>
+    ${left.length ? `<ul class="mst-l">${row(left[0])}</ul>` : ""}<details class="fold"><summary>All milestones</summary><ul class="mst-l">${[...left.slice(1), ...got].map(row).join("")}</ul></details></section>`;
 }
+// where the student is in the basics: the subject chosen, or the first unfinished one
+function basicsNow(){ const cur = LEARN.find(x => x.id === (OLD_TOPIC[S.topic] || S.topic)); let u = cur, k = u ? u.lessons.findIndex(l => !learnDone(l.id)) : -1;
+  if (k < 0) { const cs = basicsCourses(); u = cs.find(c => c.lessons.some(l => !learnDone(l.id))); k = u ? u.lessons.findIndex(l => !learnDone(l.id)) : -1; } return u && k >= 0 ? { u, k, l:u.lessons[k] } : null; }
+// lessons with a question missed in review and not yet put right
+function weakLessons(){ const m = {}; rvAll().forEach(x => { if ((S.rv[x.k] || {}).x) (m[x.l.id] = m[x.l.id] || { ...x, n:0 }).n++; }); return Object.values(m).sort((a, b) => b.n - a.n); }
+function startWeak(){ const L = shuffle(rvAll().filter(x => (S.rv[x.k] || {}).x)).slice(0, 15); if (!L.length) return startReview();
+  const l = { id:"review", title:"Review", cards:[], checks:L.map(x => x.c) };
+  LS = { review:true, u:{ id:"review", lessons:[l] }, k:0, l, steps:L.map(x => mcqOf(x.c, { key:x.k, from:x.l.title })), i:0, sel:null, answered:false, right:0, res:{} }; renderLearn(); }
+document.addEventListener("click", e => { if (e.target.closest("#pgweak")) startWeak(); else if (e.target.closest("#pgrv")) startReview(); });
+function weekDots(){ const t = today(), dow = (new Date(t * 864e5).getUTCDay() + 6) % 7, st = t - dow, N = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  return `<div class="wkd">${N.map((n, i) => { const d = st + i, on = (S.days[d] || 0) > 0; return `<span class="${on ? "on" : ""} ${d === t ? "now" : ""} ${d > t ? "fut" : ""}" role="img" aria-label="${n}${on ? ", studied" : d === t ? ", today" : ""}"><i>${on ? ICON.check.replace("<svg", '<svg width="15" height="15"') : ""}</i>${n.slice(0, 1)}</span>`; }).join("")}</div>`; }
 function profileView(){
-  if (!LEARN) loadLearn().then(() => { if (view.name === "profile") render(); });
-  const ret = retention(), answered = Math.min(300, (S.log || []).length), seen = Object.keys(S.cards || {}).length, xp = S.xp || 0, lv = levelOf(xp), lo = LEVEL_XP(lv), hi = LEVEL_XP(lv + 1);
-  const t = today(), dow = (new Date(t * 864e5).getUTCDay() + 6) % 7, wk = [...Array(7).keys()].map(i => t - dow + i);
-  const wkXP = wk.reduce((a, d) => a + ((S.days || {})[d] || 0), 0), wkDays = wk.filter(d => ((S.days || {})[d] || 0) > 0).length;
-  const wkLessons = Object.values(S.learn || {}).filter(ts => Math.floor(ts / 864e5) >= wk[0]).length;
-  const due = typeof rvDue === "function" ? rvDue().length : 0, sal = typeof salAll === "function" ? salAll() : 0;
-  const tb = Object.values(((S.tasbih || {}).tot) || {}).reduce((a, b) => a + b, 0), dl = Object.keys(S.dalail || {}).length, st = (S.storiesRead || []).length;
-  const stat = (v, l) => `<div class="pg-stat"><b>${v}</b><span>${l}</span></div>`;
+  if (!LEARN || !LEARN.length) { loadLearn().then(() => { if (view.name === "profile" && LEARN && LEARN.length) render(); }); return shell(`<h1>Progress</h1><p class="muted">Loading…</p>`); }
+  const rows = basicsCourses().map(u => ({ u, d:u.lessons.filter(l => learnDone(l.id)).length, n:u.lessons.length })), D = rows.reduce((a, r) => a + r.d, 0), N = rows.reduce((a, r) => a + r.n, 0), now = basicsNow(), pc = Math.floor(D / N * 100) || (D ? 1 : 0);
+  const t = today(), dow = (new Date(t * 864e5).getUTCDay() + 6) % 7, wk = Object.values(S.learn || {}).filter(ts => Math.floor((ts - new Date().getTimezoneOffset() * 6e4) / 864e5) >= t - S.offset - dow).length;
+  const str = liveStreak(), best = bestStreak(), due = rvDue().length, weak = weakLessons(), active = Object.values(S.days || {}).filter(x => x > 0).length;
+  const cur = r => now && r.u === now.u, ord = [...rows.filter(cur), ...rows.filter(r => !cur(r) && r.d && r.d < r.n), ...rows.filter(r => !cur(r) && !r.d), ...rows.filter(r => r.d === r.n)];
+  const sub = ({ u, d, n }) => `<li><button class="sj" data-lpath="${u.id}"><span class="sj-m"><b>${esc(u.title)}</b><span class="bar"><i style="width:${d ? Math.max(3, d / n * 100) : 0}%"></i></span></span><span class="sj-n">${d === n ? ((S.cert || {})[u.id] ? "Test passed" : "Finished") : d ? `${d} of ${n}` : "Not started"}</span></button></li>`;
+  const inC = Object.keys(S.books || {}).some(id => bookById(id) && bookById(id).type !== "text" && S.books[id].length), y = inC ? yearOf(recYear()) : null, ys = y && loaded(y) ? yearStatus(y) : null, yt = ys ? ys.lt + ys.rt : 0, yd = ys ? ys.ld + ys.rd : 0;
+  const tot = [["Salawat", typeof salAll === "function" ? salAll() : 0, "salawat"], ["Dhikr", Object.values(((S.tasbih || {}).tot) || {}).reduce((a, b) => a + b, 0), "tasbih"], ["Days of Dala'il", Object.keys(S.dalail || {}).length, "dalail"], ["Stories read", (S.storiesRead || []).length, "stories"], ["Names of Allah known", Object.keys(S.names99 || {}).length, "names"]].filter(x => x[1]);
   return shell(`<h1 style="margin-bottom:14px">Progress</h1>
-    <section class="pg-hero"><div class="pg-lv">${ringSVG((xp - lo) / (hi - lo), 92, "#E9C46A", lv, "Level")}</div>
-      <div class="pg-hero-t"><span class="pg-xp"><b>${xp.toLocaleString()}</b> XP</span><span class="pg-next">${(hi - xp).toLocaleString()} XP to level ${lv + 1}</span>
-        <div class="pg-streak">${ICON.flame.replace("<svg", '<svg width="18" height="18"')}<b>${liveStreak()}</b>&nbsp;day streak<span class="pg-best">Best: ${bestStreak()}</span></div></div></section>
-    <section class="card pad pg-sec"><div class="pg-h"><h2>This week</h2></div>${weekStrip()}
-      <div class="pg-stats">${stat(wkDays + "/7", "days active")}${stat(wkLessons, wkLessons === 1 ? "lesson" : "lessons")}${stat(wkXP, "XP earned")}</div></section>
-    ${basicsProgress()}
-    ${ret === null ? "" : `<section class="card pad pg-sec"><div class="pg-h"><h2>Memory</h2></div>
-      <div class="pg-mem">${ringSVG(ret, 88, "var(--brand)", Math.round(ret * 100) + "%", "")}
-        <div><p class="pg-mem-t">You remembered <b>${Math.round(ret * 100)}%</b> of your last ${answered} answers.</p>
-          <p class="small muted" style="margin:4px 0 0">85% or more means it's sticking.</p></div></div>
-      ${due ? `<button class="btn" data-go="home" style="margin-top:12px">Review ${due} now</button>` : ""}</section>`}
-    <section class="card pad pg-sec"><div class="pg-h"><h2>Worship</h2><span class="small muted">All time</span></div>
-      <div class="pg-wor">${[["Salawat sent", sal, "salawat", ["masjid", "dome", "dusk", 0]], ["Dhikr counted", tb, "tasbih", ["home", "beads", "day", 0]], ["Dala'il days", dl, "dalail", ["study", "folio", "day", 0]], ["Stories read", st, "stories", ["desert", "camel", "dusk", 0]]]
-        .map(([l, v, g, art]) => `<button class="pg-w" data-go="${g}">${icFor(g, "it-sm")}<span><b>${v.toLocaleString()}</b><small>${l}</small></span></button>`).join("")}</div></section>
-    ${milestones()}
-    ${Object.values(S.days || {}).filter(x => x > 0).length >= 5 ? `<section class="card pad pg-sec"><div class="pg-h"><h2>Activity</h2></div>${heatmap()}</section>` : ""}
-    <section class="card lb" id="lb" hidden></section>
-    <button class="card simple-row" data-go="duel">${icFor("cards")}<span style="flex:1"><b>Challenge a friend</b><span class="small muted" style="display:block">Ten questions each. See who knows more</span></span></button>
-    <button class="card simple-row" id="shareapp">${icFor("share")}<span style="flex:1"><b>Share the app</b><span class="small muted" style="display:block">Send it to family and friends</span></span></button>
-`);
+    <section class="card pad pg-now"><div class="pg-now-t">${ringSVG(D / N, 84, "var(--brand)", pc + "%", "")}<div>${now
+        ? `<h2>${D ? esc(now.u.title) : "Your first lesson"}</h2><p>${D ? `Next: ${esc(now.l.title)}` : `${esc(now.l.title)}. It takes about three minutes.`}</p>${D ? `<p class="small muted">${D} of ${N} lessons in the basics</p>` : ""}`
+        : `<h2>The basics are finished</h2><p>All ${N} lessons, mā shā' Allāh. The Course is your next step.</p>`}</div></div>
+      ${now ? `<button class="btn" data-learn="${now.u.id}|${now.k}">${D ? "Continue" : "Start"}</button>` : `<button class="btn" data-go="syllabus">Open the Course</button>`}</section>
+    <section class="card pad"><div class="pg-h"><h2>${str ? `${str} day${str > 1 ? "s" : ""} in a row` : active ? "Start a new streak today" : "This week"}</h2>${best > Math.max(1, str) ? `<span class="small muted">Best: ${best}</span>` : ""}</div>${weekDots()}
+      ${wk ? `<p class="small muted" style="margin:12px 0 0">${wk} lesson${wk > 1 ? "s" : ""} finished this week.</p>` : ""}
+      ${active >= 7 ? `<details class="fold"><summary>Last 15 weeks</summary>${heatmap()}</details>` : ""}</section>
+    ${weak.length || due ? `<section class="card pad"><div class="pg-h"><h2>${weak.length ? "Worth another look" : "Ready to review"}</h2></div>
+      ${weak.length ? `<ul class="wk-l">${weak.slice(0, 3).map(w => `<li><button data-learn="${w.u.id}|${w.u.lessons.indexOf(w.l)}"><span>${esc(w.l.title)}</span><small>${w.n} missed</small></button></li>`).join("")}</ul>` : `<p style="margin:0 0 12px">${due} question${due > 1 ? "s" : ""} from lessons you have finished.</p>`}
+      <button class="btn ghost" id="${weak.length ? "pgweak" : "pgrv"}">${weak.length ? "Practise what you missed" : "Review now"}</button></section>` : ""}
+    <section class="card pad"><div class="pg-h"><h2>Your subjects</h2></div>
+      ${ys ? `<button class="sj sj-y" data-year="${y.n}"><span class="sj-m"><b>Course: Year ${y.n}</b><span class="bar"><i style="width:${yt ? Math.max(yd ? 3 : 0, yd / yt * 100) : 0}%"></i></span></span><span class="sj-n">${yd} of ${yt}</span></button>` : ""}
+      <ul class="sj-l">${ord.slice(0, 4).map(sub).join("")}</ul><details class="fold"><summary>All ${rows.length} subjects</summary><ul class="sj-l">${ord.slice(4).map(sub).join("")}</ul></details></section>
+    ${D || active > 1 ? milestones() : ""}
+    ${tot.length ? `<section class="card pad"><div class="pg-h"><h2>Worship so far</h2></div><ul class="wk-l">${tot.map(([l, v, g]) => `<li><button data-go="${g}"><span>${l}</span><b>${v.toLocaleString()}</b></button></li>`).join("")}</ul></section>` : ""}
+    <details class="card pad pg-fr" id="pgfr" ${S.lb && S.lb.on ? "open" : ""}><summary><b>Friends</b></summary><div class="lb" id="lb" hidden></div>
+      <div class="btnrow" style="margin-top:12px"><button class="btn ghost" data-go="duel">Challenge a friend</button><button class="btn ghost" id="shareapp">Share the app</button></div></details>`);
 }
 function settingsView(){
   const ret = retention(), seen = Object.keys(S.cards).length, cy = Math.max(...S.unlocked), th = S.theme || "auto";
@@ -6074,7 +6093,7 @@ function rvDue(){
   return Object.entries(S.rv).filter(([k, v]) => v.d <= today()).map(([k]) => { const [lid, j] = k.split("|"), x = byId[lid]; return x && qsOf(x.l)[+j] ? { k, u:x.u, l:x.l, c:qsOf(x.l)[+j] } : null; }).filter(Boolean);
 }
 const mcqOf = mkQ;
-function rvMark(k, ok){ S.rv = S.rv || {}; const v = S.rv[k] || { iv:1 }; v.iv = ok ? Math.min(180, Math.max(3, Math.round(v.iv * 2.5))) : 1; v.d = today() + v.iv; S.rv[k] = v; save(); }
+function rvMark(k, ok){ S.rv = S.rv || {}; const v = S.rv[k] || { iv:1 }; v.iv = ok ? Math.min(180, Math.max(3, Math.round(v.iv * 2.5))) : 1; v.d = today() + v.iv; if (ok) delete v.x; else v.x = 1; S.rv[k] = v; save(); }
 function rvAll(){ if (!LEARN || !S.rv) return []; const byId = {}; LEARN.forEach(u => u.lessons.forEach(l => byId[l.id] = { u, l }));
   return Object.keys(S.rv).map(k => { const [lid, j] = k.split("|"), x = byId[lid]; return x && qsOf(x.l)[+j] ? { k, u:x.u, l:x.l, c:qsOf(x.l)[+j] } : null; }).filter(Boolean); }
 function startReview(){
@@ -6103,7 +6122,7 @@ function finishSpecial(){
   const n = LS.l.checks.length, pct = LS.right / n;
   if (LS.review) {
     Object.entries(LS.res).forEach(([k, ok]) => { const v = S.rv[k] || { iv:1 };
-      v.iv = ok ? Math.min(180, Math.max(3, Math.round(v.iv * 2.5))) : 1; v.d = today() + v.iv; S.rv[k] = v; });
+      v.iv = ok ? Math.min(180, Math.max(3, Math.round(v.iv * 2.5))) : 1; v.d = today() + v.iv; if (ok) delete v.x; else v.x = 1; S.rv[k] = v; });
     if (!LS.names) markToday("review"); const earned = LS.xp || 0; touchDay(earned); save();
     endScreen("Review done", LS.names ? esc(LS.l.title) : `${n} question${n > 1 ? "s" : ""} from your lessons`, [[`${Math.round(pct * 100)}%`, "Right first time"], [`+${earned}`, "XP earned"]],
       LS.names ? "Go back to the list and mark the ones you now know. The next round will bring new ones." : "Questions you knew come back in a few days, then weeks. Ones you missed come back tomorrow.", `<button class="btn" id="cont">Done</button>`);
@@ -6126,7 +6145,7 @@ function todayCard(){
   const t = tday(), cur = LEARN.find(x => x.id === (OLD_TOPIC[S.topic] || S.topic));
   let u = cur && cur.lessons.some(l => !learnDone(l.id)) ? cur : null, k;
   if (!u) { const nx = nextLearn(); if (nx) { u = nx.u; k = nx.k; } } else k = u.lessons.findIndex(l => !learnDone(l.id));
-  const l = u && u.lessons[k], due = rvDue().length, done = [t.lesson, t.review || (!due && t.lesson), t.practice].filter(Boolean).length;
+  const l = u && u.lessons[k], due = rvDue().length, parts = [t.lesson, ...(Object.keys(S.rv || {}).length ? [t.review || (!due && t.lesson)] : []), t.practice], done = parts.filter(Boolean).length, np = parts.length;
   const IC = {
     learn: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>`,
     review: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>`,
@@ -6138,17 +6157,18 @@ function todayCard(){
   const row = (ok, img, title, sub, attr) => { const tag = attr ? "button" : "div";
     return `<li class="${ok ? "ok" : ""}"><${tag} class="td-row" ${attr || ""}>${pic(img, ok)}
       <span class="td-m"><b>${title}</b><span class="td-s">${sub}</span></span>${attr ? chev : ""}<span class="sr-only">${ok ? ", done today" : ""}</span></${tag}></li>`; };
-  const rvOk = t.review || (!due && t.lesson), all = done === 3;
+  const rvOk = t.review || (!due && t.lesson), all = done === np;
   // a ring in three parts, one for each of today's steps
-  const ring = [t.lesson, rvOk, t.practice].map((ok, i) => { const a0 = -90 + i * 120 + 6, a1 = a0 + 108, r = 15, p = a => [18 + r * Math.cos(a * Math.PI / 180), 18 + r * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(2)).join(" ");
+  const ring = parts.map((ok, i) => { const a0 = -90 + i * 360 / np + 6, a1 = a0 + 360 / np - 12, r = 15, p = a => [18 + r * Math.cos(a * Math.PI / 180), 18 + r * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(2)).join(" ");
     return `<path d="M${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}" fill="none" stroke="${ok ? (all ? "var(--gold,#C8A04A)" : "var(--brand)") : "var(--line)"}" stroke-width="4" stroke-linecap="round"/>`; }).join("");
   const dayName = new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
   const lessonImgOf = (u, k) => typeof lessonEmblem === "function" ? lessonEmblem(u, k, "td-em") : "";
   return `<section class="card today ${all ? "td-all" : ""}" aria-labelledby="td-h"><div class="td-head"><div><h2 id="td-h">Today</h2>${all ? `<span class="td-date">All done. See you tomorrow.</span>` : ""}</div>
-      <span class="td-ring" role="img" aria-label="${done} of 3 done"><svg viewBox="0 0 36 36" width="44" height="44">${ring}</svg><b>${done}/3</b></span></div>
+      <span class="td-ring" role="img" aria-label="${done} of ${np} done"><svg viewBox="0 0 36 36" width="44" height="44">${ring}</svg><b>${done}/${np}</b></span></div>
     <ol class="td-list">
-      ${l ? "" : row(true, `<span class="td-ic"></span>`, "All the basics are done", "Mā shā' Allāh. Keep reviewing, or move on to the Course.", `data-go="syllabus"`)}
-      ${row(rvOk, `<span class="td-ic"></span>`, due ? `Review ${due} question${due > 1 ? "s" : ""}` : "Review",
+      ${l ? row(t.lesson, `<span class="td-ic"></span>`, t.lesson ? "Lesson" : esc(l.title), t.lesson ? "Done for today" : `Today's lesson, ${esc(u.title)}`, t.lesson ? "" : `data-learn="${u.id}|${k}"`) : ""}
+      
+      ${!Object.keys(S.rv || {}).length ? "" : row(rvOk, `<span class="td-ic"></span>`, due ? `Review ${due} question${due > 1 ? "s" : ""}` : "Review",
           due ? "From your lessons" : (Object.keys(S.rv||{}).length ? (rvOk ? "Done for today" : "A quick mix of ten") : "Opens after your first lesson"),
           due || Object.keys(S.rv||{}).length ? `id="rvgo"` : "")}
       <li class="${t.practice ? "ok" : ""}"><div class="td-row td-sal"><button class="td-main" data-go="salawat">${pic(`<span class="td-ic"></span>`, t.practice)}
@@ -9366,5 +9386,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=96cd112c5c").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=eac44c9113").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
