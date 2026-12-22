@@ -1,0 +1,5 @@
+-- Community: Salawat totals, one du'a for the Ummah, du'as for each other and a shared khatam.
+-- Applied to the project as the migration "community". Only numbers and a chosen topic are kept, with a hashed random device code:
+-- no names, messages, accounts or locations. All tables have RLS on and no policies; the app reaches them only through these functions:
+--   com_state(device, since)  com_add('salawat'|'ummah', n, device)  com_dua_ask(topic, device)  com_ameen(id, device)  com_juz_act('take'|'done'|'release', device)
+-- Daily limits for each device: 20,000 Salawat, 20 du'as for the Ummah, 3 requests, 10 juz'.
