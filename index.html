@@ -1734,6 +1734,15 @@ nav.tabs .in{grid-template-columns:repeat(4,1fr)}
 .bk-open h2.ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.86rem;line-height:1.7;font-weight:700}.bk-open.first h2.ar{font-size:2.2rem}
 .bk-open p{margin:4px 0 0;font-family:"Libre Baskerville",Georgia,serif;font-size:.88rem;line-height:1.55;color:var(--pm);text-wrap:balance}
 .bk-open .bk-rose{display:block;margin:14px auto 0;color:var(--pg)}.bk-rose{width:168px;height:14px}
+.lp-pic{position:absolute;top:-14px;width:112px;height:auto;pointer-events:none}.lp-pic.l{right:calc(100% + 22px)}.lp-pic.r{left:calc(100% + 22px)}
+.wm{display:flex;flex-direction:column;justify-content:center}.wm-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wm-g>div{display:grid;gap:12px;grid-auto-rows:1fr}
+.wm-c{font:inherit;font-weight:600;min-height:74px;padding:8px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .12s,opacity .3s,border-color .15s,background .15s;overflow-wrap:anywhere}
+.wm-c.a{font-family:var(--arabic);font-size:1.7rem;line-height:1.5;font-weight:400}.wm-c.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
+.wm-c.hit{border-color:var(--ok);background:var(--ok-soft);opacity:.28}.wm-c.no{border-color:var(--bad);background:var(--bad-soft);animation:wmno .4s}
+@keyframes wmno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media (prefers-reduced-motion:reduce){.wm-c.no{animation:none}}
+.wm-end{text-align:center;display:grid;gap:10px;padding-top:26px}.wm-time{font-size:3.4rem;font-weight:800;margin:0;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.1}.wm-list{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:8px}.wm-list div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px}.wm-list div+div{border-top:1px solid var(--line)}.wm-list .ar{font-size:1.4rem}
+.wm-row{margin-top:12px}
+.item.wm-set{display:flex;align-items:center;gap:12px;text-align:left}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -1741,7 +1750,7 @@ nav.tabs .in{grid-template-columns:repeat(4,1fr)}
 <script>
 "use strict";
 /* ============================ SYLLABUS ============================ */
-const META = {"decks": {"n_a1": 483, "hidaya1": 6454, "burda": 336, "n_a2": 513, "proofs": 228, "nuqaya": 2519, "qatr": 1875, "poetry": 4971, "tah_cards": 86, "ajr": 150, "hidaya3": 6490, "roots": 1000, "themed": 6012, "iqtisad": 1413, "mufradat": 1630, "msa2": 3372, "ghawth": 232, "mercy": 770, "quran": 500, "fard_aqeedah": 57, "jalalayn_amma": 527, "fard_zakat": 92, "hidaya2": 5901, "qushayri": 578, "v_a1": 150, "msa1": 3400, "fard_halal": 50, "v_a2": 300, "v_b1": 550, "verbs1": 700, "tajwid": 80, "n_b2": 506, "fard_salah": 432, "mughni": 751, "quduri": 2441, "seerah1": 74, "qasaid": 4090, "jalalayn": 6121, "philosophy": 3699, "izzi": 471, "fard_words": 231, "alfiyya": 1257, "nouns1k": 694, "bina": 241, "naqsh": 1391, "fard_tahara": 206, "v_b2": 304, "mantiq": 54, "kanz": 1433, "n_b1": 522, "verbs2": 700, "nur": 1083, "history": 52, "hidaya4": 6376, "fuqaha": 3548, "shamail_qa": 49, "ithaf": 311, "sharhizzi": 2488, "nasafiyyah": 1401, "sirr": 536, "fard_sawm": 74}, "lines": {"irab": 78, "tahawiyya": 108, "jazariyya": 108, "signs2": 179, "arbain": 137, "signs": 83, "jawhara": 142, "juz_amma": 527, "majalla": 99, "bayquniyya": 34, "umm": 57}, "texts": {"tahawiyya_full": 11, "mukhtar": 154, "ayyuha": 5, "lubb": 32, "burda": 17, "bidaya": 48, "radd": 2967, "nuzha": 72, "shamail": 58, "fusul": 95, "ghunya": 400, "qatr": 92, "ibnmajah": 1424, "ihya": 997, "abudawud": 1882, "mabsut": 2650, "milal": 256, "kafiya": 103, "kashf": 156, "riyad": 373, "adhkar": 365, "fiqh_akbar": 27, "maraqi": 92, "muwatta": 703, "nawawi_seerah": 17, "iqtisad": 63, "usul_sarakhsi": 242, "azhari": 33, "jazariyya": 19, "miatamil": 61, "tuhfa": 217, "nuryaqin": 246, "nasafi": 561, "risala": 105, "maqamat": 60, "tirmidhi": 2265, "maqayis": 206, "arbain": 45, "tawdih": 117, "ajurrumiyya": 25, "shifa": 185, "mughni": 138, "quduri": 119, "manar": 4, "jalalayn": 252, "isaghuji": 36, "muslim": 758, "tarifat": 59, "alfiyya": 82, "talkhis": 33, "jawhara": 12, "husn_maqsid": 4, "tamhid": 49, "hikam": 19, "qut": 492, "qisas": 173, "hidayatnahw": 325, "tabyin": 885, "kanz": 200, "mukhtasar_maani": 73, "baydawi": 3458, "mizan_usul": 148, "hidaya": 456, "tarikh_khulafa": 190, "nihaya_fitan": 431, "nahwmir": 144, "sharh_maani": 597, "nasai": 2514, "mishkat": 847, "taarruf": 60, "nur_idah": 263, "usul_shashi": 103, "fitan": 131, "badai": 1738, "majalla": 74, "ikhtiyar": 1049, "bayquniyya": 1, "tadhkira": 356, "shatibiyya": 77, "tajrid": 243, "tibyan": 25, "umm": 6, "bukhari": 780, "munqidh": 16, "ibnhisham": 2164}, "textsAudio": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": false, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": false, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsAi": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": true, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": true, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": true, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsEn": {"tahawiyya_full": true, "mukhtar": false, "ayyuha": true, "lubb": false, "burda": true, "bidaya": true, "radd": false, "nuzha": false, "shamail": true, "fusul": false, "ghunya": false, "qatr": true, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": true, "iqtisad": false, "usul_sarakhsi": false, "azhari": true, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": true, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": true, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": true, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": true, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": true, "bukhari": true, "munqidh": false, "ibnhisham": false}};
+const META = {"decks": {"n_a1": 483, "hidaya1": 6454, "burda": 336, "n_a2": 513, "proofs": 228, "nuqaya": 2519, "qatr": 1875, "poetry": 4971, "tah_cards": 86, "ajr": 150, "hidaya3": 6490, "roots": 1000, "themed": 6012, "iqtisad": 1413, "mufradat": 1630, "msa2": 3372, "ghawth": 232, "mercy": 770, "quran": 500, "fard_aqeedah": 57, "jalalayn_amma": 527, "fard_zakat": 92, "hidaya2": 5901, "qushayri": 578, "v_a1": 150, "msa1": 3400, "fard_halal": 50, "v_a2": 300, "v_b1": 550, "verbs1": 700, "tajwid": 80, "n_b2": 506, "fard_salah": 432, "mughni": 751, "quduri": 2441, "seerah1": 74, "qasaid": 4090, "jalalayn": 6121, "philosophy": 3699, "izzi": 471, "fard_words": 231, "alfiyya": 1257, "nouns1k": 694, "bina": 241, "naqsh": 1391, "fard_tahara": 206, "v_b2": 304, "mantiq": 54, "kanz": 1433, "n_b1": 521, "verbs2": 700, "nur": 1083, "history": 52, "hidaya4": 6376, "fuqaha": 3548, "shamail_qa": 49, "ithaf": 311, "sharhizzi": 2488, "nasafiyyah": 1401, "sirr": 536, "fard_sawm": 74}, "lines": {"irab": 78, "tahawiyya": 108, "jazariyya": 108, "signs2": 179, "arbain": 137, "signs": 83, "jawhara": 142, "juz_amma": 527, "majalla": 99, "bayquniyya": 34, "umm": 57}, "texts": {"tahawiyya_full": 11, "mukhtar": 154, "ayyuha": 5, "lubb": 32, "burda": 17, "bidaya": 48, "radd": 2967, "nuzha": 72, "shamail": 58, "fusul": 95, "ghunya": 400, "qatr": 92, "ibnmajah": 1424, "ihya": 997, "abudawud": 1882, "mabsut": 2650, "milal": 256, "kafiya": 103, "kashf": 156, "riyad": 373, "adhkar": 365, "fiqh_akbar": 27, "maraqi": 92, "muwatta": 703, "nawawi_seerah": 17, "iqtisad": 63, "usul_sarakhsi": 242, "azhari": 33, "jazariyya": 19, "miatamil": 61, "tuhfa": 217, "nuryaqin": 246, "nasafi": 561, "risala": 105, "maqamat": 60, "tirmidhi": 2265, "maqayis": 206, "arbain": 45, "tawdih": 117, "ajurrumiyya": 25, "shifa": 185, "mughni": 138, "quduri": 119, "manar": 4, "jalalayn": 252, "isaghuji": 36, "muslim": 758, "tarifat": 59, "alfiyya": 82, "talkhis": 33, "jawhara": 12, "husn_maqsid": 4, "tamhid": 49, "hikam": 19, "qut": 492, "qisas": 173, "hidayatnahw": 325, "tabyin": 885, "kanz": 200, "mukhtasar_maani": 73, "baydawi": 3458, "mizan_usul": 148, "hidaya": 456, "tarikh_khulafa": 190, "nihaya_fitan": 431, "nahwmir": 144, "sharh_maani": 597, "nasai": 2514, "mishkat": 847, "taarruf": 60, "nur_idah": 263, "usul_shashi": 103, "fitan": 131, "badai": 1738, "majalla": 74, "ikhtiyar": 1049, "bayquniyya": 1, "tadhkira": 356, "shatibiyya": 77, "tajrid": 243, "tibyan": 25, "umm": 6, "bukhari": 780, "munqidh": 16, "ibnhisham": 2164}, "textsAudio": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": false, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": false, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsAi": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": true, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": true, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": true, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsEn": {"tahawiyya_full": true, "mukhtar": false, "ayyuha": true, "lubb": false, "burda": true, "bidaya": true, "radd": false, "nuzha": false, "shamail": true, "fusul": false, "ghunya": false, "qatr": true, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": true, "iqtisad": false, "usul_sarakhsi": false, "azhari": true, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": true, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": true, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": true, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": true, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": true, "bukhari": true, "munqidh": false, "ibnhisham": false}};
 const YEARS = [   // THE COURSE PLAN: the six-year madrasa curriculum. To move or add something, edit this list only: decks are in data/decks/<id>.json, lesson books in data/lines/<id>.json, full texts are LIBRARY ids (read:[...]). term: 1-3. opt: optional, never gates a year. planned: [subject, title] still being added.
  { n:1, hours:140, title:"Foundations", ar:"السَّنَةُ الْأُولَى", desc:"How Arabic verbs are built, the first book of nahw, everyday Arabic, the fiqh of worship from Nur al-Idah, the creed of al-Tahawi, the Forty Hadith, Ayyuha al-Walad and the life of the Prophet ﷺ.",
    outcomes:["Build any regular verb in its past, present and verbal-noun forms (Bina' al-Af'al)", "Parse a simple sentence with al-Ajurrumiyyah and its commentary", "Know the fiqh of purification, prayer and fasting from Nur al-Idah", "State the creed of Ahl al-Sunnah with al-'Aqidah al-Tahawiyyah", "Know the Forty Hadith of Imam al-Nawawi and the life of the Prophet ﷺ", "Know about 2,500 everyday Arabic words: 1,500 nouns and 1,000 verbs (CEFR A1 to B1)"],
@@ -2623,6 +2632,7 @@ function homeView(){
         const pic = homeArt(id) || `<span class="hm-fallback">${ico()}</span>`;
         return `<button class="hm-tile hm-art" ${attr} aria-label="${esc(t.replace(/ﷺ/g, ""))}${sub ? `, ${esc(sub)}` : ""}">${icFor(id, "it-sm")}${n ? `<i class="hm-badge">${n}</i>` : ""}<span class="hm-txt"><span class="hm-t">${t}</span>${sub && /\d/.test(sub) ? `<span class="hm-s">${sub}</span>` : ""}</span></button>`; }).join("")}
     </div>
+    <button class="card simple-row slim" data-go="match" style="margin-top:12px">${icFor("match")}<span style="flex:1;min-width:0"><b>Word match</b><span class="small muted" style="display:block">${(S.wmBest || {}).quran ? `Qur'an words, best ${wmFmt(S.wmBest.quran)}` : "A two-minute game of words and meanings"}</span></span>${CHEV}</button>
     <section class="card hotd" id="hotd" hidden></section>
     ${installCard()}`);
 }
@@ -2636,6 +2646,7 @@ function cardsView(){
   return shell(`<button class="back" data-go="home">${ICON.back} Home</button><h1 style="margin-bottom:4px">Flashcards</h1>
     <p class="small muted" style="margin:0 0 12px">Cards come back just before you would forget them.</p>
     ${total ? `<button class="btn" data-study="all" style="width:100%">Start a Quick Review (${Math.min(total, SESSION_LEN)} cards)</button>` : `<div class="notice ok"><span>All caught up for today. Come back tomorrow, or open a deck below to study ahead.</span></div>`}
+    <button class="item wm-row" data-go="match"><span class="md-pic" aria-hidden="true"><img src="${artURI(["home", "blocks", "day", 0])}" alt=""></span><span style="flex:1;min-width:0"><span class="t">Word match</span><br><span class="s">A two-minute game: join each word to its meaning</span></span><span aria-hidden="true">›</span></button>
     <div class="stack" style="margin-top:12px"><button class="item md-deck" data-go="mycards"><span class="md-pic" aria-hidden="true"><img src="${artURI(["study", "lawh", "dusk", 1])}" alt=""></span><span style="flex:1;min-width:0"><span class="t">My flashcards</span><br><span class="s">${mdCount() ? `${mdCount()} card${mdCount() === 1 ? "" : "s"} in ${MD().length} deck${MD().length === 1 ? "" : "s"}` : "Make decks of your own and study them"}</span></span>${mdAllDue() ? `<span class="pill md-due">${mdAllDue()} due</span>` : `<span aria-hidden="true">›</span>`}</button></div>
     ${learn.length ? `<p class="label">From Learn the basics</p><div class="stack">${learn.map(d => itemDeck(d, true)).join("")}</div>` : ""}
     ${course.length ? `<p class="label">From your Course</p><div class="stack">${shown.map(d => itemDeck(d, true)).join("")}</div>${rest.length ? `<details class="fold"><summary>${rest.length} more decks</summary><div class="stack">${rest.map(d => itemDeck(d, true)).join("")}</div></details>` : ""}` : ""}
@@ -4090,7 +4101,7 @@ const IC_P = {
 const IC_COL = ["emerald","teal","cyan","blue","indigo","violet","purple","fuchsia","rose","red","orange","amber","lime","green"];
 const icTile = (name, col, cls = "") => `<span class="it it-${col} ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC_P[name] || IC_P.book}</svg></span>`;
 // each tool's icon and colour, used wherever the tool appears
-const IC_OF = { quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
+const IC_OF = { match:["star","amber"], quran:["book","emerald"], salawat:["heart","teal"], duas:["hands","cyan"], daily:["hands","cyan"], amal:["listcheck","blue"], dalail:["bookmark","indigo"], qasaid:["feather","violet"], tasbih:["beads","purple"],
   khatam:["users","fuchsia"], wudu:["drop","cyan"], ghusl:["shower","blue"], salah:["rug","indigo"], qadaguide:["history","violet"], umrah:["kaaba","purple"], pilgrim:["kaaba","purple"], hajj:["kaaba","fuchsia"],
   qibla:["compass","rose"], qada:["calendar","red"], zakat:["coins","orange"], inherit:["scale","amber"], stories:["scroll","orange"], lineage:["tree","amber"], family:["home","lime"],
   prophets:["star","green"], cards:["refresh","emerald"], mycards:["cards","teal"], qaida:["alif","blue"], dict:["search","indigo"], techdict:["bookclosed","violet"], glossary:["words","purple"],
@@ -4149,6 +4160,7 @@ function toolsView(){
       ${row('data-go="cards"', "book", "Flashcards", "Quick review and your own cards")}</div>
     <p class="label">Arabic</p><div class="tl-g">
       ${row('data-go="qaida"', "book", "Qa'idah", "Learn to read the Qur'an")}
+      ${row('data-go="match"', "star", "Word match", "A quick game of words and meanings")}
       ${row('data-go="dict"', "book", "Dictionary", "Arabic and English")}
       ${row('data-go="techdict"', "book", "Scholars' terms", "Fiqh, ʿaqīdah, taṣawwuf and more")}
       ${row('data-go="glossary"', "book", "Words to know", "Terms from the lessons")}</div>
@@ -4773,6 +4785,7 @@ function toolsRender(app){
   else if (view.name === "dict") app.innerHTML = dictView();
   else if (view.name === "mywords") app.innerHTML = myWordsView();
   else if (view.name === "bookwords") app.innerHTML = bookWordsView(view.id);
+  else if (view.name === "match") { app.innerHTML = matchView(); bindMatch(); }
   else if (view.name === "qaida") app.innerHTML = qaidaView();
   else if (view.name === "quran") app.innerHTML = quranView();
   else if (view.name === "mycards") app.innerHTML = myCardsView();
@@ -6172,6 +6185,42 @@ document.addEventListener("click", e => {
 const SAL_DAILY = 100;
 const salSub = () => { const n = salToday(); return !n ? "Tap the circle to send one" : n >= SAL_DAILY ? `${n} sent today` : `${n} of ${SAL_DAILY} today`; };
 
+/* ---- Word match: a quick round of five pairs at a time, against the clock ---- */
+const WM_SETS = { quran:["Qur'an words", "The most common words in the Qur'an", ["quran"]], every:["Everyday words", "People, places and things", ["nouns1k", "n_a1"]], verbs:["First verbs", "What people do", ["v_a1"]] };
+let WM = null; const WMC = {};
+const wmFmt = t => { const n = Math.floor(t / 1000); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`; };
+async function wmLoad(k){ if (WMC[k]) return WMC[k]; const out = [];
+  for (const d of WM_SETS[k][2]) { const o = await fetchJSON(`data/decks/${d}.json`); for (const c of (o.cards || o)) { const en = String(c.b || "").split(/[;(]/)[0].split(",")[0].trim(); if (hasAr(c.f) && !/[A-Za-z]/.test(c.f) && normAr(c.f).length > 2 && c.f.length < 18 && en.length > 1 && en.length < 20 && !hasAr(en)) out.push([c.f, en.toLowerCase().replace(/^\w/, m => m.toUpperCase())]); } }
+  return (WMC[k] = out); }
+async function wmStart(k){ let L; try { L = await wmLoad(k); } catch(e){ return toast("This needs the internet the first time"); }
+  const pool = k === "quran" ? L.slice(0, 220) : L, pick = [], seen = new Set();
+  for (let g = 0; pick.length < 15 && g < 900; g++) { const c = pool[Math.floor(Math.random() * pool.length)], a = normAr(c[0]); if (seen.has(a) || seen.has(c[1])) continue; seen.add(a); seen.add(c[1]); pick.push(c); }
+  WM = { k, pick, r:0, ok:0, miss:new Map(), t0:Date.now(), sel:null }; wmRound(); render(); }
+function wmRound(){ const P = WM.pick.slice(WM.r * 5, WM.r * 5 + 5), mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]); WM.left = 5; WM.sel = null; WM.A = mix(P.map((_, i) => i)); WM.B = mix(P.map((_, i) => i)); WM.P = P; }
+function matchView(){
+  const best = S.wmBest || {};
+  if (!WM) return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>Word match</h1><p class="muted" style="margin:2px 0 14px">Join each Arabic word to its meaning. Fifteen words, as fast as you can.</p>
+    <div class="stack">${Object.entries(WM_SETS).map(([k, [t, sub]]) => `<button class="item wm-set" data-wm="${k}"><span style="flex:1;min-width:0"><span class="t">${t}</span><br><span class="s">${sub}</span></span>${best[k] ? `<span class="pill ok">Best ${wmFmt(best[k])}</span>` : ""}${CHEV}</button>`).join("")}</div>`);
+  if (WM.end) { const m = [...WM.miss.values()];
+    return shell(`<div class="wm-end"><p class="wm-time">${wmFmt(WM.end)}</p><h1>${WM.rec ? "Your best time yet" : m.length ? "Well done" : "Every pair first time"}</h1><p class="muted">${WM.rec && WM.old ? `Before: ${wmFmt(WM.old)}` : best[WM.k] ? `Best: ${wmFmt(best[WM.k])}` : ""}</p>
+      ${m.length ? `<p class="label" style="text-align:left">Look at these again</p><div class="wm-list">${m.map(c => `<div><span class="ar" lang="ar">${esc(c[0])}</span><span>${esc(c[1])}</span></div>`).join("")}</div>` : ""}
+      <button class="btn" data-wm="${WM.k}">Play again</button><button class="btn ghost" id="wmx">Choose another set</button></div>`); }
+  const col = (I, side) => I.map(i => `<button class="wm-c ${side}" data-w="${side}${i}" ${side === "a" ? 'lang="ar" dir="rtl"' : ""}>${esc(WM.P[i][side === "a" ? 0 : 1])}</button>`).join("");
+  return `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="wmx" aria-label="Stop the game">${ICON.x}</button><div class="bar"><i style="width:${WM.ok / 15 * 100}%"></i></div><span class="count" id="wmt">${wmFmt(Date.now() - WM.t0)}</span></div>
+    <div class="pbody wm"><div class="wm-g"><div>${col(WM.A, "a")}</div><div>${col(WM.B, "b")}</div></div></div></div></div>`;
+}
+function bindMatch(){
+  document.querySelectorAll("[data-wm]").forEach(b => b.onclick = () => wmStart(b.dataset.wm)); const x = $("#wmx"); if (x) x.onclick = () => { WM = null; render(); };
+  if (!WM || WM.end) return; clearInterval(WM.iv); const G = WM; G.iv = setInterval(() => { const e = $("#wmt"); if (WM !== G || view.name !== "match" || !e) { clearInterval(G.iv); if (view.name !== "match") WM = null; return; } e.textContent = wmFmt(Date.now() - G.t0); }, 500);
+  document.querySelectorAll(".wm-c").forEach(b => b.onclick = () => {
+    const w = b.dataset.w, sd = w[0], i = +w.slice(1); if (b.disabled) return; const p = WM.sel && document.querySelector(`[data-w="${WM.sel}"]`);
+    if (p === b) { b.classList.remove("sel"); WM.sel = null; return; }
+    if (!p || WM.sel[0] === sd) { if (p) p.classList.remove("sel"); WM.sel = w; b.classList.add("sel"); HAPTIC(); return; }
+    const j = +WM.sel.slice(1); WM.sel = null; p.classList.remove("sel");
+    if (i === j) { [b, p].forEach(q => { q.classList.add("hit"); q.disabled = true; }); HAPTIC(); WM.ok++; document.querySelector(".phead .bar i").style.width = WM.ok / 15 * 100 + "%";
+      if (!--WM.left) setTimeout(() => { if (WM !== G) return; WM.r++; if (WM.r < 3) { wmRound(); render(); } else { WM.end = Date.now() - WM.t0; clearInterval(WM.iv); S.wmBest = S.wmBest || {}; WM.old = S.wmBest[WM.k]; if (!WM.old || WM.end < WM.old) { S.wmBest[WM.k] = WM.end; WM.rec = true; celebrate(); } touchDay(5); save(); render(); } }, 420); }
+    else { const a = sd === "a" ? i : j; WM.miss.set(WM.r + "|" + a, WM.P[a]); [b, p].forEach(q => { q.classList.add("no"); setTimeout(() => q.classList.remove("no"), 420); }); HAPTIC(20); } });
+}
 /* ---- the lesson path: one course as a winding line of lessons, like the best learning apps ---- */
 function pathView(id){
   if (!LEARN) { loadLearn().then(() => { if (view.name === "lpath") render(); }); return shell(`<p class="muted">Loading…</p>`); }
@@ -6179,7 +6228,8 @@ function pathView(id){
   const nxt = u.lessons.findIndex(l => !learnDone(l.id)), d = u.lessons.filter(l => learnDone(l.id)).length, n = u.lessons.length;
   const X = [0, 46, 70, 46, 0, -46, -70, -46];
   const nodes = u.lessons.map((l, k) => { const ok = learnDone(l.id), cur = k === nxt, x = X[k % 8];
-    return `<li class="lp-n ${ok ? "ok" : cur ? "cur" : ""}" style="--x:${x}px">${cur ? `<span class="lp-tip">Start</span>` : ""}
+    const pic = (k % 8 === 2 || k % 8 === 6) && typeof lessonEmblem === "function" ? lessonEmblem(u, k, "lp-pic " + (x > 0 ? "l" : "r")) : "";
+    return `<li class="lp-n ${ok ? "ok" : cur ? "cur" : ""}" style="--x:${x}px">${pic}${cur ? `<span class="lp-tip">Start</span>` : ""}
       <button class="lp-b" data-learn="${u.id}|${k}" aria-label="Lesson ${k + 1}: ${esc(l.title)}${ok ? ", done" : cur ? ", next" : ""}">${ok ? ICON.check.replace("<svg", '<svg width="26" height="26"') : k + 1}</button>
       <span class="lp-t">${esc(l.title)}</span></li>`; }).join("");
   const others = basicsCourses().filter(x => x.id !== u.id).map(x => `<button class="chip" data-lpath="${x.id}">${esc(x.title)}</button>`).join("");
@@ -6905,34 +6955,30 @@ const ART = (() => {
   const P = (d, fill, x = "") => `<path d="${d}" fill="${fill}"${x ? " " + x : ""}/>`;
   // ---- light: each time of day has its own sky, sun, haze, land and shadow colours
   const T = {
-    dawn:  { sky: ["#25345E", "#8E5C7E", "#F0A27A", "#FCD9A4"], sun: "#FFE9B8", glow: "#FFC98A", haze: "#F2B48E", far: "#9B7088", mid: "#6E5068", near: "#4A3A52", sand: ["#E7B98A", "#B98264"], shade: "#3A2B40", lit: "#FFD7A6", stars: .5, ink: "#2E2234" },
-    day:   { sky: ["#3D7FB8", "#78AED6", "#BBD9EC", "#EAF2F2"], sun: "#FFF7DC", glow: "#FFF2C4", haze: "#D9E7EE", far: "#A9BFCB", mid: "#C39A6E", near: "#9C7350", sand: ["#F0D3A1", "#D3A66F"], shade: "#6B4A33", lit: "#FFF3D6", stars: 0, ink: "#3B2A1E" },
-    gold:  { sky: ["#3E5E8E", "#C98C6A", "#F2C27D", "#FBE3AE"], sun: "#FFF0C2", glow: "#FFD27E", haze: "#F3CF9A", far: "#B98A78", mid: "#A36B4C", near: "#6F4532", sand: ["#F1C68A", "#C98A54"], shade: "#4E2F22", lit: "#FFE0A3", stars: 0, ink: "#3A2418" },
-    dusk:  { sky: ["#1C2450", "#5C3A6E", "#C2577A", "#F39A6B"], sun: "#FFD39A", glow: "#FF9E6E", haze: "#D77E7E", far: "#7A4E72", mid: "#55385E", near: "#34264A", sand: ["#C98B72", "#8E5A5C"], shade: "#231A33", lit: "#FFB98C", stars: .35, ink: "#1F1830" },
-    night: { sky: ["#070D24", "#0F1D45", "#1D3463", "#2C4877"], sun: "#F4EFD8", glow: "#9FB8E8", haze: "#2F4A78", far: "#22365E", mid: "#18284A", near: "#0F1A33", sand: ["#4A5576", "#2C3656"], shade: "#070C1C", lit: "#F6E7B5", stars: 1, ink: "#0B1226" },
+    dawn:  { sky: ["#9FB0BF", "#DBC0B1", "#F0D8BF", "#F9ECDA"], sun: "#FFF6E3", glow: "#FFE7C6", haze: "#F1DCC8", far: "#C9B4B0", mid: "#A08F95", near: "#746A76", sand: ["#EDD9BF", "#D9BE9E"], shade: "#5C4E50", lit: "#FFEFD8", stars: 0, ink: "#443A40", wall: ["#F8EEE5", "#EEDCCF"], tone: "#E4CBBB", floor: ["#E3CDBB", "#D5B9A4"] },
+    day:   { sky: ["#A6C8D1", "#CBE0E1", "#E6EFE9", "#F5F5EC"], sun: "#FFFDF3", glow: "#FFF7DE", haze: "#E4ECE4", far: "#BFD0CB", mid: "#93B1A6", near: "#5F8A7A", sand: ["#F0E3C9", "#DFCBA8"], shade: "#4C5A50", lit: "#FFFBEF", stars: 0, ink: "#33403A", wall: ["#F6F3EA", "#EAE4D5"], tone: "#DDD5C1", floor: ["#DED3BD", "#CFC1A5"] },
+    gold:  { sky: ["#D3C3A6", "#E9D2A6", "#F4E1BB", "#FBF1DA"], sun: "#FFF8E4", glow: "#FFEBC0", haze: "#F2E0BD", far: "#D6BD98", mid: "#B89770", near: "#8C6E4B", sand: ["#F0DAB2", "#DDBC8A"], shade: "#5E4830", lit: "#FFF1D2", stars: 0, ink: "#46362A", wall: ["#F9F0DC", "#EFDDB8"], tone: "#E5CD9E", floor: ["#E2C99C", "#D0B07C"] },
+    dusk:  { sky: ["#3D4964", "#75657F", "#BC8F8C", "#EBC3A2"], sun: "#FFE9CF", glow: "#F6C9A4", haze: "#CFA69B", far: "#8B7790", mid: "#625674", near: "#433D5A", sand: ["#C3A699", "#977E7C"], shade: "#332E45", lit: "#FFDCBF", stars: .25, ink: "#2B273B", wall: ["#E6D8D6", "#CDB7B8"], tone: "#BCA2A6", floor: ["#B79DA0", "#9D848B"] },
+    night: { sky: ["#0B1C26", "#10303A", "#1B4650", "#33646A"], sun: "#F6EED2", glow: "#B9D6C8", haze: "#2B5860", far: "#235059", mid: "#173A43", near: "#0E2730", sand: ["#3B5C61", "#254249"], shade: "#07141B", lit: "#F4E6BC", stars: .8, ink: "#0A1A22", wall: ["#1D444C", "#12303A"], tone: "#28565E", floor: ["#163740", "#0F2831"] },
   };
   // ---- shared pieces
   const cres = (id, cx, cy, r, col, dx = .45, dy = -.25) => `<mask id="${id}"><rect width="360" height="200" fill="#fff"/><circle cx="${f(cx + r * dx)}" cy="${f(cy + r * dy)}" r="${f(r * .9)}" fill="#000"/></mask><circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" mask="url(#${id})"/>`;
   const sky = (p, t, sunX = 270, sunY = 70, moon = false) => {
-    let s = `<defs>${lg(p + "sk", t.sky.map((c, i) => [i / (t.sky.length - 1), c]))}${rg(p + "sg", [[0, t.glow, .9], [.35, t.glow, .35], [1, t.glow, 0]])}</defs>`;
-    s += `<rect width="360" height="200" fill="url(#${p}sk)"/>`;
-    if (t.stars) { const r = rnd(sunX * 7 + 13); for (let i = 0; i < 70; i++) { const x = r() * 360, y = r() * 120, z = r(); s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(.35 + z * .9)}" fill="#fff" opacity="${f((.25 + z * .75) * t.stars)}"/>`; } }
+    let s = `<defs>${lg(p + "sk", t.sky.map((c, i) => [i / (t.sky.length - 1), c]))}${rg(p + "sg", [[0, t.glow, .75], [.3, t.glow, .3], [1, t.glow, 0]])}</defs><rect width="360" height="200" fill="url(#${p}sk)"/>`;
+    if (t.stars) { const r = rnd(sunX * 7 + 13); for (let i = 0; i < 46; i++) { const x = r() * 360, y = r() * 118, z = r(); s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(.3 + z * z * 1.1)}" fill="#fff" opacity="${f((.2 + z * .7) * t.stars)}"/>`; } }
     if (!SKYSUN) return s;
-    s += `<circle cx="${sunX}" cy="${sunY}" r="70" fill="url(#${p}sg)"/>`;
-    if (moon || t === T.night) s += cres(p + "mo", sunX, sunY, 11, t.sun);
-    else s += `<circle cx="${sunX}" cy="${sunY}" r="13" fill="${t.sun}"/>`;
-    return s;
-  };
-  const clouds = (t, seed, y0 = 30, n = 3) => { const r = rnd(seed); let s = ""; if (t === T.night) return s;
-    for (let i = 0; i < n; i++) { const x = 20 + r() * 300, y = y0 + r() * 40, w = 40 + r() * 50;
-      s += `<g opacity=".55" fill="${t === T.day ? "#fff" : t.lit}"><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w / 2)}" ry="${f(w / 9)}"/><ellipse cx="${f(x - w * .15)}" cy="${f(y - w * .07)}" rx="${f(w / 4.5)}" ry="${f(w / 8)}"/><ellipse cx="${f(x + w * .12)}" cy="${f(y - w * .09)}" rx="${f(w / 5)}" ry="${f(w / 7)}"/></g>`; }
+    s += `<circle cx="${sunX}" cy="${sunY}" r="86" fill="url(#${p}sg)"/>`;
+    return s + (moon || t === T.night ? cres(p + "mo", sunX, sunY, 12, t.sun) : `<circle cx="${sunX}" cy="${sunY}" r="16" fill="${t.sun}"/>`); };
+  // long, thin bands of cloud
+  const clouds = (t, seed, y0 = 30, n = 3) => { if (t === T.night) return ""; const r = rnd(seed); let s = "";
+    for (let i = 0; i < n; i++) { const x = -20 + r() * 260, y = y0 + i * 15 + r() * 10, w = 70 + r() * 90; s += `<g fill="${t.lit}" opacity=".5"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="4.5" rx="2.25"/><rect x="${f(x + w * .22)}" y="${f(y - 5)}" width="${f(w * .46)}" height="5" rx="2.5"/><rect x="${f(x + w * .4)}" y="${f(y + 5)}" width="${f(w * .7)}" height="3" rx="1.5" opacity=".7"/></g>`; }
     return s; };
   // a ridge line of mountains from a seed: jagged peaks with lit and shaded faces
-  const ridge = (seed, base, amp, fill, shade, n = 7, rough = .5) => { const r = rnd(seed); let pts = [[-10, base]], x = -10;
-    while (x < 370) { x += 360 / n * (.6 + r() * .8); pts.push([x, base - amp * (.4 + r() * .6)]); x += 360 / n * (.2 + r() * .3); pts.push([x, base - amp * r() * rough]); }
-    let d = `M-10 200L${pts.map(([a, b]) => f(a) + " " + f(b)).join("L")}L370 200Z`, sh = "";
-    for (let i = 1; i < pts.length - 1; i += 2) { const [px, py] = pts[i], [qx, qy] = pts[i + 1] || [px + 20, base]; sh += `M${f(px)} ${f(py)}L${f(qx)} ${f(qy)}L${f(qx)} ${f(base + 40)}L${f(px + (qx - px) * .3)} ${f(base + 40)}Z`; }
-    return P(d, fill) + (shade ? P(sh, shade, 'opacity=".35"') : ""); };
+  // mountains as soft layers, each fading into the haze at its foot
+  const ridge = (seed, base, amp, fill, shade, n = 7, rough = .5) => { const r = rnd(seed), pts = [[-30, base - amp * .3]]; let x = -30;
+    while (x < 390) { x += 330 / n * (.55 + r() * .6); pts.push([x, base - amp * (.55 + r() * .45)]); x += 330 / n * (.3 + r() * .35); pts.push([x, base - amp * r() * rough * .8]); }
+    const line = `M${f(pts[0][0])} ${f(pts[0][1])}` + pts.slice(1).map(([a, b], i) => { const [q, w] = pts[i], m = (a - q) * .38; return `C${f(q + m)} ${f(w + (i % 2 ? 0 : -1))} ${f(a - m)} ${f(b)} ${f(a)} ${f(b)}`; }).join(""), id = "rd" + seed + "x" + base + String(fill).slice(1);
+    return `<defs><linearGradient id="${id}" x1="0" y1="${f(base - amp)}" x2="0" y2="${f(base + 14)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${fill}"/><stop offset="1" stop-color="${fill}" stop-opacity=".55"/></linearGradient></defs>` + P(line + "V200H-30Z", `url(#${id})`); };
   // smooth dunes
   const smooth = pts => { let d = `M${f(pts[0][0])} ${f(pts[0][1])}`; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
       d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`; } return d; };
@@ -6945,9 +6991,9 @@ const ART = (() => {
       s += P(top, "none", `stroke="${t.lit}" stroke-width="1" opacity="${f(.25 + L * .1)}"`); }
     return s; };
   const ground = (p, t, y = 165, col) => `<defs>${lg(p + "gr", [[0, col || t.sand[0]], [1, t.sand[1]]])}</defs><rect y="${y}" width="360" height="${200 - y}" fill="url(#${p}gr)"/>`;
-  const shadow = (cx, cy, rx, ry = rx * .16, o = .28) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${f(ry)}" fill="#000" opacity="${o}"/>`;
-  const vignette = p => `<defs>${rg(p + "vg", [[.55, "#000", 0], [1, "#000", .35]], .5, .5, .75)}</defs><rect width="360" height="200" fill="url(#${p}vg)"/>`;
-  const grain = p => `<filter id="${p}gn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0"/></filter><rect width="360" height="200" filter="url(#${p}gn)"/>`;
+  const shadow = (cx, cy, rx, ry = rx * .16, o = .28) => `<ellipse cx="${cx}" cy="${cy}" rx="${f(rx * 1.12)}" ry="${f(ry * 1.3)}" fill="#1B1208" opacity="${f(o * .28 * 10) / 10}"/><ellipse cx="${cx}" cy="${f(cy - 1)}" rx="${f(rx * .86)}" ry="${f(ry * .8)}" fill="#1B1208" opacity="${f(o * .5 * 10) / 10}"/>`;
+  const vignette = p => `<defs>${rg(p + "vg", [[.6, "#000", 0], [1, "#000", .1]], .5, .5, .8)}</defs><rect width="360" height="200" fill="url(#${p}vg)"/>`;
+  const grain = p => `<filter id="${p}gn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .045 0"/></filter><rect width="360" height="200" filter="url(#${p}gn)"/>`;
   // an eight-pointed star (khatam), the base of most Islamic geometry
   const star8 = (cx, cy, r, fill, x = "") => { let d = ""; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2, q = i % 2 ? r * .72 : r; d += (i ? "L" : "M") + f(cx + Math.cos(a) * q) + " " + f(cy + Math.sin(a) * q); } return P(d + "Z", fill, x); };
   const archD = (x, y, w, h, foot = 0) => `M${f(x)} ${f(y + foot)}V${f(y)}C${f(x)} ${f(y - h * .55)} ${f(x + w * .3)} ${f(y - h * .85)} ${f(x + w / 2)} ${f(y - h)}C${f(x + w * .7)} ${f(y - h * .85)} ${f(x + w)} ${f(y - h * .55)} ${f(x + w)} ${f(y)}V${f(y + foot)}Z`;
@@ -6967,77 +7013,35 @@ const ART = (() => {
 
   // =====================================================================================
   // SETTINGS. Each draws the whole frame behind the subject, leaving the lower middle clear.
+  // Rooms are a quiet wall, a floor and one architectural cue in a close tone, so the subject is what you see
+  const room = (p, t, y = 156) => `<defs>${lg(p + "wa", [[0, t.wall[0]], [1, t.wall[1]]])}${lg(p + "fo", [[0, t.floor[0]], [1, t.floor[1]]])}${rg(p + "hl", [[0, t.lit, t === T.night ? .22 : .85], [1, t.lit, 0]])}</defs><rect width="360" height="200" fill="url(#${p}wa)"/><circle cx="180" cy="96" r="132" fill="url(#${p}hl)"/>` + `<rect y="${y}" width="360" height="${200 - y}" fill="url(#${p}fo)"/>`;
+  const arch2 = (x, w, h, foot) => `M${f(x - w / 2)} ${foot}V${f(foot - h * .52)}C${f(x - w / 2)} ${f(foot - h * .8)} ${f(x - w * .2)} ${f(foot - h * .9)} ${x} ${f(foot - h)}C${f(x + w * .2)} ${f(foot - h * .9)} ${f(x + w / 2)} ${f(foot - h * .8)} ${f(x + w / 2)} ${f(foot - h * .52)}V${foot}Z`;
+  const cyp = (x, y, h, c) => P(`M${x} ${f(y - h)}C${f(x + h * .13)} ${f(y - h * .62)} ${f(x + h * .13)} ${f(y - h * .14)} ${x} ${y}C${f(x - h * .13)} ${f(y - h * .14)} ${f(x - h * .13)} ${f(y - h * .62)} ${x} ${f(y - h)}Z`, c);
   const SET = {
-    desert: (p, t) => sky(p, t, 285, 62) + clouds(t, 3, 26, 2) + ridge(11, 128, 30, t.far, null, 5, .3) + dunes(p, t, 150, 5, 3),
-    hijaz: (p, t) => sky(p, t, 80, 58) + clouds(t, 8, 30, 2) + ridge(21, 118, 52, t.far, t.shade, 6, .45) + ridge(33, 140, 44, t.mid, t.shade, 5, .5) + ground(p, t, 163),
-    oasis: (p, t) => sky(p, t, 300, 66) + ridge(41, 132, 18, t.far, null, 4, .2) + dunes(p, t, 150, 9, 2) +
-      `<ellipse cx="80" cy="168" rx="70" ry="7" fill="${t === T.night ? "#2C4877" : "#7FB3C9"}" opacity=".75"/>` + palm(40, 166, 62, t.near, -6) + palm(64, 168, 50, t.near, 5, .85) + palm(318, 166, 70, t.near, 8) + palm(296, 170, 44, t.mid, -4, .75),
-    city: (p, t) => { const r = rnd(77); let s = sky(p, t, 70, 60) + clouds(t, 5, 28, 2) + ridge(51, 120, 22, t.far, null, 4, .3);
-      for (let i = 0; i < 16; i++) { const x = i * 24 - 6 + r() * 8, w = 20 + r() * 14, h = 18 + r() * 28; s += `<rect x="${f(x)}" y="${f(152 - h)}" width="${f(w)}" height="${f(h + 20)}" fill="${i % 2 ? t.mid : t.far}"/>`;
-        if (r() > .5) s += `<rect x="${f(x + w * .4)}" y="${f(158 - h * .6)}" width="3" height="5" fill="${t === T.night ? t.lit : t.shade}" opacity=".7"/>`; }
-      return s + ground(p, t, 162) + palm(22, 166, 48, t.near, -4, .8) + palm(340, 166, 56, t.near, 5, .9); },
-    sea: (p, t) => { let s = sky(p, t, 250, 78) + clouds(t, 12, 30, 3) + `<defs>${lg(p + "se", [[0, t.haze], [1, t.near]])}</defs><rect y="120" width="360" height="80" fill="url(#${p}se)"/>`;
-      s += `<rect x="236" y="120" width="28" height="80" fill="${t.lit}" opacity=".22"/>`; const r = rnd(5);
-      for (let i = 0; i < 26; i++) { const y = 124 + i * 3 + r() * 2, x = r() * 340; s += `<rect x="${f(x)}" y="${f(y)}" width="${f(8 + i)}" height=".9" fill="${t.lit}" opacity="${f(.25 + r() * .3)}"/>`; }
+    desert: (p, t) => sky(p, t, 285, 58) + clouds(t, 3, 26, 2) + ridge(11, 132, 26, t.far, null, 4, .3) + dunes(p, t, 150, 5, 3),
+    hijaz: (p, t) => sky(p, t, 82, 54) + clouds(t, 8, 26, 2) + ridge(21, 124, 56, t.far, null, 5, .5) + ridge(33, 148, 46, t.mid, null, 4, .5) + ground(p, t, 163),
+    oasis: (p, t) => sky(p, t, 296, 60) + clouds(t, 6, 24, 2) + ridge(41, 134, 18, t.far, null, 4, .2) + dunes(p, t, 152, 9, 2) + palm(36, 168, 74, t.near, -6) + palm(62, 171, 54, t.mid, 5, .85) + palm(322, 168, 82, t.near, 8) + palm(298, 172, 50, t.mid, -4, .75),
+    city: (p, t) => { const r = rnd(77); let s = sky(p, t, 74, 56) + clouds(t, 5, 26, 2) + ridge(51, 126, 22, t.far, null, 4, .3), a = "", b = "";
+      const row = (base, h0, w0, seedless) => { let d = "", x = -6; while (x < 366) { const w = w0 + r() * 16, h = h0 + r() * 18; d += `M${f(x)} 170V${f(base - h)}H${f(x + w)}V170Z`; if (r() > .72) d += `M${f(x + w * .2)} ${f(base - h)}A${f(w * .3)} ${f(w * .32)} 0 0 1 ${f(x + w * .8)} ${f(base - h)}Z`; x += w + 1.5; } return d; };
+      a = row(150, 22, 22); b = row(162, 14, 30); return s + P(a, t.far) + P(b, t.mid, 'opacity=".75"') + ground(p, t, 162); },
+    sea: (p, t) => { let s = sky(p, t, 250, 70) + clouds(t, 12, 28, 3) + `<defs>${lg(p + "se", [[0, t.far], [.4, t.mid], [1, t.near]])}</defs><rect y="122" width="360" height="78" fill="url(#${p}se)"/>`; const r = rnd(5);
+      for (let i = 0; i < 6; i++) { const y = 134 + i * 11; let d = `M-10 ${y}`; for (let x = -10; x < 370; x += 30) d += `q7.5 ${f(-1.4 - i * .45)} 15 0t15 0`; s += `<path d="${d}" fill="none" stroke="${t.lit}" stroke-width="${f(.7 + i * .16)}" opacity="${f(.5 - i * .05)}"/>`; }
+      if (SKYSUN) for (let i = 0; i < 9; i++) s += `<rect x="${f(250 - 13 + i * .8 - r() * 5)}" y="${126 + i * 6}" width="${f(26 + r() * 10 - i * 1.6)}" height="1.6" rx=".8" fill="${t.sun}" opacity="${f(.7 - i * .06)}"/>`;
       return s; },
-    nightsky: (p, t) => { t = T.night; let s = sky(p, t, 290, 46, true); const r = rnd(9);
-      s += `<g opacity=".35">${Array.from({ length: 90 }, () => `<circle cx="${f(60 + r() * 240 + (r() - .5) * 40)}" cy="${f(10 + r() * 110)}" r="${f(r() * 1.1)}" fill="#DDE6FF"/>`).join("")}</g>`;
-      return s + ridge(61, 150, 26, t.far, null, 5, .3) + ridge(63, 170, 20, t.near, null, 4, .3); },
-    masjid: (p, t) => { const warm = t === T.night ? "#2A2A3E" : "#E9DCC4", col = t === T.night ? "#1C1D2C" : "#CDB894", deep = t === T.night ? "#141522" : "#B89D74";
-      let s = `<defs>${lg(p + "wl", [[0, warm], [1, col]])}${lg(p + "fl", [[0, deep], [1, col]])}${lg(p + "win", [[0, t.sky[1]], [1, t.sky[3]]])}</defs><rect width="360" height="200" fill="url(#${p}wl)"/>`;
-      for (let i = 0; i < 5; i++) { const x = 10 + i * 72; s += P(archD(x + 6, 120, 60, 54, 0) + `M${x + 6} 120V160H${x + 66}V120`, `url(#${p}win)`);
-        s += P(archD(x + 6, 120, 60, 54), "none", `stroke="${deep}" stroke-width="4"`) + `<rect x="${x - 2}" y="60" width="9" height="100" fill="${deep}"/><rect x="${x - 4}" y="56" width="13" height="6" fill="${col}"/>`;
-        s += `<path d="M${x + 6} 120V160M${x + 66} 120V160" stroke="${deep}" stroke-width="2"/>`; }
-      s += `<rect y="158" width="360" height="42" fill="url(#${p}fl)"/>`;
-      for (let i = -6; i < 14; i++) s += `<path d="M${180 + i * 6} 158L${180 + i * 34} 200" stroke="${deep}" stroke-width=".6" opacity=".5"/>`;
-      for (let y of [166, 176, 189]) s += `<path d="M0 ${y}H360" stroke="${deep}" stroke-width=".6" opacity=".45"/>`;
-      s += [64, 160, 256].map(x => lamp(x + 16, 40, .9, "#B8913E", "#FFD98A")).join("");
-      if (t !== T.night) s += `<path d="M78 70L118 70L170 200L110 200Z" fill="#FFF4D8" opacity=".14"/><path d="M222 70L262 70L300 200L240 200Z" fill="#FFF4D8" opacity=".12"/>`;
-      return s; },
-    study: (p, t) => { const wall = t === T.night ? "#2B2433" : "#E7D7BC", shelf = t === T.night ? "#3A2A22" : "#7A5236", r = rnd(31);
-      let s = `<defs>${lg(p + "sw", [[0, wall], [1, t === T.night ? "#1E1925" : "#D3BD98"]])}${lg(p + "sv", [[0, t.sky[0]], [1, t.sky[3]]])}</defs><rect width="360" height="200" fill="url(#${p}sw)"/>`;
-      s += P(archD(250, 110, 70, 64, 30), `url(#${p}sv)`) + P(archD(250, 110, 70, 64, 30), "none", `stroke="${shelf}" stroke-width="5"`);
-      s += `<path d="M285 46V140M250 104H320" stroke="${shelf}" stroke-width="2.5"/>`;
-      for (let row = 0; row < 3; row++) { const y = 40 + row * 40; s += `<rect x="16" y="${y + 30}" width="190" height="5" fill="${shelf}"/>`; let x = 22;
-        while (x < 196) { const w = 6 + r() * 7, h = 20 + r() * 9, c = ["#7B2E2E", "#2E5A4C", "#2D4466", "#7A5A1E", "#5A2E52", "#8B6A3E"][Math.floor(r() * 6)];
-          s += `<rect x="${f(x)}" y="${f(y + 30 - h)}" width="${f(w)}" height="${f(h)}" fill="${c}"/><rect x="${f(x)}" y="${f(y + 33 - h)}" width="${f(w)}" height="1.4" fill="#E2C27A" opacity=".8"/><rect x="${f(x)}" y="${f(y + 25)}" width="${f(w)}" height="1.4" fill="#E2C27A" opacity=".8"/>`; x += w + 1 + (r() > .85 ? 6 : 0); } }
-      s += `<rect y="160" width="360" height="40" fill="${t === T.night ? "#231C22" : "#A98260"}"/>`;
-      if (t !== T.night) s += `<path d="M252 70L320 70L270 200L170 200Z" fill="#FFF3D0" opacity=".16"/>`; else s += lamp(222, 92, .8, "#B8913E", "#FFD98A");
-      return s; },
-    garden: (p, t) => { let s = sky(p, t, 180, 50) + clouds(t, 14, 24, 2) + ridge(71, 126, 16, t.far, null, 4, .2);
-      s += `<rect y="130" width="360" height="70" fill="${t === T.night ? "#173226" : "#5E8D4E"}"/><rect y="130" width="360" height="12" fill="${t === T.night ? "#20402F" : "#7BA862"}" opacity=".8"/>`;
-      const cyp = (x, h) => P(`M${x} ${130 - h}C${x + 9} ${130 - h * .6} ${x + 8} ${130 - h * .15} ${x} 134C${x - 8} ${130 - h * .15} ${x - 9} ${130 - h * .6} ${x} ${130 - h}Z`, t === T.night ? "#0E2219" : "#2F5A3A");
-      s += cyp(26, 70) + cyp(52, 56) + cyp(308, 72) + cyp(334, 58);
-      s += `<path d="M150 200L174 136H186L210 200Z" fill="${t === T.night ? "#2C4877" : "#8EC3D6"}"/><path d="M150 200L174 136H186L210 200" fill="none" stroke="#D9C9A3" stroke-width="3"/>`;
-      const r = rnd(4); for (let i = 0; i < 40; i++) { const x = r() * 360, y = 140 + r() * 58; if (x > 140 && x < 220) continue; s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1 + r() * 1.6)}" fill="${["#F2D16B", "#F0A3B4", "#FFFFFF", "#E98C6B"][i % 4]}" opacity=".85"/>`; }
-      return s; },
-    cave: (p, t) => { let s = sky(p, t, 230, 92) + ridge(81, 140, 40, t.far, null, 5, .3) + ridge(83, 165, 30, t.mid, null, 4, .4);
-      s += P(`M0 0H360V200H0Z M60 200C40 150 66 64 140 38C196 20 270 34 300 90C322 132 316 176 300 200Z`, t.ink, 'fill-rule="evenodd"');
-      s += P(`M60 200C44 154 70 72 140 46C150 42 120 80 100 130C92 160 96 186 100 200Z`, t.shade, 'opacity=".9"') + P(`M300 200C316 170 318 130 296 92C290 120 284 170 276 200Z`, t.shade, 'opacity=".7"');
-      return s; },
-    home: (p, t) => { const wall = t === T.night ? "#2E2A35" : "#EFE2CB";
-      let s = `<defs>${lg(p + "hw", [[0, wall], [1, t === T.night ? "#201D27" : "#DCC7A6"]])}${lg(p + "hv", [[0, t.sky[0]], [1, t.sky[3]]])}</defs><rect width="360" height="200" fill="url(#${p}hw)"/>`;
-      s += `<rect x="40" y="40" width="74" height="86" rx="2" fill="url(#${p}hv)"/>` + `<g opacity=".9">${palm(70, 126, 50, t.near, 3, .7)}</g>`;
-      s += `<path d="M40 40h74v86H40Z M77 40v86M40 83h74" fill="none" stroke="${t === T.night ? "#4A3A2E" : "#8A6040"}" stroke-width="4"/>`;
-      s += `<rect y="150" width="360" height="50" fill="${t === T.night ? "#2A2020" : "#B48A62"}"/>`;
-      s += `<path d="M120 200L150 156H330L350 200Z" fill="#8A2E2E"/><path d="M130 196L155 160H325L342 196Z" fill="none" stroke="#E2B65A" stroke-width="2"/>`;
-      s += `<rect x="296" y="128" width="70" height="26" rx="8" fill="#2E5A4C"/><rect x="296" y="124" width="70" height="8" rx="4" fill="#3E7360"/><rect x="306" y="110" width="26" height="20" rx="6" fill="#8E2B2B"/>`;
-      if (t !== T.night) s += `<path d="M40 40L114 40L200 200L90 200Z" fill="#FFF2CF" opacity=".14"/>`; else s += lamp(160, 70, .8, "#B8913E", "#FFD98A");
-      return s; },
-    courtyard: (p, t) => { let s = sky(p, t, 180, 40) + `<rect y="96" width="360" height="104" fill="${t === T.night ? "#2A2638" : "#E8D6B8"}"/>`;
-      for (let i = 0; i < 6; i++) { const x = i * 64 - 10; s += P(archD(x + 8, 150, 48, 40, 50), t === T.night ? "#141624" : "#7A5236", 'opacity=".55"') + `<rect x="${x}" y="100" width="8" height="100" fill="${t === T.night ? "#1E1C2B" : "#CDB28A"}"/>`; }
-      s += `<rect y="96" width="360" height="8" fill="${t === T.night ? "#1E1C2B" : "#CDB28A"}"/><rect y="170" width="360" height="30" fill="${t === T.night ? "#1F2333" : "#D8C3A0"}"/>`;
-      for (let i = 0; i < 20; i++) s += star8(9 + i * 18, 186, 6, t === T.night ? "#2C3A5C" : "#3E7A8C", 'opacity=".6"');
-      return s; },
-    market: (p, t) => { let s = sky(p, t, 300, 50) + ground(p, t, 160); const cols = ["#9E3B32", "#2E6A5A", "#C48A2E", "#3B4F86"];
-      for (let i = 0; i < 4; i++) { const x = 8 + i * 90; s += `<rect x="${x}" y="88" width="80" height="80" fill="${t === T.night ? "#2A2433" : "#D9BE94"}"/><rect x="${x + 6}" y="120" width="68" height="48" fill="${t.shade}" opacity=".55"/>`;
-        let d = ""; for (let k = 0; k < 8; k++) d += `M${x + k * 10} 100L${x + k * 10 + 10} 100L${x + k * 10 + 8} 118Q${x + k * 10 + 5} 122 ${x + k * 10 + 2} 118Z`;
-        s += P(d, cols[i]) + P(`M${x} 100H${x + 80}`, "none", `stroke="${cols[(i + 1) % 4]}" stroke-width="3"`); }
-      return s; },
-    field: (p, t) => { let s = sky(p, t, 90, 60) + clouds(t, 19, 30, 4) + ridge(91, 120, 24, t.far, null, 5, .3);
-      s += `<rect y="128" width="360" height="72" fill="${t === T.night ? "#1D3226" : "#8FAE5C"}"/>`;
-      for (let i = 0; i < 9; i++) s += `<path d="M${-20 + i * 46} 200L${150 + i * 8} 128" stroke="${t === T.night ? "#2A4433" : "#A9C46E"}" stroke-width="7" opacity=".5"/>`;
-      return s; },
+    nightsky: (p, t) => { t = T.night; return sky(p, t, 290, 46, true) + ridge(61, 158, 30, t.far, null, 5, .3) + ridge(63, 180, 24, t.near, null, 4, .3); },
+    masjid: (p, t) => room(p, t) + P(arch2(180, 184, 146, 156), t.tone, 'opacity=".42"') + P(arch2(180, 164, 132, 156), t.lit, `opacity="${t === T.night ? .1 : .55}"`) + P(arch2(20, 112, 124, 156) + arch2(340, 112, 124, 156), t.tone, 'opacity=".3"') + `<path d="M0 156H360" stroke="${t.tone}" stroke-width="1.2" opacity=".8"/>`,
+    study: (p, t) => { const k = t === T.night ? .12 : .6;   // light from an arched window falling across the wall
+      return room(p, t) + `<g transform="translate(214 18) skewX(-14)" fill="${t.lit}" opacity="${k}">` + P("M0 128V44C0 18 18 8 34 0V128Z", t.lit) + P("M40 128V0C56 8 74 18 74 44V128Z", t.lit) + `</g><g transform="translate(214 18) skewX(-14)" stroke="${t.wall[1]}" stroke-width="4" opacity=".8"><path d="M-2 46H78M-2 88H78"/></g>` + `<rect y="154" width="360" height="2.4" fill="${t.tone}" opacity=".8"/>`; },
+    home: (p, t) => room(p, t) + `<circle cx="180" cy="92" r="74" fill="${t.tone}" opacity="${t === T.night ? .5 : .36}"/><rect y="154" width="360" height="2.4" fill="${t.tone}" opacity=".8"/>`,
+    courtyard: (p, t) => { let s = sky(p, t, 180, 42), d = "", w = `M0 200V78H360V200Z`; for (let i = 0; i < 5; i++) d += arch2(i * 90, 66, 74, 160);
+      s += `<defs>${lg(p + "cw", [[0, t.wall[0]], [1, t.wall[1]]])}${lg(p + "fo", [[0, t.floor[0]], [1, t.floor[1]]])}</defs>` + P(w, `url(#${p}cw)`) + P(d, t.tone, 'opacity=".55"') + `<rect y="74" width="360" height="5" fill="${t.wall[0]}"/><rect y="79" width="360" height="1.6" fill="${t.tone}"/><rect y="160" width="360" height="40" fill="url(#${p}fo)"/>`; return s; },
+    market: (p, t) => { let s = room(p, t), d = "", e = ""; for (let i = 0; i < 12; i++) { const q = `M${i * 30} 0H${i * 30 + 30}V26Q${i * 30 + 15} 42 ${i * 30} 26Z`; if (i % 2) d += q; else e += q; }
+      return s + P(d, t === T.night ? "#2F6B5E" : "#7FA898", 'opacity=".85"') + P(e, t.lit, `opacity="${t === T.night ? .35 : .95}"`) + `<rect y="154" width="360" height="2.4" fill="${t.tone}" opacity=".8"/>`; },
+    garden: (p, t) => { const g = t === T.night ? ["#1D4A46", "#163B39", "#102D2D"] : t === T.dusk ? ["#8B8F86", "#6C7A70", "#53655D"] : ["#B9CDAF", "#94B48F", "#76A07B"], c = t === T.night ? "#0C2424" : t === T.dusk ? "#3E5049" : "#46755F";
+      return sky(p, t, 84, 54) + clouds(t, 14, 24, 2) + P("M0 134C60 118 120 128 180 132S310 120 360 128V200H0Z", g[0]) + cyp(296, 146, 74, c) + cyp(318, 150, 92, c) + cyp(341, 148, 66, c) + cyp(26, 150, 58, c) + P("M0 152C80 140 150 150 210 150S320 144 360 148V200H0Z", g[1]) + P("M0 172C90 162 170 170 240 168S330 164 360 166V200H0Z", g[2]); },
+    cave: (p, t) => sky(p, t, 230, 88) + ridge(81, 146, 40, t.far, null, 5, .3) + ridge(83, 172, 32, t.mid, null, 4, .4) + P("M0 0H360V200H0Z M52 200C32 146 64 62 140 38C196 20 274 32 304 92C326 138 318 178 304 200Z", t.near, 'fill-rule="evenodd"') + P("M0 0H360V200H0Z M34 200C8 142 48 46 134 20C198 2 294 14 326 84C350 138 340 180 326 200Z", t.ink, 'fill-rule="evenodd"'),
+    field: (p, t) => { const g = t === T.night ? ["#1D4A46", "#163B39"] : t === T.dusk ? ["#93968A", "#717E72"] : ["#C5D3A4", "#A3BE88"]; let s = sky(p, t, 92, 54) + clouds(t, 19, 26, 3) + ridge(91, 132, 24, t.far, null, 5, .3) + P("M0 136C90 126 200 134 360 128V200H0Z", g[0]) + P("M0 160C110 146 230 156 360 146V200H0Z", g[1]);
+      for (let i = 0; i < 9; i++) s += `<path d="M${-60 + i * 60} 200Q${70 + i * 34} 168 ${150 + i * 15} 152" stroke="${t.lit}" stroke-width="1.2" fill="none" opacity="${t === T.night ? .1 : .35}"/>`; return s; },
   };
 
   // =====================================================================================
@@ -9001,5 +9005,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=703b9fcbff").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=6784ad58d7").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
