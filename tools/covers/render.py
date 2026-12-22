@@ -69,6 +69,7 @@ def main():
             k, pl, v = PLAN[i]; q = PAL[pl]; m = marble(v % 2, q, len(i) * 7 + v) if k == "marble" else ""
             pg.evaluate("([b,k,c,v,m])=>{window.MARBLE=[()=>m];document.querySelector('#o').innerHTML=cover(b,k,c,v)}", [BOOKS[i], k, {"b": q[0], "d": q[1], "x": q[2], "y": q[3]}, v, m])
             pg.wait_for_timeout(40); im = Image.open(io.BytesIO(pg.locator("#o").screenshot())).convert("RGB"); f = os.path.join(OUT, i + ".webp"); im.save(f, "WEBP", quality=80, method=6); tot += os.path.getsize(f)
+            os.makedirs(os.path.join(OUT, "m"), exist_ok=True); im.resize((320, 464), Image.LANCZOS).save(os.path.join(OUT, "m", i + ".webp"), "WEBP", quality=72, method=6)   # shelf-size copy
             im.resize((132, 191), Image.LANCZOS).save(os.path.join(OUT, "s", i + ".webp"), "WEBP", quality=78, method=6)   # list-size copy, also kept for offline
         print(len(ids), "covers", tot // 1024, "KB"); b.close()
 main()
