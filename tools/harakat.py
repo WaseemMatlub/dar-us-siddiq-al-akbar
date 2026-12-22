@@ -59,7 +59,7 @@ def vowel_batch(paras):
 
 LOW = 0.5   # a string with fewer marks than this per letter is voweled again from scratch
 def low(x):
-    L = len(re.findall("[ء-ي]", x)); return L >= 2 and len(H.findall(x)) / L < LOW
+    L = len(re.findall("[ء-ي]", x)); return L >= 2 and len(re.findall('[A-Za-z]', x)) < L and len(H.findall(x)) / L < LOW
 
 def files():
     fs = [f for f in glob.glob(os.path.join(TEXTS, "**", "*.json"), recursive=True)
@@ -71,7 +71,8 @@ def collect(x, out, path=()):
     if isinstance(x, str):
         if low(x): out.append(path)
     elif isinstance(x, dict):
-        for k, v in x.items(): collect(v, out, path + (k,))
+        for k, v in x.items():
+            if k not in ('en', 'he', 'id', 'title'): collect(v, out, path + (k,))
     elif isinstance(x, list):
         for k, v in enumerate(x): collect(v, out, path + (k,))
 
