@@ -1,0 +1,23 @@
+name: Voice trial
+on: { push: { branches: [voice-trial], paths: ["voice/trial.py"] } }
+permissions: { contents: write }
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: voice-trial, sparse-checkout: "voice\n.github" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet chatterbox-tts kokoro soundfile pyworld faster-whisper
+          python voice/trial.py 2>&1 | tee voice/log.txt || true
+      - if: always()
+        run: |
+          git config user.name "ihsan-audio-bot"; git config user.email "actions@users.noreply.github.com"
+          for f in voice/*.wav; do [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -b:a 96k "${f%.wav}.mp3" && rm "$f"; done
+          tail -c 20000 voice/log.txt > voice/l && mv voice/l voice/log.txt
+          git add voice && git commit -m "Voice trial output" && git push origin HEAD:voice-trial
