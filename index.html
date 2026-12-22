@@ -1869,6 +1869,7 @@ main>.simple-row,main>.tutor{margin-top:10px}
 .yc-s{left:auto;right:12px;top:14px;bottom:auto;padding:3px 9px;background:rgba(255,255,255,.2);font-size:.76rem}
 .lcards{padding-bottom:18px;margin-bottom:2px}
 .hx .hx-b{position:relative;z-index:1}
+.st-who{display:flex;gap:14px;align-items:center;margin:0 0 16px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}.st-who img{width:84px;height:105px;object-fit:cover;border-radius:12px;flex:none}.st-who b{display:block;font-size:1rem;line-height:1.35}.st-who small{display:block;margin-top:3px;color:var(--muted);font-size:.84rem}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -5651,6 +5652,8 @@ function storiesView(){
     ${!L.length ? `<p class="muted">No stories with this theme here yet.</p>` : ""}
     <p class="small muted" style="margin-top:18px">More stories are added in batches, each checked by our teachers. ${esc(STORIES.credit || "")}</p>`);
 }
+// a real photograph of a recent shaykh, only where we have one we may use
+const stWho = s => { const w = s.who && (STORIES.people || {})[s.who]; return !w || !w.pic ? "" : `<div class="st-who"><img src="${w.pic}" alt="${esc(w.name.replace(/[\u0600-\u06FF]/g, "").trim())}" width="84" height="105" onerror="this.parentNode.remove()"><div><b>${esc(w.name)}</b><small>${esc(w.when)}</small><small>${esc(w.place)}</small></div></div>`; };
 function storyView(id){
   if (!STORIES) return storiesView();
   const L = STORIES.stories, k = L.findIndex(s => s.id === id), s = L[k]; if (!s) return shell(`<button class="back" data-go="stories">${ICON.back} Stories</button><p>Story not found.</p>`);
@@ -5659,6 +5662,7 @@ function storyView(id){
   return shell(`<button class="back" data-go="stories">${ICON.back} Stories</button>
     <article class="story"><div class="st-hero">${stPic(s, "st-hero-img")}</div>
       <p class="st-k">${esc(col.title)} · ${esc(s.person)}</p><h1 class="st-h">${esc(s.title)}</h1>
+      ${stWho(s)}
       ${s.text.map(p => `<p class="st-p">${esc(p)}</p>`).join("")}
       ${s.ar ? `<figure class="st-ar"><p class="ar" lang="ar" dir="rtl">${esc(s.ar).split("\n").map(v => v.split(" ... ").map(h => `<span class="st-hemi">${h}</span>`).join("")).join('<span class="st-vgap"></span>')}</p>${s.arsrc ? `<figcaption class="small muted">${esc(s.arsrc)}</figcaption>` : ""}</figure>` : ""}
       <section class="st-lesson"><h2>The lesson</h2><p>${esc(s.lesson)}</p></section>
@@ -9557,5 +9561,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=fc144c4921").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=34d4a1ead8").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
