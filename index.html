@@ -1791,6 +1791,11 @@ nav.tabs .in{grid-template-columns:repeat(4,1fr)}
 .cal-adj{display:flex;align-items:center;gap:14px;justify-content:space-between;line-height:1.4}.cal-ab{display:flex;align-items:center;gap:10px}.cal-ab b{min-width:26px;text-align:center}.cal-ab button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem}.cal-ab button:disabled{opacity:.35}
 .fd-l{display:grid;gap:6px;line-height:1.45}.fd-i{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--soft)}.fd-i i{font-style:normal;color:var(--muted)}.fd-i input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.1rem;min-height:48px;outline:0}
 .fd-c h2{margin:0 0 4px;font-size:1.05rem}.fd-c p{margin:0 0 12px;line-height:1.5}.fd-r{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}.fd-r label{display:grid;gap:4px}.fd-r input{width:110px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:6px 12px;box-sizing:border-box}.fd-r>b{font-size:1.45rem;color:var(--brand)}
+
+.tm-subs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tm{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 16px 10px;margin-bottom:10px}.tm-h{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.tm-h b{display:block;font-size:1.08rem;line-height:1.3}.tm-h div span{color:var(--brand);font-weight:600;font-size:.95rem}.tm-h .ar{font-size:1.5rem;line-height:1.6;text-align:right;direction:rtl}
+.tm p{margin:8px 0 0;line-height:1.55}.tm-x{color:var(--muted);font-size:.93rem}.tm-x>span{font-weight:600;margin-inline-end:7px}.tm-f{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.tm-k{min-height:38px;padding:6px 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:.88rem}.tm.on .tm-k{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tm-ar:not(:empty){border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -4327,7 +4332,7 @@ function toolsView(){
       ${row('data-go="qaida"', "book", "Qa'idah", "Learn to read the Qur'an")}
       ${row('data-go="match"', "star", "Word match", "A quick game of words and meanings")}
       ${row('data-go="dict"', "book", "Dictionary", "Arabic and English")}
-      ${row('data-go="techdict"', "book", "Scholars' terms", "Fiqh, ʿaqīdah, taṣawwuf and more")}</div>`;
+      ${row('data-go="techdict"', "book", "Scholars' terms", "Key terms in plain English")}</div>`;
   const last = (S.tlast || []).filter(x => made[x]);
   return shell(`<div class="spread"><h1>Tools</h1><button class="linkbtn small" id="hmedit">Edit Home</button></div>
     ${last.length ? `<p class="label">Opened last</p><div class="tl-g">${last.map(x => made[x]).join("")}</div>` : ""}${page}`);
@@ -5661,9 +5666,48 @@ function techEntry([src, term, def, chap, subj], long){
     <p class="tech-src">${esc(TECH_SRC[src][0])}${chap ? ` · <span class="ar" lang="ar">${esc(chap)}</span>` : ""}${(subj || []).filter(x => src === "ta").map(x => ` <span class="pill">${esc(techSubjTag(x))}</span>`).join("")}</p>
     <p class="tech-d ar" lang="ar" dir="rtl">${esc(t)}</p>${t !== def ? `<button class="linkbtn small" data-tmore>Read all</button><p class="tech-d ar" lang="ar" dir="rtl" hidden>${esc(def)}</p>` : ""}</div>`;
 }
+// ---- the key terms of each science in plain English, with an example; the scholars' own Arabic is one tap away
+let TERMS = null, TMV = { s:"fiqh", q:"", full:false };
+const loadTerms = async () => TERMS || (TERMS = await fetchJSON("data/terms.json").catch(() => null));
+const tmKey = t => t[0] + "|" + t[2];
+function tmList(){ const q = norm(TMV.q); return TERMS.filter(t => q ? norm(t.slice(1, 6).join(" ")).includes(q) : t[0] === TMV.s); }
+function tmRows(){ const K = S.terms || {}, L = tmList();
+  return L.length ? L.map(t => `<article class="tm ${K[tmKey(t)] ? "on" : ""}"><div class="tm-h"><div><b>${esc(t[2])}</b><span>${esc(t[3])}</span></div><span class="ar" lang="ar">${esc(t[1])}</span></div>
+    <p>${esc(t[4])}</p><p class="tm-x"><span>Example</span><bdi>${esc(t[5])}</bdi></p>
+    <div class="tm-f">${t[6] === 0 ? "<span></span>" : `<button class="linkbtn small" data-tmar="${esc(t[1])}">The scholars' words</button>`}<button class="tm-k" data-tmk="${esc(tmKey(t))}" aria-pressed="${!!K[tmKey(t)]}">${K[tmKey(t)] ? "Known" : "I know it"}</button></div><div class="tm-ar"></div></article>`).join("")
+    : `<div class="card pad"><p style="margin:0 0 10px">Not among the key terms. It may be in the full Arabic dictionaries.</p><button class="btn ghost small-btn" id="tmfull">Search the dictionaries</button></div>`; }
+function termsView(){
+  if (!TERMS) { loadTerms().then(render); return shell(`<p class="muted">Loading…</p>`); }
+  const L = TERMS.filter(t => t[0] === TMV.s), k = L.filter(t => (S.terms || {})[tmKey(t)]).length;
+  return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1 style="margin-bottom:2px">Scholars' terms</h1><p class="muted" style="margin:0 0 12px">The words every science is built on, in plain English.</p>
+    <input id="tmq" class="t-in" value="${esc(TMV.q)}" placeholder="Search, such as analogy or qiyas" aria-label="Search the terms" autocomplete="off">
+    <div id="tm-top" ${TMV.q ? "hidden" : ""}><div class="tm-subs">${TECH_SUBJ.slice(1).map(([id, n]) => `<button class="pb-chip ${TMV.s === id ? "on" : ""}" data-tms="${id}" aria-pressed="${TMV.s === id}">${n}</button>`).join("")}</div>
+      <div class="card pad nm-top"><div><b id="tm-n">${k} of ${L.length} known</b><div class="bar" style="margin-top:8px"><i id="tm-b" style="width:${k / L.length * 100}%"></i></div></div><button class="btn small-btn" id="tmtest">Practise</button></div></div>
+    <div id="tml">${tmRows()}</div>
+    <button class="item" id="tmfull2" style="margin-top:16px"><span style="flex:1"><span class="t">Full dictionaries, in Arabic</span><br><span class="s">Thousands of terms from al-Jurjani, al-Nasafi and al-Qunawi, for advanced students</span></span><span aria-hidden="true">›</span></button>`);
+}
+function tmTest(){
+  const K = S.terms || {}, all = TERMS.filter(t => t[0] === TMV.s), un = shuffle(all.filter(t => !K[tmKey(t)])), ten = [...un, ...shuffle(all.filter(t => K[tmKey(t)]))].slice(0, 10), wr = (t, i) => shuffle(all.filter(x => x !== t && x[i] !== t[i])).slice(0, 3).map(x => x[i]);
+  const why = t => `${t[2]}: ${t[4]}`, cs = [...ten.slice(0, 3).map(t => ({ q:`What does ${t[2]} mean?`, a:t[3], w:wr(t, 3), why:why(t) })), ...ten.slice(3, 6).map(t => ({ q:`Which term is this? "${t[4]}"`, a:t[2], w:wr(t, 2), why:why(t) })),
+    { k:"match", q:"Match each term with its meaning", pairs:ten.slice(6, 10).map(t => [t[2], t[3]]), why:"" }, ...ten.slice(0, 2).map(t => ({ q:`Which term does this show? ${t[5]}`, a:t[2], w:wr(t, 2), why:why(t) }))];
+  const l = { id:"terms", title:"Scholars' terms", cards:[], checks:cs };
+  LS = { review:true, names:"techdict", u:{ id:"review", color:"var(--brand)", lessons:[l] }, k:0, l, steps:cs.map(c => mkQ(c)), i:0, sel:null, answered:false, right:0, res:{} }; renderLearn();
+}
+document.addEventListener("click", async e => { const t = e.target.closest("[data-tms],[data-tmk],[data-tmar],#tmtest,#tmfull,#tmfull2,#tmback"); if (!t) return; const d = t.dataset;
+  if (d.tms) { TMV.s = d.tms; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (d.tmk) { S.terms = S.terms || {}; const on = !S.terms[d.tmk]; if (on) S.terms[d.tmk] = 1; else delete S.terms[d.tmk]; save(); HAPTIC(); t.textContent = on ? "Known" : "I know it"; t.setAttribute("aria-pressed", on); t.closest(".tm").classList.toggle("on", on);
+    const L = TERMS.filter(x => x[0] === TMV.s), k = L.filter(x => S.terms[tmKey(x)]).length, n = $("#tm-n"), b = $("#tm-b"); if (n) n.textContent = `${k} of ${L.length} known`; if (b) b.style.width = k / L.length * 100 + "%"; return; }
+  if (d.tmar) { const box = t.closest(".tm").querySelector(".tm-ar"); if (box.innerHTML) { box.innerHTML = ""; return; } box.innerHTML = `<p class="muted small">Looking it up…</p>`;
+    try { const a = await techFind(d.tmar); box.innerHTML = a.length ? a.slice(0, 2).map(x => techEntry(x)).join("") : `<p class="muted small">The three dictionaries have no entry under this exact word.</p>`; box.querySelectorAll("[data-tmore]").forEach(b => b.onclick = () => { b.previousElementSibling.hidden = true; b.nextElementSibling.hidden = false; b.remove(); }); }
+    catch(x){ box.innerHTML = `<p class="muted small">This needs a connection the first time.</p>`; } return; }
+  if (t.id === "tmtest") return tmTest();
+  if (t.id === "tmback") { TMV.full = false; TMV.q = ""; render(); window.scrollTo(0, 0); return; }
+  if (t.id === "tmfull") S.techQ = TMV.q; else S.techQ = ""; S.techS = "all"; TMV.full = true; render(); window.scrollTo(0, 0); });
+document.addEventListener("input", e => { if (e.target.id !== "tmq") return; TMV.q = e.target.value; const l = $("#tml"), h = $("#tm-top"); if (l) l.innerHTML = tmRows(); if (h) h.hidden = !!TMV.q.trim(); });
 function techView(){
+  if (!TMV.full) return termsView();
   const q = S.techQ || "", sub = S.techS || "all";
-  return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1 style="margin-bottom:4px">Technical dictionaries</h1>
+  return shell(`<button class="back" id="tmback">${ICON.back} Scholars' terms</button><h1 style="margin-bottom:4px">Full dictionaries</h1>
     <p class="small muted" style="margin:0 0 10px">The terms of the sciences as the scholars defined them, in Arabic. Search a term, or tap any word in a book to see its technical meaning alongside the dictionary.</p>
     <form id="tform" class="dsearch" role="search"><input id="tq" value="${esc(q)}" placeholder="e.g. التوكل, الاجتهاد, الطهارة" aria-label="Search the technical dictionaries" autocomplete="off" dir="auto"><button class="btn small-btn">Search</button></form>
     <div class="pb-chips" style="margin:10px 0">${TECH_SUBJ.map(([k, n]) => `<button class="pb-chip ${sub === k ? "on" : ""}" data-tsub="${k}">${n}</button>`).join("")}</div>
@@ -6061,8 +6105,8 @@ function finishSpecial(){
     Object.entries(LS.res).forEach(([k, ok]) => { const v = S.rv[k] || { iv:1 };
       v.iv = ok ? Math.min(180, Math.max(3, Math.round(v.iv * 2.5))) : 1; v.d = today() + v.iv; S.rv[k] = v; });
     if (!LS.names) markToday("review"); const earned = LS.xp || 0; touchDay(earned); save();
-    endScreen("Review done", LS.names ? "The Names of Allah" : `${n} question${n > 1 ? "s" : ""} from your lessons`, [[`${Math.round(pct * 100)}%`, "Right first time"], [`+${earned}`, "XP earned"]],
-      LS.names ? "Go back to the list and tap the Names you now know. The next ten will be new ones." : "Questions you knew come back in a few days, then weeks. Ones you missed come back tomorrow.", `<button class="btn" id="cont">Done</button>`);
+    endScreen("Review done", LS.names ? esc(LS.l.title) : `${n} question${n > 1 ? "s" : ""} from your lessons`, [[`${Math.round(pct * 100)}%`, "Right first time"], [`+${earned}`, "XP earned"]],
+      LS.names ? "Go back to the list and mark the ones you now know. The next round will bring new ones." : "Questions you knew come back in a few days, then weeks. Ones you missed come back tomorrow.", `<button class="btn" id="cont">Done</button>`);
   } else {
     const pass = pct >= 0.8, u = LS.u;
     if (pass) { S.cert = { ...(S.cert||{}), [u.id]: Date.now() }; touchDay(50 + (LS.xp || 0)); save(); }
@@ -6073,7 +6117,7 @@ function finishSpecial(){
     if (miss.length && ds) { ds.classList.add("ds-list"); ds.insertAdjacentHTML("beforeend", `<div class="miss"><p class="label">${miss.length === 1 ? "The one you missed" : `The ${miss.length} you missed`}</p>${miss.map(m => `<details><summary>${esc(m.q)}<span>${esc(m.from || "")}</span></summary><div class="miss-a">${xqAnswer(m)}<p>${esc(m.why || "")}</p>${m.src ? srcLine(m, "Source:", "eb-src") : ""}</div></details>`).join("")}</div>`); }
     const a = $("#again"); if (a) a.onclick = () => startFinal(u.id);
   }
-  const back = LS.names ? "names" : LS.test ? "basics" : "home"; $("#cont").onclick = () => { LS = null; go({ name:back }); };
+  const back = LS.names ? (LS.names === true ? "names" : LS.names) : LS.test ? "basics" : "home"; $("#cont").onclick = () => { LS = null; go({ name:back }); };
 }
 
 // ---- the Today card at the top of Home
@@ -6291,7 +6335,7 @@ async function saveBasicsOffline(btn){
 
 // ---- Search across the whole app: lessons, questions, words, salawat, du'as, guides, charts, books and tools
 let APPIDX = null, APPHITS = [];
-const APP_TOOLS = [["Joined the prayer late: rak'ahs to make up", "late"], ["Does it break wudu, the fast or the prayer?", "breaks"], ["The 99 Names of Allah", "names"], ["Islamic (Hijri) calendar", "calendar"], ["Fidyah, sadaqat al-fitr and expiations (kaffarah)", "fidyah"], ["Qibla finder", "qibla"], ["Tasbih counter", "tasbih"], ["Zakat calculator", "zakat"], ["Inheritance calculator", "inherit"], ["Qada' prayers", "qada"], ["Arabic dictionary", "dict"], ["Words to know (glossary)", "glossary"], ["Salawat on the Prophet ﷺ", "salawat"], ["Du'as", "duas"], ["The basics, the whole path", "basics"]];
+const APP_TOOLS = [["Scholars' terms in plain English", "techdict"], ["Joined the prayer late: rak'ahs to make up", "late"], ["Does it break wudu, the fast or the prayer?", "breaks"], ["The 99 Names of Allah", "names"], ["Islamic (Hijri) calendar", "calendar"], ["Fidyah, sadaqat al-fitr and expiations (kaffarah)", "fidyah"], ["Qibla finder", "qibla"], ["Tasbih counter", "tasbih"], ["Zakat calculator", "zakat"], ["Inheritance calculator", "inherit"], ["Qada' prayers", "qada"], ["Arabic dictionary", "dict"], ["Words to know (glossary)", "glossary"], ["Salawat on the Prophet ﷺ", "salawat"], ["Du'as", "duas"], ["The basics, the whole path", "basics"]];
 async function ensureAppIndex(){
   if (APPIDX) return APPIDX;
   await Promise.all([loadLearn(), loadSalawat(), loadDuas(), loadGuides()]);
@@ -9322,5 +9366,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=75f0db70f1").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=96cd112c5c").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
