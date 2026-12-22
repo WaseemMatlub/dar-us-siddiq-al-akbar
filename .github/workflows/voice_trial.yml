@@ -1,10 +1,11 @@
 name: Voice trial
-on: { push: { branches: [voice-trial], paths: ["voice/trial.py"] } }
+on: { push: { branches: [voice-trial], paths: ["voice/make.py"] } }
 permissions: { contents: write }
 jobs:
-  trial:
+  make:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170
+    strategy: { fail-fast: false, matrix: { s: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
     steps:
       - uses: actions/checkout@v4
         with: { ref: voice-trial, sparse-checkout: "voice\n.github" }
@@ -13,11 +14,22 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
           pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet chatterbox-tts kokoro soundfile pyworld faster-whisper
-          python voice/trial.py 2>&1 | tee voice/log.txt || true
-      - if: always()
-        run: |
+          pip install --quiet chatterbox-tts soundfile faster-whisper piper-tts
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium
+          curl -sSLO $B/ar_JO-kareem-medium.onnx; curl -sSLO $B/ar_JO-kareem-medium.onnx.json
+          python voice/make.py ${{ matrix.s }} 20 2>&1 | tr '\r' '\n' | grep -v Sampling | tee log.txt; mkdir -p out; tail -c 6000 log.txt > out/log_${{ matrix.s }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "v${{ matrix.s }}", path: out }
+  collect:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: voice-trial, sparse-checkout: "voice\n.github" }
+      - uses: actions/download-artifact@v4
+        with: { path: voice/clips, merge-multiple: true }
+      - run: |
           git config user.name "ihsan-audio-bot"; git config user.email "actions@users.noreply.github.com"
-          for f in voice/*.wav; do [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -b:a 96k "${f%.wav}.mp3" && rm "$f"; done
-          tail -c 20000 voice/log.txt > voice/l && mv voice/l voice/log.txt
-          git add voice && git commit -m "Voice trial output" && git push origin HEAD:voice-trial
+          git add voice && git commit -q -m "Voice clips" && git push origin HEAD:voice-trial
