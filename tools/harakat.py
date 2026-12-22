@@ -15,7 +15,8 @@ model = TashkeelModel(tok, max_seq_len=1024, n_layers=6, learnable_pos_emb=False
 model.load_state_dict(torch.load(os.path.join(CATT, "models/best_eo_mlm_ns_epoch_193.pt"), map_location="cpu")); model.eval()
 
 H = re.compile("[ً-ْٰ]")
-AR = re.compile("[ء-يٱ]+[ء-يٱً-ْٰ]*")
+# the tatweel (U+0640) sits inside the range ء-ي; it is used as a dash in some texts and must not be read as a word
+AR = re.compile("[\u0621-\u063a\u0641-\u064a\u0671]+[\u0621-\u063a\u0641-\u064a\u0671\u064b-\u0652\u0670]*")
 def bare(w): return H.sub("", w)
 def needs(paras):
     t = " ".join(paras[:30]); L = len(re.findall("[ء-ي]", t))
