@@ -70,7 +70,7 @@ def mountain(p,s,c,seed=1,peak=1.6):
 @reg('seven')
 def _():
     sweep('#1C4C72'); world('#1D4A70',.45); im=tilepic(900,420,'#17507A','#1F6C92','#123F68','#2A7CA0',84,False); o=mesh([(-5.4,-2.5,0),(5.4,-2.5,0),(5.4,2.5,0),(-5.4,2.5,0)],[(0,1,2,3)],tex(im,1,1,.6)); setmesh_uv(o); o.location=(0,2.3,2.4); o.rotation_euler=(pi/2,0,0)
-    for i in range(7): x=(i-3)*.86; z=1.62-.62*(1-((i-3)/3)**2)+(.0); lantern((x,0,z-.62),.56 if i!=3 else .66); curve([(x,0,z+.4),(x,0,4.6)],.01,GOLD())
+    for i in range(7): x=(i-3)*.7; z=1.62-.62*(1-((i-3)/3)**2)+(.0); lantern((x,0,z-.62),.56 if i!=3 else .66); curve([(x,0,z+.4),(x,0,4.6)],.01,GOLD())
     light('AREA',(-4,-4,5),150,2.5,'#CFE3FF'); cam((0,-8.2,1.7),(0,0,1.42),52)
 @reg('bookOpen','folio')
 def _():
@@ -255,7 +255,7 @@ def _():
     lathe(smoothprof([(0,0),(.5,0),(.55,.06),(.62,.4),(.66,.44),(.6,.43),(.5,.12),(0,.1)]),mat('#F1E3C6',.4,coat=.5),(.85,-.05,0)); curve([(.9,0,.2),(1.2,.1,.65),(1.42,.16,.95)],.07,mat('#F1E3C6',.4,coat=.5)); [ball((.2+dx,-.75+dy,.05),.09,mat(c,.4,coat=.6),(1.5,1,.7)) for dx,dy,c in((0,0,'#E2557A'),(.3,.1,'#FFFFFF'),(-.3,.05,'#F0C24D'))]; std(.62,6.6,2.4,60)
 def clockface(p,R,rot=(pi/2,0,0)):
     M_=__import__('mathutils').Matrix; X=M_.Translation(p)@__import__('mathutils').Euler(rot).to_matrix().to_4x4()
-    def put(o,x=0,y=0,z=0,r=0): o.matrix_world=X@M_.Translation((x,y,z))@M_.Rotation(r,4,'Z'); return o
+    def put(o,x=0,y=0,z=0,r=0): S=M_.Diagonal((*o.scale,1)); o.matrix_world=X@M_.Translation((x,y,z))@M_.Rotation(r,4,'Z')@S; return o
     put(lathe(smoothprof([(0,-.1),(R*1.05,-.1),(R*1.12,0),(R*1.08,.1),(R*.98,.09),(R*.96,.03)]),GOLD())); put(plate([circ(R*.97)],.02,mat('#FBF6EA',.5),bev=0),0,0,.03)
     for i in range(12): a=pi*i/6; put(box((0,0,0),(.035*R*(1.6 if i%3==0 else 1),.13*R,.02),mat('#174E86',.4),.004),R*.8*math.sin(a),R*.8*math.cos(a),.05,-a)
     for a,L,w in((-1.0,.5,.06),(1.05,.7,.045)): put(box((0,0,0),(w*R,L*R,.02),mat('#174E86',.4),.006),L*R*.45*math.sin(a),L*R*.45*math.cos(a),.07,-a)
@@ -519,5 +519,5 @@ if __name__=='__main__':
     if '-map' in sys.argv: sys.exit()
     for k,f in L:
         t=time.time(); reset(); random.seed(1)
-        try: f(); render(f'{out}/{k}.png',*((720,416,40) if q else (380,220,16))); print(k,round(time.time()-t),'s',flush=True)
+        try: f(); render(f'{out}/{k}.png',*((720,416,24) if q else (380,220,16))); print(k,round(time.time()-t),'s',flush=True)
         except Exception: import traceback; print('FAIL',k); traceback.print_exc()

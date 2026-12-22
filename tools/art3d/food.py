@@ -49,5 +49,5 @@ if __name__=='__main__':
     for k,f in F.items():
         if [a for a in sys.argv[1:] if a in F] and k not in sys.argv: continue
         reset(); random.seed(1)
-        try: f(); render(f'/tmp/qz/b3/f/{k}.png',*((720,416,40) if '-hq' in sys.argv else (380,220,16)))
+        try: f(); render(f'/tmp/qz/b3/f/{k}.png',*((720,416,24) if '-hq' in sys.argv else (380,220,16)))
         except Exception: print('FAIL',k); traceback.print_exc()
