@@ -1,0 +1,129 @@
+al to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+['abubakr', 'l2', 'حَرْفُ التَّاءْ', 'حرف التأ', 1.0, 'v2', 1.78]
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+['abubakr', 'num_1', 'الرَّقْمُ اِثْنَان', 'الرقم اثنان', 1.0, 'v2', 1.49]
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+['abubakr', 'opp_6b', 'هُوَ مُغْلَق', 'هو مغلق', 1.0, 'v2', 1.91]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+
+
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+['amaya', 'home_s0', 'هَذَا بَيْتٌ', 'هذا بيت', 1.0, 'v2', 1.34]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+['amaya', 'garden_w0', 'شَجَرَةٌ', 'شجرة', 1.0, 'v2', 0.77]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+
+
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+['amaya', 'market_s1', 'كَمِ السِّعْرُ؟', 'كم السهر', 0.86, 'v2', 1.02]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+['amaya', 'num_2', 'الرَّقْمُ ثَلَاثَة', 'الرقم ثلاثة', 1.0, 'v2', 1.64]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+['amaya', 'opp_4a', 'هُوَ قَرِيب', 'هو قريب', 1.0, 'v2', 1.74]
