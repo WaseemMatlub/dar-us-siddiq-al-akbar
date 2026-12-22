@@ -1773,8 +1773,6 @@ nav.tabs .in{grid-template-columns:repeat(4,1fr)}
 
 /* ---- new tools ---- */
 .exbox>summary{flex-wrap:nowrap}.exbox>summary>b{white-space:nowrap}.exbox>summary>span.small{flex:1;font-weight:400}
-.dl-tile{background:var(--surface)!important;background-image:none!important;color:var(--ink)!important;border:1px solid var(--line)!important;align-items:flex-start!important;text-align:start!important;padding:12px 14px!important;border-radius:14px!important}
-.dl-tile .dl-ts{color:var(--muted);opacity:1}.dl-tile.dl-today{background:var(--brand)!important;color:var(--brand-ink)!important;border-color:var(--brand)!important;box-shadow:none}.dl-tile.dl-today .dl-ts{color:inherit;opacity:.85}.dl-tile .dl-tl{font-size:1rem;font-weight:600}
 .seg-w{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.seg-w button{flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;color:var(--ink)}.seg-w button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .seg-5{flex-wrap:nowrap;gap:6px}.seg-5 button{flex:1 1 0;min-width:0;padding:8px 2px;font-size:.92rem}
 .pick{display:block;width:100%;text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 15px;color:var(--ink)}.pick b{display:block;font-weight:600}.pick span{font-size:.88rem;color:var(--muted)}.pick.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--surface))}
@@ -4930,47 +4928,27 @@ function dalailMenu(){
     <button class="linkbtn" data-dlx="rawdah" style="margin-top:12px;display:block">The Blessed Rawdah: the resting place of the Prophet ﷺ</button>
     <details class="exbox" style="margin-top:12px"><summary><b>About this book</b></summary><p class="small" style="margin:8px 0 0">${esc(DALAIL.by)}. ${esc(DALAIL.note)}</p></details>`);
 }
-// The Dala'il opens as a book too: the front matter, the eight parts and the closing du'a are its chapters
-const DL_ORDER = ["opening", "asma", "iftitah", "nabi", "niyyah", 1, 2, 3, 4, 5, 6, 7, 8, "khatm"];
-const DL_AR = { opening:"دُعَاءُ الِافْتِتَاحِ", asma:"أَسْمَاءُ اللَّهِ الْحُسْنَى", iftitah:"دُعَاءُ الِاسْتِفْتَاحِ", nabi:"أَسْمَاءُ النَّبِيِّ ﷺ", niyyah:"دُعَاءُ النِّيَّةِ", khatm:"دُعَاءُ خَتْمِ دَلَائِلِ الْخَيْرَاتِ", rawdah:"الرَّوْضَةُ الْمُبَارَكَةُ" };
-const dlChap = k => typeof k === "number" ? (h => h && h.paras ? { k, h:h.ar, he:`Part ${h.n}, ${h.day.replace(" (second)", " again")}`, paras:h.paras, en:h.en } : null)(DALAIL.ahzab.find(x => x.n === k))
-  : (e => e ? { k, h:DL_AR[k], he:k === "khatm" ? "Duʿāʾ of completion" : e.title, paras:e.paras, en:e.en, times:e.times, about:e.about } : null)((DALAIL.extra || {})[k]);
-function dlPages(c){                              // short phrases flow on with a rosette between them; a new paragraph opens at each "Allahumma"
-  const tr = S.dlTr && c.en && c.en.length === c.paras.length, x = i => (c.times || [])[i] > 1 ? ` <span class="dl-x">×${c.times[i]}</span>` : "", stop = `<span class="dl-ros" aria-hidden="true"> ۞ </span>`;
-  if (tr || tlOn()) return c.paras.map((p, i) => `<div class="para" data-pj="${i}"><p class="ar-read${/^فَصْلٌ|^بِسْمِ/.test(p) ? " bayt" : ""}">${esc(p)}${x(i)}</p>${tlLine(p, "tl-read")}${tr ? `<p class="en-read" dir="ltr">${esc(c.en[i])}</p>` : ""}</div>`).join("");
-  const out = []; let cur = [], j0 = 0; const flush = i => { if (cur.length) out.push(`<div class="para" data-pj="${j0}"><p class="ar-read">${cur.join(stop)}${stop}</p></div>`); cur = []; j0 = i; };
-  c.paras.forEach((p, i) => { if (/^فَصْلٌ/.test(p) || (/^بِسْمِ/.test(p) && p.length < 60)) { flush(i); out.push(`<div class="para" data-pj="${i}"><p class="ar-read bayt">${esc(p)}</p></div>`); j0 = i + 1; return; }
-    if (/^(اللَّهُمَّ|الْحَمْدُ)/.test(p) && cur.length && cur.join("").length > 160) flush(i); cur.push(esc(p) + x(i)); });
-  flush(0); return out.join(""); }
 function dalailView(n, x){
   if (!DALAIL) { loadDalail().then(render); return shell(`<p class="muted">Loading…</p>`); }
-  const k = x || n; if (!k) return dalailMenu();
-  const c = dlChap(k) || dlChap(1), P = S.readPrefs = Object.assign({ harakat:true, english:true, size:2, rate:1 }, S.readPrefs||{}), at = Math.max(0, DL_ORDER.indexOf(c.k)), f = (at + .5) / DL_ORDER.length, e = v => (1 + 4 * v).toFixed(1);
-  const today1 = typeof c.k === "number", read = today1 && (S.dalail || {})[new Date().toDateString()] === c.k;
-  return `<div class="player bookmode bk2"><div class="player-in"><div class="phead bk-head"><button class="x" id="dlx" aria-label="Close the book">${ICON.x}</button>
-      <div class="bk-title"><b>Dalāʾil al-Khayrāt</b><span>Imam al-Jazūlī</span></div>
-      <button class="bk-aa bk-ci" id="dltoc" aria-label="Contents"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-      <button class="bk-aa ${RD_MORE ? "on" : ""}" id="tg-more" aria-expanded="${RD_MORE}" aria-controls="rd-more" aria-label="Reading options">Aa</button></div>
-    <div class="bk-panel" id="rd-more" ${RD_MORE ? "" : "hidden"}><div class="bk-row">${c.en ? `<button class="tool ${S.dlTr ? "on" : ""}" id="dlt" aria-pressed="${!!S.dlTr}">English</button>` : ""}<button class="tool ${tlOn() ? "on" : ""}" id="tg-tl" aria-pressed="${tlOn()}">Transliteration</button></div>
-      <div class="bk-row"><span class="bk-lab">Text size</span><button class="tool" id="fsdn" aria-label="Smaller text">A−</button><button class="tool" id="fsup" aria-label="Larger text">A+</button></div><p class="small muted" style="margin:4px 0 0">Tap a word to look it up.</p></div>
-    <div class="pbody reader rf-naskh bk-body" id="bkbody">${bkLeaf({ rtl:true, cls:"fs" + P.size, label:`Dala'il al-Khayrat, ${c.he}`, runA:"دَلَائِلُ الْخَيْرَاتِ", runB:c.h, left:e(1 - f), right:e(f),
-      body:`${bkHead(c.h, c.he, c.k === "opening" || c.k === 1)}${dlPages(c)}<div class="bk-fin">${BK_ROSE}${today1 ? `<button class="btn ${read ? "ghost" : ""}" id="dlread" style="margin-top:8px" ${read ? "disabled" : ""}>${read ? "Read today, alhamdulillah" : "I've read this part today"}</button>` : ""}</div>` })}</div>${bkFoot(true)}</div></div>`;
-}
-function dlBind(){                                 // the pages of the Dala'il
-  if (view.name !== "dalail" || !DALAIL || !document.querySelector(".bk-win")) return;
-  const c = dlChap(view.x || view.n) || dlChap(1), at = DL_ORDER.indexOf(c.k), on = (id, f) => { const x = document.getElementById(id); if (x) x.onclick = f; };
-  const to = (k, d) => { BK_SNAP = bkSnap(d); if (d < 0) BK_AT = "end"; go(typeof k === "number" ? { name:"dalail", n:k } : { name:"dalail", x:k }); };
-  const B = bkMount({ key:"dalail|" + c.k, start:(S.dlPos || {})[c.k] || 0, onEnd:d => { const k = at < 0 ? null : DL_ORDER[at + d]; if (k) to(k, d); else go({ name:"dalail" }); }, onPage:(k, n) => {
-    $("#bkfol").textContent = (k + 1).toLocaleString("ar-EG"); $("#bkpg").textContent = n > 1 ? `Page ${k + 1} of ${n}` : "One page"; $("#bkch").textContent = c.he; $("#bkbar").style.width = ((Math.max(0, at) + (k + 1) / n) / DL_ORDER.length * 100).toFixed(1) + "%"; $("#rprev").disabled = at <= 0 && k === 0;
-    setTimeout(() => { if (BK && BK.key === "dalail|" + c.k) { S.dlPos = S.dlPos || {}; S.dlPos[c.k] = k === n - 1 ? 0 : BK.at; save(); } }, 0); } });
-  on("rnext", () => B.turn(1)); on("rprev", () => B.turn(-1)); on("dlx", () => goUp("dalail"));
-  on("tg-more", () => { RD_MORE = !RD_MORE; $("#rd-more").hidden = !RD_MORE; const t = $("#tg-more"); t.classList.toggle("on", RD_MORE); t.setAttribute("aria-expanded", RD_MORE); });
-  on("dlt", () => { S.dlTr = !S.dlTr; save(); render(); }); on("tg-tl", () => { S.tl = !S.tl; save(); render(); });
-  on("fsdn", () => { S.readPrefs.size = Math.max(0, S.readPrefs.size - 1); save(); render(); }); on("fsup", () => { S.readPrefs.size = Math.min(5, S.readPrefs.size + 1); save(); render(); });
-  const toc = () => modal(`<div class="spread"><h2 style="margin:0">Contents</h2><button class="x" id="tocx" aria-label="Close">${ICON.x}</button></div><div class="bk-tocl">${DL_ORDER.concat(["rawdah"]).map(k => dlChap(k)).filter(Boolean).map(q => `<button class="bk-toc ${q.k === c.k ? "cur" : ""}" data-t="${q.k}"><span class="bk-tt ar" dir="rtl" lang="ar">${esc(q.h)}<small dir="ltr">${esc(q.he)}${q.k === dalailToday() ? " · today" : ""}</small></span></button>`).join("")}</div>`, (d, close) => {
-    d.classList.add("sheet"); d.querySelector("#tocx").onclick = close; d.addEventListener("click", e => { if (e.target === d) close(); }); d.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { close(); const k = b.dataset.t; go(/^\d+$/.test(k) ? { name:"dalail", n:+k } : { name:"dalail", x:k }); }); });
-  on("dltoc", toc); on("bkwhere", toc);
-  app.querySelectorAll(".bk-leaf .ar-read").forEach(p => p.onclick = e => { const st = p.closest(".bk-stage"); if (st.dataset.sw || String(getSelection())) return; const w = wordAt(e.clientX, e.clientY); if (normAr(w).length >= 2) showLookup(w, {}); });
+  if (x) { const e = (DALAIL.extra || {})[x], title = x === "khatm" ? "Du'a of Completion" : e ? e.title : "";
+    const order = ["opening","asma","iftitah","nabi","niyyah"], k = order.indexOf(x), nx = k >= 0 ? (order[k+1] ? ["x", order[k+1]] : ["n", 1]) : null;
+    return shell(`<button class="back" data-dlmenu>${ICON.back} Dala'il al-Khayrat</button><h1 style="margin-bottom:2px">${esc(title)}</h1>
+      ${e && e.about ? `<p class="small muted" style="margin:0 0 10px">${esc(e.about)}</p>` : ""}${arSizeCtl(dlTrSwitch(e && e.en))}
+      ${e ? `<section class="card pad dl-card">${dlBody(e.paras, e.en, e.times)}</section>` : `<p class="muted">This section is being typed in from the printed edition.</p>`}
+      ${nx ? `<div class="btnrow"><span></span><button class="btn" ${nx[0] === "x" ? `data-dlx="${nx[1]}">${esc(DALAIL.extra[nx[1]] ? DALAIL.extra[nx[1]].title : "")}` : `data-hizb="${dalailToday()}">Today's part`} ›</button></div>` : ""}
+      ${x === "nabi" ? `<p class="small muted">The meanings of the names are short glosses to help understanding.</p>` : ""}`); }
+  if (!n) return dalailMenu();
+  const t = dalailToday(), cur = DALAIL.ahzab.find(h => h.n === n) || DALAIL.ahzab[0], read = (S.dalail || {})[new Date().toDateString()] === cur.n;
+  const prev = DALAIL.ahzab.find(h => h.n === cur.n - 1), next = DALAIL.ahzab.find(h => h.n === cur.n + 1);
+  return shell(`<button class="back" data-dlmenu>${ICON.back} Dala'il al-Khayrat</button>
+    <div class="spread" style="align-items:baseline"><h1 style="margin-bottom:2px">Part ${cur.n}</h1><span class="ar muted" lang="ar" style="font-size:1.1rem">${esc(cur.ar)}</span></div>
+    <p class="muted" style="margin:0 0 12px">${esc(cur.day)}${cur.n === t ? " · today's part" : ""}. Book pages ${esc(cur.pages)}.</p>
+    ${arSizeCtl(dlTrSwitch(cur.en))}
+    <section class="card pad dl-card">
+      ${cur.paras ? `${dlBody(cur.paras, cur.en)}
+        <button class="btn ${read ? "ghost" : ""}" id="dlread" style="margin-top:12px" ${read ? "disabled" : ""}>${read ? "Read today, alhamdulillah" : "I've read this part today"}</button>`
+      : `<p class="muted">This part is being typed in, letter by letter, from the printed edition.</p>`}</section>
+    <div class="btnrow">${prev ? `<button class="btn ghost" data-hizb="${prev.n}">‹ Part ${prev.n}</button>` : "<span></span>"}${next ? `<button class="btn ghost" data-hizb="${next.n}">Part ${next.n} ›</button>` : `<button class="btn ghost" data-dlx="khatm">Du'a of Completion ›</button>`}</div>`);
 }
 /* ---------------- Tasbih ---------------- */
 const ICON_BEADS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="2"/><circle cx="6.5" cy="7" r="2"/><circle cx="17.5" cy="7" r="2"/><circle cx="5" cy="13" r="2"/><circle cx="19" cy="13" r="2"/><circle cx="8" cy="18.5" r="2"/><circle cx="16" cy="18.5" r="2"/></svg>';
@@ -5133,7 +5111,7 @@ function toolsBind(app){
   app.querySelectorAll("[data-dlx]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This section is being typed in from a printed edition. Coming soon."); go({ name:"dalail", x:b.dataset.dlx }); });
   app.querySelectorAll("[data-dlmenu]").forEach(b => b.onclick = () => go({ name:"dalail" }));
   bindArSize();
-  dlBind(); const dr = app.querySelector("#dlread"); if (dr) dr.onclick = () => { S.dalail = S.dalail || {}; S.dalail[new Date().toDateString()] = view.n; save(); toast("May Allah accept it"); render(); };
+  const dr = app.querySelector("#dlread"); if (dr) dr.onclick = () => { S.dalail = S.dalail || {}; S.dalail[new Date().toDateString()] = view.n; save(); toast("May Allah accept it"); render(); };
   app.querySelectorAll("[data-guide]").forEach(b => b.onclick = () => go({ name:"guide", id:b.dataset.guide }));
   app.querySelectorAll("[data-gstep]").forEach(b => b.onclick = () => { S.guides = S.guides || {}; const d = S.guides[view.id] = S.guides[view.id] || [], i = +b.dataset.gstep;
     const k = d.indexOf(i); if (k >= 0) d.splice(k, 1); else d.push(i); save(); const y = window.scrollY; render(); window.scrollTo(0, y); });
@@ -9386,5 +9364,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=eac44c9113").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=f9813a3751").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
