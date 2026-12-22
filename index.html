@@ -1953,7 +1953,7 @@ YEARS.forEach(y => { y.readTerm = {}; y.read = y.read.map(r => Array.isArray(r) 
 /* The Library: complete books, by year. Covers are drawn from these fields. */
 const LIBRARY = [
   [1,"t_tahawiyya","tahawiyya_full","Aqeedah","The Creed of Imam al-Ṭaḥāwī","الْعَقِيدَةُ الطَّحَاوِيَّةُ","Imam Abū Jaʿfar al-Ṭaḥāwī","الْإِمَامُ أَبُو جَعْفَرٍ الطَّحَاوِيُّ","d. 321 AH","The creed of Ahl al-Sunnah, point by point"],
-  [1,"t_umm","umm","Aqeedah","Umm al-Barāhīn","أُمُّ الْبَرَاهِينِ","Imam Muḥammad ibn Yūsuf al-Sanūsī","الْإِمَامُ مُحَمَّدُ بْنُ يُوسُفَ السَّنُوسِيُّ","d. 895 AH","What is necessary, impossible and possible for Allah and His Messengers"],
+  [1,"t_umm","umm","Aqeedah","Umm al-Barāhīn","أُمُّ الْبَرَاهِينِ","Imam Muḥammad ibn Yūsuf al-Sanūsī","الْإِمَامُ مُحَمَّدُ بْنُ يُوسُفَ السَّنُوسِيُّ","d. 895 AH","What is necessary, impossible and possible for Allah and His Messengers عليهم السلام"],
   [1,"t_nur","nur_idah","Fiqh","Nūr al-Īḍāḥ","نُورُ الْإِيضَاحِ","Imam Ḥasan al-Shurunbulālī","الْإِمَامُ حَسَنٌ الشُّرُنْبُلَالِيُّ","d. 1069 AH","Hanafi fiqh of purification, prayer and fasting"],
   [1,"t_ajurrum","ajurrumiyya","Arabic","al-Ājurrūmiyyah","الْمُقَدِّمَةُ الْآجُرُّومِيَّةُ","Imam Ibn Ājurrūm al-Ṣanhājī","الْإِمَامُ ابْنُ آجُرُّومَ الصَّنْهَاجِيُّ","d. 723 AH","The first text of Arabic grammar"],
   [1,"t_arbain","arbain","Hadith","The Forty Hadith","الْأَرْبَعُونَ النَّوَوِيَّةُ","Imam Yaḥyā ibn Sharaf al-Nawawī","الْإِمَامُ يَحْيَى بْنُ شَرَفٍ النَّوَوِيُّ","d. 676 AH","Forty-two hadith on which the religion turns"],
@@ -2108,7 +2108,7 @@ const deckSize = d => !d ? 0 : d.cards ? d.cards.length : (META.decks||{})[d.id]
 const core = decks => decks.filter(d => !d.opt);
 /* What each text is, in plain English: shown first, with the classical title under it */
 const PLAIN = { nur:"Hanafi fiqh: purification, prayer, fasting", ajr:"Arabic grammar: first steps", bina:"How Arabic verbs are built", izzi:"The patterns of the Arabic verb",
-  tahawiyya:"The core beliefs of Sunni Islam", umm:"What we believe about Allah and His Messengers", signs:"Signs of the Hour, from al-Bukhari", jawhara:"The creed, in verse",
+  tahawiyya:"The core beliefs of Sunni Islam", umm:"What we believe about Allah and His Messengers عليهم السلام", signs:"Signs of the Hour, from al-Bukhari", jawhara:"The creed, in verse",
   quduri:"Hanafi fiqh: the complete manual", ithaf:"Fiqh questions and answers", qatr:"Arabic grammar: the next level", burda:"The Poem of the Cloak", signs2:"Signs of the Hour, from Muslim",
   mufradat:"Qur'an words and their root meanings", themed:"Everyday Arabic words", sirr:"The secret of secrets", naqsh:"Manners of the Naqshbandi path",
   majalla:"99 principles of Islamic law", nasafiyyah:"Islamic theology, explained", kanz:"Hanafi fiqh: the advanced manual", sharhizzi:"Verb patterns, explained",
@@ -2515,7 +2515,7 @@ function bindReadLinks(root){ root.querySelectorAll("[data-read]").forEach(b => 
 let LEARN = null, LS = null;
 const LEARN_DECK = { aqeedah:["fard_aqeedah"], fiqh:["fard_tahara","fard_salah","fard_sawm","fard_zakat"] };
 const OLD_TOPIC = { belief:"aqeedah", purity:"fiqh", prayer:"fiqh", fasting:"fiqh", zakat:"fiqh", heart:"tazkiyah" };
-async function loadLearn(){ if (LEARN && LEARN.length) return LEARN; try { LEARN = await fetchJSON("data/learn.json?v=999a38d1"); } catch(e){ try { LEARN = await fetchJSON("data/learn.json"); } catch(e2){ LEARN = []; toast(navigator.onLine ? "Couldn't load the lessons. Pull down or reopen the app to try again." : "You're offline and the lessons aren't saved yet. Connect once to save them for offline use."); return []; } } return LEARN; }
+async function loadLearn(){ if (LEARN && LEARN.length) return LEARN; try { LEARN = await fetchJSON("data/learn.json?v=1f225bab"); } catch(e){ try { LEARN = await fetchJSON("data/learn.json"); } catch(e2){ LEARN = []; toast(navigator.onLine ? "Couldn't load the lessons. Pull down or reopen the app to try again." : "You're offline and the lessons aren't saved yet. Connect once to save them for offline use."); return []; } } return LEARN; }
 const learnDone = id => !!(S.learn||{})[id];
 function nextLearn(){ for (const u of LEARN||[]) for (let k = 0; k < u.lessons.length; k++) if (!learnDone(u.lessons[k].id)) return { u, k }; return null; }
 function learnHome(){
@@ -2872,7 +2872,7 @@ function cardsView(){
    Its cards are taken from Umm al-Barahin, Nur al-Idah and Mukhtasar al-Quduri. */
 const FARD_DECKS = [
   ["fard_words","Words to know","Every term from the lessons, explained simply","Basics","#0E5A43",""],
-  ["fard_aqeedah","Belief","What every Muslim must believe about Allah and His Messengers, from Umm al-Barahin","Aqeedah","#0E5A43","t_umm"],
+  ["fard_aqeedah","Belief","What every Muslim must believe about Allah and His Messengers عليهم السلام, from Umm al-Barahin","Aqeedah","#0E5A43","t_umm"],
   ["fard_tahara","Purification","Water, wudu, ghusl, tayammum and impurities, from Nur al-Idah","Fiqh","#2F6E8F","t_nur"],
   ["fard_salah","Prayer","The prayer: its conditions, pillars and what breaks it, from Nur al-Idah","Fiqh","#2F6E8F","t_nur"],
   ["fard_sawm","Fasting","Ramadan, what breaks the fast and making it up, from Nur al-Idah","Fiqh","#2F6E8F",""],
@@ -4069,7 +4069,9 @@ function titleCase(t){ return t.replace(/[\p{L}ʿ][\p{L}\p{M}'’ʿʾ]*/gu, (w, 
   if (w === "e" && /-$/.test(before)) return w;
   const first = !/\p{L}/u.test(before.replace(/[^\p{L}:·–—]/gu, "").slice(-1)) || /[:·–—]\s*$/.test(before);
   return (!first && TC_SMALL.has(w.toLowerCase())) ? w.toLowerCase() : (w[0] === "ʿ" ? "ʿ" + w.charAt(1).toUpperCase() + w.slice(2) : w[0].toUpperCase() + w.slice(1)); }); }
-const TC_SEL = ".btn, .lc-btn, h1, h2, h3, .sec-h, .label, .simple-row b, .item .t, .hm-t, .g-t, .ms-t, .lc-h, .lp-t, .pg-h h2, .kh-h h2, .kh-o b, .td-m > b";
+const TC_SEL = ".btn, .lc-btn, h1, h2, h3, .sec-h, .label, .simple-row b, .item .t, .hm-t, .g-t, .ms-t, .lc-h, .lp-t, .pg-h h2, .kh-h h2, .kh-o b, .td-m > b, .tc b, .tr-m > b, .fixb b, .cr-m b, .yc-t b, .sbt b, .md b, .bt b, .tq span, .hx h1, .pr-n b, .tc-t, .fold > summary, .fold2 > summary b, .tg-b > b, .hm-edit, .tile span, .setgroup > summary, .setrow b, .st-day-t, .kitab summary span:first-child";
+// acts of worship take a capital in short descriptions, beside Wudu, Zakat and Hajj
+const UI_SEL = ".tr-m small, .tc small, .tc-s, .lc-a, .item .s, .g-s, .td-s, .hx-m p, .simple-row .small, .cr-m small, .bt small, .sbt small", UI_RE = /(^|[^\p{L}'’-])(prayers?|fasting|purification|inheritance|pilgrimage|the fast)(?![\p{L}])/gu;
 const TERM_RE = new RegExp("(^|[^\\p{L}'ʿʾ-])(" + ["'aqidah", "'awrah", "'iddah", "'umrah", "adab", "adhan", "adhkar", "adhān", "ahadith", "ahl", "ahzab", "ajr", "akhirah", "alhamdulillah", "amanah", "amānah", "ansar", "anṣār", "aqeedah", "aqidah", "ash'ari", "ashʿarī", "awliya", "awliya'", "awliyaʾ", "awliyāʾ", "awrad", "awrah", "awrād", "awwabin", "barakah", "barzakh", "basmalah", "bismillah", "caliph", "caliphs", "da'wah", "dajjal", "dajjāl", "dala'il", "dalaʾil", "daʿwah", "deen", "dhikr", "du'a", "du'as", "dua", "duas", "duha", "dunya", "dunyā", "duʿa", "duʿas", "duʿāʾ", "dīn", "eid", "esaal-e-sawaab", "faqih", "faqīh", "fard", "farḍ", "fatwa", "fatwā", "fidyah", "fiqh", "firdaws", "fitrah", "fiṭrah", "ghayb", "ghibah", "ghusl", "ghībah", "hadith", "hajj", "halal", "hanafi", "hanbali", "haram", "hasad", "hayd", "hijrah", "hizb", "i'tikaf", "iblis", "iddah", "idtiba'", "ifrad", "iftar", "ihram", "ihsan", "ijazah", "ijma'", "ijmāʿ", "ijtihad", "ijtihād", "ijāzah", "ikhlas", "ikhlāṣ", "imam", "iman", "imām", "imāmah", "iqamah", "islam", "islām", "isnad", "isnād", "isra", "isrāʾ", "istighathah", "istighfar", "istihadah", "istinja", "istinja'", "istinjāʾ", "istinjā’", "istiḥāḍah", "ithm", "izar", "iʿtikāf", "iḥsān", "jahannam", "jamarat", "janabah", "janazah", "jannah", "janābah", "janāzah", "jibril", "jinn", "jumu'ah", "jumuʿah", "juz", "kaffarah", "kaffārah", "kalām", "karamah", "karamat", "karāmah", "karāmāt", "kawthar", "khalifah", "khalīfah", "khamr", "kharaj", "khatam", "khatams", "khatm", "khayrat", "khuff", "khuffayn", "khuffs", "khul'", "khulʿ", "khutbah", "kifayah", "kifāyah", "kufr", "madhhab", "madhy", "madhāhib", "mahdi", "mahr", "mahram", "makruh", "makrūh", "maliki", "mani", "masjid", "masjids", "maturidi", "mawlid", "maysir", "mi'raj", "miqat", "miswak", "mizan", "miʿrāj", "mu'adhdhin", "mubah", "mubāḥ", "mufti", "muftī", "muhaddith", "muhajirun", "murid", "mursal", "mushaf", "mustahabb", "mutawatir", "mutawātir", "muʿjizah", "muṣḥaf", "māturīdī", "mīqāt", "mīzān", "na't", "nafl", "nafs", "najasah", "najasat", "najāsah", "nasheed", "naʿt", "nifas", "nifās", "nikah", "nikāḥ", "nisab", "niyyah", "non-mahram", "qada", "qada'", "qadaʾ", "qadr", "qalb", "qasida", "qasidah", "qasidas", "qaṣīdah", "qibla", "qiblah", "qiran", "qirān", "qiyam", "qiyām", "qunut", "qurbani", "rak'a", "rak'ah", "rak'ahs", "rak'ats", "rakʿah", "rakʿahs", "ramadan", "raml", "ratib", "riba", "ribā", "riya'", "riyāʾ", "rizq", "ruh", "ruku", "ruku'", "rukuʿ", "rātib", "rūḥ", "sa'y", "sabr", "sadaqah", "sahabah", "sajdah", "sajdat", "salaf", "salah", "salat", "salawat", "sanad", "sayyid", "sayyidah", "seerah", "shafi'i", "shari'ah", "sharia", "shariah", "shariʿah", "sharīʿah", "shaykh", "shaykhs", "shaytan", "shayṭān", "shirk", "sirah", "sirat", "sufi", "sufis", "suhur", "sujud", "sujūd", "sunan", "sunna", "sunnah", "sunnahs", "surah", "surahs", "sīrah", "sūrah", "sūrahs", "ta'awwudh", "tafsir", "tafsīr", "tahajjud", "tahara", "taharah", "tahlil", "tajweed", "tajwid", "takbir", "takbirs", "takfīr", "talaq", "talbiyah", "tamattu'", "tamattuʿ", "taqlid", "tarawih", "tariqah", "tariqahs", "tasawwuf", "tasbih", "tashahhud", "tawaf", "tawakkul", "tawassul", "tawbah", "tawhid", "tawātur", "tawḥīd", "tayammum", "tazkiyah", "thawab", "thawāb", "tilawah", "tilāwah", "udhiyah", "ulama", "ummah", "umrah", "ushr", "uḍḥiyah", "wadi", "wajib", "wajibs", "wali", "walī", "wird", "witr", "wudhu", "wudu", "wudu'", "wuḍū", "wuḍūʾ", "wuḍū’", "wājib", "zakah", "zakat", "zakāh", "ziyarah", "ziyārah", "zuhd", "ākhirah", "īmān", "ʿaqidah", "ʿaqīdah", "ʿawrah", "ʿiddah", "ʿilm", "ʿulamāʾ", "ʿumrah", "ʿushr", "ʿālim", "ḍuḥā", "ḥadīth", "ḥalāl", "ḥanafī", "ḥarām", "ḥayḍ", "ṣadaqah", "ṣalawāt", "ṣalāh", "ṣaḥābah", "ṣirāṭ", "ṣūfī", "ṭahārah", "ṭalāq"].map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((x, y) => y.length - x.length).join("|") + ")(?![\\p{L}])", "gu");
 const TERM_FIX = [[/\b[Aa]hl al-bayt\b/g, "Ahl al-Bayt"], [/\b[Aa]hl al-sunnah\b/g, "Ahl al-Sunnah"], [/\b[Ff]ard al-['ʿ]ayn\b/g, "Fard al-ʿAyn"], [/\b[Ff]ard kifayah\b/g, "Fard Kifayah"], [/\b[Ss]ajdat al-sahw\b/g, "Sajdat al-Sahw"], [/\b[Ll]aylat al-qadr\b/g, "Laylat al-Qadr"], [/\b[Ss]alat al-/g, "Salat al-"]];
 const capTerm = t => { let v = t.replace(TERM_RE, (m, pre, w) => { const i = /^['ʿʾ]/.test(w) ? 1 : 0; return pre + w.slice(0, i) + w.charAt(i).toUpperCase() + w.slice(i + 1); }); for (const [r, s] of TERM_FIX) v = v.replace(r, s); return v; };
@@ -4088,7 +4090,8 @@ function applyHonor(root){ const w = document.createTreeWalker(root, NodeFilter.
     const ctx = latin ? own : (stripHon(own).length <= 26 && /[A-Za-z]/.test((el.closest("p, li, h1, h2, h3, button, span.t, .s, div") || el).textContent) ? own : null);
     if (ctx === null) continue; const v = honorize(own); if (v !== own) { x.nodeValue = v; (latin ? el : el).classList.add("hon-lig"); } } }
 const stripHon = s => s.replace(/[ً-ْٰـ\s]/g, "");
-function applyTitleCase(root){ applyHonor(root); applyTerms(root); root.querySelectorAll(TC_SEL).forEach(el => { if (el.closest("[lang=ar], .ar, .reader, .rd, .qsd-card, .fc")) return;
+function applyTitleCase(root){ applyHonor(root); applyTerms(root);
+  root.querySelectorAll(UI_SEL).forEach(el => { if (el.closest("[lang=ar], .ar, .reader, .rd, .qsd-card, .fc")) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const v = n.nodeValue.replace(UI_RE, (m, p, x) => p + (x === "the fast" ? "the Fast" : x[0].toUpperCase() + x.slice(1))); if (v !== n.nodeValue) n.nodeValue = v; } }); root.querySelectorAll(TC_SEL).forEach(el => { if (el.closest("[lang=ar], .ar, .reader, .rd, .qsd-card, .fc")) return;
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (/[A-Za-z]/.test(n.nodeValue) && !n.parentElement.closest("[lang=ar]")) n.nodeValue = titleCase(n.nodeValue); } }); }
 let TC_RAF = 0; new MutationObserver(() => { cancelAnimationFrame(TC_RAF); TC_RAF = requestAnimationFrame(() => applyTitleCase(document.getElementById("app") || document.body)); }).observe(document.getElementById("app") || document.body, { childList:true, subtree:true });
 function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBar === "function") hlHideBar();
@@ -4356,7 +4359,7 @@ const TOOL_ICON = {
 };
 // Tools, in five groups: the first page shows only the groups; each opens a plain list
 const TOOL_CATS = [
-  { id:"worship", t:"Daily worship", s:"The Qur'an, salawat and du'as", c:"#0E5A43", art:["home", "beadsTray", "dawn", 0], L:[
+  { id:"worship", t:"Daily Worship", s:"The Qur'an, Salawat and Du'as", c:"#0E5A43", art:["home", "beadsTray", "dawn", 0], L:[
     ['quran', 'data-go="quran"', "The Qur'an", "Read and listen, with translation"],
     ['salawat', 'data-go="salawat"', "Salawat", "Send blessings on the Prophet ﷺ"],
     ['duas', 'data-dua="daily"', "Du'as", "Morning, evening and every day"],
@@ -4366,7 +4369,7 @@ const TOOL_CATS = [
     ['names', 'data-go="names"', "99 Names", "The Names of Allah, to learn by heart"],
     ['qasaid', 'data-go="qasaid"', "Qasidas", "Poems in praise of the Prophet ﷺ"],
     ['khatam', 'data-go="khatam"', "Khatam", "Share a khatam with family"]] },
-  { id:"prayer", t:"Prayer and purity", s:"Wudu, prayer, qibla and Hajj", c:"#1D4F7C", art:["masjid", "mihrab", "day", 0], L:[
+  { id:"prayer", t:"Prayer and Purity", s:"Wudu, Prayer, Qibla and Hajj", c:"#1D4F7C", art:["masjid", "mihrab", "day", 0], L:[
     ['wudu', 'data-guide="wudu"', "Wudu", "Step by step"],
     ['ghusl', 'data-guide="ghusl"', "Ghusl", "Step by step"],
     ['salah', 'data-guide="salah"', "Prayer", "Every position and what to say"],
@@ -4376,19 +4379,19 @@ const TOOL_CATS = [
     ['qada', 'data-go="qada"', "Qada' tracker", "Count and track missed prayers"],
     ['qadaguide', 'data-guide="qada"', "Missed prayers", "How to make them up"],
     ['pilgrim', 'data-go="pilgrim"', "Hajj and 'Umrah", "Step by step, with the du'as"]] },
-  { id:"giving", t:"Dates and giving", s:"Calendar, zakat and inheritance", c:"#8A5A1F", art:["market", "coins", "gold", 0], L:[
+  { id:"giving", t:"Dates and Giving", s:"Calendar, Zakat and Inheritance", c:"#8A5A1F", art:["market", "coins", "gold", 0], L:[
     ['calendar', 'data-go="calendar"', "Islamic calendar", "Dates, special days and white days"],
     ['zakat', 'data-go="zakat"', "Zakat", "Work out what you owe"],
     ['fidyah', 'data-go="fidyah"', "Fidyah", "Fidyah, fitr and expiations"],
     ['inherit', 'data-go="inherit"', "Inheritance", "Shares by the Hanafi school"]] },
-  { id:"read", t:"Read and study", s:"Stories, the Prophets and flashcards", c:"#5A2E63", art:["study", "bookStack", "dusk", 0], L:[
-    ['stories', 'data-go="stories"', "Stories", "The Prophets and the awliya"],
+  { id:"read", t:"Read and Study", s:"Stories, the Prophets عليهم السلام and Flashcards", c:"#5A2E63", art:["study", "bookStack", "dusk", 0], L:[
+    ['stories', 'data-go="stories"', "Stories", "The Prophets عليهم السلام and the Awliya"],
     ['lineage', 'data-golin="lineage"', "His ﷺ lineage", "Back to Adam عليه السلام"],
     ['family', 'data-golin="family"', "His ﷺ family", "Wives, children and grandchildren"],
-    ['prophets', 'data-golin="prophets"', "The Prophets", "All of them, with their stories"],
+    ['prophets', 'data-golin="prophets"', "The Prophets عليهم السلام", "All of them, with their stories"],
     ['cards', 'data-go="cards"', "Flashcards", "Quick review and your own cards"],
     ['glossary', 'data-go="glossary"', "Words to know", "Terms from the lessons"]] },
-  { id:"arabic", t:"Arabic", s:"Reading, words and dictionary", c:"#8A3A2C", art:["study", "inkpot", "gold", 0], L:[
+  { id:"arabic", t:"Arabic", s:"Reading, Words and Dictionary", c:"#8A3A2C", art:["study", "inkpot", "gold", 0], L:[
     ['qaida', 'data-go="qaida"', "Qa'idah", "Learn to read the Qur'an"],
     ['match', 'data-go="match"', "Word match", "A quick game of words and meanings"],
     ['dict', 'data-go="dict"', "Dictionary", "Arabic and English"],
@@ -5476,7 +5479,7 @@ const HOME_TOOLS = [
   ["tasbih", 'data-go="tasbih"', () => typeof ICON_BEADS !== "undefined" ? ICON_BEADS : TOOL_ICON.beads, "Tasbih counter", () => "Count your dhikr"],
   ["cards", 'data-go="cards"', () => ICON.flame.replace("<svg", '<svg width="22" height="22"'), "Flashcards", n => { const m = typeof mdAllDue === "function" ? mdAllDue() : 0; const k = Math.min(n + m, SESSION_LEN); return k ? `${k} cards` : "Make your own cards"; }],
   ["qaida", 'data-go="qaida"', () => TOOL_ICON.book, "Qa'idah", () => "Learn to read the Qur'an"],
-  ["stories", 'data-go="stories"', () => TOOL_ICON.book, "Stories", () => "Prophets and awliya"],
+  ["stories", 'data-go="stories"', () => TOOL_ICON.book, "Stories", () => "Prophets عليهم السلام and Awliya"],
   ["tools", 'data-go="tools"', () => ICON.tools.replace("<svg", '<svg width="22" height="22"'), "Tools and guides", () => "Qibla, zakat, wudu and more"],
   ["mywords", 'data-go="mywords"', () => `<span class="ar">ع</span>`, "My words", () => `${MW().length} saved from your reading`],
   ["qibla", 'data-go="qibla"', () => TOOL_ICON.qibla, "Qibla direction", () => "Find the direction of the Ka'bah"],
@@ -5637,7 +5640,7 @@ function storiesView(){
   if (!STORIES) { loadStories().then(() => { if (view.name === "stories" || view.name === "story") render(); }); return shell(`<p class="muted">Loading…</p>`); }
   const col = view.col || "all", th = view.theme || "", L = STORIES.stories.filter(s => (col === "all" || s.col === col) && (!th || s.themes.includes(th)));
   const d = stOfDay(), nRead = stRead().length, tot = STORIES.stories.length;
-  const segs = [["all", "All"], ...STORIES.cols.map(c => [c.id, c.id === "prophet" ? "Muhammad ﷺ" : c.id === "anbiya" ? "Prophets" : "Awliya"])];
+  const segs = [["all", "All"], ...STORIES.cols.map(c => [c.id, c.id === "prophet" ? "Muhammad ﷺ" : c.id === "anbiya" ? "Prophets عليهم السلام" : "Awliya"])];
   const groups = col === "all" && !th ? STORIES.cols.map(c => [c, L.filter(s => s.col === c.id)]) : [[null, L]];
   return shell(`<button class="back" data-go="library">${ICON.back} Library</button><h1 style="margin-bottom:4px">Stories</h1>
     <p class="muted" style="margin:0 0 14px">Retold from the classical books, each with its lesson and source. ${nRead ? `You have read ${nRead} of ${tot}.` : ""}</p>
@@ -6104,7 +6107,7 @@ const BASICS_WHY = {
   family:"What you must know before marrying and while raising a family: the contract, the rights of husband and wife, of parents, children, relatives and neighbours.",
   adab:"Living the Sunnah every day: waking, eating, greeting, sleeping, guarding the limbs, and passing knowledge on.",
   seerah:"Know the one you follow: the life of the Prophet ﷺ.",
-  sahabah:"Know and love those who carried the religion to us: the Companions and the Prophet's family ﷺ.",
+  sahabah:"Know and love those who carried the religion to us: the Companions and the Prophet's ﷺ family.",
   quran:"How the Qur'an came down and was kept safe, word for word.",
   tazkiyah:"Purifying the heart: sincerity, humility and remembrance.",
   halal:"Earning, eating and dealing in what is lawful.",
@@ -6238,7 +6241,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-fina
 // ---- glossary
 const GLOSSARY = [
  ["Allah", "The name of God in Arabic: the One who created everything and has no partner."],
- ["Aqeedah", "Belief: what a Muslim holds to be true in the heart about Allah, His Messengers and the unseen."],
+ ["Aqeedah", "Belief: what a Muslim holds to be true in the heart about Allah, His Messengers عليهم السلام and the unseen."],
  ["Ahl al-Sunnah wa al-Jama'ah", "The main body of Muslims who follow the Sunnah and the Companions. In belief: the Ash'ari and Maturidi schools."],
  ["Ash'ari", "The school of belief of Imam Abu al-Hasan al-Ash'ari رحمه الله, followed by most Shafi'is and Malikis."],
  ["Maturidi", "The school of belief of Imam Abu Mansur al-Maturidi رحمه الله, followed by most Hanafis."],
@@ -6305,7 +6308,7 @@ const GLOSSARY = [
  ["Qadr", "The decree: Allah knew, wrote and wills everything that happens."],
  ["Wali (plural awliya')", "A close friend of Allah: a believer who is God-fearing."],
  ["Karamah", "A wonder Allah does at the hands of one of His friends."],
- ["Mu'jizah", "A miracle given to a Prophet to prove his prophethood."],
+ ["Mu'jizah", "A miracle given to a Prophet عليه السلام to prove his prophethood."],
  ["Sahabah", "The Companions: Muslims who met the Prophet ﷺ and died as Muslims."],
  ["Seerah", "The life of the Prophet ﷺ."],
  ["Hadith", "A report of what the Prophet ﷺ said, did or approved."],
@@ -6674,7 +6677,7 @@ const GLOSS_MORE = [
  ["Tahajjud", "The voluntary night prayer, best in the last part of the night after some sleep."],
  ["Duha", "The forenoon, after the sun has risen well until shortly before midday; also the recommended prayer of that time, four rak'ahs or more in Nur al-Idah."],
  ["Ishraq", "The early Duha prayer, soon after sunrise once the forbidden time has passed."],
- ["Siddiqin", "The truthful ones (singular siddiq): the believers of the highest rank after the Prophets عليهم السلام, whose faith, words and deeds are wholly true. Abu Bakr al-Siddiq رضي الله عنه is their foremost. Allah lists them with the Prophets, the martyrs and the righteous (al-Nisa' 69)."],
+ ["Siddiqin", "The truthful ones (singular siddiq): the believers of the highest rank after the Prophets عليهم السلام, whose faith, words and deeds are wholly true. Abu Bakr al-Siddiq رضي الله عنه is their foremost. Allah lists them with the Prophets عليهم السلام, the martyrs and the righteous (al-Nisa' 69)."],
  ["Siddiq", "Truthful in faith, word and deed. See Siddiqin."],
  ["Madhy", "A thin, clear fluid that comes out with arousal, without spurts. It breaks wudu and must be washed off, but does not need ghusl."],
  ["Wadi", "A thick white fluid that can come out after urinating. It breaks wudu like urine and is washed off."],
@@ -8406,7 +8409,7 @@ function lineageView(){
   const A = LINEAGE.agreed, H = LINEAGE.historians;
   return shell(`<button class="back" id="ln-back">${ICON.back} Back</button>
     <h1 style="margin-bottom:4px">The family tree of the Prophet ﷺ</h1>
-    <p class="muted" style="margin:0 0 6px">From Muhammad ﷺ back to Adam عليه السلام. Prophets are marked in gold. Tap a name with <b>i</b> to read more.</p>
+    <p class="muted" style="margin:0 0 6px">From Muhammad ﷺ back to Adam عليه السلام. The Prophets عليهم السلام are marked in gold. Tap a name with <b>i</b> to read more.</p>
     <p class="small"><button class="linkbtn small" data-golin="family">His family</button> · <button class="linkbtn small" data-ref="t_fusul|${LIN_REF.fusul}|">Read it in al-Fusul</button></p>
     <div class="lineage" id="lineage">
       <p class="ln-h">Agreed by all the scholars <span class="small muted">(${A.length - 1} forefathers)</span></p>
@@ -8515,7 +8518,7 @@ const PROPHETS = {
     ["Zakariyya", "زَكَرِيَّا", "Guardian of Maryam. He prayed in old age and was given Yahya.", "Maryam 2–11, Al 'Imran 37–41"],
     ["Yahya", "يَحْيَى", "Son of Zakariyya, given wisdom as a child; 'peace be upon him the day he was born'.", "Maryam 12–15"],
     ["'Isa", "عِيسَى", "One of the five of firm resolve. Born of Maryam without a father, given the Injil. He was raised up alive and will return before the Last Day.", "Maryam 16–36, Al 'Imran 45–59"],
-    ["Muhammad ﷺ", "مُحَمَّدٌ ﷺ", "The Seal of the Prophets and the best of creation, sent to all people and jinn until the Last Day, with the Qur'an.", "al-Ahzab 40, al-Fath 29"],
+    ["Muhammad ﷺ", "مُحَمَّدٌ ﷺ", "The Seal of the Prophets عليهم السلام and the best of creation, sent to all people and jinn until the Last Day, with the Qur'an.", "al-Ahzab 40, al-Fath 29"],
   ],
   hadith: [
     ["Shith", "شِيثُ", "Son of Adam. A hadith reported by Ibn Hibban says fifty scrolls were revealed to him.", "Ibn Hibban, from Abu Dharr"],
@@ -8542,17 +8545,17 @@ function prophetsView(){
   const P = PROPHETS, firm = ["Nuh", "Ibrahim", "Musa", "'Isa", "Muhammad ﷺ"];
   return shell(`<button class="back" id="ln-back">${ICON.back} Back</button>
     <h1 style="margin-bottom:4px">The Prophets عليهم السلام</h1>
-    <p class="muted" style="margin:0 0 6px">We believe in every Prophet Allah sent, without making a difference between them. The five of firm resolve are marked in gold. Tap a name to read more.</p>
+    <p class="muted" style="margin:0 0 6px">We believe in every Prophet عليه السلام Allah sent, without making a difference between them. The five of firm resolve are marked in gold. Tap a name to read more.</p>
     <p class="small"><button class="linkbtn small" data-golin="family">The family of the Prophet ﷺ</button></p>
     <div class="lineage" id="lineage">
       <p class="ln-h">The twenty-five named in the Qur'an <span class="small muted">(in their historical order)</span></p>
       <p class="small muted" style="margin:-4px 0 8px">The scholars of creed say every Muslim should know these twenty-five by name, and believe in all the others in general.</p>
       <ol class="ln-list">${P.quran.map(n => nb(n, firm.includes(n[0]) ? "pro" : "")).join("")}</ol>
       <p class="ln-h">Named in the hadith</p><ol class="ln-list">${P.hadith.map(n => nb(n)).join("")}</ol>
-      <p class="ln-h">Named in the classical books</p><p class="small muted" style="margin:-4px 0 8px">Prophets of the Children of Israel known from the commentators and historians. Their names come from those books, not from the Qur'an or sound hadith.</p>
+      <p class="ln-h">Named in the classical books</p><p class="small muted" style="margin:-4px 0 8px">Prophets عليهم السلام of the Children of Israel known from the commentators and historians. Their names come from those books, not from the Qur'an or sound hadith.</p>
       <ol class="ln-list">${P.books.map(n => nb(n)).join("")}</ol>
       <p class="ln-h">Where the scholars differ</p><ol class="ln-list">${P.differ.map(n => nb(n, "dif")).join("")}</ol>
-      <div class="ln-gap" style="--d:${++d}"><b>How many were there?</b><span class="small">A hadith reported by Imam Ahmad and Ibn Hibban gives 124,000 Prophets, of whom 313 were Messengers. Allah says: 'Of them are those We have told you about, and those We have not.' (Ghafir 78)</span></div>
+      <div class="ln-gap" style="--d:${++d}"><b>How many were there?</b><span class="small">A hadith reported by Imam Ahmad and Ibn Hibban gives 124,000 Prophets عليهم السلام, of whom 313 were Messengers. Allah says: 'Of them are those We have told you about, and those We have not.' (Ghafir 78)</span></div>
     </div>
     <p class="small muted" style="margin-top:14px">Sources: the Qur'an; Jawharat al-Tawhid (the twenty-five); Ibn Kathir, Qisas al-Anbiya' and al-Bidayah wa al-Nihayah.</p>`);
 }
@@ -9554,5 +9557,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=49c05a00bf").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=fc144c4921").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
