@@ -19,11 +19,18 @@ so phones refresh their offline copy. Usage: python3 tools/release.py"""
 import hashlib, re
 s = open("index.html", encoding="utf-8").read(); w = open("sw.js", encoding="utf-8").read()
 h = lambda b: hashlib.md5(b).hexdigest()
-lv = h(open("data/learn.json", "rb").read())[:8]
-s = re.sub(r"learn\.json\?v=[0-9a-f]{8}", "learn.json?v=" + lv, s)
-w = re.sub(r"learn\.json\?v=[0-9a-f]{8}", "learn.json?v=" + lv, w); w = re.sub(r'"v=[0-9a-f]{8}"', f'"v={lv}"', w)
-ver = h(re.sub(r"sw\.js\?v=[0-9a-f]+", "", s).encode())[:10]
-s = re.sub(r"sw\.js\?v=[0-9a-f]+", "sw.js?v=" + ver, s); w = re.sub(r'const V="ihsan-[0-9a-f]+"', f'const V="ihsan-{ver}"', w)
+import os, json
+# the version of every lesson, book, deck and list
+dv = {}
+for r, d, f in os.walk("data"):
+    if any(k in r for k in ("data/dict", "data/sharh", "data/covers", "data/art")): continue
+    for n in f:
+        if n.endswith(".json") and n not in ("offline.json", "config.json", "fixes.json"): dv[f"{r}/{n}"] = h(open(f"{r}/{n}", "rb").read())[:6]
+dv["data/offline.json"] = h(open("data/offline.json", "rb").read())[:6]
+s, k = re.subn(r"const DV = \{.*?\};", lambda m: "const DV = " + json.dumps(dict(sorted(dv.items())), separators=(",", ":")) + ";", s, count=1); assert k == 1
+w = re.sub(r'\["(data/[^"]+)","[0-9a-f]*"\]', lambda m: f'["{m[1]}","{dv[m[1]]}"]', w); lv = dv["data/learn.json"]
+ver = h(re.sub(r"sw\.js\?g=2&v=[0-9a-f]+", "", s).encode())[:10]
+s = re.sub(r"sw\.js\?g=2&v=[0-9a-f]+", "sw.js?g=2&v=" + ver, s); w = re.sub(r'const V="ihsan-[0-9a-f]+"', f'const V="ihsan-{ver}"', w)
 assert "localhost" not in s
 open("index.html", "w", encoding="utf-8").write(s); open("sw.js", "w", encoding="utf-8").write(w)
 print("learn", lv, "app", ver, "sw", w.count(lv), "refs")
