@@ -1,3 +1,1 @@
-{ "name": "dar-as-siddiq-app", "private": true, "version": "1.0.0",
-  "dependencies": { "@capacitor/core": "^7.0.0", "@capacitor/android": "^7.0.0" },
-  "devDependencies": { "@capacitor/cli": "^7.0.0" } }
+{"name":"dar-as-siddiq-app","private":true,"version":"1.0.0","dependencies":{"@capacitor/android":"^7.0.0","@capacitor/core":"^7.0.0","@capacitor/local-notifications":"^7.0.7"},"devDependencies":{"@capacitor/cli":"^7.0.0"}}

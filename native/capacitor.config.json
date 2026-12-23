@@ -1,3 +1,19 @@
-{ "appId": "org.darassiddiq.app", "appName": "Dār-uṣ-Ṣiddīq al-Akbar", "webDir": "www",
-  "server": { "url": "https://waseemmatlub.github.io/dar-us-siddiq-al-akbar/", "errorPath": "index.html", "androidScheme": "https" },
-  "android": { "backgroundColor": "#0F5A4A" } }
+{
+  "appId": "org.darassiddiq.app",
+  "appName": "Dār-uṣ-Ṣiddīq al-Akbar",
+  "webDir": "www",
+  "server": {
+    "url": "https://waseemmatlub.github.io/dar-us-siddiq-al-akbar/",
+    "errorPath": "index.html",
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0F5A4A"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_prayer",
+      "iconColor": "#0F5A4A"
+    }
+  }
+}
