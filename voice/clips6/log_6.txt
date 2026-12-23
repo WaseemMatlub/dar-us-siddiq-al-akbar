@@ -1,0 +1,138 @@
+ce token length.
+
+
+
+abubakr l15 11 0.32 (-0.79, -9.17, 'تا', 'تا', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr l15 13 0.43 (1.13, -4.58, 'شكرا', 'شكرا', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+abubakr l15 14 0.29 (-0.14, -8.34, 'ترجمة نانسي قنقر', 'ترجمهنانسيقنقر', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr l15 18 0.43 (-0.4, -7.52, 'اشتركوا في القناة', 'اشتركوافيالقناه', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr l15 21 0.29 (0.81, -11.43, 'اشتركوا في القناة', 'اشتركوافيالقناه', 'طا', 0, 'ضاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr l15 23 0.29 (-0.64, -9.74, 'اشتركوا في القناة', 'اشتركوافيالقناه', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr l15 27 0.83 (2.06, -14.47, 'رو قا', 'روقا', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr l15 29 0.92 (0.23, -8.82, 'اشتركوا في القناة', 'اشتركوافيالقناه', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+abubakr l15 30 0.28 (0.66, -9.58, 'تبا', 'تبا', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+abubakr l15 31 0.29 (-0.57, -8.79, 'ترجمة نانسي قنقر', 'ترجمهنانسيقنقر', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+abubakr l15 36 0.34 (-1.38, -9.35, 'تا', 'تا', 'طا', 0, 'تاء')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+BEST ['abubakr', 'l15', 0, 2.65, -3.34, 'تاب', 'تاب', 'طا', 0, 'تاء', 2.65, 0.43]
+BEST ['abubakr', 'l15', 1, 2.06, -14.47, 'رو قا', 'روقا', 'طا', 0, 'تاء', 2.06, 0.83]
+BEST ['abubakr', 'l15', 2, 1.62, -9.21, 'تبا', 'تبا', 'طا', 0, 'تاء', 1.62, 0.29]

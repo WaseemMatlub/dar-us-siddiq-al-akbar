@@ -1,0 +1,114 @@
+16 0.66 (-2.27, -5.77, 'ساحبون', 'ساحبون', 'صعب', -0.17, 'سعب')
+amaya opp_9b 17 0.57 (-2.12, -4.8, 'سابن', 'سابن', 'صعب', -2.87, 'سعب')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya opp_9b 18 1.03 (-2.72, -5.19, 'سابون', 'سابون', 'صعب', -0.67, 'صاب')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya opp_9b 19 0.79 (-2.07, -5.63, 'سابون', 'سابون', 'صعب', -0.17, 'سعب')
+
+
+amaya opp_9b 20 no clean cut
+
+
+amaya opp_9b 21 0.66 (-1.57, -5.51, 'صحابون', 'صحابون', 'صعب', -0.26, 'سعب')
+
+
+amaya opp_9b 22 0.58 (-2.04, -6.36, 'سابون', 'سابون', 'صعب', -1.17, 'سعب')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya opp_9b 23 0.83 (-0.56, -5.72, 'ساحبون', 'ساحبون', 'صعب', -0.32, 'سعب')
+
+
+amaya opp_9b 24 0.77 (-1.55, -3.13, 'سابون', 'سابون', 'صعب', -0.48, 'صاب')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya opp_9b 25 0.84 (-2.83, -7.05, 'سحب', 'سحب', 'صعب', -1.18, 'سعب')
+amaya opp_9b 26 0.62 (-1.74, -4.74, 'سابن', 'سابن', 'صعب', -2.83, 'صاب')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya opp_9b 27 no clean cut
+
+
+amaya opp_9b 28 0.97 (-2.11, -5.96, 'سابون', 'سابون', 'صعب', -0.2, 'سعب')
+
+
+amaya opp_9b 29 0.73 (-2.57, -6.86, 'سابن', 'سابن', 'صعب', -1.15, 'صاب')
+
+
+amaya opp_9b 30 no clean cut
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya opp_9b 31 0.77 (-2.82, -7.06, 'ساحبون', 'ساحبون', 'صعب', -0.21, 'سعب')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya opp_9b 32 0.83 (0.1, -1.34, 'سابون', 'سابون', 'صعب', -0.41, 'صاب')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya opp_9b 33 0.97 (-1.32, -4.06, 'سابون', 'سابون', 'صعب', -1.66, 'صاب')
+
+
+amaya opp_9b 34 0.77 (1.18, -3.67, 'صاحبون', 'صاحبون', 'صعب', -0.17, 'سعب')
+amaya opp_9b 35 0.63 (-0.79, -5.46, 'سابون', 'سابون', 'صعب', -1.0, 'صاب')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya opp_9b 36 0.69 (-0.06, -3.57, 'صحبون', 'صحبون', 'صعب', -0.73, 'سعب')
+
+
+amaya opp_9b 37 1.12 (-0.81, -7.93, 'حون سابون', 'حونسابون', 'صعب', -0.98, 'صاب')
+
+
+amaya opp_9b 38 0.78 (-2.76, -5.36, 'سابون', 'سابون', 'صعب', -0.09, 'صاب')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+BEST ['amaya', 'opp_9b', 0, 1.18, -3.67, 'صاحبون', 'صاحبون', 'صعب', -0.17, 'سعب', 1.15, 0.77]
+BEST ['amaya', 'opp_9b', 1, 0.29, -2.3, 'سابون', 'سابون', 'صعب', -0.32, 'سعب', 0.24, 0.7]
+BEST ['amaya', 'opp_9b', 2, 0.1, -1.34, 'سابون', 'سابون', 'صعب', -0.41, 'صاب', 0.04, 0.83]
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+abubakr l11 0 0.54 (5.52, -0.49, 'سين', 'سين', 'سين', 0, 'زين')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+abubakr l11 1 0.53 (5.33, -0.55, 'سين', 'سين', 'سين', 0, 'زين')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+abubakr l11 3 no clean cut
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+abubakr l11 4 0.62 (4.65, -0.56, 'سين', 'سين', 'سين', 0, 'شين')
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+
+
+abubakr l11 5 0.52 (5.37, -0.74, 'سين', 'سين', 'سين', 0, 'شين')
+BEST ['abubakr', 'l11', 0, 5.52, -0.49, 'سين', 'سين', 'سين', 0, 'زين', 7.02, 0.54]
+BEST ['abubakr', 'l11', 1, 5.37, -0.74, 'سين', 'سين', 'سين', 0, 'شين', 6.87, 0.52]
+BEST ['abubakr', 'l11', 2, 5.33, -0.55, 'سين', 'سين', 'سين', 0, 'زين', 6.83, 0.53]

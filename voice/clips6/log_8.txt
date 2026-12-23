@@ -1,0 +1,106 @@
+�ا', 'ازرق', 0, 'أزر')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya col_1 9 0.69 (-2.82, -6.61, 'أسراك', 'اسراك', 'ازرق', 0, 'أزر')
+
+
+amaya col_1 10 0.71 (-0.18, -2.08, 'الزرق', 'الزرق', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 11 0.87 (-0.51, -6.46, 'أصرقو', 'اصرقو', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 12 1.18 (-0.27, -9.02, 'أزركوا', 'ازركوا', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 13 0.83 (-1.83, -12.33, 'انسر اكو', 'انسراكو', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 14 0.72 (-1.67, -3.2, 'أزرق', 'ازرق', 'ازرق', 0, 'أزر')
+
+
+amaya col_1 15 0.77 (-2.03, -15.44, '18.', '', 'ازرق', 0, 'أزر')
+
+
+amaya col_1 16 0.78 (-0.04, -1.23, 'أزرقوا', 'ازرقوا', 'ازرق', 0, 'أزر')
+amaya col_1 17 0.41 (-2.04, -14.13, 'آية', 'ايه', 'ازرق', 0, 'أزر')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 18 0.36 (-1.5, -15.87, 'خو', 'خو', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 19 0.79 (-1.21, -6.86, 'أصرحكو', 'اصرحكو', 'ازرق', 0, 'أزر')
+
+
+
+
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 23 0.78 (-0.12, -1.02, 'أزرقو', 'ازرقو', 'ازرق', 0, 'أزر')
+
+
+amaya col_1 24 0.9 (-2.61, -8.43, 'أصركم', 'اصركم', 'ازرق', 0, 'أزر')
+
+
+amaya col_1 26 0.36 (-1.87, -14.29, 'أهلا.', 'اهلا', 'ازرق', 0, 'أزر')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya col_1 27 0.61 (-0.53, -6.2, 'حضر قول', 'حضرقول', 'ازرق', 0, 'أزر')
+
+
+amaya col_1 28 0.72 (-0.83, -4.79, 'از راكو', 'ازراكو', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 29 0.84 (-1.0, -7.25, 'أسراك', 'اسراك', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 30 no clean cut
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 32 1.04 (-0.59, -11.31, 'كون أصرق', 'كوناصرق', 'ازرق', 0, 'أزر')
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 34 0.85 (-1.46, -6.55, 'آسراكو', 'اسراكو', 'ازرق', 0, 'أزر')
+amaya col_1 35 0.36 (-2.42, -13.65, 'إلا', 'الا', 'ازرق', 0, 'أزر')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya col_1 36 0.67 (-0.58, -3.88, 'أسرقو', 'اسرقو', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 37 0.67 (-0.2, -4.44, 'أصرقو', 'اصرقو', 'ازرق', 0, 'أزر')
+
+
+amaya col_1 38 0.76 (-1.49, -8.31, 'آسرعكو', 'اسرعكو', 'ازرق', 0, 'أزر')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_1 39 0.66 (-0.46, -5.49, 'أسرق', 'اسرق', 'ازرق', 0, 'أزر')
+BEST ['amaya', 'col_1', 0, -0.0, -0.19, 'أزرق', 'ازرق', 'ازرق', 0, 'أزر', 1.5, 0.84]
+BEST ['amaya', 'col_1', 1, -0.04, -1.23, 'أزرقوا', 'ازرقوا', 'ازرق', 0, 'أزر', 1.46, 0.78]
+BEST ['amaya', 'col_1', 2, -0.1, -0.65, 'أزرقو', 'ازرقو', 'ازرق', 0, 'أزر', 1.4, 0.68]

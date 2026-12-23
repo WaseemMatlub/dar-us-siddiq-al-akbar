@@ -1,0 +1,106 @@
+deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 9 1.01 (-1.62, -3.81, 'رأي هون', 'رايهون', 'رايع', 0, 'رائ')
+
+
+amaya yes3 10 0.98 (-0.35, -2.75, 'رأيران', 'رايران', 'رايع', 0, 'رائ')
+
+
+amaya yes3 11 0.42 (-1.05, -10.84, 'إهان', 'اهان', 'رايع', 0, 'رائ')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 12 0.9 (-0.03, -4.58, 'ترى اعوان', 'ترياعوان', 'رايع', 0, 'رائ')
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 14 0.89 (-0.39, -1.46, 'رائعون', 'رايعون', 'رايع', 0, 'رائ')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 15 0.89 (-2.47, -3.41, 'رائحون', 'رايحون', 'رايع', 0, 'رائ')
+
+
+amaya yes3 17 0.57 (-0.11, -5.35, 'دارون', 'دارون', 'رايع', 0, 'رائ')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 18 0.89 (-0.17, -1.23, 'رائعون', 'رايعون', 'رايع', 0, 'رائ')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 19 0.79 (-0.07, -3.49, 'لا أعان', 'لااعان', 'رايع', 0, 'رائ')
+
+
+amaya yes3 20 no clean cut
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 21 0.69 (-1.67, -3.72, 'رائحون', 'رايحون', 'رايع', 0, 'رائ')
+
+
+amaya yes3 22 no clean cut
+
+
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 24 0.94 (-2.03, -7.95, 'لا أهان', 'لااهان', 'رايع', 0, 'رائ')
+
+
+amaya yes3 26 0.62 (-0.08, -5.61, 'انا اشتركوا في القناة', 'انااشتركوافيالقناه', 'رايع', 0, 'رائ')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+
+
+amaya yes3 28 0.79 (-1.96, -3.91, 'رأيهم', 'رايهم', 'رايع', 0, 'رائ')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 29 1.14 (-0.04, -1.75, 'رائعون', 'رايعون', 'رايع', 0, 'رائ')
+
+
+
+
+amaya yes3 31 0.71 (-0.04, -6.75, 'أنا أعون.', 'انااعون', 'رايع', 0, 'رائ')
+
+
+amaya yes3 32 no clean cut
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 33 0.79 (-0.96, -2.95, 'رائعون', 'رايعون', 'رايع', 0, 'رائ')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 34 0.93 (-2.62, -3.08, 'رائحن', 'رايحن', 'رايع', 0, 'رائ')
+amaya yes3 35 0.62 (-0.12, -6.0, 'اهلاً', 'اهلا', 'رايع', 0, 'رائ')
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 36 0.75 (-0.0, -0.01, 'رائعون', 'رايعون', 'رايع', 0, 'رائ')
+
+
+amaya yes3 37 0.66 (-0.16, -1.03, 'رائعن', 'رايعن', 'رايع', 0, 'رائ')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 38 0.59 (-0.4, -8.57, 'إيهون', 'ايهون', 'رايع', 0, 'رائ')
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya yes3 39 0.92 (-0.34, -2.29, 'رائعون', 'رايعون', 'رايع', 0, 'رائ')
+BEST ['amaya', 'yes3', 0, -0.0, -0.01, 'رائعون', 'رايعون', 'رايع', 0, 'رائ', 1.5, 0.75]
+BEST ['amaya', 'yes3', 1, -0.04, -1.75, 'رائعون', 'رايعون', 'رايع', 0, 'رائ', 1.46, 1.14]
+BEST ['amaya', 'yes3', 2, -0.1, -1.23, 'رائعون', 'رايعون', 'رايع', 0, 'رائ', 1.4, 0.67]
