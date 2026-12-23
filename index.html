@@ -3040,7 +3040,7 @@ function homeView(){
   const tile = (attr, ico, t, sub) => `<button class="hm-tile" ${attr}${sub ? ` aria-label="${t}, ${sub}"` : ""}><span class="hm-ico" aria-hidden="true">${ico}${sub && /review/.test(sub) && due ? `<i class="hm-badge">${due}</i>` : ""}</span><span class="hm-t">${t}</span></button>`;
   const G = typeof GICO !== "undefined" ? GICO : {};
   return shell(`
-    <div class="hello-r"><h1 class="hello">Salaam${S.name ? `, ${esc(S.name)}` : ""}</h1>${dateBadge()}</div>
+    <div class="hello-r"><h1 class="hello">Salam${S.name ? `, ${esc(S.name)}` : ""}</h1>${dateBadge()}</div>
     ${streakCard}
     <div class="sec-row"><h2 class="sec-h">Learn the basics</h2><button class="hm-edit" data-lpath="1" aria-label="See all lessons">All lessons<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     ${learnHome()}
@@ -10341,5 +10341,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=7eabfa8b4f").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=1cfc165bf4").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
