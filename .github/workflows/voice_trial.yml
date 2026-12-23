@@ -1,11 +1,11 @@
 name: Voice trial
-on: { push: { branches: [voice-trial], paths: ["voice/make7.py"] } }
+on: { push: { branches: [voice-trial], paths: ["voice/make8.py"] } }
 permissions: { contents: write }
 jobs:
   make:
     runs-on: ubuntu-latest
     timeout-minutes: 330
-    strategy: { fail-fast: false, matrix: { s: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14] } }
+    strategy: { fail-fast: false, matrix: { s: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
     steps:
       - uses: actions/checkout@v4
         with: { ref: voice-trial, sparse-checkout: "voice\n.github" }
@@ -14,13 +14,13 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
           pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet chatterbox-tts soundfile faster-whisper piper-tts praat-parselmouth
+          pip install --quiet chatterbox-tts soundfile faster-whisper piper-tts praat-parselmouth librosa
           B=https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium
           curl -sSLO $B/ar_JO-kareem-medium.onnx; curl -sSLO $B/ar_JO-kareem-medium.onnx.json
-          python voice/make7.py ${{ matrix.s }} 15 2>&1 | tr '\r' '\n' | grep -v Sampling | tee log.txt; mkdir -p out; tail -c 6000 log.txt > out/log_${{ matrix.s }}.txt
+          python voice/make8.py ${{ matrix.s }} 20 2>&1 | tr '\r' '\n' | grep -v Sampling | tee log.txt; mkdir -p out; tail -c 6000 log.txt > out/log_${{ matrix.s }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "v${{ matrix.s }}", path: out }
+        with: { name: "e${{ matrix.s }}", path: out }
   collect:
     needs: make
     if: always()
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: voice-trial, sparse-checkout: "voice\n.github" }
       - uses: actions/download-artifact@v4
-        with: { path: voice/clips7, merge-multiple: true }
+        with: { path: voice/clips8, merge-multiple: true }
       - run: |
           git config user.name "ihsan-audio-bot"; git config user.email "actions@users.noreply.github.com"
-          git add voice && git commit -q -m "Voice clips, seventh pass" && git push origin HEAD:voice-trial
+          git add voice && git commit -q -m "Voice clips, eighth pass" && git push origin HEAD:voice-trial
