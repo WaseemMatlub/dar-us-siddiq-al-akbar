@@ -2085,6 +2085,8 @@ nav.tabs .in{grid-template-columns:repeat(5,1fr)!important;padding-left:2px!impo
 .bd-dua{text-align:center}.bd-dua .abu{width:170px;height:auto;overflow:visible}.bd-dua .ar{font-size:1.7rem;line-height:2}
 .eb-k .abu{overflow:hidden}.bdp~.sec-h{margin:24px 0 10px}.bd-act .bd-i .it{width:56px;height:56px;border-radius:16px}.bd-act .bd-i .it svg{width:38px;height:38px}
 .bud-s .ar{display:block;font-size:1.5rem;line-height:1.7}
+:root.fem{--brand:#A63A63}:root[data-theme=dark].fem{--brand:#EE8DB3;--brand-ink:#2A0F1B}@media (prefers-color-scheme:dark){:root.fem:not([data-theme=light]){--brand:#EE8DB3;--brand-ink:#2A0F1B}}
+.fem .cy-h{--brand:#A63A63;--brand-ink:#fff}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E5A43"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -3390,7 +3392,7 @@ function settingsView(){
     <p class="label">Appearance</p>
     <div class="seg" role="radiogroup" aria-label="Appearance">${[["auto","Automatic"],["light","Light"],["dark","Dark"]].map(([k,l]) => `<button role="radio" aria-checked="${th===k}" class="${th===k?"on":""}" data-theme="${k}">${l}</button>`).join("")}</div>
     <p class="label">I am a</p>
-    <div class="seg seg2" role="radiogroup" aria-label="I am a">${[["m", "Muslim"], ["f", "Muslimah"]].map(([k, l]) => `<button role="radio" aria-checked="${S.sex === k}" class="${S.sex === k ? "on" : ""}" data-sex="${k}">${l}</button>`).join("")}</div><p class="small muted" style="margin:6px 2px 0">This picks your guide in the games, speaks to you in the right Arabic, and points out the rulings for you.</p>
+    <div class="seg seg2" role="radiogroup" aria-label="I am a">${[["m", "Muslim"], ["f", "Muslimah"]].map(([k, l]) => `<button role="radio" aria-checked="${S.sex === k}" class="${S.sex === k ? "on" : ""}" data-sex="${k}">${l}</button>`).join("")}</div><p class="small muted" style="margin:6px 2px 0">This picks your guide in the games, speaks to you in the right Arabic, and points out the rulings for you.</p>${isF() ? `<div class="setlist" style="margin-top:12px">${row("pdays", "Prayer Days", "A private calendar in More for the days you leave Prayer. Off unless you want it", toggle("pdays", !!S.pdays))}</div>` : ""}
     <p class="label">Study</p>
     <div class="setlist">
       ${row("remind","Streak reminder","A notification at 8pm if you haven't opened the app yet that day", toggle("remind", !!S.remind))}
@@ -4417,6 +4419,7 @@ function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBa
   if (hasTTS() && view.name === "settings" && !voicesFor("en").length) speechSynthesis.onvoiceschanged = () => { if (view.name === "settings") render(); };
   const av = $("#arvoice"); if (av) av.onchange = () => { S.arVoice = av.checked; save(); };
   const sn = $("#snd"); if (sn) sn.onchange = () => { S.snd = sn.checked; save(); if (sn.checked) SFX("ok"); };
+  const pd = $("#pdays"); if (pd) pd.onchange = () => { S.pdays = pd.checked; save(); toast(pd.checked ? "You'll find it in More, under Family and Home" : "Hidden. Your dates are kept on this phone"); };
   const hp = $("#haptics"); if (hp) hp.onchange = () => { S.haptics = hp.checked; save(); if (hp.checked) HAPTIC(); };
   const cl = $("#clang"); if (cl) cl.onchange = () => { S.cardLang = cl.value || null; save(); };
   const tls = $("#tlset"); if (tls) tls.onchange = () => { S.tl = tls.checked; save(); };
@@ -4620,7 +4623,7 @@ const TOOL_ICON = {
 // Tools, in five groups: the first page shows only the groups; each opens a plain list
 const TC_IC = {home: "parenting", worship: "quran", prayer: "masjids", giving: "zakat", read: "khatam", arabic: "qaida"};
 ICON.users2 = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.6 20c.4-3.7 3-5.6 6.4-5.6s6 1.9 6.4 5.6M15.6 4.9a3.4 3.4 0 0 1 0 6.2M18 14.9c2 .8 3.2 2.5 3.4 5.1"/></svg>`;
-const tcL = c => c.L.filter(x => x[4] !== "f" || S.sex === "f");
+const tcL = c => c.L.filter(x => x[4] !== "f" || (S.sex === "f" && S.pdays));   // Prayer Days shows only for a Muslimah who has switched it on
 const TOOL_CATS = [
   { id:"worship", t:"Daily Worship", s:"The Qur'an, Salawat and Du'as", c:"#0E5A43", art:["home", "beadsTray", "dawn", 0], L:[
     ['quran', 'data-go="quran"', "The Qur'an", "Read and listen, with translation"],
@@ -4633,7 +4636,7 @@ const TOOL_CATS = [
     ['qasaid', 'data-go="qasaid"', "Qasidas", "Poems in praise of the Prophet ﷺ"],
     ['khatam', 'data-go="khatam"', "Khatam", "Share a khatam with family"]] },
   { id:"home", t:"Family and Home", s:"Names, Children, Food and Health", c:"#1C6E9E", art:["home", "cradle", "day", 0], L:[
-    ['cycle', 'data-go="cycle"', "My cycle", "Periods, prayer and pregnancy, private to this phone", "f"],
+    ['cycle', 'data-go="cycle"', "Prayer Days", "Days you leave Prayer, and fasts to make up", "f"],
     ['names1', 'data-go="names1"', "Muslim baby names", "Meanings, and the Sunnahs for a newborn"],
     ['parenting', 'data-go="parenting"', "Raising children", "How the Prophet ﷺ was with children"],
     ['foods', 'data-go="foods"', "Prophetic foods", "What he ﷺ ate, with simple recipes"],
@@ -7236,61 +7239,42 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-food
 function remedyView(){ if (!FAM) return famWait("Sunnah medicine");
   return shell(`${backTools}<h1>Sunnah medicine</h1><p class="fm-n" style="margin-bottom:16px"><b>Use this with your doctor's care, not in place of it.</b> Don't stop a prescribed medicine. In an emergency call 999, or your local number.</p>${FAM.med.map(famCard).join("")}`); }
 
-/* ============================ My cycle: for sisters. Dates stay on this phone and are never sent or synced ============================
-   Rulings: Nur al-Idah and Mukhtasar al-Quduri (3 to 10 days, at least 15 days clean, nifas up to 40). Health: NHS. */
-const CY_D = { p:[], len:28, use:6, mode:"track", lmp:"", birth:"" };
-let CY = (() => { try { return { ...CY_D, ...JSON.parse(localStorage.getItem("my_cycle") || "{}") }; } catch(e){ return { ...CY_D }; } })(), CYM = 0;
+/* ============================ Prayer Days: for sisters, and only if switched on in Settings. Dates stay on this phone and are never sent or synced ============================
+   Rulings: Nur al-Idah and Mukhtasar al-Quduri (3 to 10 days, at least 15 days clean). No predictions, no fertility, no pregnancy. */
+const CY_D = { p:[], use:6 };
+let CY = (() => { try { const c = JSON.parse(localStorage.getItem("my_cycle") || "{}"); return { ...CY_D, p:Array.isArray(c.p) ? c.p : [], use:c.use || 6 }; } catch(e){ return { ...CY_D, p:[] }; } })(), CYM = 0;
 const cySave = () => { try { localStorage.setItem("my_cycle", JSON.stringify(CY)); } catch(e){ toast("This couldn't be saved on your phone"); } };
 const cyN = s => Math.round(Date.UTC(...s.split("-").map((x, i) => +x - (i === 1 ? 1 : 0))) / 864e5), cyS = n => new Date(n * 864e5).toISOString().slice(0, 10), cyT = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 const cyF = n => new Date(n * 864e5).toLocaleDateString("en-GB", { day:"numeric", month:"short", timeZone:"UTC" });
-function cyInfo(){ const P = CY.p.slice().sort((a, b) => cyN(a.s) - cyN(b.s)), last = P[P.length - 1], g = []; for (let i = Math.max(1, P.length - 6); i < P.length; i++) { const d = cyN(P[i].s) - cyN(P[i - 1].s); if (d >= 18 && d <= 60) g.push(d); }
-  const len = g.length ? Math.round(g.reduce((a, b) => a + b, 0) / g.length) : CY.len, L = P.filter(x => x.e).slice(-6).map(x => cyN(x.e) - cyN(x.s) + 1).filter(x => x >= 3 && x <= 10), use = L.length ? L[L.length - 1] : CY.use; return { P, last, len, use, spread:g.length > 1 ? Math.max(...g) - Math.min(...g) : 0 }; }
+function cyInfo(){ const P = CY.p.slice().sort((a, b) => cyN(a.s) - cyN(b.s)), L = P.filter(x => x.e).slice(-6).map(x => cyN(x.e) - cyN(x.s) + 1).filter(x => x >= 3 && x <= 10); return { P, last:P[P.length - 1], use:L.length ? L[L.length - 1] : CY.use }; }
 const cyRef = (t, r) => `<button class="linkbtn small" data-ref="${r}">${t}</button>`;
-const CY_NOT = ["Praying, and there is nothing to make up", "Fasting, which you make up later", "Reciting a verse of the Qur'an, or touching it without a separate cover", "Entering a masjid, and tawaf", "Intercourse"], CY_CAN = ["Dhikr and Salawat, as much as you like", "Du'a, and the du'as of morning and evening", "Listening to the Qur'an", "Learning, and reading lessons here"];
-function cyHead(){ const t = cyT(), { last, len, use } = cyInfo();
-  if (CY.mode === "preg" && CY.lmp) { const d = t - cyN(CY.lmp), w = Math.floor(d / 7); return [`Week ${w}`, `${w < 13 ? "First" : w < 28 ? "Second" : "Third"} trimester. Due around ${cyF(cyN(CY.lmp) + 280)}`, "preg"]; }
-  if (CY.mode === "nifas" && CY.birth) { const d = t - cyN(CY.birth) + 1; return d > 40 ? ["After nifas", "Forty days have passed. Take a ghusl and pray: bleeding after this is istihadah.", "ist"] : [`Day ${d} after the birth`, "While you are bleeding this is nifas, up to forty days. When it stops, take a ghusl and pray, even if that is sooner.", "per"]; }
-  if (!last) return ["Welcome", "Tap below on the first day of your next period.", ""];
-  const s = cyN(last.s), d = t - s + 1;
-  if (!last.e) return d > 10 ? ["More than ten days", `Hayd is at most ten days. Go back to your usual ${use} days: the rest is istihadah. Take a ghusl, pray with wudu for each prayer time, and make up the prayers you left after day ${use}.`, "ist"] : [`Day ${d} of your period`, `Usually ${use} days`, "per"];
-  const n = s + len, r = n - t; return [`Day ${d} of your cycle`, r > 0 ? `Next period in about ${r} day${r > 1 ? "s" : ""}, around ${cyF(n)}` : r === 0 ? "Your period may start today" : `Your period is ${-r} day${r < -1 ? "s" : ""} later than usual`, "ok"]; }
-function cyCal(){ const now = new Date(), f = new Date(Date.UTC(now.getFullYear(), now.getMonth() + CYM, 1)), y = f.getUTCFullYear(), m = f.getUTCMonth(), n0 = Math.round(f / 864e5), N = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), off = (f.getUTCDay() + 6) % 7, { P, last, len, use } = cyInfo(), t = cyT(), c = {};
+const CY_NOT = ["Praying, and there is nothing to make up", "Fasting, which you make up later", "Reciting a verse of the Qur'an, or touching it without a separate cover", "Entering a masjid, and Tawaf"], CY_CAN = ["Dhikr and Salawat, as much as you like", "Du'a, and the du'as of morning and evening", "Listening to the Qur'an", "Learning, and reading lessons here"];
+function cyHead(){ const { last, use } = cyInfo(); if (!last || last.e) return ["Prayer Days", "Mark the first day you leave Prayer, and the day you start again.", ""];
+  const d = cyT() - cyN(last.s) + 1; return d > 10 ? ["More than ten days", `These days are ten at most. Go back to your usual ${use}: the rest does not stop Prayer. Make Ghusl, pray with Wudu for each Prayer time, and make up the Prayers you left after day ${use}.`, "ist"] : [`Day ${d}`, "You don't pray or fast today, and there's no sin in that.", "per"]; }
+function cyCal(){ const now = new Date(), f = new Date(Date.UTC(now.getFullYear(), now.getMonth() + CYM, 1)), y = f.getUTCFullYear(), m = f.getUTCMonth(), n0 = Math.round(f / 864e5), N = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), off = (f.getUTCDay() + 6) % 7, { P } = cyInfo(), t = cyT(), c = {};
   P.forEach(x => { const s = cyN(x.s), e = x.e ? cyN(x.e) : Math.min(t, s + 9); for (let i = s; i <= e; i++) c[i] = "cp"; });
-  if (last && CY.mode !== "preg" && CY.mode !== "nifas") for (let k = 1; k <= 4; k++) { const s = cyN(last.s) + len * k; for (let i = 0; i < use; i++) if (!c[s + i] && s + i > t) c[s + i] = "cq"; if (CY.mode === "plan") for (let i = s - 19; i <= s - 12; i++) if (!c[i]) c[i] = "cf"; }
-  if (last && CY.mode === "plan") { const s = cyN(last.s) + len; for (let i = s - 19; i <= s - 12; i++) if (!c[i]) c[i] = "cf"; }
   return `<div class="cy-c"><div class="cy-m"><button data-cym="-1" aria-label="Month before">${ICON.back}</button><b>${f.toLocaleDateString("en-GB", { month:"long", year:"numeric", timeZone:"UTC" })}</b><button data-cym="1" aria-label="Month after" class="fl">${ICON.back}</button></div><div class="cy-g">${["M", "T", "W", "T", "F", "S", "S"].map(x => `<i>${x}</i>`).join("")}${"<span></span>".repeat(off)}${Array.from({ length:N }, (_, i) => `<span class="${c[n0 + i] || ""} ${n0 + i === t ? "now" : ""}">${i + 1}</span>`).join("")}</div>
-    <p class="cy-k"><span><i class="cp"></i>Period</span><span><i class="cq"></i>Expected</span>${CY.mode === "plan" ? `<span><i class="cf"></i>Most fertile</span>` : ""}</p></div>`; }
-function cycleView(){ const { P, last, spread } = cyInfo(), [h, s, k] = cyHead(), on = last && !last.e, M = CY.mode, w = CY.lmp ? Math.floor((cyT() - cyN(CY.lmp)) / 7) : 0;
-  const note = (() => { if (!last || !last.e || M === "preg" || M === "nifas") return ""; const d = cyN(last.e) - cyN(last.s) + 1, p = P[P.length - 2]; if (d < 4) return "Hayd is at least three full days and nights (72 hours) in the Hanafi school. If this was shorter, it is istihadah: make up the prayers you left."; if (p && p.e && cyN(last.s) - cyN(p.e) - 1 < 15) return "Fewer than fifteen clean days passed since the period before. The ruling depends on your usual days, so ask a scholar you trust."; return ""; })();
-  const tip = (t, L, src) => `<section class="cm-c"><h2>${t}</h2><ul class="cy-l">${L.map(x => `<li>${x}</li>`).join("")}</ul>${src || ""}</section>`;
-  return shell(`${backTools}<section class="cy-h ${k}"><h1>${h}</h1><p>${s}</p>
-      ${M === "preg" ? `<button class="btn" data-cy="born">My baby has arrived</button>` : M === "nifas" ? `<button class="btn" data-cy="nend">The bleeding has stopped</button>` : on ? `<button class="btn" data-cy="end">My period has ended</button>` : `<button class="btn" data-cy="start">My period started today</button>`}
-      ${M === "preg" || M === "nifas" ? "" : `<button class="linkbtn" data-cy="other">Add a different date</button>`}</section>
+</div>`; }
+function cycleView(){ const { P, last } = cyInfo(), [h, s, k] = cyHead(), on = last && !last.e;
+  const note = (() => { if (!last || !last.e) return ""; const d = cyN(last.e) - cyN(last.s) + 1, p = P[P.length - 2]; if (d < 4) return "In the Hanafi school these days are at least three full days and nights. If it was shorter, make up the Prayers you left."; if (p && p.e && cyN(last.s) - cyN(p.e) - 1 < 15) return "Fewer than fifteen days have passed since the last time. The ruling depends on your usual days, so ask a teacher you trust."; return ""; })();
+  const tip = (t, L, src) => `<section class="cm-c"><h2>${t}</h2><ul class="cy-l">${L.map(x => `<li>${x}</li>`).join("")}</ul>${src || ""}</section>`, H = LEARN && LEARN.find(u => u.id === "fiqh"), hk = H ? H.lessons.findIndex(l => l.id === "fiqh_hayd") : -1;
+  return shell(`${backTools}<section class="cy-h ${k}"><h1>${h}</h1><p>${s}</p>${on ? `<button class="btn" data-cy="end">I can pray again</button>` : `<button class="btn" data-cy="start">Starts today</button>`}<button class="linkbtn" data-cy="other">Add a different date</button></section>
     ${note ? `<p class="fm-n">${note}</p>` : ""}
-    <div class="seg3">${[["track", "My cycle"], ["plan", "Trying for a baby"], ["preg", "Pregnant"]].map(([a, t]) => `<button data-cymode="${a}" aria-pressed="${M === a || (a === "track" && M === "nifas")}">${t}</button>`).join("")}</div>
-    ${M === "preg" ? "" : cyCal()}
-    ${k === "per" ? tip("Not now", CY_NOT, cyRef("Nur al-Idah, what menstruation and nifas forbid", "t_nur|59|0")) + tip("What you can do", CY_CAN) : ""}
-    ${k === "ok" && last && last.e && cyT() - cyN(last.e) < 4 ? tip("Now that it has ended", ["Take a ghusl", "Start praying again from this prayer time", "Make up any Ramadan fasts you missed, but not the prayers"], cyRef("Nur al-Idah, making up", "t_nur|61|0") + `<button class="item noico" data-guide="ghusl" style="margin-top:10px"><span style="flex:1"><span class="t">How to make ghusl</span></span>${CHEV}</button>`) : ""}
-    ${M === "plan" ? tip("Trying for a baby", ["Take 400 micrograms of folic acid every day, ideally from 3 months before, until 12 weeks. Some women need more: ask your GP, above all if you have diabetes, epilepsy medicine or a family history of spina bifida", "Both of you: no smoking, and eat well", "Ask your GP or pharmacist about any medicine you take", "See your GP after a year of trying, or after 6 months if you are 36 or over"], `<p class="small muted">Health advice: NHS. The fertile days are an estimate from your dates${spread > 7 ? ", and your cycles vary a lot, so it may be well off" : ""}. Don't rely on it to avoid pregnancy.</p>`) + tip("Du'a", ["Zakariyya عليه السلام prayed: My Lord, grant me from Yourself good offspring. You are the Hearer of prayer. (Al 'Imran 3:38)"]) : ""}
-    ${M === "preg" ? tip("Looking after yourself", [w < 13 ? "Folic acid, 400 micrograms a day, until 12 weeks" : w < 28 ? "Your baby's first movements are usually felt between 16 and 24 weeks" : "Get to know your baby's movements. If they slow, stop or change, call your maternity unit straight away, day or night", w < 13 ? "See a midwife or GP as soon as you can: the first appointment should be before 10 weeks" : "Keep to your appointments and scans", "Vitamin D, 10 micrograms a day, above all from September to March", "Avoid vitamin A supplements, liver, unpasteurised milk and cheese, raw or undercooked meat, shark, swordfish and marlin", "No high-dose herbs or black seed capsules without asking your midwife"], `<p class="small muted">Health advice: NHS.</p>`)
-      + `<p class="fm-n"><b>Get help now</b> for bleeding, bad tummy pain, a severe headache, blurred vision, sudden swelling, waters breaking early or a baby moving less. Call your maternity unit, 111 or 999.</p>`
-      + tip("Worship while pregnant", ["You pray as normal. When standing is too hard, sit", "If fasting could harm you or your baby, based on experience or a doctor's advice, you may leave it and make it up later", "Bleeding during pregnancy is not hayd in the Hanafi school: it does not stop prayer. Get it checked"], cyRef("Nur al-Idah, when the fast may be left", "t_nur|247|0")) + `<button class="item noico" data-go="names1" style="margin-bottom:12px"><span style="flex:1"><span class="t">Muslim baby names</span></span>${CHEV}</button><button class="linkbtn" data-cy="stop">I'm no longer pregnant</button>` : ""}
-    ${M === "track" ? tip("See your GP if", ["Your period lasts longer than 7 days, or is very heavy or very painful", "You bleed between periods, or after intercourse", "Your periods stop for more than 3 months, or become irregular"], `<p class="small muted">Health advice: NHS.</p>`) : ""}
-    ${P.length ? `<details class="exbox"><summary><b>My dates</b></summary><ul class="cy-p">${P.slice().reverse().slice(0, 12).map(x => `<li><span>${cyF(cyN(x.s))}${x.e ? ` to ${cyF(cyN(x.e))} · ${cyN(x.e) - cyN(x.s) + 1} days` : ", still on"}</span><button class="linkbtn small" data-cydel="${x.s}">Remove</button></li>`).join("")}</ul></details>` : ""}
-    <p class="small muted" style="margin-top:16px">Everything here stays on this phone. It is never sent or shared, even if you sign in. ${P.length || CY.lmp ? `<button class="linkbtn small" data-cy="wipe">Delete it all</button>` : ""}</p>`); }
+    ${cyCal()}
+    ${k === "per" ? tip("What you can do", CY_CAN) + tip("Not now", CY_NOT, cyRef("Nur al-Idah, what menstruation and nifas forbid", "t_nur|59|0")) : ""}
+    ${!on && last && cyT() - cyN(last.e) < 4 ? tip("Starting again", ["Make Ghusl", "Pray from this Prayer time", "Make up any Ramadan fasts you missed, but not the Prayers"], cyRef("Nur al-Idah, making up", "t_nur|61|0") + `<button class="item noico" data-guide="ghusl" style="margin-top:10px"><span style="flex:1"><span class="t">How to make Ghusl</span></span>${CHEV}</button>`) : ""}
+    ${hk >= 0 ? `<button class="item noico" data-learn="fiqh|${hk}" style="margin-bottom:12px"><span style="flex:1"><span class="t">Read the lesson</span></span>${CHEV}</button>` : ""}
+    ${P.length ? `<details class="exbox"><summary><b>My dates</b></summary><ul class="cy-p">${P.slice().reverse().slice(0, 12).map(x => `<li><span>${cyF(cyN(x.s))}${x.e ? ` to ${cyF(cyN(x.e))}` : ", still on"}</span><button class="linkbtn small" data-cydel="${x.s}">Remove</button></li>`).join("")}</ul></details>` : ""}
+    <p class="small muted" style="margin-top:16px">Everything here stays on this phone. It is never sent or shared. If something worries you, talk to your mother, another adult you trust, or a doctor. ${P.length ? `<button class="linkbtn small" data-cy="wipe">Delete it all</button>` : ""}</p>`); }
 const cyAsk = (t, l, f, max = cyS(cyT())) => modal(`<h2 style="margin-top:0">${t}</h2>${l.map(([k, x, v]) => `<label class="cy-f">${x}<input type="date" name="${k}" value="${v || ""}" max="${max}"></label>`).join("")}<p class="small" id="cyer" role="alert" style="color:#B23A48"></p><div class="btnrow"><button class="btn" data-ok>Save</button><button class="btn ghost" data-x>Cancel</button></div>`, (d, close) => { d.querySelector("[data-x]").onclick = close; d.querySelector("[data-ok]").onclick = () => { const v = {}; d.querySelectorAll("input").forEach(i => v[i.name] = i.value); const e = f(v); if (e) { d.querySelector("#cyer").textContent = e; return; } close(); cySave(); render(); }; });
-function cyPut(s, e){ const a = cyN(s), z = e ? cyN(e) : a; if (z < a) return "The end is before the start."; if (z - a > 60) return "That's longer than 60 days. Check the dates."; if (CY.p.some(x => { const b = cyN(x.s), y = x.e ? cyN(x.e) : Math.max(b, cyT()); return a <= y && z >= b; })) return "You already have a period on those days."; CY.p.push({ s, ...(e ? { e } : {}) }); return ""; }
+function cyPut(s, e){ const a = cyN(s), z = e ? cyN(e) : a; if (z < a) return "The end is before the start."; if (z - a > 60) return "That's longer than 60 days. Check the dates."; if (CY.p.some(x => { const b = cyN(x.s), y = x.e ? cyN(x.e) : Math.max(b, cyT()); return a <= y && z >= b; })) return "You already have dates on those days."; CY.p.push({ s, ...(e ? { e } : {}) }); return ""; }
 document.addEventListener("click", e => { if (view.name !== "cycle") return; const T = s => e.target.closest(s); let b; const t = cyS(cyT()), { last } = cyInfo();
   if ((b = T("[data-cym]"))) { CYM = Math.max(-12, Math.min(6, CYM + +b.dataset.cym)); const y = scrollY; render(); return scrollTo(0, y); }
   if ((b = T("[data-cydel]"))) { CY.p = CY.p.filter(x => x.s !== b.dataset.cydel); cySave(); return render(); }
-  if ((b = T("[data-cymode]"))) { const m = b.dataset.cymode; if (m === "preg" && !CY.lmp) return cyAsk("First day of your last period", [["l", "This gives an estimated due date. Your scan will be more exact.", last ? last.s : ""]], v => { if (!v.l) return "Pick a date."; if (cyT() - cyN(v.l) > 300) return "That's more than 42 weeks ago. Check the date."; CY.lmp = v.l; CY.mode = "preg"; }); CY.mode = m; cySave(); return render(); }
   if (!(b = T("[data-cy]"))) return; const a = b.dataset.cy;
   if (a === "start") { const er = cyPut(t); if (er) return toast(er); }
   else if (a === "end") { last.e = t; }
-  else if (a === "other") return cyAsk("Add a period", [["s", "First day", ""], ["e", "Last day (leave empty if it hasn't ended)", ""]], v => { if (!v.s) return "Pick the first day."; if (!v.e && CY.p.some(x => !x.e)) return "Another period is still open. Add its last day first."; if (!v.e && cyT() - cyN(v.s) > 14) return "Add the last day too."; return cyPut(v.s, v.e); });
-  else if (a === "born") return cyAsk("When was your baby born?", [["b", "Congratulations, mā shā' Allāh", t]], v => { if (!v.b) return "Pick a date."; CY.birth = v.b; CY.mode = "nifas"; CY.lmp = ""; });
-  else if (a === "nend") { CY.mode = "track"; CY.birth = ""; toast("Take a ghusl and start praying again"); }
-  else if (a === "stop") { CY.mode = "track"; CY.lmp = ""; }
+  else if (a === "other") return cyAsk("Add dates", [["s", "First day", ""], ["e", "Last day (leave empty if it hasn't ended)", ""]], v => { if (!v.s) return "Pick the first day."; if (!v.e && CY.p.some(x => !x.e)) return "Another date is still open. Add its last day first."; if (!v.e && cyT() - cyN(v.s) > 14) return "Add the last day too."; return cyPut(v.s, v.e); });
   else if (a === "wipe") return confirmBox("Delete all your dates from this phone? This can't be undone.", () => { CY = { ...CY_D, p:[] }; try { localStorage.removeItem("my_cycle"); } catch(x){} render(); });
   cySave(); BUZZ("ok"); render(); });
 
@@ -7432,7 +7416,7 @@ const budAr = x => { const b = document.getElementById("bds"); if (!b) return; b
 // the first visit of the day begins with salam
 document.addEventListener("click", e => { if (!e.target.closest('[data-go="buddy"]') || !S.sex || S.budS === today()) return; S.budS = today(); save(); setTimeout(() => { if (view.name !== "buddy") return; const x = KID_L().b_salam, m = document.querySelector("#bdk .abu"); budAr(x); if (m) { kidBusy(); kidAct(m, "wave"); } gmSay("b_salam", x[0]); }, 350); });
 // lessons a Muslimah looks for first
-function homeFem(){ if (!isF()) return ""; const L = [["fiqh", 21], ["fiqh", 11], ["halal", 6]].map(([u, k]) => { const x = (LEARN || []).find(y => y.id === u), l = x && x.lessons[k]; return l && [u, k, l.title, l.sub]; }).filter(Boolean);
+function homeFem(){ if (!isF()) return ""; const L = [["fiqh", "f_women"], ["halal", "hh_cover"], ["sahabah", "sh_mothers"]].map(([u, id]) => { const x = (LEARN || []).find(y => y.id === u), k = x ? x.lessons.findIndex(l => l.id === id) : -1; return k >= 0 && [u, k, x.lessons[k].title, x.lessons[k].sub]; }).filter(Boolean);
   return L.length ? `<div class="sec-row"><h2 class="sec-h">For Muslimahs</h2></div><div class="stack">${L.map(([u, k, t, d]) => `<button class="item fl" data-learn="${u}|${k}"><span style="flex:1;min-width:0"><span class="t">${esc(t)}</span>${d ? `<br><span class="s">${esc(d)}</span>` : ""}</span>${CHEV}</button>`).join("")}</div>` : ""; }
 document.addEventListener("click", e => { const b = e.target.closest("[data-sex]"); if (b) { setSex(b.dataset.sex); HAPTIC(); render(); } });
 function gamesHome(){
@@ -10604,5 +10588,5 @@ function fixBack(){
 if (/^#k=/.test(location.hash)) setTimeout(khFromHash, 0);
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=108381e48b").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=7fd9c8d1de").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
