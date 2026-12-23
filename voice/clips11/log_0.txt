@@ -1,0 +1,47 @@
+ayers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 415/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]        
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]               
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_projection.projection.bias]  
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_projection.projection.bias]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.masked_spec_embed]                   
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2821.21it/s, Materializing param=wav2vec2.masked_spec_embed]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2712.72it/s, Materializing param=wav2vec2.masked_spec_embed]
+b again حَاوِلْ مَرَّةً أُخْرَى! | حاول مرة أخرى | حاول مرة أخرى | 12.45 خ>ح 1.0 1.0
+b b_friend أَنْتَ صَدِيقِي! | أنت صديقي | أنت صديقي | 14.46 ن>ل 1.0 1.0
+b col_9 رَمَادِيٌّ | أُرَمَادِيٌّ | ورمى ديون | 11.04 ي>ج 0.91 0.8
+b food_w5 مِلْعَقَةٌ | مِلْعَقَةٌ | ملعاقة | 1.43 ت>د 1.0 0.91
+b home_s0 هَذَا بَيْتٌ | هذا بيت | هذا بيت | 13.25 ت>ط 1.0 1.0
+b l12 حَرْفُ الشِّينْ | حَرفُ الشين | حال فشين | 11.45 ح>خ 1.0 0.8
+b l6 حَرْفُ الْخَاءْ | حرف الخاء | حرف الحاة | 9.65 خ>ح 1.0 0.8
+b market_w7 جَزَرَةٌ | جَزَرَةٌ | جزارة تون | 6.03 ت>د 1.0 0.86
+b no3 لَا تَيْأَسْ! | لا تيئس | لا تيأس | 10.81 س>ص 0.83 1.0
+b opp_10b خَفِيفٌ | خَفِيفٌ | خفيفا | 12.84 خ>ح 1.0 0.89
+b opp_9b صَعْبٌ | صَعْبٌ | صعب | 11.75 ع>ا 1.0 1.0
+b school_s1 هَذَا كِتَابِي | هَذَا كِتَابِي | هذاش تابي | 8.46 ي>ج 1.0 0.88
+b yes0 أَحْسَنْتَ! | أحسنت | أحسنت | 9.89 ح>خ 1.0 1.0
+g animals_s4 النَّحْلَةُ عَلَى الزَّهْرَةِ | النَّحْلَةُ عَلَى الزَّهْرَةِ | النحلة على الزهرة | 4.47 ل>ن 1.0 1.0
+g b_morn صَبَاحَ الْخَيْرِ! | صَبَاحَ الْخَيْرِ | صباحا خير | 9.34 خ>ح 1.0 0.94
+g day_6 السَّبْتُ | يوم السقت | يوم السبت | 0.2 ب>ف 0.62 0.77
+g garden_s3 الْقَمَرُ فِي السَّمَاءِ | القمر في السماء | القمر في السماء | 8.87 ق>ك 1.0 1.0
+g home_s5 أَيْنَ الْمِفْتَاحُ؟ | أين المفتا | أين المستح؟ | -3.41 ح>ع 0.95 0.84
+g l17 حَرْفُ الْعَيْنْ | حارف العين | حرف العين | 7.94 ح>ه 0.94 1.0
+g listen اسْتَمِعِي! | استمعي | استمعي | 6.67 ع>ه 1.0 1.0
+g masjid_s4 أَيْنَ الْقِبْلَةُ؟ | أين القبلة | اينا قبلة | 9.78 ل>ن 1.0 0.94
+g no8 تَعَلَّمْنَا كَلِمَةً جَدِيدَةً! | تعلّمنا كلمة كبيدةً | تعلمنا كلمة جديدة | 3.16 د>ذ 0.87 1.0
+g opp_2a حَارٌّ | شَارٌ | شارون | 6.62 ح>خ 0.67 0.8
+g salam_s2f اسْمِي أَمَايَا | إسمي أمايه | اسمي أمايا | 10.8 م>ن 0.89 1.0
+g school_s5 أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ | أحب الغة العربية | أحب اللغة العربية | 11.85 غ>ق 0.97 1.0
+g yes12 اللَّهُ أَكْبَرُ! | ألواه أكْبر | الله أكبر | 3.94 ل>ن 0.82 1.0

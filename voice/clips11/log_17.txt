@@ -1,0 +1,47 @@
+_norm.bias]
+Loading weights:  98%|█████████▊| 415/424 [00:00<00:00, 4274.77it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 415/424 [00:00<00:00, 4270.27it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 4273.74it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]        
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 4270.86it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 4274.88it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 4272.05it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 4276.26it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 4273.23it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 4277.41it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 4274.54it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 4277.77it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]               
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 4274.89it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 4279.09it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 4276.31it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 4280.77it/s, Materializing param=wav2vec2.feature_projection.projection.bias]  
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 4278.04it/s, Materializing param=wav2vec2.feature_projection.projection.bias]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 4282.37it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 4279.63it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 4284.05it/s, Materializing param=wav2vec2.masked_spec_embed]                   
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 4281.33it/s, Materializing param=wav2vec2.masked_spec_embed]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 4273.93it/s, Materializing param=wav2vec2.masked_spec_embed]
+b astagh أَسْتَغْفِرُ اللَّهَ! | أَسْتَغْفِرُ الَّهَ | أستغفر الله | 11.2 غ>ع 0.95 1.0
+b col_6 بُنِّيٌّ | تُنِّيٌّ | بنيون | 2.33 ب>ف 0.67 1.0
+b food_w1 خُبْزٌ | حُبزٌ | حبزن | -2.94 خ>ح 0.67 0.75
+b garden_w7 نَارٌ | نَارٌ | نارون | 3.88 ر>ل 1.0 1.0
+b l1 حَرْفُ الْبَاءْ | حرف الباء | حرف والباء | 4.18 ب>م 1.0 0.93
+b l3 حَرْفُ الثَّاءْ | حرفُ الثاء | حرف الثاء | 7.16 ث>س 1.0 1.0
+b market_w4 بُرْتُقَالَةٌ | بُرْت قالَةٌ | بُرْتُقَالَةٌ | 3.46 ت>د 1.0 1.0
+b no1 لَا بَأْسَ! حَاوِلْ مَرَّةً أُخْرَى! | لا بأس - حاول مرة أخرى | لا بأس حاول مرة أخرى | 8.1 خ>ح 1.0 1.0
+b opp_0a كَبِيرٌ | كبير | كبير | 13.45 ب>م 1.0 1.0
+b opp_8a هُوَ قَوِيٌّ | هو قوي | وقوي | 13.09 ه>ح 1.0 0.89
+b salam_w7 هَدِيَّةٌ | هدية | هدية | 10.66 د>ذ 1.0 1.0
+b turn دَوْرُكَ! رَدِّدْ مَعِي! | دَورُكَ - رَدِّد معي | دورك ردد معي | 10.17 د>ض 1.0 1.0
+g animals_s1 الْقِطَّةُ صَغِيرَةٌ | القطة صغيرة | القطة صغيرة | 12.89 ط>ت 1.0 1.0
+g b_how كَيْفَ حَالُكِ؟ | كيفَ حالِك | كيف حالو كي؟ | 12.84 ف>ث 1.0 0.88
+g day_3 الْأَرْبِعَاءُ | يوم الأربعان | يوم الأربعاء | 1.48 ع>ه 0.78 0.82
+g garden_s0 الشَّجَرَةُ طَوِيلَةٌ | الشجرة طويلة | الشجرة طويلة | 10.81 ل>ر 1.0 1.0
+g home_s2 هَذَا أَبِي | حنذى أبي | هذا أبي | -1.64 ه>ح 0.62 1.0
+g l14 حَرْفُ الضَّادْ | حرف الضَّاد | حرف الضاد | 10.05 ض>د 1.0 1.0
+g l8 حَرْفُ الذَّالْ | حَرْفُ الذَّالْ | حرف الضال | 8.39 ذ>د 1.0 0.88
+g masjid_s1 أَذْهَبُ إِلَى الْمَسْجِدِ | أذهب إلى المسجدي | أذهب إلى المسجد | 4.63 ذ>ز 0.96 1.0
+g no5 اسْتَمِعِي جَيِّدًا! | استماعي جيداً | استمعي جيدان | 3.76 ع>ا 0.95 0.95
+g opp_11b وَسِخٌ | وَسِخٌ | وسيحون | 11.57 خ>غ 1.0 0.73
+g right نَعَمْ! هَذَا صَحِيحٌ! | نام هذا صحيح | نعم هذا صحيح | -3.45 ع>ا 0.9 1.0
+g school_s2 أَقْرَأُ الْكِتَابَ | أقرأ الكتاب | أقرأي كتاب | 2.42 ر>ل 1.0 0.84
+g yes1 مُمْتَازٌ! | متزم | ممتازم | 3.24 م>ن 0.67 0.91

@@ -1,0 +1,46 @@
+|█████████▊| 415/424 [00:00<00:00, 4332.28it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 415/424 [00:00<00:00, 4301.89it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 4302.77it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]        
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 4299.48it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 4301.87it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 4298.69it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 4301.10it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 4297.96it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 4300.53it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 4297.45it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 4298.73it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]               
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 4295.57it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 4297.93it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 4294.78it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 4297.36it/s, Materializing param=wav2vec2.feature_projection.projection.bias]  
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 4294.34it/s, Materializing param=wav2vec2.feature_projection.projection.bias]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 4296.83it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 4293.76it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 4295.52it/s, Materializing param=wav2vec2.masked_spec_embed]                   
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 4292.52it/s, Materializing param=wav2vec2.masked_spec_embed]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 4284.20it/s, Materializing param=wav2vec2.masked_spec_embed]
+b b_eve مَسَاءَ الْخَيْرِ! | مَسَاءَ الْخَيْرِ | مساء الخير | 10.5 خ>ح 1.0 1.0
+b col_8 وَرْدِيٌّ | وَرْدِيٌّ | وارديون | 9.27 ر>غ 1.0 0.92
+b food_w3 تُفَّاحَةٌ | تفَّاحَةٌ | طفاحة | 3.33 ت>د 1.0 0.8
+b hi السَّلَامُ عَلَيْكُمْ! اسْمِي أَبُو بَكْرٍ. | سَلام عَليْكم أسمي أبوبك | سلام عليكم اسمي أبو بكر | -0.09 ر>ل 0.92 0.95
+b l11 حَرْفُ السِّينْ | حَرْفُ السّين | هارفو سين | 10.39 ح>خ 1.0 0.62
+b l5 حَرْفُ الْحَاءْ | حَرْفُ الْحَاء | حرف الحاء | 7.45 ح>ه 1.0 1.0
+b market_w6 بِطِّيخٌ | إَطِّيخٌ | وطيخن | 4.24 ب>م 0.75 0.8
+b no2 مُحَاوَلَةٌ جَيِّدَةٌ! | محاولة جيدة | محاولة جيدة | 12.71 ج>ش 1.0 1.0
+b opp_10a هَذَا ثَقِيلٌ | هذا ثقيل | هذا ثقيل | 7.55 ث>ت 1.0 1.0
+b opp_9a سَهْلٌ | سهرةً | سهلا | -2.36 ل>ر 0.57 0.86
+b school_s0 أَنَا طَالِبٌ | أنا طالب | أنا طالب | 11.26 ب>م 1.0 1.0
+b where  | أين هو | أين هو؟ | -17.19 ع>ه 0.25 0.25
+g animals_s3 أَرَى خَرُوفًا | أرى خروفاً | أرى خروفا | 10.66 ر>ل 1.0 1.0
+g b_jum جُمُعَةٌ مُبَارَكَةٌ! | جُمعة مباركة | جمعة مباركة | 11.15 ب>م 1.0 1.0
+g day_5 يَوْمُ الْجُمُعَةِ | يَوم الجمعة | يوميزو ما | 8.76 ع>غ 1.0 0.47
+g garden_s2 الشَّمْسُ حَارَّةٌ | الشوسُ حاعة | الشلس حارة | 4.92 ر>ل 0.78 0.89
+g home_s4 الْبَابُ مَفْتُوحٌ | الباب مفتوح | الباب مفتوح | 11.13 ف>ث 1.0 1.0
+g l16 حَرْفُ الظَّاءْ | حَرفظَا | هارفول دا | 0.84 ل>ر 0.83 0.53
+g letsgo هَيَّا بِنَا! | حَيَّا بِينَه | هيا بينا | -5.62 ه>ح 0.62 0.92
+g masjid_s3f أُصَلِّي مَعَ أُمِّي | وصلي مع أمي | وصولي أما أومي | 10.08 م>ن 0.89 0.57
+g no7 لَيْسَ هَذَا! | ليس هذا | ليس هذا | 1.54 ذ>د 1.0 1.0
+g opp_1b قَصِيرٌ | قَصِيرٌ | كسيرون | 4.83 ص>س 1.0 0.67
+g salam_s1f مَا اسْمُكِ؟ | ما اسمُكِ | ما سموكي | 12.7 س>ت 1.0 0.77
+g school_s4 الْقَلَمُ فِي الْحَقِيبَةِ | القلم في الحقيبة | القلم في الحقيبة | 8.56 ب>م 1.0 1.0
+g yes11 أَنَا فَخُورَةٌ بِكِ! | أنا فخورة بك | أنا فحورة تنبيك | 10.53 ر>ل 1.0 0.78

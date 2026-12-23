@@ -1,0 +1,46 @@
+g param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]        
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]               
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_projection.projection.bias]  
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_projection.projection.bias]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.masked_spec_embed]                   
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 1553.06it/s, Materializing param=wav2vec2.masked_spec_embed]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 1629.79it/s, Materializing param=wav2vec2.masked_spec_embed]
+b animals_s0 هَذَا جَمَلٌ | هذا جمل | هذا جمل | 12.46 ج>ش 1.0 1.0
+b b_happy أَنَا سَعِيدٌ بِرُؤْيَتِكَ! | أنا سعيد برؤيتك | أنا سعيد برؤيتك | 12.28 ر>ل 1.0 1.0
+b day_0 الْأَحَدُ | الأحد | الأحد | 13.36 د>ذ 1.0 1.0
+b food_w6 مَوْزٌ | مَوزٌ | موسين | 9.83 ز>ذ 1.0 0.67
+b home_s1 هَذِهِ أُمِّي | هذه أمي | هذه هي ومي | 13.86 ذ>د 1.0 0.71
+b l13 حَرْفُ الصَّادْ | حَرْفَ الصّادْ | هارف الصاد | 4.63 ح>ع 1.0 0.82
+b l7 دَالْ | حَرْفُ الدَّالْ | حرف الدال | 3.71 د>ض 0.55 0.55
+b masjid_s0 اللَّهُ رَبِّي | الَّهُ رَبِّي | الله ربي | 13.56 ه>ح 0.92 1.0
+b no4 فَكِّرْ قَلِيلًا! | فَكِّر قليلاً | فكر قليلاً | 8.63 ف>ب 1.0 1.0
+b opp_11a نَظِيفٌ | نظيفٌ | نظيفون | 13.15 ن>م 1.0 1.0
+b play هَيَّا نَلْعَبْ! | هيا نلعَ | هيا نلعب | 1.24 ب>م 0.92 1.0
+b school_s2 أَقْرَأُ الْكِتَابَ | أقرأ الكِتاب | أقرأ الكتابة | 11.94 ق>ك 1.0 0.95
+b yes1 مُمْتَازٌ! | متاز | مونتاز | 7.88 م>ن 0.89 0.73
+g animals_s5 الْبَقَرَةُ تَأْكُلُ الْعُشْبَ | البقرة تأكل العش | البقرة تتكول العوش | 0.94 ب>ف 0.97 0.84
+g b_night تُصْبِحِينَ عَلَى خَيْرٍ! | تُصْبِحِينَ عَلَى خَيْرٍ | تسبحين على خيرين | 6.18 ص>س 1.0 0.85
+g food_s0f أَنَا جَائِعَةٌ | آنما جائعة | أنا جائعة | 3.8 ج>ش 0.94 1.0
+g garden_s4 أَلْعَبُ فِي الْحَدِيقَةِ | ألعب في الحديقة | ألعب في الحقيقة | 5.06 ع>ه 1.0 0.92
+g home_s6 أَخِي فِي الْبَيْتِ | أخي في البيت | أخي في البيت | 11.63 ف>ب 1.0 1.0
+g l18 غَيْنْ | حرف الغين | حرف الغين | 12.37 غ>خ 0.55 0.55
+g market_s0 السُّوقُ كَبِيرٌ | السرق كبير | أسوكو كبيرو | 1.36 ق>ك 0.89 0.74
+g masjid_s5 الْإِمَامُ يَقْرَأُ الْقُرْآنَ | الْإِمَامُ يَقْرَغُ الْكُرْءَْ | الإمام يقلع القرآن | -0.8 ق>ك 0.8 0.88
+g no9 خُذِي وَقْتَكِ! | خذي وقتكي | خذي وقتكي | 8.57 خ>ك 0.93 0.93
+g opp_2b بَارِدٌ | دَارِدٌ | داري دم | 4.39 ب>م 0.75 0.6
+g salam_s3f كَيْفَ حَالُكِ؟ | كيفَ حالك | كيف حالوكي؟ | 7.08 ل>ن 1.0 0.88
+g school_s6 الْمُعَلِّمُ فِي الْمَدْرَسَةِ | المعلم في المدرسة | المعلم في المدرسة | 4.44 ع>ه 1.0 1.0
+g yes13 اسْتَمِرِّي هَكَذَا! | أستمري هكذا | أستمري هكذا | 12.26 ر>غ 1.0 1.0
