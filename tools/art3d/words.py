@@ -74,8 +74,13 @@ def _(): lathe(smoothprof([(0,0),(.55,0),(.72,.15),(.76,.6),(.6,1.0),(.46,1.1),(
 def _(): G=mat('#D9DDE2',.15,1); ball((0,0,1.55),.36,G,(1,.35,1.3)); curve([(0,.05,1.15),(0,.0,.7),(0,.05,.2),(0,.02,-.05)],.075,G,taper=lambda t:.8+.6*t)
 @w('bananas',.7)
 def _():
-    for i,(dx,a) in enumerate(((-.25,.0),(0,.12),(.25,.24))): curve([(-.75+dx*.4,dx*-1.1,1.15),(-.62+dx*.4,dx*-1.2,.6),(-.1+dx*.3,dx*-1.3,.25),(.5+dx*.2,dx*-1.2,.38),(.82+dx*.2,dx*-1.1,.72)],.2,mat('#F6CF3A',.4,coat=.4),taper=lambda t:.35+.75*math.sin(pi*min(1,max(0,t*.9+.05)))**.6)
-    ball((-.78,0,1.25),.15,mat('#8A6A2A',.7),(1,1.5,1.2))
+    # three bananas joined at one stalk, each a full arc with a closed dark tip
+    Y=mat('#F5C22B',.42,coat=.35); G=mat('#7E8F2E',.6); K=mat('#5A3F1C',.7); T=(-.95,0,1.75)
+    def arc(a,b,c,d,n=26): return [tuple((1-t)**3*a[i]+3*(1-t)**2*t*b[i]+3*(1-t)*t*t*c[i]+t**3*d[i] for i in range(3)) for t in [k/n for k in range(n+1)]]
+    for y,e,l in((.34,(.95,.42,1.02),.95),(0,(.92,0,.62),0.35),(-.36,(.62,-.42,.3),-.2)):
+        P=arc(T,(-1.0,y*.8,.55+l*.5),(-.15,y*1.2,-.12+l*.55),e); c=curve(P,.255,Y,taper=lambda t:.30+.72*min(1,t*4.2)**.8 if t<.24 else (1.02 if t<.74 else max(.3,1.02-.72*((t-.74)/.26)**1.5)))
+        c.data.splines[0].type='POLY' if 0 else 'NURBS'; ball(P[-1],.085,K,(1,1,1)); ball(P[0],.085,G)
+    curve([T,(-1.0,0,1.9),(-1.08,0,2.12)],.12,G,taper=lambda t:1.1-.15*t); ball((-1.08,0,2.13),.115,K,(1,1,.6))
 @w('egg',.75)
 def _(): lathe(smoothprof([(0,0),(.35,.05),(.62,.45),(.58,.9),(.34,1.35),(0,1.5)]),mat('#F6DDB8',.45,coat=.3))
 @w('book',.75)
