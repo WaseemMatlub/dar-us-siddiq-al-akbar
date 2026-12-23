@@ -1,0 +1,46 @@
+am=wav2vec2.feature_extractor.conv_layers.5.conv.weight]
+Loading weights:  97%|█████████▋| 413/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.conv.weight]
+Loading weights:  98%|█████████▊| 414/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.bias]
+Loading weights:  98%|█████████▊| 414/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.bias]
+Loading weights:  98%|█████████▊| 415/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 415/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.5.layer_norm.weight]
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]        
+Loading weights:  98%|█████████▊| 416/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.bias]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  98%|█████████▊| 417/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.conv.weight]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▊| 418/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.bias]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 419/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_extractor.conv_layers.6.layer_norm.weight]
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]               
+Loading weights:  99%|█████████▉| 420/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_projection.layer_norm.bias]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights:  99%|█████████▉| 421/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_projection.layer_norm.weight]
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_projection.projection.bias]  
+Loading weights: 100%|█████████▉| 422/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_projection.projection.bias]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|█████████▉| 423/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.feature_projection.projection.weight]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.masked_spec_embed]                   
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 1517.75it/s, Materializing param=wav2vec2.masked_spec_embed]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2352.15it/s, Materializing param=wav2vec2.masked_spec_embed]
+b astagh أَسْتَغْفِرُ اللَّهَ! | اسْتَغْفِرُ الَّهَ | أستغفر الله | 9.89 ر>ل 0.95 1.0
+b day_0 الْأَحَدُ | الأحد | الأحد | 12.1 د>ذ 1.0 1.0
+b garden_s1 الزَّهْرَةُ جَمِيلَةٌ | الزهرة جميلة | الزهرة جميلة | 8.48 ر>ل 1.0 1.0
+b home_s7 أُخْتِي صَغِيرَةٌ | أختي صغيرة | اختي صغيرتن. | 7.31 غ>خ 1.0 0.84
+b l22 لَامْ | حرف الام | حرف اللام | -0.35 ل>ر 0.6 0.55
+b market_w2 نُقُودٌ | نُقودٌ | نقود | 8.15 ق>ك 1.0 1.0
+b no2 مُحَاوَلَةٌ جَيِّدَةٌ! | محاولة جيدة | محاولة جيدة | 12.9 ح>خ 1.0 1.0
+b opp_1a طَوِيلٌ | طَوِيلٌ | طويل | 15.04 ل>ن 1.0 1.0
+b salam_s3 كَيْفَ حَالُكَ؟ | كيف حالك | كيف حالك؟ | 11.78 ح>خ 1.0 1.0
+b school_w1 قَلَمٌ | قلمٌ | خلمون | 11.68 ق>غ 1.0 0.8
+b yes6 جَيِّدٌ جِدًّا! | جيدون جدان | جيدون جدن | 11.21 ج>ش 0.8 0.71
+g b_friend أَنْتِ صَدِيقَتِي! | أنت صديقتي | أنت صديقتي | 13.78 ت>د 1.0 1.0
+g day_5 يَوْمُ الْجُمُعَةِ | يَوم الجمعة | يوميزو ما | 8.76 ع>غ 1.0 0.47
+g garden_s6 خَلَقَ اللَّهُ الشَّمْسَ وَالْقَمَرَ | خَلَق الهَ الشَّمْسَ وَالْقَمَجَ | خنب الله الشمس والقمر | 6.31 ر>غ 0.91 0.89
+g home_w4 سَرِيرٌ | سَرِير | سريرون | 9.67 ر>ل 1.0 1.0
+g l27 حَرْفُ الْيَاءْ | حُرْفٌ يَا | حرف ليا | 2.87 ل>ر 0.83 0.92
+g market_w7 جَزَرَةٌ | نجَزَرَةٍ | جزارا | 0.5 ز>س 0.89 0.67
+g no7 لَيْسَ هَذَا! | ليس هذا | ليس هذا | 1.54 ذ>د 1.0 1.0
+g opp_3b بَطِيءٌ | هو بطيء | هو بطيء | 13.44 ب>م 0.75 0.75
+g salam_w0f صَدِيقَةٌ | هي صديقة | هي صديقت | 12.25 ص>س 0.83 0.83
+g school_w5 مِقَصٌّ | مَقَصُّنَ | مكسون | 2.86 م>ب 1.0 0.6
