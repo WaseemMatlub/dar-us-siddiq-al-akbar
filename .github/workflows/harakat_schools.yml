@@ -1,0 +1,18 @@
+name: Vowel marks for the books of the other schools
+on: { push: { branches: [harakat-schools], paths: ['.github/workflows/harakat_schools.yml'] } }
+permissions: { contents: write }
+jobs:
+  vowel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { s: [0,1,2,3,4,5,6,7,8,9] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q pytorch_lightning kaldialign
+          git clone -q --depth 1 https://github.com/abjadai/catt /tmp/catt && mkdir -p /tmp/catt/models
+          curl -fsSL --retry 6 --retry-all-errors -o /tmp/catt/models/best_eo_mlm_ns_epoch_193.pt https://github.com/abjadai/catt/releases/download/v2/best_eo_mlm_ns_epoch_193.pt
+          mkdir -p /tmp/t && cp newtexts/${{ matrix.s }}_*.json /tmp/t/ && python tools/harakat.py /tmp/t 0 1 /tmp/catt && cp /tmp/t/*.json newtexts/
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com; git add newtexts; git commit -qm "Vowel marks ${{ matrix.s }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin harakat-schools && git push -q origin HEAD:harakat-schools && exit 0; sleep $((RANDOM % 20 + 3)); done; exit 1
