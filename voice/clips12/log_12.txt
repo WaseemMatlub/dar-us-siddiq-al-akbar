@@ -1,0 +1,57 @@
+.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya garden_w1 say4 5.69 1.84 ز>س | هذه زعرةٌ | هذه زارة | هَذِهِ زَهْرَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya garden_w1 say5 6.36 6.05 ه>ا | هذِهِ زَعرَةٌ | هذه زهرة | هَذِهِ زَهْرَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya garden_w1 say6 -2.13 -13.42 ز>س | حذه سهرة | هذه سهرة | هَذِهِ زَهْرَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya garden_w1 say7 -1.56 -1.29 ه>ا | هذه زهرةٌ إمّا أنعاوم صار خزمني من الأميع | هذه زهرة، إما أنعوا مصار، خزمني من الأميع | هَذِهِ زَهْرَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya garden_w1 say8 -1.82 -11.72 ز>س | هذه سحرة | هذه زهرة | هَذِهِ زَهْرَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya garden_w1 say9 -5.34 -11.04 ه>ح | هذه زحرة دَما ألى أمور سبع استواشَةُ | هذه زهرة دمع على أمور سبع سواشت | هَذِهِ زَهْرَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya garden_w1 say10 -2.26 -8.16 ز>س | هذه سهرة | هابهي زهراتون | هَذِهِ زَهْرَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya garden_w1 say11 -1.67 -1.79 ه>ح | هَذِهِ سَعْرَةٌ - كيو - حَتاسِي نَا | هاوهي زهرة  هاوه هتسهي نا | هَذِهِ زَهْرَةٌ
+[0;93m2026-12-23 21:07:31.776617325 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+<string>:79: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+amaya garden_w1 vc0 3.6 1.22 ر>ل | هذه زهاتة | ها نهي زهاتم | هَذِهِ زَهْرَةٌ
+amaya garden_w1 up0 3.26 1.33 ز>س | هذه زهاة | هذه جهات | هَذِهِ زَهْرَةٌ
+amaya garden_w1 vc1 2.93 1.31 ر>ل | هذه زُعمَت | اهههههههههه | هَذِهِ زَهْرَةٌ
+amaya garden_w1 up1 2.88 0.97 ر>ل | هاذه زعمة | هذه زهرت | هَذِهِ زَهْرَةٌ
+amaya garden_w1 vc2 3.61 1.55 ر>ل | هذه زهاطة | ها نحيزا هاتو | هَذِهِ زَهْرَةٌ
+amaya garden_w1 up2 4.54 2.54 ر>ل | هذه زهاة | هذه زهاتم | هَذِهِ زَهْرَةٌ
+amaya garden_w1 vc3 1.87 -0.15 ه>ح | هاذهِ زعَة | هالهي زعا | هَذِهِ زَهْرَةٌ
+amaya garden_w1 up3 -3.1 -4.9 ز>س | هذه سعّة | هذه زهد | هَذِهِ زَهْرَةٌ
+== amaya garden_w1 say5 هذِهِ زَعرَةٌ | هذه زهرة 798 s

@@ -1,0 +1,81 @@
+ated signature.
+  self.gen = func(*args, **kwds)
+
+
+abubakr opp_2a say3 -0.03 -2.42 ه>ا | القو حار | أو وحادرون. | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+abubakr opp_2a say4 4.53 4.58 ر>غ | هو حاج | وحارن | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+abubakr opp_2a say5 6.58 11.03 ه>ح | هُوَ حارٌ | هو حارن | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr opp_2a say6 0.21 -2.7 ه>ح | لطُوَ حارم | وحارم | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr opp_2a say7 5.58 3.67 ه>ح | قو حاج | هو حار | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+abubakr opp_2a say8 5.54 13.38 ه>ح | هو حار | وحارن | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+abubakr opp_2a say9 4.22 0.99 ه>ا | وحار | وحارون | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+abubakr opp_2a say10 4.38 2.06 ه>ا | و حار | وحار | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+abubakr opp_2a say11 4.5 2.04 ر>ل | قوَ حاجٌ | وحارن | هُوَ حَارٌّ
+<string>:79: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+loaded PerthNet (Implicit) at step 250,000
+abubakr opp_2a vc0 4.45 2.07 ر>غ | هو حانون | هو حرمون | هُوَ حَارٌّ
+abubakr opp_2a up0 5.26 3.07 ر>غ | هو حاروه | هو حار | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr opp_2a vc1 3.35 0.2 ر>ل | هُوَ حامٌ | هو حرم | هُوَ حَارٌّ
+abubakr opp_2a up1 5.55 10.73 ر>غ | هو حار | هو حامل | هُوَ حَارٌّ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr opp_2a vc2 5.66 9.22 ر>ل | هو حارول | هو حرون | هُوَ حَارٌّ
+abubakr opp_2a up2 6.12 14.04 ح>خ | هو حار | هو حار | هُوَ حَارٌّ
+== abubakr opp_2a say5 هُوَ حارٌ | هو حارن 391 s

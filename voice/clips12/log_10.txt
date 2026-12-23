@@ -1,0 +1,56 @@
+oading weights: 100%|██████████| 424/424 [00:00<00:00, 7283.36it/s, Materializing param=wav2vec2.masked_spec_embed]                   
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7278.29it/s, Materializing param=wav2vec2.masked_spec_embed]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7263.43it/s, Materializing param=wav2vec2.masked_spec_embed]
+
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  9.72it/s]
+Fetching 6 files:  50%|█████     | 3/6 [00:00<00:00,  3.43it/s]
+Fetching 6 files:  67%|██████▋   | 4/6 [00:01<00:00,  3.35it/s]
+Fetching 6 files:  83%|████████▎ | 5/6 [00:12<00:04,  4.04s/it]
+Fetching 6 files: 100%|██████████| 6/6 [00:18<00:00,  4.67s/it]
+Fetching 6 files: 100%|██████████| 6/6 [00:18<00:00,  3.13s/it]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+Downloading: "https://github.com/explosion/spacy-pkuseg/releases/download/v0.0.26/spacy_ontonotes.zip" to /home/runner/.pkuseg/spacy_ontonotes.zip
+
+  0%|          | 0/34567143 [00:00<?, ?it/s]
+ 19%|█▉        | 6602752/34567143 [00:00<00:00, 65987464.70it/s]
+100%|██████████| 34567143/34567143 [00:00<00:00, 176495350.58it/s]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+The following generation flags are not valid and may be ignored: ['output_attentions']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+WARNING:transformers.generation.configuration_utils:The following generation flags are not valid and may be ignored: ['output_attentions']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+loaded PerthNet (Implicit) at step 250,000
+
+
+amaya saw say0 6.25 13.08 م>ب | صَلَّ الَّهُ عَلَيْهِ وَسَلَّمَةٍل | صلى الله عليه وسلم  لا | صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ!
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya saw say1 6.39 12.28 ص>س | وَصَلَّ الَّهُ عَلَيْهِ وَسَلَّمَة | صلى الله عليه وسلم | صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ!
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya saw say2 -0.76 -4.91 ص>س | سَلَّى الَّهُ عَلَيْهِ وَسَلَّمَ | صلى الله عليه وسلم | صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ!
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya saw say3 6.57 6.93 ص>س | صَلَّ الّهُ عَلَيْهِ وَسَلَّمَ | صلى الله عليه وسلم | صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ!
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya saw say4 6.69 10.94 ص>س | صَلَّى الَّهُ عَلَيْهِ وَسَلَّمَ | صلى الله عليه وسلم | صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ!
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya saw say5 6.69 10.42 ص>س | صَلَّى الَّهُ عَلَيْهِ وَسَلَّمَ | صلى الله عليه وسلم | صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ!
+== amaya saw say4 صَلَّى الَّهُ عَلَيْهِ وَسَلَّمَ | صلى الله عليه وسلم 232 s

@@ -1,0 +1,61 @@
+ontextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya salam_w0f say3 6.82 11.82 ه>ح | هي صديقة | هي أصدقى قطن | هِيَ صَدِيقَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya salam_w0f say4 7.03 13.86 ص>س | هي صديقة | هي صديقتن | هِيَ صَدِيقَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya salam_w0f say5 -2.36 -5.08 ه>ح | حِيَ- صَدِيقَتٌ | يا صديقاتون | هِيَ صَدِيقَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya salam_w0f say6 7.05 13.46 ه>ح | هي صديقة | هي صديقتن | هِيَ صَدِيقَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya salam_w0f say7 -4.55 -6.43 ق>ا | هي صديقة الحازية صديقة | هي صديقة، الحازية صديقة | هِيَ صَدِيقَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya salam_w0f say8 7.07 11.18 ق>غ | هي صديقة | هي صديقتن | هِيَ صَدِيقَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya salam_w0f say9 6.03 10.66 ص>س | هي صديقةآه | هي صديقتن  آه | هِيَ صَدِيقَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya salam_w0f say10 6.38 12.01 ص>س | هي صديقة | هي أصدر كتن | هِيَ صَدِيقَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya salam_w0f say11 7.53 13.27 ص>س | هي صديقة | هي صديقة | هِيَ صَدِيقَةٌ
+<string>:79: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+amaya salam_w0f vc0 5.9 13.03 ه>ح | هي صديقت | يا صغير قط | هِيَ صَدِيقَةٌ
+amaya salam_w0f up0 5.39 14.54 ص>س | هي صديقته | هي صديقتم | هِيَ صَدِيقَةٌ
+amaya salam_w0f vc1 5.47 10.63 ق>ك | هي الصديقة | يا صديوك | هِيَ صَدِيقَةٌ
+amaya salam_w0f up1 5.41 14.71 ص>س | هي الصديقة | هي صديقة | هِيَ صَدِيقَةٌ
+amaya salam_w0f vc2 7.04 13.33 ص>س | هي صديقة | هي صديقة تون | هِيَ صَدِيقَةٌ
+amaya salam_w0f up2 6.47 14.35 ه>ح | هي صديقة | هي صديقة | هِيَ صَدِيقَةٌ
+== amaya salam_w0f say11 هي صديقة | هي صديقة 414 s
