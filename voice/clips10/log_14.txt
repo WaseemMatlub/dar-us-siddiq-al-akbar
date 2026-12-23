@@ -1,0 +1,57 @@
+�ا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya market_s3 say3 1.57 -1.9 ث>س | أريد سوباً أبيضع | وريدو سعبن أبي أبا | أُرِيدُ ثَوْبًا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya market_s3 say4 -2.75 -5.64 ث>س | أريد سوباً أبيضا | ترجمة نانسي قنقر | أُرِيدُ ثَوْبًا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya market_s3 say5 -1.88 -13.2 ث>س | أريد سوباً أبيضا | وريدو سوبان أبيضا | أُرِيدُ ثَوْبًا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya market_s3 say6 -1.72 -14.42 ث>س | أريد سوباً أبيضا | أريدوا سوباً أبيضا | أُرِيدُ ثَوْبًا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya market_s3 say7 -2.81 -13.07 ث>س | أريد سوبا أبيضا | ترجمة نانسي قنقر | أُرِيدُ ثَوْبًا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya market_s3 say8 -3.19 -13.11 ث>س | أريد سوباً أبيضة | وريدو سعبن أبيضا | أُرِيدُ ثَوْبًا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya market_s3 say9 6.9 4.03 ث>س | أريد ثوباً أبيضا | أريد وثوبن أبيضة | أُرِيدُ ثَوْبًا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya market_s3 say10 -2.04 -9.98 ث>س | أريد سوباً أبيضا | أريد تسالبن أبيضا | أُرِيدُ ثَوْبًا أَبْيَضَ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya market_s3 say11 -1.87 -6.02 ث>ت | أُريد كوباً أبيضع | وريدو تأوبن أبيضا | أُرِيدُ ثَوْبًا أَبْيَضَ
+amaya market_s3 vc0 -2.84 -15.53 ب>ف | أريد سوفاً أبياً | وليدو سوفن أبين | أُرِيدُ ثَوْبًا أَبْيَضَ
+amaya market_s3 up0 -2.55 -8.46 ث>س | أريد صوباً أبيد | أريد ثوب الأبيض | أُرِيدُ ثَوْبًا أَبْيَضَ
+amaya market_s3 vc1 -2.37 -15.04 ث>س | أُرِيدُ سُوباً أمبِيَاد | قريدو صوبان أمبين | أُرِيدُ ثَوْبًا أَبْيَضَ
+amaya market_s3 up1 -1.97 -4.96 ث>س | أريد صوبا أبيد | أريد صوب الأبيض | أُرِيدُ ثَوْبًا أَبْيَضَ
+amaya market_s3 vc2 -2.4 -14.26 ث>س | أريد سوباً أبيد | وريدو سوف ان أبياند | أُرِيدُ ثَوْبًا أَبْيَضَ
+amaya market_s3 up2 -2.32 -7.75 ث>س | أريد صوباً أبيد | أريد ثوبا أبيض | أُرِيدُ ثَوْبًا أَبْيَضَ
+amaya market_s3 vc3 -2.49 -15.12 ث>س | أريض سوباً أبيد | وريدو شوفاً أبيت | أُرِيدُ ثَوْبًا أَبْيَضَ
+amaya market_s3 up3 -2.8 -14.19 ث>س | أريض سوباً أبيد | أريد ثوب أبيض | أُرِيدُ ثَوْبًا أَبْيَضَ
+== amaya market_s3 say9 أريد ثوباً أبيضا | أريد وثوبن أبيضة 640 s

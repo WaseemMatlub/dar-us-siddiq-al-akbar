@@ -1,0 +1,60 @@
+see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya num_2 say1 5.05 9.7 ث>س | هذه ثلاثة هذه ثلاثة | هذه ثلاثة  هذه ثلاثة | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya num_2 say2 -3.25 -3.4 ث>ت | هابِهِ لاَةٌ لا رَسَما بُقاوِشتو | ها به ثلاثة  لا ثماء بقوشتو | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya num_2 say3 3.85 5.37 ث>س | هذه ثلاثة هذه ثلاثة | هذه ثلاثة  هذه ثلاثة | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya num_2 say4 5.14 4.03 ث>ف | هذه ثلاثة هذه ثلام | هذه ثلاثة  هذه ثلاثة | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya num_2 say5 -5.49 -6.94 ث>ت | هبِهِ ثَناةٌ أوَاحَكٌُ أَنْتَ طضءداها بِحادهيثة | هذه ثلاثة  أوحك أن تتلأداها  بهذه ثلاثة | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya num_2 say6 -3.23 -3.19 ث>س | هابِهِ ثَلاثَةٌعَن اسْتِي - سَكَانَاها - ماعَمّا نَعْكنْ | هذه ثلاثة عنستية سكاناها معما نعاكن | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya num_2 say7 5.14 9.13 ث>ت | هذه ثلاثة هذه ثلاة | هذه ثلاثة  هذه ثلاثة | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya num_2 say8 7.53 7.51 ث>س | هذه ثلاثة | هذه ثلاثة | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya num_2 say9 -4.13 -5.53 ه>ح | حبه ثلاثة أنهُ منّاع | هذه الثلاثة  أنه منع | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya num_2 say10 7.53 4.16 ث>س | هذه ثلاثة | هذه ثلاثة | هَذِهِ ثَلَاثَةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya num_2 say11 -5.73 -8.04 ث>س | هَذِهِ سَلَافَةٌ أَلْأَنَّ تُنالاطِرِ نَقْتس وَلَسَاعِيَّة ألّتِهْ | هذه ثلاثة الأنة نلاطر نقطة ولسعية التي هي ثلاثة | هَذِهِ ثَلَاثَةٌ
+== amaya num_2 say8 هذه ثلاثة | هذه ثلاثة 379 s

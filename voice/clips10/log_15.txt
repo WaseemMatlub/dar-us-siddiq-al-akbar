@@ -1,0 +1,64 @@
+ager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l13 say2 -2.86 -6.85 ص>س | حارف الساد | هارفو سات | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l13 say3 -2.04 -8.23 ص>س | حَرْفُ السَّادْ | هار فصاد | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l13 say4 5.13 6.09 ح>ع | حر فُ الصاد | حال فصاد | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l13 say5 -4.33 -5.7 د>ذ | حلفُ الصّات منذو حقا | حرف الساد  من دو حقا | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l13 say6 5.67 9.68 ر>ل | حَرْفُ الصَّادُ | هارفو ساد | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l13 say7 2.73 -0.17 ل>ر | حر فُصّعد | حال فصاد | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l13 say8 5.2 4.23 ص>س | حَارفُ الصَّاد آمع | هارفصاد أما | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l13 say9 -4.27 -9.21 ص>س | حارف الساد ما يتحية | حرف الساد  ناية حيا | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l13 say10 -2.0 -4.32 ص>س | حرف الساد حارفس | حال فساد  حال فس | حَرْفُ الصَّادْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l13 say11 -2.62 -5.54 ص>س | حرِفُ السَّعدُ | هارفو ساد | حَرْفُ الصَّادْ
+<string>:79: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+amaya l13 vc0 -3.95 -6.68 ص>س | حَمْفُ السَّاظْ | هم فسر | حَرْفُ الصَّادْ
+amaya l13 up0 -2.67 -3.76 د>ت | حَنْفُ الصّوبْ | هنفو الساق | حَرْفُ الصَّادْ
+amaya l13 vc1 -0.14 -1.78 د>ت | حَن فُصَّتْ | ها رفو صد | حَرْفُ الصَّادْ
+amaya l13 up1 -0.03 -0.44 د>ذ | حنفُصة | هل فصد | حَرْفُ الصَّادْ
+amaya l13 vc2 1.51 -0.35 د>ت | حمفُصة | هم فالصد | حَرْفُ الصَّادْ
+amaya l13 up2 3.84 2.88 د>ت | حرفُو الصَدْ | حنفسة | حَرْفُ الصَّادْ
+amaya l13 vc3 -3.07 -10.36 ص>س | حَرْفُ السَّودْ | هارفو ساك | حَرْفُ الصَّادْ
+amaya l13 up3 -2.88 -4.44 د>ت | حَرْفُ الصَّطْ | هم فصات | حَرْفُ الصَّادْ
+== amaya l13 say6 حَرْفُ الصَّادُ | هارفو ساد 516 s

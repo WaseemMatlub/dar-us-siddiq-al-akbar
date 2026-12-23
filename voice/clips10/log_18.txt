@@ -1,0 +1,59 @@
+ manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l16 say4 3.92 1.69 ظ>ض | حَرفُ الصَّا | هل فضا؟ | حَرْفُ الظَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l16 say5 -0.33 -3.86 ظ>ض | حرف لصا | حرف الضاب | حَرْفُ الظَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l16 say6 -3.31 -4.72 ح>ه | هَرفُ لصّة - آن | هل فو فى أه؟ | حَرْفُ الظَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l16 say7 -3.03 -13.9 ظ>ض | حعرف والضع | حالفوطا | حَرْفُ الظَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l16 say8 2.85 0.82 ظ>ض | حَرْفُ الصَّة | هارفوطا | حَرْفُ الظَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l16 say9 -4.91 -8.72 ظ>ز | هلْ فُصَّى | هل فتا؟ | حَرْفُ الظَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l16 say10 -1.02 -2.67 ظ>ز | حَرْ فُزَّى | حال فضى | حَرْفُ الظَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l16 say11 5.08 2.96 ظ>ض | حَرْ فُ الصَّاءْ | هارفوتا | حَرْفُ الظَّاءْ
+[0;93m2026-12-23 19:52:57.811573025 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+<string>:79: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+amaya l16 vc0 0.75 -1.34 ل>ن | حَمْفُوَ انظَا | هم فهلا | حَرْفُ الظَّاءْ
+amaya l16 up0 3.17 3.82 ر>ل | حَنْفُو الظه | الحمد لله | حَرْفُ الظَّاءْ
+amaya l16 vc1 4.72 2.04 ظ>ض | حَرْفُ وَ الَّء | حرف والله | حَرْفُ الظَّاءْ
+amaya l16 up1 4.45 2.74 ظ>ض | حَرْفُوَ الغَّاء | حرف الله | حَرْفُ الظَّاءْ
+amaya l16 vc2 3.09 1.36 ظ>ض | حفوَ اله | هفو أعلى | حَرْفُ الظَّاءْ
+amaya l16 up2 4.08 3.57 ظ>ض | تحرفْوَ الظّهء | حفوالله | حَرْفُ الظَّاءْ
+amaya l16 vc3 -2.02 -5.12 ل>ن | حَرْفُ مَأمَا | حارفو اتلا | حَرْفُ الظَّاءْ
+amaya l16 up3 -1.05 -2.01 ظ>ز | الْحَرْفُ وَزْغَاء | حرف إذن | حَرْفُ الظَّاءْ
+== amaya l16 say11 حَرْ فُ الصَّاءْ | هارفوتا 530 s

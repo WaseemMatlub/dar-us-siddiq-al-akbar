@@ -1,0 +1,62 @@
+s context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l3 say7 -3.8 -13.08 ث>س | حرِفُ السَّهع | هل فسته؟ | حَرْفُ الثَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l3 say8 -2.94 -13.49 ث>س | حرف الساء | هارفو سر | حَرْفُ الثَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l3 say9 -3.56 -8.76 ل>ن | حَرْفُسْتَا حِشْمَا بَيْنَا | حرف الساق هشما بينا | حَرْفُ الثَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya l3 say10 -3.26 -7.7 ث>س | حرف السهع | هارفو ستا | حَرْفُ الثَّاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya l3 say11 -3.09 -10.64 ث>ت | حرفُ استعى | حرفتا | حَرْفُ الثَّاءْ
+[0;93m2026-12-23 19:58:09.700305259 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+<string>:79: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+amaya l3 vc0 -4.18 -11.43 ث>س | حنف لساع | هارو فور سير | حَرْفُ الثَّاءْ
+amaya l3 up0 4.99 6.81 ر>ل | حُنفُ الثَّاء | حرف ثا | حَرْفُ الثَّاءْ
+amaya l3 vc1 -2.94 -13.61 ث>س | حرفُ الساء | هل فو ساة؟ | حَرْفُ الثَّاءْ
+amaya l3 up1 3.5 1.22 ث>س | حُنْفُ الَّا | حرف الث | حَرْفُ الثَّاءْ
+amaya l3 vc2 -4.54 -14.28 ث>س | هَن فُرساء | ها فو سأ | حَرْفُ الثَّاءْ
+amaya l3 up2 5.27 4.75 ث>س | حرفو ثاء | حرف ثا | حَرْفُ الثَّاءْ
+amaya l3 vc3 -3.92 -13.77 ث>س | حمفسا | هم فسا | حَرْفُ الثَّاءْ
+amaya l3 up3 4.72 4.16 ر>غ | حُنفُ الا | حرف ثا | حَرْفُ الثَّاءْ
+== amaya l3 up2 حرفو ثاء | حرف ثا 964 s
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya school_w1 say0 0.22 -3.07 ه>ح | حَاذا قَلمٌ | هذا خلم | هَذَا قَلَمٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya school_w1 say1 7.27 12.51 ه>ح | هذا قلمٌ | هذا قلم | هَذَا قَلَمٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya school_w1 say2 6.81 8.23 ه>ح | هذا قلمٌ | هذا قلم | هَذَا قَلَمٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya school_w1 say3 6.78 11.55 ه>ح | هَذا قَلَمٌ | هذا قلم | هَذَا قَلَمٌ
+== amaya school_w1 say1 هذا قلمٌ | هذا قلم 193 s

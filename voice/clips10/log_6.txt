@@ -1,0 +1,59 @@
+�نا أحد يوم الج | يوم الجمعة  أنا أحد يوم الجمعة | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_5 say3 4.63 2.7 ل>ن | إن يوم شمراتي ألاها جمع | يوم الجمعاتي  على هجمع | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya day_5 say4 5.13 9.42 ج>ش | ويَوْمُ الْجُمُعَتِي | يومي جو ماتي | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_5 say5 5.74 9.79 ل>ر | أيوم الجموع | يومي جمع | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya day_5 say6 5.24 7.97 ل>ن | يَوْم- ألْجُمعَى | يومو أعيشون وعا | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_5 say7 -2.43 -2.73 ع>ه | يوم الجمهة إنى عباها أن آتيم أُبولو | يوم الجمعة إلا عبها أن آتيم أبولوا | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya day_5 say8 4.94 9.04 ج>ش | يَوْمُ الْجُوعَةِ | يا أمور جوار | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya day_5 say9 1.66 -1.07 ل>ن | إيوْمٌ جمعه | يومون جو ما | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_5 say10 7.03 3.16 ج>ش | يوم الجمعة | يومون جمع | يَوْمُ الْجُمُعَةِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya day_5 say11 -0.55 -1.9 م>ب | يَوْمُ لتجُمْعَتِ يَوْمُ الْجُوءِ | يومولشو ماري يومولشو | يَوْمُ الْجُمُعَةِ
+amaya day_5 vc0 6.73 12.91 ع>غ | يوم الجمعة | يومي جو ما | يَوْمُ الْجُمُعَةِ
+amaya day_5 up0 5.63 12.74 ع>غ | يوم الجمعة | يومون جو ما | يَوْمُ الْجُمُعَةِ
+amaya day_5 vc1 5.26 4.92 م>ب | يوم جوعة | يوموزوة | يَوْمُ الْجُمُعَةِ
+amaya day_5 up1 0.23 -1.82 ل>ر | يَوْ مُجُوعَة | يومون جمعة | يَوْمُ الْجُمُعَةِ
+amaya day_5 vc2 7.12 10.62 ل>ر | يوم الجمعة | يومي جمع | يَوْمُ الْجُمُعَةِ
+amaya day_5 up2 5.33 13.19 ج>ش | يَوْمُ الْجُمعَةُ | يو مجمع | يَوْمُ الْجُمُعَةِ
+amaya day_5 vc3 5.57 4.56 ل>ن | يوم يجمعة | يوميزون ما | يَوْمُ الْجُمُعَةِ
+amaya day_5 up3 5.04 12.23 ج>ش | يَوم الجموعة | يوميزو ما | يَوْمُ الْجُمُعَةِ
+== amaya day_5 vc2 يوم الجمعة | يومي جمع 696 s

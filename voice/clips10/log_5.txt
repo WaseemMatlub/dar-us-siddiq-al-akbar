@@ -1,0 +1,56 @@
+ In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_1 say4 -1.61 -12.52 ث>س | لاليوم الإسنين | يوم الاثنين | يَوْمُ الِاثْنَيْنِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya day_1 say5 -2.67 -8.28 ث>س | اليوم ال يوم الاسنين | يوم الاثنين  يوم الاثنين | يَوْمُ الِاثْنَيْنِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_1 say6 -2.05 -13.39 ث>س | يوم إسنين | يومون إثنين | يَوْمُ الِاثْنَيْنِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_1 say7 -1.13 -11.79 ث>س | يوم الإسنين | يوم الاثنين | يَوْمُ الِاثْنَيْنِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya day_1 say8 -2.43 -12.06 ث>س | يَوْمُ لِاسْنَيْنِ | يا أمولي سنيني | يَوْمُ الِاثْنَيْنِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_1 say9 -0.43 -4.43 ث>س | أَيَوْمُ الْإِسْنَيْنِ | يوم الاثنين | يَوْمُ الِاثْنَيْنِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya day_1 say10 6.26 2.65 ث>س | أَمْ يَوْمُ الْإِثْنَيْنِ | يوم الإثنيني | يَوْمُ الِاثْنَيْنِ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya day_1 say11 -1.01 -10.57 ث>س | يوم الإسنين | يوم الإثنين | يَوْمُ الِاثْنَيْنِ
+[0;93m2026-12-23 19:54:09.574851602 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+<string>:79: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+amaya day_1 vc0 -2.67 -13.6 ث>س | يَوم ليَسمن | يومولي أزمين | يَوْمُ الِاثْنَيْنِ
+amaya day_1 up0 -3.62 -5.51 ن>م | يَوْمُ ليَسْمٍنُ | جو موليسنين | يَوْمُ الِاثْنَيْنِ
+amaya day_1 vc1 -3.29 -7.99 ن>م | يَوم رياصم | يومولي أثمن | يَوْمُ الِاثْنَيْنِ
+amaya day_1 up1 3.01 1.1 ن>م | يَوْمُ لِيَثْنَن | يومو ليثنن | يَوْمُ الِاثْنَيْنِ
+amaya day_1 vc2 -2.75 -13.9 ن>م | يوم ليصمن | يومو لأسمن | يَوْمُ الِاثْنَيْنِ
+amaya day_1 up2 -1.13 -3.03 ث>س | يَوم ليَسن | جميل أثنين | يَوْمُ الِاثْنَيْنِ
+amaya day_1 vc3 -2.77 -15.13 ث>س | يَوْمُ الْيَسْمِنُ | جو مليأس من | يَوْمُ الِاثْنَيْنِ
+amaya day_1 up3 -3.04 -7.5 ث>س | يَومُ ليَسمن | يوم الياثنين | يَوْمُ الِاثْنَيْنِ
+== amaya day_1 say10 أَمْ يَوْمُ الْإِثْنَيْنِ | يوم الإثنيني 533 s

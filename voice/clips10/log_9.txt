@@ -1,0 +1,58 @@
+sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_0 say4 6.45 11.81 ح>ه | لَوْنُوهُ أَحْمَرُهُ | لونه أحمر | لَوْنُهُ أَحْمَرُ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya col_0 say5 -2.21 -8.67 ر>ل | لونو أحمال | لونو أحمرو | لَوْنُهُ أَحْمَرُ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya col_0 say6 -0.1 -3.7 ر>ل | لونه أحماله | لونه أحمرو | لَوْنُهُ أَحْمَرُ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_0 say7 -4.84 -7.8 ر>ل | لونهم أحمر على هوسى رجاساً أروساً | لونهم أحمر على حوص عجاسا أوسا | لَوْنُهُ أَحْمَرُ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya col_0 say8 -1.66 -4.95 ح>ه | لونه أحمر أهمره | لونه أحمر  أحمر | لَوْنُهُ أَحْمَرُ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_0 say9 6.08 4.52 ح>ه | لونُه أحماره | لأو نو أحمرو | لَوْنُهُ أَحْمَرُ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+
+amaya col_0 say10 6.43 5.5 ر>ل | لَوْنُهُ أَحْمَرُ | لاؤنوه أحمرو | لَوْنُهُ أَحْمَرُ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+
+amaya col_0 say11 6.1 9.67 ر>ل | وفَلَوْنُهُ أَحْمَر | لأونهو أحمرو | لَوْنُهُ أَحْمَرُ
+[0;93m2026-12-23 20:03:18.326166144 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+<string>:79: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+amaya col_0 vc0 1.29 -1.05 ن>ل | لو ضه أحمى | لولوو أفمأ | لَوْنُهُ أَحْمَرُ
+amaya col_0 up0 -3.86 -7.45 ن>ل | لوله أحمى | لولو و أحفا | لَوْنُهُ أَحْمَرُ
+amaya col_0 vc1 -3.61 -8.55 ن>ل | لوله أشنى | لولهو أشنا | لَوْنُهُ أَحْمَرُ
+amaya col_0 up1 1.83 -0.24 ن>ل | لوضه أحمى | لونه أحلى | لَوْنُهُ أَحْمَرُ
+amaya col_0 vc2 2.92 1.1 ر>ل | لو ربو أحمى | لوغو أحنا | لَوْنُهُ أَحْمَرُ
+amaya col_0 up2 3.77 1.97 ن>ل | لوضه أحمى | لونهو أحلى | لَوْنُهُ أَحْمَرُ
+amaya col_0 vc3 -0.57 -3.66 ن>ل | لوظه أحمع | لوله أحمق | لَوْنُهُ أَحْمَرُ
+amaya col_0 up3 1.65 -0.55 ن>ل | لوله أحمى | لونه أحمى | لَوْنُهُ أَحْمَرُ
+== amaya col_0 say1 لَوْنُهُ أَحْمَارُه | لونه أحمر 833 s
