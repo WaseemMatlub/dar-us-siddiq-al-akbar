@@ -1,0 +1,52 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abubakr animals_s0 own 10.0 هذا جمل | هَذَا جَمَلٌ
+abubakr animals_w7 own 6.0 سمكتون | سَمَكَةٌ
+abubakr col_1 own 0.0 أزرق أزرق | أَزْرَقُ
+abubakr day_6 own 6.15 يوم السبب | السَّبْتُ
+abubakr food_w7 own 3.33 بيضة | بَيْضَةٌ
+abubakr garden_w7 own 7.5 نارون | نَارٌ
+abubakr home_w4 own 10.0 سرير | سَرِيرٌ
+abubakr l22 own 5.45 حرف اللام | لَامْ
+abubakr market_s3 own 9.6 أريد ثوباً أبيضاً | أُرِيدُ ثَوْبًا أَبْيَضَ
+abubakr masjid_s3 own 10.0 أصلي مع أبي | أُصَلِّي مَعَ أَبِي
+abubakr no2 own 0.0 قريبون جدا | 
+abubakr num_7 own 5.71 سمانيتون | ثَمَانِيَةٌ
+abubakr opp_4a own 10.0 قريب | قَرِيبٌ
+abubakr salam_s1 own 10.0 ما اسمك؟ | مَا اسْمُكَ؟
+abubakr school_s1 own 6.25 حزكي تابي | هَذَا كِتَابِي
+abubakr turn own 0.0 دورك كل معي | 
+abubakr yes7 own 8.0 أنت ذاكيون | أَنْتَ ذَكِيٌّ!
+amaya animals_w3 own 10.0 بقرة | بَقَرَةٌ
+amaya b_ready own 10.0 هل أنت مستعدة؟ | هَلْ أَنْتِ مُسْتَعِدَّةٌ؟
+amaya day_4 own 6.67 يوم الحميس | الْخَمِيسُ
+amaya food_w4 own -2.32 آسالون | عَسَلٌ
+[0;93m2026-12-23 16:23:31.345294980 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+/home/runner/work/dar-us-siddiq-al-akbar/dar-us-siddiq-al-akbar/voice/make7.py:119: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+  from piper import PiperVoice
+amaya food_w4 piper0-1.0 0.36 حسنا | عَسَلٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+amaya food_w4 piper0-1.0-vc -1.31 آسلو | عَسَلٌ
+amaya food_w4 piper0-1.1 0.47 آسلا | عَسَلٌ
+amaya food_w4 piper0-1.1-vc 0.76 آسانو | عَسَلٌ
+amaya food_w4 piper1-1.0 -2.3 اذن | عَسَلٌ
+amaya food_w4 piper1-1.0-vc 0.33 آزا | عَسَلٌ
+amaya food_w4 piper1-1.1 -1.07 ههههههههههه | عَسَلٌ
+amaya food_w4 piper1-1.1-vc -2.67 ترجمة نانسي قنقر | عَسَلٌ
+amaya food_w4 piper2-1.0 2.35 لأسا | عَسَلٌ
+amaya food_w4 piper2-1.0-vc 0.74 لأسا | عَسَلٌ
+amaya food_w4 piper2-1.1 2.48 لأسه | عَسَلٌ
+amaya food_w4 piper2-1.1-vc 0.82 لأسا | عَسَلٌ
+amaya garden_w3 own 10.0 سحابة | سَحَابَةٌ
+amaya home_w0 own 5.71 بيطن | بَيْتٌ
+amaya l15 own -1.26 هارفوتا | طَاءْ
+amaya l4 own 0.0 شكرا | جِيمْ
+amaya market_w2 own 8.89 نقودن | نُقُودٌ
+amaya masjid_w1 own 8.0 مصحفون | مُصْحَفٌ
+amaya no8 own 10.0 تعلمنا كلمة جديدة | تَعَلَّمْنَا كَلِمَةً جَدِيدَةً!
+amaya opp_10b own 6.0 حفيفون | خَفِيفٌ
+amaya opp_7a own 7.5 غنيون | غَنِيٌّ
+amaya salam_s7f own 10.0 أنت صديقتي | أَنْتِ صَدِيقَتِي
+amaya school_s6 own 10.0 المعلم في المدرسة | الْمُعَلِّمُ فِي الْمَدْرَسَةِ
+amaya yes10 own 10.0 الحمد لله | الْحَمْدُ لِلَّهِ!

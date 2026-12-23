@@ -1,0 +1,52 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abubakr animals_s1 own 10.0 القطة صغيرة | الْقِطَّةُ صَغِيرَةٌ
+abubakr b_bis own 10.0 بسم الله | بِسْمِ اللَّهِ!
+abubakr col_2 own 0.0 لونه أخضر | أَخْضَرُ
+abubakr food_s0 own 7.5 أنا جاء أعون | أَنَا جَائِعٌ
+abubakr garden_s0 own 10.0 الشجرة طويلة | الشَّجَرَةُ طَوِيلَةٌ
+abubakr go own 9.0 حيا يا صديقي | هَيَّا يَا صَدِيقِي!
+abubakr home_w5 own 2.0 دعاتون | سَاعَةٌ
+abubakr l23 own 10.0 ميم | مِيمْ
+abubakr market_s5 own 9.09 سيارة سريعة | السَّيَّارَةُ سَرِيعَةٌ
+abubakr masjid_s4 own 8.75 أي نقبلة. | أَيْنَ الْقِبْلَةُ؟
+abubakr no3 own 10.0 لا تيأس | لَا تَيْأَسْ!
+abubakr num_8 own 4.0 تساطون | تِسْعَةٌ
+abubakr opp_4b own 15.25 بعيد | بَعِيدٌ
+abubakr salam_s2 own 9.52 اسمي أبو بكرن | اسْمِي أَبُو بَكْرٍ
+abubakr school_s2 own 9.52 أقرأ الكتابة | أَقْرَأُ الْكِتَابَ
+abubakr welcome own 0.0 أهلا وسهلا | 
+abubakr yes8 own 7.14 همن رائع | عَمَلٌ رَائِعٌ!
+amaya animals_w4 own 8.0 خروفون | خَرُوفٌ
+amaya b_salam own 10.0 السلام عليكم | السَّلَامُ عَلَيْكُمْ!
+amaya day_5 own 6.67 ألجو ما | الْجُمُعَةُ
+amaya food_w5 own 8.0 ملعقا | مِلْعَقَةٌ
+amaya garden_w4 own 7.5 مطارن | مَطَرٌ
+amaya home_w1 own 7.5 بابون | بَابٌ
+amaya l16 own -4.5 نحن | ظَاءْ
+[0;93m2026-12-23 16:24:33.110338442 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+/home/runner/work/dar-us-siddiq-al-akbar/dar-us-siddiq-al-akbar/voice/make7.py:119: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+  from piper import PiperVoice
+amaya l16 piper0-1.0 -3.04 اشتركوا في القناة | ظَاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+amaya l16 piper0-1.0-vc -3.06 نحن | ظَاءْ
+amaya l16 piper0-1.1 -3.55 اشتركوا في القناة | ظَاءْ
+amaya l16 piper0-1.1-vc -2.03 لو | ظَاءْ
+amaya l16 piper1-1.0 -3.4 اشتركوا في القناة | ظَاءْ
+amaya l16 piper1-1.0-vc -3.07 اشتركوا في القناة | ظَاءْ
+amaya l16 piper1-1.1 -4.03 نو | ظَاءْ
+amaya l16 piper1-1.1-vc -3.17 موسيقى | ظَاءْ
+amaya l16 piper2-1.0 -3.14 اشتركوا في القناة | ظَاءْ
+amaya l16 piper2-1.0-vc -2.33 لأ | ظَاءْ
+amaya l16 piper2-1.1 -3.79 اوه | ظَاءْ
+amaya l16 piper2-1.1-vc -2.95 مرح | ظَاءْ
+amaya l5 own 3.93 حرف الحا | حَاءْ
+amaya market_w3 own 5.71 سلطن | سَلَّةٌ
+amaya masjid_w2 own 10.0 سبحة | سُبْحَةٌ
+amaya no9 own 9.33 خذي وقتكي | خُذِي وَقْتَكِ!
+amaya opp_11a own 8.0 نظيفون | نَظِيفٌ
+amaya opp_7b own 7.5 تقير | فَقِيرٌ
+amaya salam_w0f own 3.08 ساتيه قطن | صَدِيقَةٌ
+amaya school_s7 own 10.0 أذهب إلى المدرسة | أَذْهَبُ إِلَى الْمَدْرَسَةِ
+amaya yes11 own 8.7 أنا فخورة تنبيك | أَنَا فَخُورَةٌ بِكِ!

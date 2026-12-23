@@ -1,0 +1,33 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abubakr animals_w4 own 8.0 خروفون | خَرُوفٌ
+abubakr b_salam own 9.0 سلام عليكم | السَّلَامُ عَلَيْكُمْ!
+abubakr day_3 own 10.0 الأربعاء | الْأَرْبِعَاءُ
+abubakr food_w3 own 8.0 طفاحة | تُفَّاحَةٌ
+abubakr garden_w4 own 10.0 مطر | مَطَرٌ
+abubakr home_w1 own 7.5 بابون | بَابٌ
+abubakr l2 own 4.44 حرف التأ | تَاءْ
+abubakr market_s0 own 10.0 السوق كبير | السُّوقُ كَبِيرٌ
+abubakr masjid_s0 own 10.0 الله ربي | اللَّهُ رَبِّي
+abubakr masjid_w7 own 6.67 سليمون | سُلَّمٌ
+abubakr num_4 own 6.0 خمساتن | خَمْسَةٌ
+abubakr opp_2b own 10.0 بارد | بَارِدٌ
+abubakr play own 8.57 هيا نلاب | هَيَّا نَلْعَبْ!
+abubakr salam_w6 own 8.57 بلدن | بَلَدٌ
+abubakr school_w5 own 10.0 مقص | مِقَصٌّ
+abubakr yes4 own 10.0 بارك الله فيك | بَارَكَ اللَّهُ فِيكَ!
+amaya animals_w0 own 4.0 يا مالون | جَمَلٌ
+amaya b_morn own 9.41 صباحا خير | صَبَاحَ الْخَيْرِ!
+amaya day_1 own 10.0 الاثنين | الِاثْنَيْنِ
+amaya food_w1 own 7.5 خبزان | خُبْزٌ
+amaya garden_w0 own 10.0 شجرة | شَجَرَةٌ
+amaya home_s5 own 8.42 أين المستح؟ | أَيْنَ الْمِفْتَاحُ؟
+amaya l12 own 10.0 شين | شِينْ
+amaya l26 own 6.67 واوووو | وَاوْ
+amaya market_s7 own 7.78 هندي نقودون | عِنْدِي نُقُودٌ
+amaya masjid_s6 own 6.43 هاذا مستي دون جميرون | هَذَا مَسْجِدٌ جَمِيلٌ
+amaya no5 own 10.0 استمعي جيدا | اسْتَمِعِي جَيِّدًا!
+amaya opp_0a own 8.0 كبيرون | كَبِيرٌ
+amaya opp_5b own 8.0 قديمون | قَدِيمٌ
+amaya salam_s4 own 10.0 أنا بخير | أَنَا بِخَيْرٍ
+amaya school_s3 own 8.0 أكتب برقلام | أَكْتُبُ بِالْقَلَمِ
+amaya where own 0.0 اينا هوا | 

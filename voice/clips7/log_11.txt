@@ -1,0 +1,34 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abubakr animals_w2 own 6.65 حصان | حِصَانٌ
+abubakr b_read own 10.0 هيا نقرأ | هَيَّا نَقْرَأُ!
+abubakr day_1 own 8.0 الاسنيني | الِاثْنَيْنِ
+abubakr food_w1 own 5.71 حبزن | خُبْزٌ
+abubakr garden_w2 own 7.5 شمسون | شَمْسٌ
+abubakr home_s7 own 6.0 اختي سهيرتون | أُخْتِي صَغِيرَةٌ
+abubakr l17 own 5.0 هارف العين | عَيْنْ
+abubakr letsgo own 0.0 حيا بنا | 
+abubakr market_w6 own 4.0 و تزيخن | بِطِّيخٌ
+abubakr masjid_w5 own 7.5 نورون | نُورٌ
+abubakr num_2 own 4.62 سلاسة تون | ثَلَاثَةٌ
+abubakr opp_1b own 8.0 قصيرون | قَصِيرٌ
+abubakr opp_9a own 8.57 سهلا | سَهْلٌ
+abubakr salam_w4 own 5.45 والاندون | وَلَدٌ
+abubakr school_w3 own 7.69 مدرسة تون | مَدْرَسَةٌ
+abubakr yes2 own 10.0 ما شاء الله | مَا شَاءَ اللَّهُ!
+amaya animals_s6 own 10.0 الجمل في الصحراء | الْجَمَلُ فِي الصَّحْرَاءِ
+amaya b_jaza own 10.0 جزاك الله خيرا | جَزَاكِ اللَّهُ خَيْرًا!
+amaya col_9 own 8.33 رماديون | رَمَادِيٌّ
+amaya food_s7 own 10.0 الماء في الكوب | الْمَاءُ فِي الْكُوبِ
+amaya garden_s6 own 8.65 خانب الله الشمس والقمر | خَلَقَ اللَّهُ الشَّمْسَ وَالْقَمَرَ
+amaya home_s3 own 10.0 البيت كبير | الْبَيْتُ كَبِيرٌ
+amaya l10 own 5.45 حالة فزاي | زَايْ
+amaya l24 own 10.0 نون | نُونْ
+amaya market_s5 own 10.0 السيارة سريعة | السَّيَّارَةُ سَرِيعَةٌ
+amaya masjid_s4 own 9.41 اينا قبلة | أَيْنَ الْقِبْلَةُ؟
+amaya no3 own 10.0 لا تي أسي | لَا تَيْأَسِي!
+amaya num_8 own 4.0 تساطون | تِسْعَةٌ
+amaya opp_4b own 12.96 بعيد | بَعِيدٌ
+amaya salam_s2f own 10.0 اسمي أمايا | اسْمِي أَمَايَا
+amaya school_s1 own 8.24 هادا كتابي | هَذَا كِتَابِي
+amaya turn own 0.0 دعو روكي.  كولي ماي. | 
+amaya yes9 own 10.0 زادك الله علما | زَادَكِ اللَّهُ عِلْمًا!

@@ -1,0 +1,34 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abubakr animals_s4 own 10.0 النحلة على الزهرة | النَّحْلَةُ عَلَى الزَّهْرَةِ
+abubakr b_happy own 10.0 أنا سعيد برؤيتك | أَنَا سَعِيدٌ بِرُؤْيَتِكَ!
+abubakr col_5 own 6.67 لونه أسود | أَسْوَدُ
+abubakr food_s3 own 10.0 الحليب بارد | الْحَلِيبُ بَارِدٌ
+abubakr garden_s4 own 10.0 ألعب في الحديقة | أَلْعَبُ فِي الْحَدِيقَةِ
+abubakr home_s1 own 5.71 هاديه عمي | هَذِهِ أُمِّي
+abubakr l0 own 5.71 أليس | أَلِفْ
+abubakr l26 own 10.0 واو | وَاوْ
+abubakr market_w0 own 1.85 تاوبون | ثَوْبٌ
+abubakr masjid_s7 own 8.89 وحب القرآن | أُحِبُّ الْقُرْآنَ
+abubakr no6 own 10.0 انظر مرة أخرى | انْظُرْ مَرَّةً أُخْرَى!
+abubakr opp_0b own 7.95 صغير | صَغِيرٌ
+abubakr opp_6a own 7.27 مستوحن | مَفْتُوحٌ
+abubakr salam_s5 own 8.89 مين اينا انت. | مِنْ أَيْنَ أَنْتَ؟
+abubakr school_s5 own 9.33 وحب اللغة العربية | أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ
+abubakr yes1 own 7.27 مونتاز | مُمْتَازٌ!
+amaya animals_s0 own 9.23 هذا جمال | هَذَا جَمَلٌ
+amaya animals_w7 own 6.67 سمكتن | سَمَكَةٌ
+amaya col_3 own 8.0 أصفارا | أَصْفَرُ
+amaya food_s1 own 8.57 أريد ما أن | أُرِيدُ مَاءً
+amaya garden_s0 own 10.0 الشجرة طويلة | الشَّجَرَةُ طَوِيلَةٌ
+amaya garden_w7 own 8.57 نارم | نَارٌ
+amaya home_w4 own 8.0 سريرون | سَرِيرٌ
+amaya l19 own 3.33 شكرا | فَاءْ
+amaya letsgo own 0.0 هيا بينا | 
+amaya market_w6 own 4.0 بيتيحن | بِطِّيخٌ
+amaya masjid_w5 own 6.67 نون | نُورٌ
+amaya num_2 own 3.08 تلعزة تون | ثَلَاثَةٌ
+amaya opp_1b own 3.64 كا سيرون؟ | قَصِيرٌ
+amaya opp_9a own 5.71 سحلن | سَهْلٌ
+amaya salam_w3 own 1.07 قالبون | قَلْبٌ
+amaya school_w2 own 6.67 حقيبتون | حَقِيبَةٌ
+amaya yes14 own 9.41 وفق أك الله | وَفَّقَكِ اللَّهُ!

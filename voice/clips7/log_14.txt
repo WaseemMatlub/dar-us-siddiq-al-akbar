@@ -1,0 +1,53 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abubakr animals_w5 own 7.5 تحلة | نَحْلَةٌ
+abubakr bye own 0.0 إلى اللقاء | 
+abubakr day_4 own 8.0 يوم الخميس | الْخَمِيسُ
+abubakr food_w5 own 9.09 ملعاقة | مِلْعَقَةٌ
+abubakr garden_w5 own 10.0 نجمة | نَجْمَةٌ
+abubakr home_w2 own 5.45 مستحون | مِفْتَاحٌ
+abubakr l20 own 3.8 قاف | قَافْ
+abubakr market_s1 own 9.1 كم السعر | كَمِ السِّعْرُ؟
+abubakr masjid_s1 own 10.0 أذهب إلى المسجد | أَذْهَبُ إِلَى الْمَسْجِدِ
+abubakr no1 own 0.0 لا بأس حاول مرة أخرى | 
+abubakr num_5 own 5.0 ستتون | سِتَّةٌ
+abubakr opp_3a own 4.0 تريدون | سَرِيعٌ
+abubakr right own 0.0 نعم هذا صحيح | 
+abubakr salam_w7 own 10.0 هدية | هَدِيَّةٌ
+abubakr school_w6 own 10.0 خريطة | خَرِيطَةٌ
+abubakr yes5 own 10.0 صحيح | صَحِيحٌ!
+amaya animals_w1 own -0.36 اشتركوا في القناة | قِطَّةٌ
+amaya animals_w1 other 2.04 قططن | قِطَّةٌ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+amaya animals_w1 other-vc -1.16 قططن | قِطَّةٌ
+[0;93m2026-12-23 16:24:49.737404371 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+/home/runner/work/dar-us-siddiq-al-akbar/dar-us-siddiq-al-akbar/voice/make7.py:119: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+  from piper import PiperVoice
+amaya animals_w1 piper0-1.0 -2.06 تتتت | قِطَّةٌ
+amaya animals_w1 piper0-1.0-vc -2.63 نتصطر | قِطَّةٌ
+amaya animals_w1 piper0-1.1 -3.28 كتتت | قِطَّةٌ
+amaya animals_w1 piper0-1.1-vc -1.28 تتتت | قِطَّةٌ
+amaya animals_w1 piper1-1.0 -0.65 شكرا | قِطَّةٌ
+amaya animals_w1 piper1-1.0-vc -0.52 تفت | قِطَّةٌ
+amaya animals_w1 piper1-1.1 -1.67 شكرا | قِطَّةٌ
+amaya animals_w1 piper1-1.1-vc -0.14 كيف تلت. | قِطَّةٌ
+amaya animals_w1 piper2-1.0 1.86 شكرا | قِطَّةٌ
+amaya animals_w1 piper2-1.0-vc -2.52 تكتب | قِطَّةٌ
+amaya animals_w1 piper2-1.1 -0.52 اشتركوا في القناة | قِطَّةٌ
+amaya animals_w1 piper2-1.1-vc -1.07 اكتشت | قِطَّةٌ
+amaya b_night own 9.23 تصبحين على خيرين | تُصْبِحِينَ عَلَى خَيْرٍ!
+amaya day_2 own 7.14 السلاساء | الثُّلَاثَاءُ
+amaya food_w2 own 8.0 حليبون | حَلِيبٌ
+amaya garden_w1 own 7.5 زحرة | زَهْرَةٌ
+amaya home_s6 own 10.0 أخي في البيت | أَخِي فِي الْبَيْتِ
+amaya l13 own 6.0 على فصاد | صَادْ
+amaya l27 own 1.9 يا | يَاءْ
+amaya market_w0 own -1.91 شعبون | ثَوْبٌ
+amaya masjid_s7 own 9.47 أحيب القرآن | أُحِبُّ الْقُرْآنَ
+amaya no6 own 7.69 أم بري مرة الأخرى | انْظُرِي مَرَّةً أُخْرَى!
+amaya opp_0b own 2.77 صغيرون | صَغِيرٌ
+amaya opp_6a own 8.33 مفتوحين | مَفْتُوحٌ
+amaya salam_s5f own 8.89 مين اينا انت | مِنْ أَيْنَ أَنْتِ؟
+amaya school_s4 own 10.0 القلم في الحقيبة | الْقَلَمُ فِي الْحَقِيبَةِ
+amaya yes0 own 10.0 أحسنت | أَحْسَنْتِ!

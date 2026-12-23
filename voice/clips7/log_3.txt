@@ -1,0 +1,34 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abubakr animals_s2 own 9.52 الحصان سريعا | الْحِصَانُ سَرِيعٌ
+abubakr b_eve own 10.0 مساء الخير | مَسَاءَ الْخَيْرِ!
+abubakr col_3 own 6.67 أصفر  أصفر | أَصْفَرُ
+abubakr food_s1 own 8.57 أريد ما أن | أُرِيدُ مَاءً
+abubakr garden_s1 own 10.0 الزهرة جميلة | الزَّهْرَةُ جَمِيلَةٌ
+abubakr hi own 9.5 سلام عليكم اسمي أبو بكر | السَّلَامُ عَلَيْكُمْ! اسْمِي أَبُو بَكْرٍ.
+abubakr home_w6 own 5.45 مسبحون | مِصْبَاحٌ
+abubakr l24 own 6.67 تون | نُونْ
+abubakr market_s6 own 10.0 الرجل في السوق | الرَّجُلُ فِي السُّوقِ
+abubakr masjid_s5 own 9.38 الإنام يقرأ القرآن | الْإِمَامُ يَقْرَأُ الْقُرْآنَ
+abubakr no4 own 8.75 تكر قليلاً | فَكِّرْ قَلِيلًا!
+abubakr num_9 own 10.0 عشرة | عَشَرَةٌ
+abubakr opp_5a own 10.0 جديد | جَدِيدٌ
+abubakr salam_s3 own 10.0 كيف حالك؟ | كَيْفَ حَالُكَ؟
+abubakr school_s3 own 10.0 أكتب بالقلم | أَكْتُبُ بِالْقَلَمِ
+abubakr where own 0.0 أين هو؟ | 
+abubakr yes9 own 10.0 زادك الله علما | زَادَكَ اللَّهُ عِلْمًا!
+amaya animals_w5 own 10.0 نحلة | نَحْلَةٌ
+amaya bye own 0.0 إلا لكاي | 
+amaya day_6 own 7.69 يوم السبت | السَّبْتُ
+amaya food_w6 own 8.57 موزن | مَوْزٌ
+amaya garden_w5 own 5.45 نجمع تون | نَجْمَةٌ
+amaya home_w2 own 8.33 مفتاحون | مِفْتَاحٌ
+amaya l17 own 5.45 حرف العين | عَيْنْ
+amaya l7 own 5.45 حرف الدال | دَالْ
+amaya market_w4 own 9.33 بورتقالة | بُرْتُقَالَةٌ
+amaya masjid_w3 own 8.0 هلالون | هِلَالٌ
+amaya num_0 own 10.0 واحد | وَاحِدٌ
+amaya opp_11b own -2.04 و سيحون | وَسِخٌ
+amaya opp_8a own 5.0 كويوا | قَوِيٌّ
+amaya salam_w1 own 8.0 يدن | يَدٌ
+amaya school_w0 own 8.0 كتابون | كِتَابٌ
+amaya yes12 own 10.0 الله أكبر | اللَّهُ أَكْبَرُ!

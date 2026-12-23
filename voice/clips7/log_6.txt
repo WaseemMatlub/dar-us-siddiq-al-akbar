@@ -1,0 +1,90 @@
+ 10.0 كيف حالك؟ | كَيْفَ حَالُكَ؟
+abubakr col_6 own 7.5 بنيون | بُنِّيٌّ
+abubakr food_s4 own 8.75 اكل طفاحة | آكُلُ تُفَّاحَةً
+abubakr garden_s5 own 10.0 الطائر فوق الشجرة | الطَّائِرُ فَوْقَ الشَّجَرَةِ
+abubakr home_s2 own 10.0 هذا أبي | هَذَا أَبِي
+abubakr l1 own 10.0 بأ | بَاءْ
+abubakr l3 own -2.36 اشتركوا في القناة | ثَاءْ
+[0;93m2026-12-23 16:22:53.962379579 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+/home/runner/work/dar-us-siddiq-al-akbar/dar-us-siddiq-al-akbar/voice/make7.py:119: DeprecationWarning: The 'piper' package was renamed to 'piper_tts'; 'import piper' will stop working in piper 2.0
+  from piper import PiperVoice
+abubakr l3 piper0-1.0 -4.37 شكرا | ثَاءْ
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+loaded PerthNet (Implicit) at step 250,000
+abubakr l3 piper0-1.0-vc -0.99 شكرا للمشاهدة | ثَاءْ
+abubakr l3 piper0-1.1 -2.74 شكرا | ثَاءْ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l3 piper0-1.1-vc -4.23 خلق | ثَاءْ
+abubakr l3 piper1-1.0 -3.3 شكرا | ثَاءْ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l3 piper1-1.0-vc -2.83 شكرا | ثَاءْ
+abubakr l3 piper1-1.1 -2.34 شكرا | ثَاءْ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l3 piper1-1.1-vc -5.99 فو | ثَاءْ
+abubakr l3 piper2-1.0 -3.15 موسيقى | ثَاءْ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l3 piper2-1.0-vc -1.91 زع | ثَاءْ
+abubakr l3 piper2-1.1 -1.47 جاء | ثَاءْ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l3 piper2-1.1-vc -0.44 زع | ثَاءْ
+abubakr market_w1 own 10.0 سيارة | سَيَّارَةٌ
+abubakr masjid_w0 own 8.89 مسجدن | مَسْجِدٌ
+abubakr no7 own 10.0 ليس هذا | لَيْسَ هَذَا!
+abubakr opp_10a own 7.5 تقيل | ثَقِيلٌ
+abubakr opp_6b own 8.0 مغلقون | مُغْلَقٌ
+abubakr salam_s6 own 9.17 شكرا نيان صديقي | شُكْرًا يَا صَدِيقِي
+abubakr school_s6 own 10.0 المعلم في المدرسة | الْمُعَلِّمُ فِي الْمَدْرَسَةِ
+abubakr yes10 own 10.0 الحمد لله | الْحَمْدُ لِلَّهِ!
+amaya animals_s1 own 3.48 أو كنت تسغيرتون | الْقِطَّةُ صَغِيرَةٌ
+amaya b_bis own 10.0 بسم الله | بِسْمِ اللَّهِ!
+amaya col_4 own 6.67 لونه أبيض | أَبْيَضُ
+amaya food_s2 own 10.0 أريد خبزا وعسلا | أُرِيدُ خُبْزًا وَعَسَلًا
+amaya garden_s1 own 10.0 الزهرة جميلة | الزَّهْرَةُ جَمِيلَةٌ
+amaya go own 10.0 هيا يا صديقتي | هَيَّا يَا صَدِيقَتِي!
+amaya home_w5 own 4.44 ساطون | سَاعَةٌ
+amaya l2 own 1.18 اشتركوا في القناة | تَاءْ
+amaya listen own 8.14 استمعي | 
+amaya market_w7 own 6.67 جزارا | جَزَرَةٌ
+amaya masjid_w6 own -2.46 شكرا | حِذَاءٌ
+amaya masjid_w6 other -3.84 في دعون | حِذَاءٌ
+amaya masjid_w6 other-vc -2.3 ترجمة نانسي قنقر | حِذَاءٌ
+amaya masjid_w6 piper0-1.0 -1.07 هلو | حِذَاءٌ
+amaya masjid_w6 piper0-1.0-vc -3.91 هيزو | حِذَاءٌ
+amaya masjid_w6 piper0-1.1 -1.97 اشتركوا في القناة | حِذَاءٌ
+amaya masjid_w6 piper0-1.1-vc -0.84 هلو | حِذَاءٌ
+amaya masjid_w6 piper1-1.0 -6.16 هيزا | حِذَاءٌ
+amaya masjid_w6 piper1-1.0-vc -4.7 هيزة | حِذَاءٌ
+amaya masjid_w6 piper1-1.1 -6.45 شكرا | حِذَاءٌ
+amaya masjid_w6 piper1-1.1-vc -5.91 شكرا | حِذَاءٌ
+amaya masjid_w6 piper2-1.0 -0.43 اشتركوا في القناة | حِذَاءٌ
+amaya masjid_w6 piper2-1.0-vc -2.71 هيزا | حِذَاءٌ
+amaya masjid_w6 piper2-1.1 -1.45 تيزا | حِذَاءٌ
+amaya masjid_w6 piper2-1.1-vc -0.29 حيلا | حِذَاءٌ
+amaya num_3 own 3.64 أعباطن | أَرْبَعَةٌ
+amaya opp_2a own 5.0 شارون | حَارٌّ
+amaya opp_9b own -2.52 سابون | صَعْبٌ
+amaya opp_9b other 7.77 صعب | صَعْبٌ
+amaya opp_9b other-vc 0.7 صعبون | صَعْبٌ
+amaya opp_9b piper0-1.0 1.1 صغم | صَعْبٌ
+amaya opp_9b piper0-1.0-vc 1.31 صعبون | صَعْبٌ
+amaya opp_9b piper0-1.1 1.5 صغرم | صَعْبٌ
+amaya opp_9b piper0-1.1-vc 5.55 صعباً | صَعْبٌ
+amaya opp_9b piper1-1.0 2.48 اشتركوا في القناة | صَعْبٌ
+amaya opp_9b piper1-1.0-vc -0.3 ترجمة نانسي قنقر | صَعْبٌ
+amaya opp_9b piper1-1.1 2.43 شكرا | صَعْبٌ
+amaya opp_9b piper1-1.1-vc 1.28 شكرا | صَعْبٌ
+amaya opp_9b piper2-1.0 1.0 موسى | صَعْبٌ
+amaya opp_9b piper2-1.0-vc -0.38 اشتركوا في القناة | صَعْبٌ
+amaya opp_9b piper2-1.1 0.85 بساة | صَعْبٌ
+amaya opp_9b piper2-1.1-vc 0.28 موسيقى | صَعْبٌ
+amaya salam_w4 own 4.44 ولا تون | وَلَدٌ
+amaya school_w3 own 7.27 مدرسات | مَدْرَسَةٌ
+amaya yes2 own 10.0 ما شاء الله | مَا شَاءَ اللَّهُ!

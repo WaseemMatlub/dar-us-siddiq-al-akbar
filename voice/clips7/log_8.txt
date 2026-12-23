@@ -1,0 +1,34 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abubakr animals_s7 own 9.11 أحب القطة | أُحِبُّ الْقِطَّةَ
+abubakr b_jum own 9.0 جمعك مباركة | جُمُعَةٌ مُبَارَكَةٌ!
+abubakr col_8 own 7.27 وارديون | وَرْدِيٌّ
+abubakr food_s6 own 10.0 أشرب الحليب | أَشْرَبُ الْحَلِيبَ
+abubakr garden_s7 own 10.0 هذه زهرة | هَذِهِ زَهْرَةٌ
+abubakr home_s4 own 10.0 الباب مفتوح | الْبَابُ مَفْتُوحٌ
+abubakr l12 own 10.0 شين | شِينْ
+abubakr l6 own -1.34 وفلها | خَاءْ
+abubakr market_w3 own 10.0 سلة | سَلَّةٌ
+abubakr masjid_w2 own 6.0 سبحاثن | سُبْحَةٌ
+abubakr no9 own 10.0 خذ وقتك | خُذْ وَقْتَكَ!
+abubakr opp_11a own 8.0 نظيفون | نَظِيفٌ
+abubakr opp_7b own 10.0 فقير | فَقِيرٌ
+abubakr salam_w0 own 8.89 صديقا | صَدِيقٌ
+abubakr school_w0 own 6.67 تابون | كِتَابٌ
+abubakr yes12 own 10.0 الله أكبر | اللَّهُ أَكْبَرُ!
+amaya animals_s3 own 8.24 أرى خروفين | أَرَى خَرُوفًا
+amaya b_friend own 10.0 أنت صديقتي | أَنْتِ صَدِيقَتِي!
+amaya col_6 own 6.0 بون ميون | بُنِّيٌّ
+amaya food_s4 own 7.06 أكل طفاحتا | آكُلُ تُفَّاحَةً
+amaya garden_s3 own 9.05 القمر في السماء | الْقَمَرُ فِي السَّمَاءِ
+amaya home_s0 own 5.33 هاها بيطان | هَذَا بَيْتٌ
+amaya home_w7 own -0.04 نا فيدتون | نَافِذَةٌ
+amaya l21 own 5.71 شكرا | كَافْ
+amaya market_s2 own 8.57 هذا رحيص | هَذَا رَخِيصٌ
+amaya masjid_s1 own 10.0 أذهب إلى المسجد | أَذْهَبُ إِلَى الْمَسْجِدِ
+amaya no1 own 0.0 لا بأسا حاولي مرة أخرى | 
+amaya num_5 own 2.86 تتون | سِتَّةٌ
+amaya opp_3a own 8.0 سريعون | سَرِيعٌ
+amaya right own 0.0 نعم هذا صحيح | 
+amaya salam_w6 own 7.5 بلدون | بَلَدٌ
+amaya school_w5 own 6.67 ميقصون | مِقَصٌّ
+amaya yes5 own 6.0 تحيحون | صَحِيحٌ!
