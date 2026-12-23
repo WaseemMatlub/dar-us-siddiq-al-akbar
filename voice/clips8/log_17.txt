@@ -1,0 +1,89 @@
+ٌ
+== amaya home_w6 vc0 5.3 45 s
+amaya l25 own -1.54 -4.5 ه>ح | شاع | شكرا | هَاءْ
+amaya l25 vc0 0.49 0.05 ه>ح | كنا | اشتركوا في القناة | هَاءْ
+amaya l25 vc0 0.93 4.02 ه>ا | تنا | ترجمة نانسي قنقر | هَاءْ
+amaya l25 vc0 0.93 3.89 ه>ا | لا | اشتركوا في القناة | هَاءْ
+amaya l25 up0 2.03 1.33 ه>ح | جوه | هم | هَاءْ
+amaya l25 vc1 0.36 1.14 ه>ح | تاف | شكرا | هَاءْ
+amaya l25 vc1 -0.26 -1.79 ه>ح | أشاف | شكرا | هَاءْ
+amaya l25 vc1 0.19 0.83 ه>ا | ناف | شكرا | هَاءْ
+amaya l25 up1 -2.11 -2.01 ه>ا | سوف | فف | هَاءْ
+amaya l25 vc2 0.83 -0.48 ه>ا | أنّات | هؤ! | هَاءْ
+amaya l25 vc2 1.58 3.85 ه>ا | ذاب | توقف | هَاءْ
+amaya l25 vc2 2.68 3.56 ه>ا | أنا | هم | هَاءْ
+amaya l25 up2 -1.74 -3.99 ه>ا | أنُت | اشتركوا في القناة | هَاءْ
+amaya l25 vc3 -3.49 -5.4 ه>ا | أسف | اشتركوا في القناة | هَاءْ
+amaya l25 vc3 -3.75 -6.1 ه>ا | أسف | تف | هَاءْ
+amaya l25 vc3 -3.02 -5.02 ه>ا | أسف | شكرا | هَاءْ
+amaya l25 up3 -0.39 0.22 ه>ا | سبرٌ | شكراً لكم | هَاءْ
+== amaya l25 vc2 2.68 151 s
+amaya market_w3 own 5.03 7.93 ل>ن | سَلَّةٌ | سلطن | سَلَّةٌ
+== amaya market_w3 own 5.03 5 s
+amaya masjid_w7 own 4.69 7.71 س>ت | شَلَّمٌ | سلمان | سُلَّمٌ
+amaya masjid_w7 vc0 -1.86 -11.61 س>ص | صُلَّغَ | صلى قط | سُلَّمٌ
+amaya masjid_w7 vc0 -2.33 -12.85 س>ص | صنَّغَ | صلاقا | سُلَّمٌ
+amaya masjid_w7 vc0 -2.21 -11.97 س>ص | صُلَّغَ | صلى قد | سُلَّمٌ
+amaya masjid_w7 up0 -1.31 -12.34 س>ص | صُلَّهَ | تلو | سُلَّمٌ
+amaya masjid_w7 vc1 0.48 -1.17 ل>ر | سُرهاً | فولم | سُلَّمٌ
+amaya masjid_w7 vc1 -1.78 -5.77 ل>ر | سُرْهاً | فولهم | سُلَّمٌ
+amaya masjid_w7 vc1 2.19 0.14 م>ن | سُلاً | فولهم | سُلَّمٌ
+amaya masjid_w7 up1 -0.48 -2.79 ل>ر | سُوهَا | فهم | سُلَّمٌ
+amaya masjid_w7 vc2 -0.72 -6.39 س>ث | ثُلّهُم | تولون | سُلَّمٌ
+amaya masjid_w7 vc2 -1.78 -11.04 ل>ن | ُنَّهَ | هو لعن | سُلَّمٌ
+amaya masjid_w7 vc2 -1.01 -4.0 س>ص | صنّغ | هل لون | سُلَّمٌ
+amaya masjid_w7 up2 -1.9 -11.77 س>ص | اطُلَّهُ | تولا | سُلَّمٌ
+amaya masjid_w7 vc3 1.45 0.21 م>ن | سغلا | طولا | سُلَّمٌ
+amaya masjid_w7 vc3 0.27 -1.94 س>ص | صلام | تولى | سُلَّمٌ
+amaya masjid_w7 vc3 -0.44 -1.92 م>ن | صلا | ثلاث | سُلَّمٌ
+amaya masjid_w7 up3 0.44 -0.33 م>ن | فُلى | حولا | سُلَّمٌ
+== amaya masjid_w7 own 4.69 151 s
+amaya num_9 own 5.58 3.46 ع>غ | عشرةٌ | عشرة | عَشَرَةٌ
+== amaya num_9 own 5.58 5 s
+amaya opp_7b own 4.5 0.54 ف>ب | فقير | فقير | فَقِيرٌ
+amaya opp_7b vc0 0.95 -0.45 ف>ه | حَطِيعٌ | فتا يوم | فَقِيرٌ
+amaya opp_7b vc0 2.31 1.96 ق>ك | شقِيع | ساتيهو | فَقِيرٌ
+amaya opp_7b vc0 2.61 2.05 ف>ث | سقيع | ساتير | فَقِيرٌ
+amaya opp_7b up0 5.19 11.52 ف>ث | فَقِيرٌ | ثقيرا | فَقِيرٌ
+amaya opp_7b vc1 -2.46 -5.1 ق>ا | سعبية | سوئ片 | فَقِيرٌ
+amaya opp_7b vc1 -1.55 -12.06 ق>ا | سافية | تابين | فَقِيرٌ
+amaya opp_7b vc1 -1.2 -12.46 ق>ا | سافِيَةٌ | تابين | فَقِيرٌ
+amaya opp_7b up1 -3.09 -6.05 ق>ا | خاكية | تابعا | فَقِيرٌ
+amaya opp_7b vc2 0.85 -1.03 ق>ك | سَكِيرًا | سطير | فَقِيرٌ
+amaya opp_7b vc2 1.49 -1.13 ف>ث | سَقِيرًا | سطير | فَقِيرٌ
+amaya opp_7b vc2 2.62 -0.14 ف>ث | سَقِيرٍ | ستير | فَقِيرٌ
+amaya opp_7b up2 4.86 6.96 ف>ث | فَقِيرُهٍ | ثقيرا | فَقِيرٌ
+amaya opp_7b vc3 0.53 -2.28 ق>ك | سفيهة | سافير | فَقِيرٌ
+amaya opp_7b vc3 0.56 -2.9 ق>ك | سفية | سفير | فَقِيرٌ
+amaya opp_7b vc3 -1.53 -4.51 ق>ا | سافية | سپئة | فَقِيرٌ
+amaya opp_7b up3 1.03 -1.04 ف>ث | سفيع | ففيا | فَقِيرٌ
+== amaya opp_7b own 4.5 155 s
+amaya salam_w5 own 5.5 8.84 ن>م | بِنتم | بِنْ تُنْ | بِنْتٌ
+== amaya salam_w5 own 5.5 5 s
+amaya welcome own -0.82 3.0  | أهلاً وسهلاً | أهلا وسهلا | 
+== amaya welcome own 9 5 s
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l8 vc0 -0.38 -0.92 ل>ن | ثناف | ترجمة نانسي قنقر | ذَالْ
+abubakr l8 vc0 -3.26 -7.22 ل>ن | سنف | اشتركوا في القناة | ذَالْ
+abubakr l8 vc0 0.49 -0.2 ل>ن | أناف | اغف | ذَالْ
+abubakr l8 up0 -1.04 -3.01 ل>ر | غاظ | شكرا | ذَالْ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l8 vc1 -2.37 -4.07 ذ>ز | أزاب | بزرق | ذَالْ
+abubakr l8 vc1 -2.62 -5.82 ذ>ز | أزعت | ترجمة نانسي قنقر | ذَالْ
+abubakr l8 vc1 -3.49 -5.2 ذ>ز | تزعب | ترجمة نانسي قنقر | ذَالْ
+abubakr l8 up1 -2.25 -6.01 ل>ر | نذوب | اغغغ | ذَالْ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l8 vc2 -1.72 -4.44 ل>ر | ناع | هلو | ذَالْ
+abubakr l8 vc2 -1.29 -3.45 ل>ر | سناع | هلو | ذَالْ
+abubakr l8 vc2 -1.5 -4.04 ل>ر | ناع | هلو | ذَالْ
+abubakr l8 up2 -2.11 -3.17 ل>ر | نف | شكرا | ذَالْ
+WARNING:root:Reference mel length is not equal to 2 * reference token length.
+
+abubakr l8 vc3 -2.39 -10.38 ذ>ز | أزوت | اشتركوا في القناة | ذَالْ
+abubakr l8 vc3 -2.88 -6.76 ذ>ز | أزوت | موسيقى | ذَالْ
+abubakr l8 vc3 -2.25 -6.47 ذ>ز | انجب | إذنًا | ذَالْ
+abubakr l8 up3 -1.85 -2.69 ل>ر | تزوز | اغغغ | ذَالْ
+== abubakr l8 vc0 0.49 147 s
