@@ -1,7 +1,7 @@
 """Writes data/sunnahs.json: Sunnahs to bring back, each with its source in the Library (book|section|paragraph)."""
 import json, os
 A = "رضي الله عنه"; F = "رضي الله عنها"; H = "رضي الله عنهما"
-I = lambda id, t, how, why, src, ref, **k: dict(id=id, t=t, how=how, why=why, src=src, ref="t_" + ref, **k)
+I = lambda id, t, how, why, src, ref, **k: dict(id=id, t=t, how=how, why=why, src=src, ref="t_" + ref if ref else "", **k)
 G = [
  ("mis", "Miswak and Scent", [
   I("mis_pray", "Use the miswak before Prayer", "Clean your teeth across, then your tongue. A miswak lasts for weeks if you trim the end.", "The Prophet ﷺ said that if it were not hard on his Ummah, he would have ordered them to use it at every Prayer.", "Abu Dawud, Chapter of the Siwak", "abudawud|24|1"),
@@ -34,6 +34,7 @@ G = [
   I("shoe", "Put your right shoe on first, and take it off last", "Do the same with socks, sleeves and trousers.", "The Prophet ﷺ told us to let the right be the first on and the last off.", "Bukhari 5855", "bukhari|604|1"),
   I("right", "Begin with your right side", "Start with the right when you wash, comb your hair and get dressed.", f"'A'ishah {F} said he ﷺ loved to begin with the right in everything he did.", "Bukhari 168", "bukhari|18|3"),
   I("imamah", "Wear the imamah and let its tail hang", "Wrap it, and let the end fall between your shoulders.", f"Ibn 'Umar {H} said that when the Prophet ﷺ wrapped his imamah, he let it hang between his shoulders.", "Tirmidhi, Chapter on the tail of the imamah", "tirmidhi|1208|0", sex="m"),
+  I("beard", "Let the beard grow to a fist", "Trim the moustache. Hold the beard in your fist, and tidy only what is longer.", f"The Prophet ﷺ told us to let the beard grow and trim the moustache. Ibn 'Umar {H} used to hold his in his fist and trim what was longer.", "Bukhari 5892", "bukhari|607|8", sex="m", note="In the Hanafi school the Sunnah length is one fist, and it is not cut shorter than that (Radd al-Muhtar)."),
   I("kohl", "Use ithmid kohl", "Put it on before bed. Buy a tested, lead-free one, as some kohl sold in shops contains lead.", "The Prophet ﷺ recommended ithmid, and said it clears the sight and makes the lashes grow.", "Tirmidhi, Chapter on kohl", "tirmidhi|1219|0")]),
  ("people", "With People", [
   I("salam", "Give Salam to someone new", "Say it first, whether you know them or not.", "The Prophet ﷺ said that spreading Salam is what makes us love one another.", "Muslim 193", "muslim|20|0"),
@@ -49,6 +50,14 @@ G = [
   I("white", "Fast the three white days", "Fast the 13th, 14th and 15th of the Islamic month. The Islamic calendar in the app shows you when they fall.", f"The Prophet ﷺ told Abu Dharr {A} to fast these three.", "Tirmidhi, Chapter on fasting three days", "tirmidhi|530|1"),
   I("suhur", "Eat Suhur", "Have something before Fajr, even a sip of water.", "The Prophet ﷺ said there is barakah in it.", "Bukhari 1923", "bukhari|202|1"),
   I("dates", "Break your fast with dates", "Have fresh dates if you can, then dried dates, then water. Eat before you pray Maghrib.", f"Anas {A} said this is how he ﷺ broke his fast.", "Abu Dawud, Chapter on what to break the fast with", "abudawud|777|1")]),
+ ("sport", "Sport and Outdoors", [
+  I("sp_archery", "Learn archery", "Book one lesson at a club near you, and take a friend or your children.", f"He ﷺ told some young men to shoot, because their father Isma'il عليه السلام was an archer.", "Bukhari 2899", "bukhari|308|2", sp="archery"),
+  I("sp_ride", "Ride a horse", "Start at a riding school. Groom the horse and feed it before you ride.", "He ﷺ said that good is tied to the forelocks of horses until the Day of Rising.", "Bukhari 2850", "bukhari|303|5", sp="ride"),
+  I("sp_swim", "Learn to swim", "Take lessons with a teacher, and teach your children early.", f"'Umar {A} wrote to the Muslims of Sham and told them to teach their children to swim.", "Musnad Ahmad 323", "", sp="swim"),
+  I("sp_run", "Race your family", "Pick a tree in the park and race to it. Let the little ones have a head start.", f"'A'ishah {F} raced him ﷺ and won. Years later he ﷺ won, and said: \"This one is for that one.\"", "Abu Dawud 2578", "abudawud|905|1", sp="run"),
+  I("sp_wrestle", "Wrestle, and keep your temper", "Learn wrestling, judo or jiu-jitsu at a safe club. Keep away from the face, and shake hands at the end.", f"He ﷺ wrestled Rukanah {A} and put him down. He ﷺ also taught that the strong one is whoever controls himself in anger.", "Abu Dawud 4078; Bukhari 6114", "abudawud|1515|2", sp="wrestle"),
+  I("grow_one", "Plant something that feeds people", "Put one seed in a pot today. A fruit tree is even better, if you have the room.", "He ﷺ said that whatever a person, an animal or a bird eats from a Muslim's planting counts as charity for him.", "Bukhari 2320", "bukhari|246|0", gd="grow"),
+  I("be_kind", "Give water to an animal", "Put out a bowl of clean water for the birds and cats, and change it every day.", "He ﷺ told of a man whom Allah forgave because he gave a thirsty dog water, and said that there is a reward for kindness to every living creature.", "Bukhari 2363", "bukhari|250|0")]),
  ("days", "Friday, Eid and Travel", [
   I("jumuah", "Get ready for Jumu'ah", "Bathe, wear perfume if you are a man going to the masjid, and don't push between people. Stay silent in the khutbah.", "The Prophet ﷺ said that whoever does this is forgiven from one Friday to the next.", "Bukhari 883", "bukhari|91|7"),
   I("fri_salawat", "Send more salawat on Friday", "Set yourself a number on the Salawat page and share it with your family.", "The Prophet ﷺ told us to send many on Friday, because our salawat is shown to him.", "Abu Dawud, Chapter on the virtue of Friday", "abudawud|350|2", go="salawat"),

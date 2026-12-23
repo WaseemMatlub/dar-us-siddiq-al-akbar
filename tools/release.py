@@ -1,3 +1,5 @@
+import sys as _s, pathlib as _p
+_s.path.insert(0,str(_p.Path(__file__).resolve().parent)); import capitals as _c; print('capital letters put right in',_c.run(),'files')
 import gzip as _g, os as _o, json as _j, hashlib as _h
 # the list behind "Save Everything": every lesson, book and sound file with its size
 def _offline():
