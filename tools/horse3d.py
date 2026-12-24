@@ -27,35 +27,35 @@ TOP=C(ZT,[.800,.872,.905,.932,.946,.944,.934,.927,.929,.944,.968,.957,.922,.862,
 def trunk(p):
     z=np.clip(p[...,2],ZT[0],ZT[-1]); t,b,w=TOP(z),BOT(z),WID(z); c=(t+b)/2-.008; h=np.where(p[...,1]>c,t-c,c-b); qy=(p[...,1]-c)/h; up=np.clip(qy,0,1); w=w*(1-.16*up*up); n=2.15; r=(np.abs(p[...,0]/w)**n+np.abs(qy)**n)**(1/n); d=(r-1)*np.minimum(h,w); e=np.abs(p[...,2]-z); return np.where(e>0,np.sqrt(np.maximum(d,0)**2+e*e)+np.minimum(d,0)*0,d)
 # ---- the head, in its own frame: s runs from the poll (0) to the lips (.348), v up towards the forehead
-A0,A1=np.array([0,1.2820,.4640]),np.array([0,1.0126,.7206]); HL=np.linalg.norm(A1-A0); eu=(A1-A0)/HL; KH=1.085; ev=np.array([0,eu[2],-eu[1]])
+A0=np.array([0,1.2900,.4600]); A1=A0+.338*np.array([0,-np.sin(np.radians(54.5)),np.cos(np.radians(54.5))]); HL=np.linalg.norm(A1-A0); eu=(A1-A0)/HL; KH=1.0; ev=np.array([0,eu[2],-eu[1]])
 SH=np.array([-.09,-.03,.06,.15,.25,.34,.43,.52,.61,.70,.79,.87,.93,.975,1.004])*HL
-HT=C(SH,KH*np.array([.018,.044,.060,.0695,.0735,.0705,.0605,.0485,.0395,.0350,.0340,.0350,.0330,.0245,.004])); HB=C(SH,KH*np.array([-.020,-.048,-.072,-.0870,-.0900,-.0830,-.0685,-.0535,-.0435,-.0380,-.0355,-.0365,-.0350,-.0265,-.006])); HW=C(SH,KH*np.array([.020,.042,.053,.0605,.0650,.0650,.0565,.0465,.0385,.0340,.0325,.0345,.0335,.0275,.008]))
+HT=C(SH,[.020,.048,.0660,.0765,.0805,.0780,.0690,.0565,.0468,.0425,.0430,.0452,.0428,.0325,.006]); HB=C(SH,[-.030,-.066,-.0940,-.1080,-.1105,-.1030,-.0850,-.0668,-.0555,-.0495,-.0480,-.0500,-.0485,-.0360,-.010]); HW=C(SH,[.022,.047,.0610,.0710,.0755,.0750,.0685,.0595,.0518,.0470,.0455,.0480,.0468,.0390,.013])
 def skull(p):
     q=p-A0; s=q@eu; v=q@ev; x=p[...,0]; sc=np.clip(s,SH[0],SH[-1]); t,b,w=HT(sc),HB(sc),HW(sc); c=(t+b)/2+.10*(t-b); h=np.where(v>c,t-c,c-b); qy=(v-c)/h; lo=np.clip(-qy,0,1); hi=np.clip(qy,0,1); f=np.clip(s/HL,0,1); w=w*(1-(.34-.14*f)*lo*lo-.10*hi**3); n=2.25; r=(np.abs(x/w)**n+np.abs(qy)**n)**(1/n); d=(r-1)*np.minimum(h,w)*.95; e=np.abs(s-sc); return np.where(e>0,np.sqrt(np.maximum(d,0)**2+e*e),d)
 hp=lambda s,v,x:[x*KH,*(A0+eu*s*HL+ev*v*KH)[1:]]   # a point on the head
-EYE=hp(.345,.0290,.0545)
+EYE=hp(.348,.0285,.0640)
 def head(p):
     h=skull(p)
-    h=smin(h,ell(p,hp(.255,-.030,.0400),[.0215,.056,.050],.76),.020)                                  # the round cheek
-    h=smin(h,ell(p,hp(.250,.0350,.0440),[.0190,.022,.034],.78),.018)                                  # temple
-    h=smin(h,ell(p,hp(.318,.0500,.0480),[.0150,.013,.028],.78),.012)                                  # bone over the eye
-    h=smin(h,cone(p,hp(.40,.0010,.0500),hp(.60,-.0040,.0340),.0085,.0050),.014)                       # the ridge of the face
-    h=cut(h,ell(p,hp(.225,.0540,.0420),[.011,.012,.018],.78),.014)                                    # hollow above the eye
-    h=cut(h,ell(p,hp(.50,-.0270,.0480),[.014,.018,.055],.78),.026)                                    # flat below the ridge
+    h=smin(h,ell(p,hp(.262,-.0480,.0430),[.0270,.0640,.0640]),.018)                                  # the round cheek
+    h=smin(h,ell(p,hp(.250,.0370,.0500),[.0200,.024,.036],.78),.020)                                  # temple
+    h=smin(h,ell(p,hp(.322,.0535,.0540),[.0160,.013,.029],.78),.013)                                  # bone over the eye
+    h=smin(h,cone(p,hp(.42,-.0020,.0615),hp(.64,-.0060,.0460),.0090,.0050),.016)                       # the ridge of the face
+    h=cut(h,ell(p,hp(.225,.0580,.0480),[.010,.011,.018],.78),.016)                                    # hollow above the eye
+    h=cut(h,cone(p,hp(.475,-.0200,.0700),hp(.470,-.0800,.0520),.0065,.0060),.020); h=cut(h,ell(p,hp(.60,-.0300,.0620),[.011,.016,.050],.95),.026)                                    # flat below the ridge
     h=cut(h,ell(p,EYE,[.0225,.0225,.0225]),.007)                                                      # socket
-    h=smin(h,ell(p,hp(.885,.0090,.0275),[.0125,.0165,.0225],.95),.010)                                # nostril, flared
-    h=cut(h,ell(p,hp(.893,.0080,.0385),[.0110,.0072,.0140],1.15),.004)
-    h=smin(h,ell(p,hp(.945,-.0265,0),[.0210,.0135,.0190],.7),.012)                                    # chin
-    m=ell(p,hp(.905,-.0170,.034),[.0100,.0016,.0330],.80); h=cut(h,m,.0035)                              # the line of the mouth
+    h=smin(h,ell(p,hp(.872,.0165,.0375),[.0165,.0215,.0270],1.10),.011)                                # nostril, flared
+    h=cut(h,ell(p,hp(.880,.0165,.0525),[.0150,.0098,.0180],1.35),.005)
+    h=smin(h,ell(p,hp(.915,-.0430,0),[.0285,.0175,.0225],.9),.013)                                    # chin
+    m=ell(p,hp(.905,-.0240,.0450),[.0120,.0018,.0340],.95); h=cut(h,m,.0035)                              # the line of the mouth
     return h
-NK=[[0,.812,.222],[0,.930,.272],[0,1.040,.312],[0,1.142,.348],[0,1.222,.394],[0,1.268,.452]]; NR=[.166,.142,.1160,.0940,.0750,.0620]
+NK=[[0,.812,.222],[0,.932,.262],[0,1.050,.290],[0,1.158,.318],[0,1.242,.364],[0,1.278,.436]]; NR=[.170,.148,.1230,.1010,.0815,.0640]
 def field(P):
     p=P.copy(); p[...,0]=np.abs(p[...,0])
     d=trunk(p)
     d=smin(d,tube(p,[[0,.930,.205],[0,.953,.140],[0,.925,.040]],[.032,.030,.020],.03),.050)            # withers
     d=smin(d,tube(p,NK,NR,.045,.63),.060)                                                              # neck
-    d=smin(d,tube(p,[[.022,1.190,.420],[.044,1.040,.350],[.066,.895,.290]],[.036,.054,.062],.03),.040) # the long muscle down its side
-    d=cut(d,tube(p,[[.044,1.150,.452],[.062,1.010,.410],[.078,.845,.374]],[.006,.010,.012],.02),.026)  # the groove under it
+    d=smin(d,tube(p,[[.026,1.190,.372],[.046,1.045,.322],[.066,.895,.280]],[.038,.056,.064],.03),.040) # the long muscle down its side
+    d=cut(d,tube(p,[[.048,1.110,.398],[.064,.990,.388],[.078,.845,.372]],[.006,.010,.012],.02),.026)  # the groove under it
     # shoulder, breast and elbow
     d=smin(d,ell(p,[.082,.830,.208],[.040,.158,.072],-.50),.036); d=smin(d,ell(p,[.092,.660,.178],[.047,.092,.082],.15),.034); d=smin(d,ell(p,[.080,.722,.312],[.040,.056,.044]),.040); d=smin(d,ell(p,[.040,.690,.345],[.042,.078,.042],.10),.036)
     d=cut(d,tube(p,[[.128,.800,.128],[.140,.700,.108],[.140,.610,.120]],[.007,.009,.006],.02),.030); d=cut(d,cone(p,[.118,.745,.262],[.126,.655,.258],.006,.007),.028)
@@ -63,14 +63,14 @@ def field(P):
     d=smin(d,ell(p,[.066,.838,-.345],[.076,.096,.152],-.12),.040); d=smin(d,ell(p,[.088,.722,-.414],[.068,.174,.108],.10),.040); d=smin(d,ell(p,[.092,.735,-.318],[.052,.115,.092],-.14),.055);  d=smin(d,ell(p,[.062,.645,-.200],[.052,.052,.110],.16),.050)   # stifle, and the fold of skin that joins it to the belly
     d=cut(d,tube(p,[[.146,.835,-.445],[.158,.730,-.420],[.150,.610,-.368]],[.004,.006,.004],.02),.046); d=cut(d,ell(p,[.134,.750,-.205],[.018,.055,.028],-.3),.050)
     d=smin(d,cone(p,[0,.902,-.462],[0,.916,-.492],.026,.016),.030)                                      # root of the tail, carried high
-    d=smin(d,smin(head(p),cone(p,NK[4],[0,1.262,.462],.058,.048,.74),.020),.026)
+    d=smin(d,smin(head(p),cone(p,NK[4],[0,1.268,.456],.062,.052,.74),.018),.018)
     # fore leg
-    f=tube(p,[[.099,.640,.194],[.099,.525,.204],[.096,.372,.234]],[.068,.0560,.0305],.03,.86); f=smin(f,ell(p,[.106,.530,.226],[.026,.078,.030],-.10),.018); f=smin(f,ell(p,[.098,.560,.176],[.034,.060,.030],.12),.022)
+    f=tube(p,[[.099,.640,.194],[.099,.525,.204],[.096,.372,.234]],[.071,.0590,.0310],.03,.86); f=smin(f,ell(p,[.106,.530,.226],[.026,.078,.030],-.10),.018); f=smin(f,ell(p,[.098,.560,.176],[.034,.060,.030],.12),.022)
     f=smin(f,ell(p,[.096,.338,.243],[.0290,.043,.0290]),.014); f=smin(f,ell(p,[.096,.352,.213],[.0125,.020,.0150]),.010)
     f=smin(f,cone(p,[.096,.312,.243],[.096,.140,.239],.0182,.0166),.012); f=smin(f,cone(p,[.096,.318,.216],[.096,.138,.213],.0108,.0118),.010)
     f=smin(f,ell(p,[.096,.120,.234],[.0232,.0265,.0252]),.012); f=smin(f,ell(p,[.096,.120,.211],[.0135,.0150,.0120]),.010); f=smin(f,cone(p,[.096,.106,.240],[.097,.054,.268],.0200,.0262),.012)
     # hind leg
-    g=tube(p,[[.094,.730,-.360],[.100,.625,-.366],[.103,.525,-.382],[.099,.420,-.432]],[.092,.0780,.0540,.0315],.06,.84); g=smin(g,ell(p,[.108,.525,-.360],[.028,.075,.032],-.62),.026); g=smin(g,cone(p,[.098,.434,-.490],[.102,.570,-.412],.0092,.026),.014)
+    g=tube(p,[[.094,.730,-.360],[.100,.625,-.366],[.103,.525,-.382],[.099,.420,-.432]],[.094,.0800,.0580,.0320],.06,.84); g=smin(g,ell(p,[.108,.525,-.360],[.028,.075,.032],-.62),.026); g=smin(g,cone(p,[.098,.434,-.490],[.102,.570,-.412],.0092,.026),.014)
     g=smin(g,cone(p,[.099,.455,-.466],[.102,.560,-.392],.0150,.0360,.62),.020); g=smin(g,ell(p,[.098,.368,-.452],[.0255,.050,.0290],-.10),.014); g=smin(g,cone(p,[.098,.375,-.468],[.098,.432,-.490],.0190,.0128),.012)
     g=smin(g,cone(p,[.097,.330,-.451],[.097,.142,-.429],.0205,.0180),.012); g=smin(g,cone(p,[.097,.345,-.481],[.097,.140,-.456],.0115,.0122),.010)
     g=smin(g,ell(p,[.097,.121,-.429],[.0240,.0275,.0262]),.012); g=smin(g,ell(p,[.097,.122,-.453],[.0140,.0155,.0125]),.010); g=smin(g,cone(p,[.097,.108,-.423],[.097,.054,-.394],.0205,.0266),.012)
@@ -103,7 +103,7 @@ if __name__=='__main__':
     N=len(v); I=np.concatenate([t[:,0],t[:,1],t[:,2],t[:,1],t[:,2],t[:,0]]); J=np.concatenate([t[:,1],t[:,2],t[:,0],t[:,0],t[:,1],t[:,2]]); A=sp.coo_matrix((np.ones(len(I)),(I,J)),(N,N)).tocsr(); A.data[:]=1; el=np.linalg.norm(v[I]-v[J],axis=1).mean(); L=sp.diags(np.asarray(A.sum(1)).ravel())-A; A=sp.diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A
     # how much each bone moves each point: every bone warms the skin nearest to it and the warmth spreads, so that nothing creases or tears
     def seg(p,a,b): a=np.array(a,float); b=np.array(b,float); ab=b-a; h=np.clip(((p-a)@ab)/(ab@ab),0,1); return np.linalg.norm(p-a-h[:,None]*ab,axis=1)
-    D=np.full((N,15),9.); D[:,0]=np.maximum(np.minimum(seg(v,[0,.80,-.40],[0,.79,.16]),seg(v,[0,.70,-.12],[0,.70,.20]))-.085,.012); D[:,1]=np.maximum(seg(v,[0,.96,.285],[0,1.18,.365])-.030,.012); D[:,2]=np.maximum(seg(v,[0,1.258,.480],[0,1.03,.700])-.020,.010)
+    D=np.full((N,15),9.); D[:,0]=np.maximum(np.minimum(seg(v,[0,.80,-.40],[0,.79,.16]),seg(v,[0,.70,-.12],[0,.70,.20]))-.085,.012); D[:,1]=np.maximum(seg(v,[0,.96,.275],[0,1.19,.335])-.030,.012); D[:,2]=np.maximum(seg(v,[0,1.255,.468],[0,1.05,.630])-.020,.010)
     for c in range(4):
         fore=c<2; sx=-1 if c%2==0 else 1; a,kp,fp=[np.array(q)*np.array([sx,1,1]) for q in ((FS,FK,FF) if fore else (HS,HK2,HF))]; own=np.where(v[:,0]*sx>-.004,0,9.); hoof=np.array([sx*.097,.045,.268 if fore else -.392])
         up=(a*.55+kp*.45) if fore else np.array([sx*.100,.640,-.330]); D[:,3+3*c]=np.maximum(np.minimum(seg(v,up,kp),9 if fore else seg(v,[sx*.098,.68,-.375],up)+.010)-.012,.006)+own; D[:,4+3*c]=np.maximum(seg(v,kp,fp)-.012,.004)+own; D[:,5+3*c]=np.maximum(seg(v,fp,hoof)-.012,.004)+own
@@ -123,4 +123,5 @@ if __name__=='__main__':
     for i in range(NC):
         f=i/(NC-1)*(len(Pn)-1); k=min(len(Pn)-2,int(f)); a,b=Pn[k],Pn[k+1]; c=a+(b-a)*(f-k); tn=b-a; tn/=np.linalg.norm(tn); dv=np.array([[0,tn[2],-tn[1]]]); r=ray(c,dv,.30)[0]; cr.append(list(c+dv[0]*r)+list(dv[0]))
     raw+=np.clip(np.round(np.concatenate([np.array(bt).ravel(),np.array(ht).ravel(),np.array(cr).ravel()])/1.5*32767),-32767,32767).astype('<i2').tobytes(); open(OUT,'wb').write(raw)
-    import gzip; print('light',N,len(t),'size',len(raw)//1024,'KB, zipped',len(gzip.compress(raw))//1024,'KB','eye',np.round(EYE,4),'nostril',np.round(hp(.893,.0080,.0385),4),'ear',np.round(hp(-.01,.041,.0285),4),'lock',[np.round(hp(a,b,0)[1:],4).tolist() for a,b in ((-.02,.044),(.06,.066),(.20,.081),(.36,.080),(.50,.066))])
+    import gzip; print('light',N,len(t),'size',len(raw)//1024,'KB, zipped',len(gzip.compress(raw))//1024,'KB')
+    import json; f4=lambda q:[round(float(x),4) for x in q]; json.dump({'A0':f4(A0),'A1':f4(A1),'piv':[0,1.248,.432],'eye':f4(hp(.348,.0285,.0588)),'nos':f4(hp(.880,.0165,.0500)),'ear':f4(hp(-.035,.030,.0320)),'lock':[f4(hp(a,b,0)[1:]) for a,b in ((-.045,.030),(-.02,.060),(.12,.083),(.28,.092),(.44,.082))]},open(OUT+'.json','w')); print(open(OUT+'.json').read())
