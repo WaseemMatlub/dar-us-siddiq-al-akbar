@@ -40,6 +40,14 @@ PLAN = {
  "t_ajurrum":("page","chestnut",1), "t_nahwmir":("tooled","tan",0), "t_azhari":("medallion","chestnut",1), "t_miatamil":("marble","tan",0), "t_hidayatnahw":("shamsa","slate",0), "t_mukhtar":("opus","tan",0), "t_qatr":("mihrab","tan",2), "t_kafiya":("tile","navy",1), "t_maqamat":("page","umber",2), "t_maqayis":("girih","umber",0), "t_lubb":("band","tan",2), "t_mughni":("medallion","umber",3), "t_mukhtasar":("marble","teal",1), "t_talkhis":("shamsa","crimson",1), "t_alfiyya":("opus","royal",1),
  # lesson books
  "signs":("mihrab","black",0), "w_verbs1":("page","tan",1), "w_quran":("shamsa","emerald",0), "juz_amma":("medallion","royal",1), "irab":("tile","chestnut",0),
+ # added 24 December 2026: the other three schools, and more of every subject
+ "t_safina":("shamsa","teal",1), "t_abushuja":("page","royal",2), "t_hadramiyya":("tile","teal",1), "t_fath_qarib":("opus","royal",2), "t_umdat_salik":("mihrab","bottle",1), "t_muhadhdhab":("girih","navy",1), "t_umm_shafii":("tooled","midnight",0),
+ "t_akhdari":("medallion","olive",1), "t_qawanin":("tile","forest",1), "t_khalil":("shamsa","green",1), "t_bidayat_mujtahid":("opus","forest",1), "t_mudawwana":("band","olive",1),
+ "t_akhsar":("mihrab","plum",1), "t_dalil_talib":("girih","plum",1), "t_zad_mustaqni":("medallion","wine",2), "t_khiraqi":("page","wine",0), "t_kafi":("opus","plum",0), "t_tuhfat_muluk":("page","emerald",1), "t_lubab":("band","crimson",2),
+ "t_waraqat":("tile","slate",1), "t_mahalli_waraqat":("medallion","slate",1), "t_luma":("shamsa","slate",2), "t_rawda":("opus","slate",1), "t_risala_shafii":("medallion","indigo",2), "t_kashf_asrar":("band","midnight",1),
+ "t_luma_ashari":("page","navy",2), "t_farq":("tooled","bottle",1), "t_tabyin_kadhib":("tile","navy",2), "t_tawhid_maturidi":("medallion","bottle",3), "t_mawaqif":("opus","teal",2),
+ "t_mustarshidin":("tile","olive",2), "t_tabaqat_sufiyya":("shamsa","forest",1), "t_qawaid_tasawwuf":("girih","forest",2), "t_manazil":("band","green",2), "t_mishkat_anwar":("mihrab","royal",2), "t_awarif":("page","olive",2), "t_sirr_asrar":("medallion","black",1),
+ "t_durra":("mihrab","teal",2), "t_tayyiba":("opus","indigo",1), "t_itqan":("girih","teal",2), "t_tadrib":("page","crimson",2), "t_ibnaqil":("tile","tan",1), "t_khasais_kubra":("marble","emerald",1), "t_mawahib":("medallion","green",2), "t_saadat_darayn":("shamsa","emerald",2),
  # Mantiq
  "t_isaghuji":("girih","indigo",2), "t_tarifat":("page","indigo",1),
 }
