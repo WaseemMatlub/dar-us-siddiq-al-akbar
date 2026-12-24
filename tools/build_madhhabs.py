@@ -16,6 +16,10 @@ B = {
  "waraqat": ("waraqat@Shamela0006297-ara1", {}), "mahalli_waraqat": ("mahalli_waraqat@Shamela0021547-ara1", {}), "luma": ("luma@Shamela0008536-ara1", {"in": 1}), "rawda": ("rawda@ShamAY0034197-ara1", {"fasl": 1}), "risala_shafii": ("risala_shafii@LAL2013020402-ara2", {}),
  "mawaqif": ("mawaqif@ShamAY0033881-ara1", {}), "farq": ("farq@Shamela0006520-ara1", {"fasl": 1}), "tabyin_kadhib": ("tabyin_kadhib@Shamela0006549-ara1", {}), "durra": ("durra@Shamela0007749-ara1", {"verse": 1}), "tayyiba": ("tayyiba@Shamela0007795-ara1", {"verse": 1}),
  "itqan": ("itqan@Shamela0011728-ara1", {"fasl": 1}), "tadrib": ("tadrib@ShamAY0034038-ara1", {}), "ibnaqil": ("ibnaqil@Shamela0009904-ara1", {"drop": ["مقدمة الطبعة الثانية"]}), "kashf_asrar": ("kashf_asrar@Shamela0009062-ara1", {"skip": ["كشف الأسرار"]}), "awarif": ("awarif@Shamela0033122-ara1", {}), "mawahib": ("mawahib@Shamela0023685-ara1", {"fasl": 1}),
+ # the second group: classical books of Tasawwuf and creed, and the great reference of each school
+ "mustarshidin": ("mustarshidin@Shamela0006871-ara1", {"name": "رسالة المسترشدين"}), "tabaqat_sufiyya": ("tabaqat_sufiyya@Shamela0006686BK1-ara1", {}), "qawaid_tasawwuf": ("qawaid_tasawwuf@IAC00128-ara1", {}), "mishkat_anwar": ("mishkat_anwar@Shamela0012421-ara1", {"start": "مقدمة"}), "manazil": ("manazil@Shamela0006876-ara1", {}),
+ "saadat_darayn": ("saadat_darayn@IAC00118-ara1", {}), "tawhid_maturidi": ("tawhid_maturidi@Shamela0006365-ara1", {}), "luma_ashari": ("luma_ashari@Rafed0003452-ara1", {}), "khasais_kubra": ("khasais_kubra@Shamela0006590-ara1", {}),
+ "kafi": ("kafi@Shamela0021731-ara1", {"in": 1}), "umm": ("umm@Shamela0001655-ara1", {}), "mudawwana": ("mudawwana@Shamela0000587-ara1", {}),
 }
 def clean(f):
     t = open(f"{RAW}/{f}.txt", encoding="utf-8", errors="ignore").read().split("#META#Header#End#", 1)[-1]
@@ -26,7 +30,7 @@ def clean(f):
     t = re.sub(r"\n# *\ue000 *(?=\n)", "\ue000", t)                                       # a line that is only a page number
     t = re.sub(r"([^.؟!»\"”:}\])﴾\s\ue000])\s*\ue000[\s\ue000]*\n# (?![\"(\[]?\s*(?:فصل|باب|كتاب)\b)", r"\1 ", t)
     t = re.sub(r"\s*=\s*(كتاب[^=\n]{2,60}?)\s*=\s*", r"\n### | \1\n# ", t); t = re.sub(r"(?<!\n)(### \|)", r"\n\1", t); t = re.sub(r"### \|+ AUTO\s*\n(?=### )", "", t)
-    t = t.replace("\ue000", " "); t = re.sub(r"</?[a-zA-Z][^>]*>|&[a-z]+;", " ", t); t = re.sub(r"\(?¬\s*\d+\)?|\^+|\$", " ", t)
+    t = t.replace("\ue000", " "); t = re.sub(r"</?[a-zA-Z][^>]*>|&[a-z]+;", " ", t); t = re.sub(r"\(?¬\s*\d+\)?|\^+|(?<!### )(?<!\$)\$", " ", t)
     return t
 def line_(p):
     p = re.sub(rf"(?<=[{A}\"»)])\s?[\(\[]?\d{{1,3}}[\)\]]?(?=[\s.،,؛:\"»)]|$)(?!\s*[-:–]\s*[{A}])", "", p)     # the editor's note numbers
@@ -53,7 +57,11 @@ def build(book):
         if kit and kit != h and lvl > 1: cur["parent"] = kit
         secs.append(cur)
     for ln in clean(f).split("\n"):
-        ln = ln.strip(); m = re.match(r"^#?\s*### (\|+)\s*(.*)$", ln)
+        ln = ln.strip(); m = re.match(r"^#?\s*### (\|+|\$+)\s*(.*)$", ln)
+        if m and m[1][0] == "$":                                                          # one man's life in a book of lives
+            h = head(re.sub(r"^\s*\d*\s*[-–]?\s*و?منهم\s*", "", m[2])); w = h.split(); new(" ".join(w[:9]), 2)
+            if len(w) > 9: lead = h
+            continue
         if m:
             h = head(m[2]); auto = "AUTO" in m[2]; off = False
             if lead: (cur or new("مقدمة", 1) or cur)["p"].append(lead); lead = ""
@@ -77,6 +85,9 @@ def build(book):
         if cur is None: new("مقدمة", 1)
         cur["p"] += cut(p) if not o.get("verse") else [p]
     secs = [s for s in secs if s["p"]]
+    if o.get("start"): secs = secs[next(k for k, s in enumerate(secs) if s["h"] == o["start"]):]
+    if o.get("name") and len(secs) == 1: secs[0]["h"] = o["name"]
+    for s in secs: s["h"] = re.sub("^ف صل$", "فصل", s["h"])
     C.write(book, C.paginate(secs)); return secs
 if __name__ == "__main__":
     for b in ONLY or B:
