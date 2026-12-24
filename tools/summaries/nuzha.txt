@@ -1,0 +1,72 @@
+0|Why this book was written|Ibn Hajar tells how scholars wrote about the rules of Hadith, one after the other, until Ibn al-Salah. Friends asked him for a short book. He wrote Nukhbat al-Fikar, a few pages, and then explained it himself. This is that explanation.
+1|What is a report?|For the scholars of Hadith, a report (Khabar) and a Hadith are nearly the same. A report reaches us through one chain or through many. By this we divide it.
+2|Chain and text|The chain (Isnad) is the people who passed it on. The text (Matn) is what comes at the end of the chain.
+3|Mutawatir: from very many people|So many people passed it on, in every generation, that they can't all have agreed on a lie. No fixed number is needed. And it must go back to something that somebody saw or heard. Such a report gives certain knowledge.
+4|Mashhur: well known|At least three people pass it on at every step, but not enough to be Mutawatir. In daily speech people also call something "well known" that everybody repeats, even if it has no chain at all.
+5|'Aziz: from two|At no step are there fewer than two people. A Hadith doesn't need this to be Sahih.
+6|Gharib: from one|At some step only one person passes it on.
+7|Single reports|Every report that isn't Mutawatir is called Ahad, even if two or three people pass it on. Some of them are accepted, and others are not.
+8|Accepted or not?|A Mutawatir report is always accepted. For the others we must look at the people in the chain. If they are truthful, we act on the report. If they lied, we leave it. If we don't know, we wait.
+9|Single reports with strong signs|Some single reports are so well supported that they give knowledge too. Such are the Hadith in both al-Bukhari and Muslim, as both were masters, and the scholars have accepted their books.
+10|A well-known Hadith with several sound chains|If it reaches us in several separate ways, without weak people or hidden faults, it also gives this kind of knowledge.
+11|A chain of great Imams|Ahmad heard it from al-Shafi'i, and he from Malik, and somebody else passes it on beside each of them. Whoever knows these men doesn't doubt it.
+12|Alone at the beginning, or later|If one Tabi'i alone passes it on from the Companion, it is Gharib Mutlaq, or Fard. If somebody is alone only later in the chain, it is Gharib Nisbi.
+13|Sahih by itself|An upright person who remembers exactly passes it on. The chain has no gap, there is no hidden fault, and it doesn't go against something stronger.
+14|What the conditions of Sahih mean|Upright ('Adl): he keeps away from great sins and bad behaviour. Exact (Dabit): he keeps it in his heart or in his book, and can repeat it as he heard it. Not all Sahih Hadith are equally strong. The strongest are those in both al-Bukhari and Muslim.
+15|Hasan by itself|It has all of this, but somebody in the chain remembers a little less exactly. If it comes in several ways, it rises to Sahih. We act on both.
+16|Shadhdh: against something stronger|A trustworthy person says something different from people who are more reliable than he is, or who are more in number.
+17|Munkar: weak, and against the reliable|A weak person says something that goes against trustworthy people. The other version is called Ma'ruf.
+18|Looking for support|If somebody else passes on the same from the same teacher, this is a Mutabi'. If another Companion tells of something like it, this is a Shahid. The search for them is called I'tibar.
+19|When two Hadith seem to clash|1. Join them, if you can. 2. If you can't, find out which one is later: it replaces the earlier (Naskh). 3. If you don't know that, see which one is stronger. 4. If nothing helps, wait.
+20|Gaps in the chain|Mu'allaq: the beginning is missing, on the author's side. Mursal: a Tabi'i says "the Prophet ﷺ said". Mu'dal: two people in a row are missing. Munqati': one is missing, or several in different places.
+21|Hidden gaps: Tadlis|Somebody says "from" about a man whom he has met, but from whom he didn't hear this Hadith. So it looks as if he had heard it. If the two lived at the same time but never met, it is a hidden Mursal.
+22|Ten reasons to doubt a person|Five concern his honesty, and five his memory. The list goes from the worst to the lightest.
+23|Lying about him ﷺ|The worst is to make up a Hadith. It is called Mawdu'. The Prophet ﷺ said that whoever lies about him on purpose should take his place in the Fire. Next comes somebody who is suspected of lying. His Hadith is Matruk (left).
+24|Bad mistakes, carelessness, open sin|If somebody makes very bad mistakes, is very careless, or sins openly, some call his Hadith Munkar.
+25|Hidden faults ('Illah)|He is trustworthy, but he made a slip that nobody notices. Only a few masters can find it, by comparing all the chains. This is the deepest and hardest part of the science.
+26|When he differs from others|What did he change? By this we get the names of the next kinds.
+27|Mudraj: something was put in|Words of somebody in the chain got mixed into the Hadith, or two chains into one. We know it from another version that keeps them apart.
+28|Maqlub: turned round|Names or words have changed places, such as "Murrah ibn Ka'b" for "Ka'b ibn Murrah".
+29|One name too many|A name was added to a chain that was already complete.
+30|Mudtarib: unsteady|It is told in different ways, all equally strong, and nobody can say which is right.
+31|Misread letters|If only the dots are wrong, it is called Musahhaf. If the shape is wrong, it is Muharraf.
+32|May we shorten a Hadith, or tell it in our own words?|Only a scholar may, who knows what the words mean and what would change the meaning. It is best to pass it on word for word.
+33|Rare words|Some books explain the rare words in the Hadith, such as the one by Abu 'Ubayd, and al-Nihayah by Ibn al-Athir.
+34|Difficult meanings|Other books explain Hadith that are hard to understand, such as those of al-Tahawi and al-Khattabi.
+35|People we don't know|One person may have many names, and is called now by this and now by that one. Or he passed on very little. If he isn't named at all, he is Mubham. If only one person tells from him, he is Majhul.
+36|People of wrong beliefs|Somebody may hold a wrong belief and still be truthful. Many scholars accept his Hadith if he doesn't call people to that belief, and if the Hadith doesn't support it.
+37|A bad memory|His mistakes are about as many as what he gets right.
+38|When memory fails in old age|What he told before that is accepted. What he told afterwards isn't. If we don't know when he told it, we wait.
+39|Weak Hadith that support each other|If the reason is only a weak memory or a small gap, and another chain says the same, the Hadith becomes Hasan through this support.
+40|Marfu': his ﷺ words|A Companion says: "I heard the Prophet ﷺ say…"
+41|His ﷺ deeds|A Companion says: "I saw the Prophet ﷺ do…"
+42|What he ﷺ allowed|Something was done in front of him ﷺ, and he ﷺ didn't forbid it.
+43|Words that must come from him ﷺ|A Companion says something that nobody could know by thinking, such as what will happen on the Last Day. So he must have heard it from the Prophet ﷺ.
+44|Deeds that must come from him ﷺ|A Companion does something that he can't have worked out himself.
+45|"We used to do this in his ﷺ time"|This counts as going back to him ﷺ too, because he ﷺ would have known of it. The same is true of "the Sunnah is…" and "we were told to…".
+46|Who is a Companion?|Whoever met the Prophet ﷺ, believed in him, and died as a Muslim. Even if he met him ﷺ only for a moment.
+47|Whose words are they?|Marfu' goes back to the Prophet ﷺ, and Mawquf to a Companion.
+48|Maqtu'|It goes back to a Tabi'i, or to somebody after him. Don't mix it up with Munqati', which speaks of a gap in the chain.
+49|Who is a Tabi'i?|Whoever met a Companion. Musnad is what a Companion passes on from the Prophet ﷺ with a chain that seems to have no gap.
+50|Short chains|The fewer people there are between you and the Prophet ﷺ, the better, as each of them could make a mistake. This is called 'Uluww.
+51|When a longer chain is better|If its people are more reliable or better scholars, the longer chain is better. Here come the kinds of closeness to the authors of the famous books.
+52|Long chains, and friends of the same age|If two people of the same age tell from each other, it is Mudabbaj. Sometimes a father even tells from his son, or a teacher from his student.
+53|First and last|Two students heard from the same teacher, and one of them died long before the other. Sometimes there are 150 years between them.
+54|"I heard", "he told us"|Each word has its place. "I heard" and "he told me" are for what the teacher read out. "He informed me" is for what the student read out to the teacher.
+55|Musalsal: all in the same way|Everybody in the chain says the same words or does the same thing when he passes the Hadith on.
+56|"From" somebody of the same time|It counts as heard if the two are known to have met, even once. This is what al-Bukhari holds.
+57|By letter, and by handing over a book|A teacher may write to a student, or give him his book and allow him to pass it on.
+58|Finding a book|If you find a Hadith in a man's own handwriting, you say: "I found in the writing of…" You can't say "he told me", unless he allowed you.
+59|Same name, different people|Two men may have the same name and the same father's name. You must know which one it is.
+60|Names written alike, read differently|Without vowels and dots many names look the same, such as Sallam and Salam.
+61|Alike in both ways|The two kinds together: one name is the same, and the other only looks the same.
+62|Generations|Scholars know when each person lived and died, and where. So they can tell if two of them could have met.
+63|Words that praise or blame|"The most trustworthy of people" is the highest praise, and "the greatest liar" the worst blame. Only somebody who knows the reasons, and fears Allah, may judge others.
+64|Names and nicknames|Some are known by their name, and others by their Kunyah, such as Abu…. If you know both, you don't take one man for two.
+65|When the teacher and the student have the same name|This too can confuse a reader. Ibn Hajar says that nobody had written about it.
+66|Books about the people|Some collect all of them, others only the trustworthy, or only the weak.
+67|Kunyahs and nicknames|Some nicknames come from a trade or from something about the body, such as al-A'mash, "the weak-eyed".
+68|Where they come from|Names of tribes, towns and trades. They don't always mean what you think.
+69|How teacher and student should behave|Both need a sincere intention and good character. The teacher sits calmly and doesn't teach where somebody better is. The student respects his teacher, doesn't tire him, and shares what he learns.
+70|How old must you be?|A child may listen as soon as he understands. He may pass it on when he is ready for it.
+71|Writing, comparing, travelling|Write clearly, with the vowels. Compare your copy with your teacher's. First learn what the scholars of your own town have, then travel. This is how the Hadith were kept safe for us.
