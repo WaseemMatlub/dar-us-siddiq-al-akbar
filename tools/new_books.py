@@ -83,7 +83,7 @@ def rows():
     s = s[:i] + L.rstrip(",\n") + ",\n" + new.rstrip("\n") + s[j:]
     m = re.search(r"const META = (\{.*?\});", s); M = json.loads(m[1])
     for b in have:
-        D = json.load(open(f"data/texts/{b}.json", encoding="utf-8")); M["texts"][b] = len(D["sections"]); M["textsEn"][b] = bool(any(x.get("en") for x in D["sections"]) or D.get("bilingual")); M["textsAudio"][b] = False
+        D = json.load(open(f"data/texts/{b}.json", encoding="utf-8")); M["texts"][b] = len(D["sections"]); M["textsEn"][b] = bool(any(x.get("en") for x in D["sections"]) or D.get("bilingual")); M["textsAudio"][b] = False; M.setdefault("kb", {}).pop(b, None); M["kb"].update({} if os.path.isdir(f"data/texts/{b}") else {b: max(1, os.path.getsize(f"data/texts/{b}.json") // 1024)})
     for f in glob.glob("data/lines/*.json"): M["lines"][os.path.basename(f)[:-5]] = len(json.load(open(f, encoding="utf-8")))
     s = s[:m.start(1)] + json.dumps(M, ensure_ascii=False) + s[m.end(1):]
     sch = {"t_risala_m": "Maliki", "t_minhaj": "Shafi'i", "t_umda": "Hanbali", **{"t_" + b: B[b][8] for b in have if B[b][8]}}
