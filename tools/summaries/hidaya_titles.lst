@@ -1,0 +1,457 @@
+# number | Arabic heading (only where the import lost it) | English title
+0||Introduction
+1|كِتَابُ الطَّهَارَاتِ|Wudu: what is Fard and what is Sunnah
+2||What breaks Wudu
+3||Ghusl
+4|بَابُ الْمَاءِ الَّذِي يَجُوزُ بِهِ الْوُضُوءُ وَمَا لَا يَجُوزُ|Which water you may use for Wudu
+5||Wells
+6||Water that an animal has drunk from
+7||Tayammum
+8||Wiping over leather socks (Khuffs)
+9|بَابُ الْحَيْضِ وَالِاسْتِحَاضَةِ|Menstruation and other bleeding
+10||A woman whose bleeding doesn't stop
+11||Bleeding after a birth (Nifas)
+12|بَابُ الْأَنْجَاسِ وَتَطْهِيرِهَا|Impurities, and how to clean them
+13||Cleaning yourself after the toilet (Istinja')
+14|بَابُ الْمَوَاقِيتِ|The times of the five Prayers
+15|فَصْلٌ فِي الْأَوْقَاتِ الْمُسْتَحَبَّةِ|The best time for each Prayer
+16||Times when you shouldn't pray
+17||The Adhan
+18||What must be ready before the Prayer
+19|بَابُ صِفَةِ الصَّلَاةِ|How the Prayer is done
+20|بَابُ صِفَةِ الصَّلَاةِ|How the Prayer is done
+21|بَابُ صِفَةِ الصَّلَاةِ|How the Prayer is done
+22|بَابُ صِفَةِ الصَّلَاةِ|How the Prayer is done
+23||How much Qur'an to recite in each Prayer
+24||Leading the Prayer
+25||When your Wudu breaks in the Prayer
+26|بَابُ مَا يُفْسِدُ الصَّلَاةَ وَمَا يُكْرَهُ فِيهَا|What breaks the Prayer, and what is Makruh in it
+27|فَصْلٌ فِي مَكْرُوهَاتِ الصَّلَاةِ|What is Makruh in the Prayer
+28|فَصْلٌ فِي آدَابِ الْخَلَاءِ وَالْمَسْجِدِ|Respect for the Qiblah and the Masjid
+29||Witr
+30|بَابُ النَّوَافِلِ|Voluntary Prayers
+31||Reciting in the Fard and the voluntary Prayers
+32||Tarawih
+33||Joining a Fard Prayer that has begun
+34||Making up missed Prayers
+35||Sujud al-Sahw: making up for a slip
+36||The Prayer of the sick
+37||Sujud al-Tilawah: the prostration of recitation
+38||The traveller's Prayer
+39||The Jumu'ah Prayer
+40|بَابُ صَلَاةِ الْعِيدَيْنِ|The Prayer of the two Eids
+41||The Takbirs of the days of Eid al-Adha
+42||The Prayer at an eclipse
+43||The Prayer for rain
+44||The Prayer in time of danger
+45|بَابُ الْجَنَائِزِ|When somebody is dying
+46||Washing the dead
+47||The Kafan
+48||The Janazah Prayer
+49||Carrying the dead to the grave
+50||The burial
+51||The martyr
+52||Praying inside the Ka'bah
+53|كِتَابُ الزَّكَاةِ|Zakat: who must pay it
+54||Zakat on camels
+55||Zakat on cattle
+56||Zakat on sheep and goats
+57||Zakat on horses
+58|فَصْلٌ فِي الْفُصْلَانِ وَالْحُمْلَانِ|Zakat on young animals, and other cases
+59||Zakat on silver
+60||Zakat on gold
+61||Zakat on trade goods
+62||Paying the collector on the road
+63||Mines and buried treasure
+64||Zakat on crops and fruit
+65||Who may be given Zakat, and who may not
+66|بَابُ صَدَقَةِ الْفِطْرِ|Zakat al-Fitr
+67||How much Zakat al-Fitr is, and when to give it
+68|كِتَابُ الصَّوْمِ|Fasting: its kinds and the intention
+69||Seeing the new moon
+70|بَابُ مَا يُوجِبُ الْقَضَاءَ وَالْكَفَّارَةَ|What breaks the fast, and what to do then
+71|فَصْلٌ فِيمَنْ كَانَ مَرِيضًا فِي رَمَضَانَ|Illness, travel and other reasons not to fast
+72|فَصْلٌ فِيمَنْ كَانَ مَرِيضًا فِي رَمَضَانَ|Illness, travel and other reasons not to fast
+73||Fasts you promised Allah
+74||I'tikaf
+75|كِتَابُ الْحَجِّ|Hajj: who must go
+76||The Miqats: where Ihram begins
+77|بَابُ الْإِحْرَامِ|Ihram, and how Hajj is done
+78|بَابُ الْإِحْرَامِ|How Hajj is done: Tawaf and Sa'y
+79|بَابُ الْإِحْرَامِ|How Hajj is done: 'Arafat and Muzdalifah
+80|بَابُ الْإِحْرَامِ|How Hajj is done: Mina and Tawaf al-Ziyarah
+81|بَابُ الْإِحْرَامِ|How Hajj is done: the stoning and the farewell Tawaf
+82|فَصْلٌ فِيمَنْ لَمْ يَدْخُلْ مَكَّةَ|Going straight to 'Arafat, and what is different for women
+83||Qiran: Hajj and 'Umrah together
+84||Tamattu': 'Umrah and then Hajj
+85|بَابُ الْجِنَايَاتِ|Mistakes in Ihram: perfume, clothes, hair and nails
+86|فَصْلٌ فِي الْجِمَاعِ وَدَوَاعِيهِ|Mistakes in Ihram: marital relations
+87|فَصْلٌ فِي الطَّوَافِ بِغَيْرِ طَهَارَةٍ|Mistakes in Tawaf, Sa'y and the stoning
+88||Hunting in Ihram
+89||Hunting in Ihram
+90||Hunting in Ihram
+91||Crossing the Miqat without Ihram
+92||Adding one Ihram to another
+93||When something stops a pilgrim
+94||Missing the Hajj
+95||Hajj for somebody else
+96||The animal sacrificed in Hajj (Hady)
+97|مَسَائِلُ مَنْثُورَةٌ|Hajj: different questions
+98|كِتَابُ النِّكَاحِ|Marriage: the offer, the acceptance and the witnesses
+99||Those a person can't marry
+100||Those a person can't marry
+101|بَابٌ فِي الْأَوْلِيَاءِ وَالْأَكْفَاءِ|The guardian (Wali)
+102|بَابٌ فِي الْأَوْلِيَاءِ وَالْأَكْفَاءِ|The guardian (Wali)
+103||A suitable match
+104||Marrying through somebody else
+105|بَابُ الْمَهْرِ|The Mahr
+106|بَابُ الْمَهْرِ|The Mahr
+107|بَابُ الْمَهْرِ|The Mahr
+108|بَابُ الْمَهْرِ|The Mahr
+109|فَصْلٌ فِي مَهْرِ الْكُفَّارِ|The Mahr of non-Muslims
+110||Marriages of slaves
+111||Marriages of non-Muslims
+112||Fairness between wives
+113|كِتَابُ الرَّضَاعِ|Milk relations (Rada')
+114|بَابُ طَلَاقِ السُّنَّةِ|Divorce in the right way
+115|فَصْلٌ فِيمَنْ يَقَعُ طَلَاقُهُ|Whose divorce counts
+116|بَابُ إِيقَاعِ الطَّلَاقِ|Words of divorce
+117||A divorce with a time
+118|فَصْلٌ فِي إِضَافَةِ الطَّلَاقِ إِلَى الْمَرْأَةِ|Saying it about oneself, and other cases
+119||Counting with the fingers, and describing the divorce
+120||Divorce before living together
+121||"Choose": letting the wife decide
+122||"It is in your hands": letting the wife decide
+123||"If you wish": letting the wife decide
+124|بَابُ الْأَيْمَانِ فِي الطَّلَاقِ|Divorce with a condition
+125||Saying "if Allah wills"
+126||Divorce in a last illness
+127|بَابُ الرَّجْعَةِ|Taking a wife back (Raj'ah)
+128||After a third divorce
+129||Swearing to stay away from one's wife (Ila')
+130||Khul': the wife gives something back to end the marriage
+131|بَابُ الظِّهَارِ|Zihar: calling one's wife "like my mother"
+132||The Kaffarah of Zihar
+133||Li'an: when a husband accuses his wife
+134||When a husband can't live as a husband
+135||The waiting period ('Iddah)
+136|فَصْلٌ فِي الْحِدَادِ|Mourning a husband
+137||Who a child belongs to
+138||Who brings up the child
+139|فَصْلٌ فِي خُرُوجِ الْمُطَلَّقَةِ بِوَلَدِهَا|Moving away with the child
+140|بَابُ النَّفَقَةِ|Paying for the wife (Nafaqah)
+141|فَصْلٌ فِي السُّكْنَى|A home for the wife
+142|فَصْلٌ فِي نَفَقَةِ الْمُطَلَّقَةِ|Paying for a divorced wife during her 'Iddah
+143|فَصْلٌ فِي نَفَقَةِ الْأَوْلَادِ|Paying for the children
+144|فَصْلٌ فِي نَفَقَةِ الْوَالِدَيْنِ وَالْأَقَارِبِ|Paying for parents and relatives
+145|فَصْلٌ فِي نَفَقَةِ الْمَمَالِيكِ|Looking after servants and animals
+146|كِتَابُ الْعَتَاقِ|Setting slaves free
+147|فَصْلٌ فِيمَنْ مَلَكَ ذَا رَحِمٍ مَحْرَمٍ|A relative becomes free at once
+148||Setting a part of a slave free
+149||Setting a part of a slave free
+150||Setting one of two slaves free
+151||Swearing to set a slave free
+152||Freedom in return for money
+153||Freedom at the owner's death
+154||The slave mother
+155|كِتَابُ الْأَيْمَانِ|Oaths: the three kinds
+156|بَابُ مَا يَكُونُ يَمِينًا وَمَا لَا يَكُونُ يَمِينًا|What counts as an oath
+157||The Kaffarah of an oath
+158||Oaths about going in and living somewhere
+159||Oaths about going out, coming and riding
+160||Oaths about eating and drinking
+161|بَابُ الْيَمِينِ فِي الْكَلَامِ|Oaths about speaking
+162|فَصْلٌ فِي الْيَمِينِ عَلَى الزَّمَانِ|Oaths about "a while" and "a time"
+163||Oaths about freeing and divorce
+164||Oaths about buying, selling and marrying
+165||Oaths about Hajj, Prayer and fasting
+166||Oaths about clothes and jewellery
+167||Oaths about killing and hitting
+168||Oaths about paying back money
+169||Oaths: different questions
+170|كِتَابُ الْحُدُودِ|The fixed punishments: how adultery is proven
+171||How the punishment is carried out
+172||When the punishment for adultery is due, and when not
+173||When the punishment for adultery is due, and when not
+174||Witnesses to adultery
+175||Witnesses to adultery
+176||The punishment for drinking
+177|بَابُ حَدِّ الْقَذْفِ|The punishment for accusing the innocent
+178|بَابُ حَدِّ الْقَذْفِ|The punishment for accusing the innocent
+179||Punishments the judge decides (Ta'zir)
+180|كِتَابُ السَّرِقَةِ|Theft: when the punishment is due
+181|بَابُ مَا يُقْطَعُ فِيهِ وَمَا لَا يُقْطَعُ|Things for which the hand isn't cut
+182||A safe place (Hirz)
+183||How the punishment is carried out
+184||How the punishment is carried out
+185||When the thief changes what he stole
+186||Highway robbers
+187|كِتَابُ السِّيَرِ|Jihad: on whom it is due
+188||The rules of battle
+189|بَابُ الْمُوَادَعَةِ وَمَنْ يَجُوزُ أَمَانُهُ|Making peace
+190||Giving safety
+191|بَابُ الْغَنَائِمِ وَقِسْمَتِهَا|What is taken in battle
+192|بَابُ الْغَنَائِمِ وَقِسْمَتِهَا|What is taken in battle
+193||How it is shared
+194||An extra share for the brave
+195||When the enemy takes the property of Muslims
+196|بَابُ الْمُسْتَأْمَنِ|A Muslim living among non-Muslims
+197|فَصْلٌ فِي الْحَرْبِيِّ الْمُسْتَأْمَنِ|A non-Muslim visitor in the land of the Muslims
+198||The land taxes ('Ushr and Kharaj)
+199||The Jizyah tax
+200|فَصْلٌ فِيمَا لَيْسَ لِأَهْلِ الذِّمَّةِ|Churches, and rules for protected non-Muslims
+201|فَصْلٌ فِي نَصَارَى بَنِي تَغْلِبَ|The Christians of Banu Taghlib
+202||Somebody who leaves Islam
+203||Somebody who leaves Islam
+204||Rebels
+205||A child who is found
+206||Lost property
+207||The runaway slave
+208||Somebody who is missing
+209|كِتَابُ الشَّرِكَةِ|Partnership
+210|فَصْلٌ فِي رَأْسِ مَالِ الشَّرِكَةِ|What partners may put in
+211|فَصْلٌ فِي رَأْسِ مَالِ الشَّرِكَةِ|What partners may put in
+212||Partnerships that aren't right (Fasid)
+213|فَصْلٌ فِي زَكَاةِ الشَّرِيكَيْنِ|A partner's Zakat
+214|كِتَابُ الْوَقْفِ|Waqf: charity that stays
+215|كِتَابُ الْوَقْفِ|Waqf: charity that stays
+216|فَصْلٌ فِيمَنْ بَنَى مَسْجِدًا|Giving land for a Masjid
+217|كِتَابُ الْبُيُوعِ|Buying and selling: the offer, the price and the goods
+218|فَصْلٌ فِيمَا يَدْخُلُ فِي الْبَيْعِ|What comes with a house, land or a tree
+219||The agreed right to cancel
+220||The agreed right to cancel
+221||The right to cancel after seeing the goods
+222||The right to cancel because of a fault
+223||The right to cancel because of a fault
+224||The right to cancel because of a fault
+225|بَابُ الْبَيْعِ الْفَاسِدِ|Sales that aren't right (Fasid)
+226|بَابُ الْبَيْعِ الْفَاسِدِ|Sales that aren't right (Fasid)
+227|بَابُ الْبَيْعِ الْفَاسِدِ|Sales that aren't right (Fasid)
+228|بَابُ الْبَيْعِ الْفَاسِدِ|Sales that aren't right (Fasid)
+229|فَصْلٌ فِي أَحْكَامِ الْبَيْعِ الْفَاسِدِ|What happens after such a sale
+230||Sales that are Makruh
+231||Undoing a sale together
+232|بَابُ الْمُرَابَحَةِ وَالتَّوْلِيَةِ|Selling at cost, with or without a profit
+233|فَصْلٌ فِي بَيْعِ الْمَنْقُولِ قَبْلَ الْقَبْضِ|Selling something before you have received it
+234||Riba
+235||Riba
+236||What belongs to a house
+237|بَابُ الِاسْتِحْقَاقِ|When the goods belong to somebody else
+238||Selling something that isn't yours to sell
+239||Paying now, receiving later (Salam)
+240||Paying now, receiving later (Salam)
+241||Paying now, receiving later (Salam)
+242|مَسَائِلُ مَنْثُورَةٌ|Selling: different questions
+243|كِتَابُ الصَّرْفِ|Exchanging gold, silver and money
+244|كِتَابُ الصَّرْفِ|Exchanging gold, silver and money
+245|كِتَابُ الْكَفَالَةِ|Standing surety for somebody (Kafalah)
+246|كِتَابُ الْكَفَالَةِ|Standing surety for somebody (Kafalah)
+247|كِتَابُ الْكَفَالَةِ|Standing surety for somebody (Kafalah)
+248||Guaranteeing the price of something sold
+249||Two people standing surety
+250||A slave standing surety
+251|كِتَابُ الْحَوَالَةِ|Passing a debt on to somebody else (Hawalah)
+252|كِتَابُ أَدَبِ الْقَاضِي|Who may be a judge, and how he behaves
+253||Prison for debt
+254|بَابُ كِتَابِ الْقَاضِي إِلَى الْقَاضِي|When one judge writes to another
+255|فَصْلٌ فِي قَضَاءِ الْمَرْأَةِ|When a woman is a judge, and other questions
+256|بَابُ التَّحْكِيمِ|Choosing somebody to judge between you
+257||Judging: different questions
+258||Judging about inheritance
+259|فَصْلٌ فِي قَوْلِ الْقَاضِي قَضَيْتُ|When a judge says what he decided
+260|كِتَابُ الشَّهَادَاتِ|Witnesses: when they must speak, and how many
+261|فَصْلٌ فِيمَا يَتَحَمَّلُهُ الشَّاهِدُ|What a witness may speak about
+262||Whose word is accepted in court
+263||Whose word is accepted in court
+264|بَابُ الِاخْتِلَافِ فِي الشَّهَادَةِ|When witnesses disagree
+265||Witnesses about inheritance
+266|بَابُ الشَّهَادَةِ عَلَى الشَّهَادَةِ|Passing on a witness's words
+267|فَصْلٌ فِي شَاهِدِ الزُّورِ|The false witness
+268|كِتَابُ الرُّجُوعِ عَنِ الشَّهَادَةِ|When a witness takes back his words
+269|كِتَابُ الْوَكَالَةِ|Acting for somebody else (Wakalah)
+270||Buying for somebody else
+271||Buying for somebody else
+272||When a slave asks somebody to buy him
+273||Selling for somebody else
+274|فَصْلٌ فِي تَوْكِيلِ وَكِيلَيْنِ|When two people act for one
+275||Going to court for somebody else
+276||Ending somebody's right to act for you
+277|كِتَابُ الدَّعْوَى|Claims in court
+278|بَابُ الْيَمِينِ|The oath of the one who is accused
+279||How the oath is taken
+280|بَابُ التَّحَالُفِ|When both sides swear
+281|بَابُ التَّحَالُفِ|When both sides swear
+282||Who can't be taken to court
+283|بَابُ مَا يَدَّعِيهِ الرَّجُلَانِ|When two people claim the same thing
+284|بَابُ مَا يَدَّعِيهِ الرَّجُلَانِ|When two people claim the same thing
+285||When the thing is in the hands of both
+286||Claims about who a child belongs to
+287|كِتَابُ الْإِقْرَارِ|Admitting what you owe (Iqrar)
+288|فَصْلٌ فِي الْإِقْرَارِ لِلْحَمْلِ|Admitting a debt to an unborn child
+289||Admitting something "except…"
+290||Admitting something "except…"
+291|بَابُ إِقْرَارِ الْمَرِيضِ|What a dying person admits
+292|فَصْلٌ فِي الْإِقْرَارِ بِالنَّسَبِ|Admitting that somebody is a relative
+293|كِتَابُ الصُّلْحِ|Settling a quarrel (Sulh)
+294|فَصْلٌ فِيمَا يَجُوزُ الصُّلْحُ عَنْهُ|What may be settled
+295||Settling for somebody else
+296|بَابُ الصُّلْحِ فِي الدَّيْنِ|Settling over a debt
+297||A debt owed to two people
+298||When heirs settle among themselves
+299|كِتَابُ الْمُضَارَبَةِ|One gives the money, the other works (Mudarabah)
+300|كِتَابُ الْمُضَارَبَةِ|One gives the money, the other works (Mudarabah)
+301|بَابُ الْمُضَارِبِ يُضَارِبُ|When the worker gives the money to another worker
+302|فَصْلٌ فِي شَرْطِ الرِّبْحِ لِثَالِثٍ|Sharing the profit in three
+303||Ending it and sharing the profit
+304||What the worker may do
+305|فَصْلٌ فِيمَا يَفْعَلُهُ الْمُضَارِبُ بِالرِّبْحِ|When the profit is used to buy again
+306||When the two disagree
+307|كِتَابُ الْوَدِيعَةِ|Things left in your care
+308|كِتَابُ الْوَدِيعَةِ|Things left in your care
+309|كِتَابُ الْعَارِيَّةِ|Things you borrow
+310|كِتَابُ الْهِبَةِ|Gifts
+311|بَابُ الرُّجُوعِ فِي الْهِبَةِ|Taking back a gift
+312|فَصْلٌ فِي الِاسْتِثْنَاءِ فِي الْهِبَةِ|Gifts with a condition
+313||Charity (Sadaqah)
+314|كِتَابُ الْإِجَارَاتِ|Hiring and renting (Ijarah)
+315|بَابُ الْأَجْرِ مَتَى يُسْتَحَقُّ|When the pay is due
+316|فَصْلٌ فِيمَنِ اسْتُؤْجِرَ لِلذَّهَابِ|Hiring somebody for a journey
+317||What may be hired, and when the hirer goes too far
+318||Hiring that isn't right (Fasid)
+319||Hiring that isn't right (Fasid)
+320||When a worker breaks something
+321||Two prices for two ways of working
+322||Hiring a slave
+323||When the two disagree about the hire
+324||Ending the hire
+325|مَسَائِلُ مَنْثُورَةٌ|Hiring: different questions
+326|كِتَابُ الْمُكَاتَبِ|The slave who buys his freedom
+327||When the agreement isn't right
+328|بَابُ مَا يَجُوزُ لِلْمُكَاتَبِ أَنْ يَفْعَلَهُ|What such a slave may do
+329|فَصْلٌ فِيمَنْ يَدْخُلُ فِي الْكِتَابَةِ|When he buys his father or his son
+330|فَصْلٌ فِي وِلَادَةِ الْمُكَاتَبَةِ|When she has a child from her owner
+331||Agreeing for a slave who is away
+332||A slave with two owners
+333||When he can't pay, or somebody dies
+334|كِتَابُ الْوَلَاءِ|The bond after freeing a slave (Wala')
+335||A bond by agreement
+336|كِتَابُ الْإِكْرَاهِ|Being forced
+337|فَصْلٌ فِي الْإِكْرَاهِ عَلَى الْمُحَرَّمَاتِ|Being forced to do something Haram
+338|كِتَابُ الْحَجْرِ|When somebody may not spend his money
+339|بَابُ الْحَجْرِ لِلْفَسَادِ|The person who wastes his money
+340||When a child is grown up
+341||Stopping somebody because of debt
+342|كِتَابُ الْمَأْذُونِ|The slave who may trade
+343|كِتَابُ الْمَأْذُونِ|The slave who may trade
+344|كِتَابُ الْمَأْذُونِ|The slave who may trade
+345|فَصْلٌ فِي إِذْنِ الصَّبِيِّ|A child who may trade
+346|كِتَابُ الْغَصْبِ|Taking what isn't yours by force
+347||When the taker changes the thing
+348|فَصْلٌ فِي ضَمَانِ الْمَغْصُوبِ|Paying for what was taken
+349||Taking something that has no value in Islam
+350|كِتَابُ الشُّفْعَةِ|The neighbour's right to buy first (Shuf'ah)
+351|بَابُ طَلَبِ الشُّفْعَةِ وَالْخُصُومَةِ فِيهَا|Asking for this right
+352||When buyer and neighbour disagree
+353||What the neighbour pays
+354|فَصْلٌ فِي بِنَاءِ الْمُشْتَرِي وَغَرْسِهِ|When the buyer has built or planted
+355||When this right is there, and when not
+356|بَابُ مَا تَبْطُلُ بِهِ الشُّفْعَةُ|What ends this right
+357|فَصْلٌ فِي الْحِيلَةِ فِي إِسْقَاطِ الشُّفْعَةِ|Ways around this right
+358||The right to buy first: different questions
+359|كِتَابُ الْقِسْمَةِ|Dividing shared property
+360||What may be divided, and what not
+361||How it is divided
+362|بَابُ دَعْوَى الْغَلَطِ فِي الْقِسْمَةِ وَالِاسْتِحْقَاقِ فِيهَا|When somebody says it was divided wrongly
+363|فَصْلٌ فِي اسْتِحْقَاقِ بَعْضِ النَّصِيبِ|When a part turns out to belong to somebody else
+364||Taking turns
+365|كِتَابُ الْمُزَارَعَةِ|Sharing a harvest (Muzara'ah)
+366|كِتَابُ الْمُزَارَعَةِ|Sharing a harvest (Muzara'ah)
+367|كِتَابُ الْمُسَاقَاةِ|Sharing the fruit of trees
+368|كِتَابُ الذَّبَائِحِ|Slaughtering animals
+369|كِتَابُ الذَّبَائِحِ|Slaughtering animals
+370||Which animals you may eat
+371|كِتَابُ الْأُضْحِيَّةِ|The sacrifice of Eid (Udhiyah)
+372|كِتَابُ الْأُضْحِيَّةِ|The sacrifice of Eid (Udhiyah)
+373|كِتَابُ الْأُضْحِيَّةِ|The sacrifice of Eid (Udhiyah)
+374||What is Makruh in eating and drinking
+375||Clothes, silk and gold
+376||Looking and touching
+377||Looking and touching
+378||Waiting before marital relations with a new slave
+379||What is Makruh in selling
+380||What is Makruh: different questions
+381|كِتَابُ إِحْيَاءِ الْمَوَاتِ|Bringing empty land to life
+382|كِتَابُ إِحْيَاءِ الْمَوَاتِ|Bringing empty land to life
+383||Sharing water
+384||Digging and cleaning rivers
+385||Quarrels about water
+386|كِتَابُ الْأَشْرِبَةِ|Drinks that are Haram
+387|كِتَابُ الْأَشْرِبَةِ|Drinks that are Haram
+388||Boiling grape juice
+389|كِتَابُ الصَّيْدِ|Hunting
+390||Hunting with dogs and falcons
+391||Hunting with dogs and falcons
+392||Hunting with arrows
+393||Hunting with arrows
+394|كِتَابُ الرَّهْنِ|Pledges for a debt (Rahn)
+395|كِتَابُ الرَّهْنِ|Pledges for a debt (Rahn)
+396|كِتَابُ الرَّهْنِ|Pledges for a debt (Rahn)
+397||What may be given as a pledge
+398||What may be given as a pledge
+399||What may be given as a pledge
+400|فَصْلٌ فِي رَهْنِ الشَّيْئَيْنِ|Two things given as one pledge
+401||A pledge kept by a third person
+402||Using the pledge, and harm done to it
+403||Using the pledge, and harm done to it
+404||Using the pledge, and harm done to it
+405||Using the pledge, and harm done to it
+406|فَصْلٌ فِي تَغَيُّرِ الرَّهْنِ|When the pledge changes
+407|كِتَابُ الْجِنَايَاتِ|Killing: the five kinds
+408|بَابُ مَا يُوجِبُ الْقِصَاصَ وَمَا لَا يُوجِبُهُ|When retaliation (Qisas) is due, and when not
+409|فَصْلٌ فِيمَنْ شَهَرَ سِلَاحًا|Defending yourself
+410|بَابُ الْقِصَاصِ فِيمَا دُونَ النَّفْسِ|Retaliation for injuries
+411|فَصْلٌ فِي الصُّلْحِ عَنِ الْقِصَاصِ|Settling for money, and forgiving
+412|فَصْلٌ فِي اجْتِمَاعِ الْجِنَايَتَيْنِ|An injury and then a killing
+413||Witnesses to a killing
+414||The moment that counts
+415|كِتَابُ الدِّيَاتِ|Blood money (Diyah): how much it is
+416||Blood money for a part of the body
+417||Wounds to the head
+418|فَصْلٌ فِي دِيَةِ الْأَصَابِعِ|Blood money for fingers and more
+419|فَصْلٌ فِي دِيَةِ الْأَصَابِعِ|Blood money for fingers and more
+420||An unborn child
+421|بَابُ مَا يُحْدِثُ الرَّجُلُ فِي الطَّرِيقِ|Harm caused by something on the road
+422|بَابُ مَا يُحْدِثُ الرَّجُلُ فِي الطَّرِيقِ|Harm caused by something on the road
+423||A wall that leans over
+424||Harm done by an animal, and harm done to it
+425||Harm done by an animal, and harm done to it
+426|بَابُ جِنَايَةِ الْمَمْلُوكِ وَالْجِنَايَةِ عَلَيْهِ|Harm done by a slave
+427|بَابُ جِنَايَةِ الْمَمْلُوكِ وَالْجِنَايَةِ عَلَيْهِ|Harm done by a slave
+428|بَابُ جِنَايَةِ الْمَمْلُوكِ وَالْجِنَايَةِ عَلَيْهِ|Harm done by a slave
+429|فَصْلٌ فِي قَتْلِ الْعَبْدِ|Harm done to a slave
+430||Harm done by a slave who was promised freedom
+431||Taking a slave or a child by force
+432||The oaths when no killer is known (Qasamah)
+433||The oaths when no killer is known (Qasamah)
+434||The oaths when no killer is known (Qasamah)
+435|كِتَابُ الْمَعَاقِلِ|Who pays the blood money
+436|كِتَابُ الْمَعَاقِلِ|Who pays the blood money
+437|كِتَابُ الْمَعَاقِلِ|Who pays the blood money
+438||Wills: what is allowed, and changing your mind
+439||Wills: what is allowed, and changing your mind
+440|بَابُ الْوَصِيَّةِ بِثُلُثِ الْمَالِ|Leaving a third in your will
+441|بَابُ الْوَصِيَّةِ بِثُلُثِ الْمَالِ|Leaving a third in your will
+442|بَابُ الْوَصِيَّةِ بِثُلُثِ الْمَالِ|Leaving a third in your will
+443||The moment that counts for a will
+444|بَابُ الْعِتْقِ فِي مَرَضِ الْمَوْتِ|Setting a slave free in a last illness
+445|فَصْلٌ فِي الْوَصِيَّةِ بِحُقُوقِ اللَّهِ تَعَالَى|Leaving money for Zakat, Hajj and other duties
+446||Leaving something to relatives and neighbours
+447||Leaving somebody the use of a house or a garden
+448||The will of a non-Muslim
+449||The person who carries out a will
+450||The person who carries out a will
+451||The person who carries out a will
+452||Witnesses to a will
+453||A person who isn't clearly male or female
+454||The rules for such a person
+455||Different questions
