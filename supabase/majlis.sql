@@ -190,7 +190,7 @@ begin
   select jsonb_build_object('n', count(*) filter (where z.at > s), 'L', coalesce(jsonb_agg(jsonb_build_object('k', z.k, 'post', z.post, 'u', z.u, 'b', z.b, 't', z.t, 's', extract(epoch from now() - z.at)::int, 'new', z.at > s) order by z.at desc), '[]'::jsonb)) into r from (select * from mine order by at desc limit 50) z;
   r := r || jsonb_build_object('mod', m, 'wait', case when m then (select count(*) from public.posts where state = 0) + (select count(*) from public.post_replies where state = 0) else 0 end,
     'duel', (select count(*) from public.duels where ((b = p_id and bn is null) or (a = p_id and an is null)) and at > now() - interval '14 days'),
-    'pts', coalesce((select sum(n_react - 1) from public.posts where pid = p_id and state = 1),0) + coalesce((select sum(n_react) from public.post_replies where pid = p_id and state = 1),0), 'in', coalesce((select jsonb_agg(topic) from public.majlis_joins where pid = p_id),'[]'::jsonb));
+    'asks', (select count(*) from public.friendships f where p_id in (f.a, f.b) and not f.ok and f.by_id <> p_id), 'pts', coalesce((select sum(n_react - 1) from public.posts where pid = p_id and state = 1),0) + coalesce((select sum(n_react) from public.post_replies where pid = p_id and state = 1),0), 'in', coalesce((select jsonb_agg(topic) from public.majlis_joins where pid = p_id),'[]'::jsonb));
   if p_seen then update public.majlis_seen set seen = now() where pid = p_id; end if; return r;
 end $$
 ;
