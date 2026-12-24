@@ -32,7 +32,7 @@ jobs:
           tag_name: android-preview
           name: Android app (preview)
           body: |
-            Test version of Ṣiddīq App for Android phones.
+            Test version of Siddīq for Android phones.
             On your phone, download dar-as-siddiq.apk below, open it, and allow installing from this source when asked.
             The app opens the live site, so it always has the latest lessons.
           files: dar-as-siddiq.apk

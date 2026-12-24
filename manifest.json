@@ -1,6 +1,6 @@
 {
- "name": "Ṣiddīq App",
- "short_name": "Ṣiddīq App",
+ "name": "Siddīq",
+ "short_name": "Siddīq",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

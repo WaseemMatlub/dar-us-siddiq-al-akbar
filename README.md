@@ -1,4 +1,4 @@
-# Ṣiddīq App
+# Siddīq
 
 Learn your deen, year by year. Published by Dār-uṣ-Ṣiddīq al-Akbar. A Hanafi, Maturidi syllabus with Arabic at its core.
 
