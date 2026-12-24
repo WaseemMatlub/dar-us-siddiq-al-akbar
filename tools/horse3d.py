@@ -33,8 +33,10 @@ HT=C(SH,[.020,.048,.0660,.0765,.0805,.0780,.0690,.0565,.0468,.0425,.0430,.0452,.
 def skull(p):
     q=p-A0; s=q@eu; v=q@ev; x=p[...,0]; sc=np.clip(s,SH[0],SH[-1]); t,b,w=HT(sc),HB(sc),HW(sc); c=(t+b)/2+.10*(t-b); h=np.where(v>c,t-c,c-b); qy=(v-c)/h; lo=np.clip(-qy,0,1); hi=np.clip(qy,0,1); f=np.clip(s/HL,0,1); w=w*(1-(.34-.14*f)*lo*lo-.10*hi**3); n=2.25; r=(np.abs(x/w)**n+np.abs(qy)**n)**(1/n); d=(r-1)*np.minimum(h,w)*.95; e=np.abs(s-sc); return np.where(e>0,np.sqrt(np.maximum(d,0)**2+e*e),d)
 hp=lambda s,v,x:[x*KH,*(A0+eu*s*HL+ev*v*KH)[1:]]   # a point on the head
+KS=1.15; big=lambda q:A0+(np.asarray(q,float)-A0)*KS   # the whole head, made larger from the poll
 EYE=hp(.348,.0285,.0640)
-def head(p):
+def head(p): return KS*head0(A0+(p-A0)/KS)
+def head0(p):
     h=skull(p)
     h=smin(h,ell(p,hp(.262,-.0480,.0430),[.0270,.0640,.0640]),.018)                                  # the round cheek
     h=smin(h,ell(p,hp(.250,.0370,.0500),[.0200,.024,.036],.78),.020)                                  # temple
@@ -48,7 +50,7 @@ def head(p):
     h=smin(h,ell(p,hp(.915,-.0430,0),[.0285,.0175,.0225],.9),.013)                                    # chin
     m=ell(p,hp(.905,-.0240,.0450),[.0120,.0018,.0340],.95); h=cut(h,m,.0035)                              # the line of the mouth
     return h
-NK=[[0,.812,.222],[0,.932,.262],[0,1.050,.290],[0,1.158,.318],[0,1.242,.364],[0,1.278,.436]]; NR=[.170,.148,.1230,.1010,.0815,.0640]
+NK=[[0,.812,.222],[0,.932,.262],[0,1.050,.290],[0,1.158,.318],[0,1.242,.364],[0,1.278,.436]]; NR=[.172,.151,.1270,.1055,.0865,.0690]
 def field(P):
     p=P.copy(); p[...,0]=np.abs(p[...,0])
     d=trunk(p)
@@ -103,7 +105,7 @@ if __name__=='__main__':
     N=len(v); I=np.concatenate([t[:,0],t[:,1],t[:,2],t[:,1],t[:,2],t[:,0]]); J=np.concatenate([t[:,1],t[:,2],t[:,0],t[:,0],t[:,1],t[:,2]]); A=sp.coo_matrix((np.ones(len(I)),(I,J)),(N,N)).tocsr(); A.data[:]=1; el=np.linalg.norm(v[I]-v[J],axis=1).mean(); L=sp.diags(np.asarray(A.sum(1)).ravel())-A; A=sp.diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A
     # how much each bone moves each point: every bone warms the skin nearest to it and the warmth spreads, so that nothing creases or tears
     def seg(p,a,b): a=np.array(a,float); b=np.array(b,float); ab=b-a; h=np.clip(((p-a)@ab)/(ab@ab),0,1); return np.linalg.norm(p-a-h[:,None]*ab,axis=1)
-    D=np.full((N,15),9.); D[:,0]=np.maximum(np.minimum(seg(v,[0,.80,-.40],[0,.79,.16]),seg(v,[0,.70,-.12],[0,.70,.20]))-.085,.012); D[:,1]=np.maximum(seg(v,[0,.96,.275],[0,1.19,.335])-.030,.012); D[:,2]=np.maximum(seg(v,[0,1.255,.468],[0,1.05,.630])-.020,.010)
+    D=np.full((N,15),9.); D[:,0]=np.maximum(np.minimum(seg(v,[0,.80,-.40],[0,.79,.16]),seg(v,[0,.70,-.12],[0,.70,.20]))-.085,.012); D[:,1]=np.maximum(seg(v,[0,.96,.275],[0,1.19,.335])-.030,.012); D[:,2]=np.maximum(seg(v,[0,1.250,.470],[0,1.02,.650])-.020,.010)
     for c in range(4):
         fore=c<2; sx=-1 if c%2==0 else 1; a,kp,fp=[np.array(q)*np.array([sx,1,1]) for q in ((FS,FK,FF) if fore else (HS,HK2,HF))]; own=np.where(v[:,0]*sx>-.004,0,9.); hoof=np.array([sx*.097,.045,.268 if fore else -.392])
         up=(a*.55+kp*.45) if fore else np.array([sx*.100,.640,-.330]); D[:,3+3*c]=np.maximum(np.minimum(seg(v,up,kp),9 if fore else seg(v,[sx*.098,.68,-.375],up)+.010)-.012,.006)+own; D[:,4+3*c]=np.maximum(seg(v,kp,fp)-.012,.004)+own; D[:,5+3*c]=np.maximum(seg(v,fp,hoof)-.012,.004)+own
@@ -118,10 +120,10 @@ if __name__=='__main__':
         for _ in range(n): m=(lo+hi)/2; q=field(c+dv*m[:,None])<0; lo=np.where(q,m,lo); hi=np.where(q,hi,m)
         return lo
     NA=48; ang=np.arange(NA)/NA*2*np.pi; BZ=np.linspace(-.47,.40,45); bt=[ray([0,.755,z],np.stack([np.cos(ang),np.sin(ang),0*ang],1)) for z in BZ]
-    ht=[ray(A0+(A1-A0)*u,np.cos(ang)[:,None]*np.array([1,0,0])+np.sin(ang)[:,None]*ev,.20) for u in np.linspace(0,1,26)]
+    ht=[ray(A0+(big(A1)-A0)*u,np.cos(ang)[:,None]*np.array([1,0,0])+np.sin(ang)[:,None]*ev,.23) for u in np.linspace(0,1,26)]
     cr=[]; NC=26; Pn=[np.array([0,.880,.150])]+[np.array(q) for q in NK[1:]]
     for i in range(NC):
         f=i/(NC-1)*(len(Pn)-1); k=min(len(Pn)-2,int(f)); a,b=Pn[k],Pn[k+1]; c=a+(b-a)*(f-k); tn=b-a; tn/=np.linalg.norm(tn); dv=np.array([[0,tn[2],-tn[1]]]); r=ray(c,dv,.30)[0]; cr.append(list(c+dv[0]*r)+list(dv[0]))
     raw+=np.clip(np.round(np.concatenate([np.array(bt).ravel(),np.array(ht).ravel(),np.array(cr).ravel()])/1.5*32767),-32767,32767).astype('<i2').tobytes(); open(OUT,'wb').write(raw)
     import gzip; print('light',N,len(t),'size',len(raw)//1024,'KB, zipped',len(gzip.compress(raw))//1024,'KB')
-    import json; f4=lambda q:[round(float(x),4) for x in q]; json.dump({'A0':f4(A0),'A1':f4(A1),'piv':[0,1.248,.432],'eye':f4(hp(.348,.0285,.0588)),'nos':f4(hp(.880,.0165,.0500)),'ear':f4(hp(-.035,.030,.0320)),'lock':[f4(hp(a,b,0)[1:]) for a,b in ((-.045,.030),(-.02,.060),(.12,.083),(.28,.092),(.44,.082))]},open(OUT+'.json','w')); print(open(OUT+'.json').read())
+    import json; f4=lambda q:[round(float(x),4) for x in q]; json.dump({'A0':f4(A0),'A1':f4(big(A1)),'piv':[0,1.248,.432],'eye':f4(big(hp(.348,.0285,.0588))),'nos':f4(big(hp(.880,.0165,.0500))),'ear':f4(big(hp(-.035,.030,.0320))),'lock':[f4(big(hp(a,b,0))[1:]) for a,b in ((-.045,.030),(-.02,.060),(.12,.083),(.28,.092),(.44,.082))]},open(OUT+'.json','w')); print(open(OUT+'.json').read())

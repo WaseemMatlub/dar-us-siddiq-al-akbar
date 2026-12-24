@@ -91,8 +91,9 @@ AYAT = {
 import re as _re
 def simple(t):
     # the app's Arabic font lacks some Uthmani marks: use standard script with the same vowels
-    t = t.replace("\u0671", "\u0627").replace("\u06E1", "\u0652").replace("\u06E5", "").replace("\u06E6", "")
-    t = _re.sub("[\u06D6-\u06ED]", "", t)
+    # (the small waw and small ya after "hu" and "hi" are kept: they are read as a long vowel)
+    t = t.replace("\u0671", "\u0627").replace("\u06E1", "\u0652")
+    t = _re.sub("[\u06D6-\u06E4\u06E7-\u06ED]", "", t)
     return _re.sub(" +", " ", t).strip()
 
 def text(s, a, b):
