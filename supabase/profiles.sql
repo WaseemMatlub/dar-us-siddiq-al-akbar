@@ -105,7 +105,7 @@ begin
       from public.friendships f join public.profiles p on p.id = case when f.a = p_id then f.b else f.a end where p_id in (f.a,f.b) and f.ok),'[]'::jsonb),
     'asks', coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'u',p.username,'av',case when p.avatar='p' then 'm' else p.avatar end) order by f.at desc) from public.friendships f join public.profiles p on p.id = f.by_id where p_id in (f.a,f.b) and not f.ok and f.by_id <> p_id),'[]'::jsonb),
     'sent', coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'u',p.username) order by f.at desc) from public.friendships f join public.profiles p on p.id = case when f.a = p_id then f.b else f.a end where f.by_id = p_id and not f.ok),'[]'::jsonb),
-    'ch', coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'kind',c.kind,'goal',c.goal,'left',c.ends-current_date,'mine',c.owner=p_id,'by',(select username from public.profiles where id=c.owner),'in',m.joined,'n',(select sum(n) from public.challenge_members z where z.ch=c.id),
+    'ch', coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'kind',c.kind,'goal',c.goal,'race',c.race,'left',c.ends-current_date,'mine',c.owner=p_id,'by',(select username from public.profiles where id=c.owner),'in',m.joined,'n',(select sum(n) from public.challenge_members z where z.ch=c.id),
         'who',(select jsonb_agg(jsonb_build_object('u',p.username,'n',z.n,'me',p.id=p_id) order by z.n desc) from public.challenge_members z join public.profiles p on p.id=z.pid where z.ch=c.id and z.joined)) order by c.ends, c.id)
       from public.challenge_members m join public.challenges c on c.id=m.ch where m.pid=p_id and c.ends >= current_date - 2),'[]'::jsonb));
 end $$;
@@ -113,13 +113,13 @@ end $$;
 create function public.pf_delete(p_id uuid, p_secret text) returns void language plpgsql security definer set search_path to '' as $$
 begin perform public.pf_auth(p_id, p_secret); delete from public.profiles where id = p_id; delete from public.leaderboard where id = p_id; end $$;
 
-create function public.ch_new(p_id uuid, p_secret text, p_kind text, p_goal integer, p_days integer, p_friends uuid[]) returns text language plpgsql security definer set search_path to '' as $$
+create function public.ch_new(p_id uuid, p_secret text, p_kind text, p_goal integer, p_days integer, p_friends uuid[], p_race boolean default false) returns text language plpgsql security definer set search_path to '' as $$
 declare k bigint;
 begin
   perform public.pf_auth(p_id, p_secret);
   if p_kind not in ('salawat','juz','lesson') or p_goal not between 1 and 1000000 or p_days not between 1 and 40 or coalesce(array_length(p_friends,1),0) > 50 then raise exception 'bad challenge'; end if;
   if (select count(*) from public.challenges where owner = p_id and at > now() - interval '1 day') >= 10 or (select count(*) from public.challenges where owner = p_id and ends >= current_date) >= 5 then return 'limit'; end if;
-  insert into public.challenges(owner, kind, goal, ends) values (p_id, p_kind, p_goal, current_date + p_days) returning id into k;
+  insert into public.challenges(owner, kind, goal, ends, race) values (p_id, p_kind, p_goal, current_date + p_days, coalesce(p_race, false)) returning id into k;
   insert into public.challenge_members(ch, pid, joined) values (k, p_id, true);
   insert into public.challenge_members(ch, pid) select distinct k, x from unnest(p_friends) x where x <> p_id and public.pf_are_friends(p_id, x) on conflict do nothing;
   return 'ok';
@@ -160,6 +160,6 @@ begin return jsonb_build_object(
   'myjuz', (select count(*) from public.com_juz where dev=d and done and at>=w)); end $$;
 
 revoke all on function public.pf_auth(uuid,text), public.pf_are_friends(uuid,uuid) from public, anon, authenticated;
-revoke all on function public.pf_save(uuid,text,text,text,text), public.pf_sync(uuid,text,integer,integer,integer,integer), public.pf_ask(uuid,text,text), public.pf_answer(uuid,text,uuid,text), public.pf_home(uuid,text), public.pf_delete(uuid,text), public.ch_new(uuid,text,text,integer,integer,uuid[]), public.ch_act(uuid,text,bigint,text), public.ch_add(uuid,text,text,integer), public.com_week(text) from public;
-grant execute on function public.pf_save(uuid,text,text,text,text), public.pf_sync(uuid,text,integer,integer,integer,integer), public.pf_ask(uuid,text,text), public.pf_answer(uuid,text,uuid,text), public.pf_home(uuid,text), public.pf_delete(uuid,text), public.ch_new(uuid,text,text,integer,integer,uuid[]), public.ch_act(uuid,text,bigint,text), public.ch_add(uuid,text,text,integer), public.com_week(text) to anon, authenticated;
+revoke all on function public.pf_save(uuid,text,text,text,text), public.pf_sync(uuid,text,integer,integer,integer,integer), public.pf_ask(uuid,text,text), public.pf_answer(uuid,text,uuid,text), public.pf_home(uuid,text), public.pf_delete(uuid,text), public.ch_new(uuid,text,text,integer,integer,uuid[],boolean), public.ch_act(uuid,text,bigint,text), public.ch_add(uuid,text,text,integer), public.com_week(text) from public;
+grant execute on function public.pf_save(uuid,text,text,text,text), public.pf_sync(uuid,text,integer,integer,integer,integer), public.pf_ask(uuid,text,text), public.pf_answer(uuid,text,uuid,text), public.pf_home(uuid,text), public.pf_delete(uuid,text), public.ch_new(uuid,text,text,integer,integer,uuid[],boolean), public.ch_act(uuid,text,bigint,text), public.ch_add(uuid,text,text,integer), public.com_week(text) to anon, authenticated;
 alter table public.com_counts drop constraint com_counts_kind_check; alter table public.com_counts add constraint com_counts_kind_check check (kind in ('salawat','ummah','lesson'));
