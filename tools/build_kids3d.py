@@ -2,7 +2,7 @@
 Usage: python3 tools/build_kids3d.py [folder with node_modules that has three and esbuild]"""
 import sys, os, re, shutil, subprocess, hashlib
 work = sys.argv[1] if len(sys.argv) > 1 else "/tmp/k3"
-for a, b in (("tools/kids3d/buddy.js", "buddy.js"), ("tools/kids3d/app.js", "appk.js"), ("tools/kids3d/places.js", "places.js"), ("tools/kids3d/sports.js", "sports.js")): shutil.copy(a, f"{work}/{b}")
+for a, b in (("tools/kids3d/buddy.js", "buddy.js"), ("tools/kids3d/app.js", "appk.js"), ("tools/kids3d/places.js", "places.js"), ("tools/kids3d/sports.js", "sports.js"), ("tools/kids3d/ride.js", "ride.js"), ("tools/kids3d/fight.js", "fight.js")): shutil.copy(a, f"{work}/{b}")
 subprocess.run(["npx", "esbuild", "appk.js", "--bundle", "--minify", "--format=iife", "--global-name=K3", "--outfile=kids.js", "--log-level=error"], cwd=work, check=True)
 b = open(f"{work}/kids.js", "rb").read(); h = hashlib.md5(b).hexdigest()[:8]; os.makedirs("data/3d", exist_ok=True)
 for f in os.listdir("data/3d"): os.remove("data/3d/" + f)
