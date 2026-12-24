@@ -1,12 +1,12 @@
 {
- "name": "Dār-uṣ-Ṣiddīq al-Akbar",
- "short_name": "Dār-uṣ-Ṣiddīq",
+ "name": "Ṣiddīq App",
+ "short_name": "Ṣiddīq App",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#FFFFFF",
  "theme_color": "#0E5A43",
- "description": "Train in the Islamic sciences year by year through the classical texts.",
+ "description": "Learn your religion from the classical books: lessons, the Qur'an, Prayer Times and the 'Alimiyyah course. Published by Dār-uṣ-Ṣiddīq al-Akbar.",
  "icons": [
   {
    "src": "icon-192.png",

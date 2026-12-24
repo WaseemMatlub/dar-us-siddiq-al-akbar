@@ -1,6 +1,6 @@
-# Ihsan
+# Ṣiddīq App
 
-Learn your deen, year by year. A Hanafi, Maturidi syllabus with Arabic at its core.
+Learn your deen, year by year. Published by Dār-uṣ-Ṣiddīq al-Akbar. A Hanafi, Maturidi syllabus with Arabic at its core.
 
 **Live site:** https://waseemmatlub.github.io/dar-us-siddiq-al-akbar/
 
