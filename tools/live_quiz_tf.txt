@@ -1,6 +1,9 @@
 # True or false questions of the Live Quiz: topic | T or F | what is said | why. Every one comes from a lesson of the app.
 belief|T|Allah has no beginning and no end.|Everything else began, and Allah brought it into being.
 belief|T|Allah hears everything, without ears.|He is not like any creature. We believe that He hears, and we don't ask how.
+belief|T|It is impossible for Allah to lie.|A lie is a flaw, and Allah is free of every flaw.
+belief|T|Allah created the Throne, and He doesn't need it.|He was there before the Throne, and before every place.
+belief|T|Allah knew what you would do today, and you still chose it yourself.|His knowledge doesn't force anybody.
 belief|T|Angels write down everything we do.|They are called the noble scribes.
 belief|F|Paradise will only be created on the Last Day.|Paradise and the Fire both exist already.
 belief|F|A Muslim who commits a major sin has left Islam.|He is still a believer, but a sinful one, and he should repent.
@@ -123,7 +126,7 @@ heart|T|Backbiting is a sin, even when what you say is true.|If it isn't true, i
 heart|F|Zuhd means that you have to be poor.|It means that your heart isn't tied to your money.
 heart|T|You can trust in Allah and still go to the doctor.|Tie your camel, and trust in Allah.
 heart|F|It is Sunnah to drink with the left hand.|We eat and drink with the right hand.
-heart|T|You don't like the food, so you leave it and say nothing bad about it.|That is what the Prophet ﷺ did.
+heart|T|If you don't like the food, it is Sunnah to leave it and say nothing bad about it.|That is what the Prophet ﷺ did.
 heart|F|You go into the Masjid with your left foot first.|The right foot goes in first, and the left foot comes out first.
 heart|T|It is Wajib to answer a Salam.|To say Salam first is Sunnah, and it has the greater reward.
 heart|F|Patience counts most a week after bad news.|It counts most at the very first moment.
@@ -138,7 +141,7 @@ duas|T|Allah sends a guard for you when you recite Ayat al-Kursi at bedtime.|He 
 duas|F|When we go into the Masjid, we ask Allah for His bounty.|We ask Him to open the doors of His mercy. We ask for His bounty when we leave.
 duas|T|You send one blessing on the Prophet ﷺ, and Allah sends ten on you.|So send many, above all on Friday.
 duas|F|"Subhan Allah" means "Allah is the Greatest".|It means "Glory be to Allah". "Allahu Akbar" means "Allah is the Greatest".
-duas|T|You forgot Bismillah, so you can still say it in the middle of the meal.|Say: Bismillahi awwalahu wa akhirah.
+duas|T|If you forget Bismillah, you can still say it in the middle of the meal.|Say: Bismillahi awwalahu wa akhirah.
 duas|T|"Rabbi zidni 'ilma" asks for more knowledge.|Allah taught this Du'a to the Prophet ﷺ in Surah Ta-Ha.
 duas|F|The Du'a for a journey is only for Hajj and 'Umrah.|It is for every journey.
 halal|T|A man may wear a small silver ring.|Gold isn't allowed for him, not even at his wedding.
