@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0C4A38">
 <meta property="og:title" content="Live Quiz by Siddīq"><meta property="og:description" content="Join with a code, or host an Islamic quiz for your class."><meta property="og:image" content="https://waseemmatlub.github.io/dar-us-siddiq-al-akbar/icon-512.png">
 <link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="live.css?v=0d518e87">
+<link rel="stylesheet" href="live.css?v=75ed3df1">
 <style>
 @font-face{font-family:"Honor";src:url(honor.woff2) format("woff2");unicode-range:U+FDFA,U+FD40-FD4F,U+FD90-FD91,U+FBC6-FBCC,U+FDFB,U+FDFE-FDFF;font-weight:100 900;font-display:block}
 @font-face{font-family:"Scheherazade New";src:url(../data/fonts/scheherazade-new-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+FB50-FBC5,U+FE70-FEFC}
@@ -45,7 +45,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-w
   <noscript><p>Live Quiz needs JavaScript. Please turn it on in your browser.</p></noscript>
 </div>
 <script type="module">
-import { mount } from "./live.js?v=0d518e87";
+import { mount } from "./live.js?v=75ed3df1";
 const u = new URL(location.href), code = (u.searchParams.get("c") || "").replace(/\D/g, "").slice(0, 6), quiz = u.hash.startsWith("#q=") ? u.hash.slice(3) : ""; if (u.search || u.hash) history.replaceState(null, "", u.pathname);
 mount(document.getElementById("q"), { base:"../", url:location.origin + location.pathname.replace(/index\.html$/, ""), code, quiz });
 </script>

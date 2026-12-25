@@ -33,6 +33,7 @@ s, k = re.subn(r"const DV = \{.*?\};", lambda m: "const DV = " + json.dumps(dict
 w = re.sub(r'\["(data/[^"]+)","[0-9a-f]*"\]', lambda m: f'["{m[1]}","{dv[m[1]]}"]', w); lv = dv["data/learn.json"]
 # the Live Quiz is shared by the app and its own page: both ask for the same version
 qv = h(open("quiz/live.js", "rb").read() + open("quiz/desk.js", "rb").read() + open("quiz/live.css", "rb").read())[:8]; s, k = re.subn(r'const LQ_V = "[0-9a-f]*";', f'const LQ_V = "{qv}";', s); assert k == 1
+tv = h(open("teach/teach.js", "rb").read() + open("teach/teach.css", "rb").read())[:8]; s, k = re.subn(r'const TCH_V = "[0-9a-f]*"', f'const TCH_V = "{tv}"', s); assert k == 1      # the teachers' page
 qp = open("quiz/index.html", encoding="utf-8").read(); qp, k = re.subn(r'live\.(js|css)(\?v=[0-9a-f]+)?"', lambda m: f'live.{m[1]}?v={qv}"', qp); assert k == 2; open("quiz/index.html", "w", encoding="utf-8").write(qp)
 ver = h(re.sub(r"sw\.js\?g=2&v=[0-9a-f]+", "", s).encode())[:10]
 s = re.sub(r"sw\.js\?g=2&v=[0-9a-f]+", "sw.js?g=2&v=" + ver, s); w = re.sub(r'const V="ihsan-[0-9a-f]+"', f'const V="ihsan-{ver}"', w)
