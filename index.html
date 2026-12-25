@@ -2551,6 +2551,56 @@ nav.tabs button.nb{padding-top:0!important}.nb-c{display:grid;place-items:center
 .fc-why[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 .cw-hi{position:relative;margin:0 0 14px;padding:16px 50px 16px 18px;border-radius:20px;background:color-mix(in srgb,var(--gold) 13%,var(--surface))}.cw-hi h2{font-size:1.08rem;margin:0 0 4px}.cw-hi p{margin:0;color:var(--muted);line-height:1.45}.cw-hi button{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center}.cw-hi button svg{width:20px;height:20px}
 .cw-lq{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;margin:0 0 14px;padding:12px 14px;border:0;border-radius:20px;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05)}.cw-lq b,.cw-lq small{display:block}.cw-lq small{color:var(--muted)}.cw-lq i{font-style:normal;font-weight:800;border-radius:12px;background:var(--gold);color:#2B2110;padding:9px 16px}.cw-lq svg,.cw-lq img{width:44px;height:44px;border-radius:12px}
+/* ---- a laptop or a class screen ---- */
+.nv-b,.nv-x,.nv-l{display:none}
+@media (min-width:1000px) and (min-height:480px){
+:root{--sb:236px;--cw:700px}
+#app:has(>nav.tabs){max-width:none;margin:0 0 0 var(--sb)}
+#app:has(>nav.tabs)>.topbar,#app:has(>nav.tabs)>main{width:100%;max-width:calc(var(--cw) + 64px);margin-inline:auto;padding-inline:32px}
+#app:has(>nav.tabs)>main{padding-top:10px;padding-bottom:72px}
+#app[data-v=home],#app[data-v=basics],#app[data-v=syllabus],#app[data-v=year],#app[data-v=tools]{--cw:1040px}#app[data-v=library]{--cw:1120px}#app[data-v=community]:has(#cwb){--cw:1000px}
+/* the menu */
+nav.tabs{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:var(--sb);border:0!important;border-right:1px solid var(--line)!important;box-shadow:none!important;padding:16px 14px;overflow-y:auto;display:flex;flex-direction:column}
+nav.tabs .in{display:flex;flex-direction:column;gap:4px;max-width:none;width:100%;margin:0;padding:0!important}
+nav.tabs button{flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;font-size:1rem!important;font-weight:600!important;padding:0 14px!important;min-height:48px;border-radius:14px;color:var(--ink)}
+nav.tabs button::after{display:none!important}
+nav.tabs .in button svg{width:24px;height:24px}
+nav.tabs .in button[aria-current]{background:color-mix(in srgb,var(--brand) 11%,transparent)!important;color:var(--brand)}nav.tabs .in:has(.nv-x[aria-current]) button[aria-current=page]{background:none!important;color:var(--ink)}
+nav.tabs .nb .nb-c{width:24px;height:24px;margin:0;border-radius:0;background:none;box-shadow:none!important;color:inherit!important}
+nav.tabs .cw-n{position:static!important;margin-left:auto;box-shadow:none!important}
+nav.tabs .nv-b{display:flex;gap:12px!important;font-family:var(--display);font-size:1.25rem!important;font-weight:700!important;min-height:56px;margin:0 0 10px;padding:0 10px!important;background:none!important;color:var(--ink)!important}
+nav.tabs .nv-b svg,nav.tabs .nv-b img{width:38px;height:38px}
+.nv-l{display:block;margin:18px 14px 6px;color:var(--muted);font-size:.9rem;font-weight:600}
+nav.tabs .nv-x{display:flex;min-height:44px}
+nav.tabs .nv-x .it{width:30px;height:30px;margin:0 -3px;border-radius:9px;padding:0;flex:none}nav.tabs .nv-x .it svg{width:26px;height:26px}
+/* the head of a page: search, days, profile */
+#app:has(>nav.tabs)>.topbar{padding-block:16px 12px;background:var(--page)!important;color:var(--ink)!important}
+#app:has(>nav.tabs)>.topbar .brandmark{display:none}
+#app:has(>nav.tabs)>.topbar .stats{flex:1;align-items:center;gap:12px}
+#app:has(>nav.tabs)>.topbar .stats .iconbtn{flex:1;max-width:440px;margin-right:auto;height:46px;justify-content:flex-start;gap:12px;padding:0 16px;border-radius:14px;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--muted)!important}
+#app:has(>nav.tabs)>.topbar .stats .iconbtn::after{content:"Search for anything";font-weight:500;font-size:1rem}
+#app:has(.hx)>.topbar .streak{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+/* two columns */
+main:has(>.wc){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:0 36px;align-items:start}main:has(>.wc)>.back{grid-column:1/-1}
+.wc{min-width:0}.wc>:first-child{margin-top:0}
+#app[data-v=year]>main:has(>.wc){grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+#app[data-v=year] .wc-a{position:sticky;top:84px}
+.wc-b>.pt-c0+.today,.wc-b>.pt-c0{margin-top:0}
+/* the Basics, the Course, More */
+#app[data-v=basics] .bpath{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}#app[data-v=basics] .bpath>li{margin:0}#app[data-v=basics] .bpath>li:first-child{grid-row:span 3}
+#app:has(>nav.tabs) .hx{margin:0 0 28px;border-radius:28px;padding:26px 32px 30px}#app:has(.hx)>.topbar .back{color:var(--ink)!important}#app[data-v=syllabus] .hx .btn{max-width:360px}
+#app[data-v=syllabus] .ycs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;overflow:visible;margin:0;padding:0}#app[data-v=syllabus] .ycs>li{width:auto}#app[data-v=syllabus] .ycs>li>*{width:100%}
+#app[data-v=syllabus] .trs{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+/* the community */
+#app[data-v=community] #cwb{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 34px;align-items:start}
+#app[data-v=community] .cwside{grid-column:2;grid-row:1;position:sticky;top:84px}#app[data-v=community] .cwfeed{grid-column:1;grid-row:1}
+#app[data-v=community] .cw-cs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;overflow:visible;margin:0 0 20px;padding:0}
+.cm-tabs{max-width:640px}
+/* a lesson, large enough to read from the back of a class */
+.player-in{max-width:820px}:root:has(.player-in){font-size:118%}
+@media (hover:hover){nav.tabs .in button:hover:not([aria-current]){background:color-mix(in srgb,var(--ink) 5%,transparent)!important}#app>main button.item:hover,#app>main .yr:hover,#app>main .hm-tile:hover,#app>main .simple-row:hover{background:color-mix(in srgb,var(--brand) 4%,var(--surface))}}
+}
+@media (min-width:1600px) and (min-height:800px){.player-in{max-width:1080px}:root:has(.player-in){font-size:145%}}
 /* grammar lessons */
 .gx-p{margin:0 0 14px;line-height:1.65}
 .gx{list-style:none;margin:4px 0 18px;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
@@ -3483,8 +3533,13 @@ function shell(inner){
   return `<header class="topbar"><button class="brandmark" data-go="home" aria-label="Siddīq, go to home">${ICON.logo}<span>Siddīq</span></button>
     <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button><button class="tb-me" data-go="me" aria-label="Your profile, settings and account" ${view.name === "me" ? 'aria-current="page"' : ""}>${meAv()}</button></div></header>
     <main>${inner}</main>
-    <nav class="tabs"><div class="in"><button data-go="home" ${["home","buddy","dress","pray3","games","unit","duas","salawat","dalail","basics","lpath","glossary","cards","notes","lineage","family","prophets"].includes(view.name)?'aria-current="page"':""}>${ICON.home}Learn</button><button data-go="syllabus" ${["syllabus","year","spec","live"].includes(view.name)||(view.name==="book"&&!isLibBook())?'aria-current="page"':""}>${ICON.learn}Course</button><button class="nb" data-go="community" data-cwd="nav" ${["community","friends","livequiz","post","newpost","news","check","duel"].includes(view.name)?'aria-current="page"':""}><span class="nb-c">${ICON.users2}</span>Community</button><button data-go="library" ${view.name==="library"||isLibBook()?'aria-current="page"':""}>${ICON.shelf}Library</button><button data-go="tools" ${["tools","guide","trip3","qibla","qada","zakat","inherit","qaida","names1","parenting","foods","remedies","cycle","mother","schools"].includes(view.name)||inMore(view.name)?'aria-current="page"':""}>${ICON.tools}More</button></div></nav>`;
+    <nav class="tabs">${WIDE.matches ? `<button class="nv-b" data-go="home" aria-label="Siddīq, go to home">${ICON.logo}<span>Siddīq</span></button>` : ""}<div class="in"><button data-go="home" ${["home","buddy","dress","pray3","games","unit","duas","salawat","dalail","basics","lpath","glossary","cards","notes","lineage","family","prophets"].includes(view.name)?'aria-current="page"':""}>${ICON.home}Learn</button><button data-go="syllabus" ${["syllabus","year","spec","live"].includes(view.name)||(view.name==="book"&&!isLibBook())?'aria-current="page"':""}>${ICON.learn}Course</button><button class="nb" data-go="community" data-cwd="nav" ${["community","friends","livequiz","post","newpost","news","check","duel"].includes(view.name)?'aria-current="page"':""}><span class="nb-c">${ICON.users2}</span>Community</button><button data-go="library" ${view.name==="library"||isLibBook()?'aria-current="page"':""}>${ICON.shelf}Library</button><button data-go="tools" ${["tools","guide","trip3","qibla","qada","zakat","inherit","qaida","names1","parenting","foods","remedies","cycle","mother","schools"].includes(view.name)||(view.name!=="livequiz"&&inMore(view.name))?'aria-current="page"':""}>${ICON.tools}More</button>${WIDE.matches ? `<span class="nv-l">Quick Links</span>${NV_X.map(([k, t, ic]) => `<button class="nv-x" data-go="${k}" ${view.name === k ? 'aria-current="true"' : ""}>${icFor(ic || k)}${t}</button>`).join("")}` : ""}</div></nav>`;
 }
+/* ---- a laptop or a class screen: the bar becomes a menu at the side, and some pages use two columns. Phones and tablets held upright stay as they are ---- */
+const WIDE = matchMedia("(min-width:1000px) and (min-height:480px)"), NV_X = [["quran", "The Qur'an"], ["livequiz", "Live Quiz"], ["cards", "Flashcards"], ["duas", "Du'as"], ["times", "Prayer Times"]];
+const WCOL = { home:".pt-c0,.streak-card,.today,.hm-cont,.hm-cont+.stack,.hm-day,.hm-grid,#hotd,.hf", year:".yt,.yr-t,.yr-t~*,.sec-h" };
+function wideCols(){ if (!WIDE.matches) return; const m = document.querySelector("#app > main"), q = m && WCOL[view.name]; if (!q || m.querySelector(":scope > .wc")) return; const a = document.createElement("div"), b = document.createElement("div"); a.className = "wc wc-a"; b.className = "wc wc-b"; const right = new Set(m.querySelectorAll(q.split(",").map(x => ":scope > " + x).join(","))); [...m.children].forEach(x => { if (!x.matches(".back")) (right.has(x) ? b : a).appendChild(x); }); if (a.children.length && b.children.length) m.append(a, b); else m.append(...a.children, ...b.children); }
+WIDE.addEventListener && WIDE.addEventListener("change", () => { if (document.querySelector("#app > nav.tabs")) render(); });
 const LEARN_V = ["duas","salawat","dalail","cards","glossary","games","quran"], inMore = n => !LEARN_V.includes(n) && TOOL_CATS.some(c => c.L.some(x => x[1] === `data-go="${n}"`));
 /* First visit: three short steps, then straight into learning */
 const ARCH = (w=170) => `<svg class="arch" viewBox="0 0 200 240" width="${w}" aria-hidden="true"><defs><pattern id="ob-p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 1l2.6 6.4L19 10l-6.4 2.6L10 19l-2.6-6.4L1 10l6.4-2.6z" fill="none" stroke="#E2C27A" stroke-width=".7" opacity=".45"/></pattern></defs>
@@ -3998,7 +4053,7 @@ function homeView(){
     ${todayCard()}
     ${homeGames()}${homeFem()}
     ${course || readRow ? `<div class="sec-row hm-cont"><h2 class="sec-h">Continue</h2></div><div class="stack">${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}</div>` : ""}
-    <div class="sec-row"><h2 class="sec-h">Daily practice</h2><button class="hm-edit" id="hmedit" aria-label="Customise Daily practice">Customise<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="sec-row hm-day"><h2 class="sec-h">Daily practice</h2><button class="hm-edit" id="hmedit" aria-label="Customise Daily practice">Customise<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="hm-grid">
       ${homeTiles().map(([id, attr, ico, t, sf]) => { const sub = sf ? sf(cards) : "", n = id === "cards" ? 0 : id === "mycards" && typeof mdAllDue === "function" ? mdAllDue() : 0;
         const pic = homeArt(id) || `<span class="hm-fallback">${ico()}</span>`;
@@ -5547,7 +5602,7 @@ let TC_RAF = 0; new MutationObserver(() => { cancelAnimationFrame(TC_RAF); TC_RA
 let RN_T = 0, RN_N = 0, RN_S = 0;
 var LQM = null, LQM_ON = false, LQ_LIVE = true;   // LQ_LIVE: false takes the Live Quiz out of the app (its tables: supabase/quiz.sql)
 function render(){ const rt = Date.now(); if (rt - RN_T > 1500) { RN_T = rt; RN_N = 0; } if (++RN_N > 60) { if (rt - RN_S > 30000) { RN_S = rt; setTimeout(render, 1600); } return; } if (view.name !== "quran") qLeft(); appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBar === "function") hlHideBar();
-  const app = $("#app"); if (LQM_ON && view.name !== "livequiz") { LQM_ON = false; LQM.hide(); }
+  const app = $("#app"); app.dataset.v = view.name; if (LQM_ON && view.name !== "livequiz") { LQM_ON = false; LQM.hide(); }
   if (!S.welcomed && view.name !== "khatam" && view.name !== "duel"){ app.innerHTML = welcomeView(); bindWelcome(); return; }
   if (view.name === "home") app.innerHTML = homeView();
   else if (view.name === "live") { app.innerHTML = liveView(); }
@@ -6183,7 +6238,7 @@ function qiblaView(){ if (!S.qibla && ptOn()) S.qibla = { lat:S.pt.la, lon:S.pt.
       <button class="btn" id="qcomp">Turn on the compass</button>
       <p class="qb-f"><span>${Math.round(kaabaKm(q.lat, q.lon)).toLocaleString()} km to the Ka'bah${q.nm ? ` from ${esc(q.nm)}` : ""}</span><button class="linkbtn small" id="qnew">Change place</button></p>`
     : `<div class="qb qb-0">${`<div class="dial">${QB_DIAL}</div>`}</div><button class="btn" id="qloc">Use My Location</button><p class="label" style="margin-top:22px">Or choose a town</p><input class="search" id="qbq" type="search" placeholder="Town or city" autocomplete="off" aria-label="Town or city"><div class="card pt-cl" id="qbcl">${ptCityL("", "qbcity")}</div>${view.pick ? `<button class="btn ghost" id="qkeep" style="margin-top:16px">Keep my place</button>` : ""}`}
-    ${about(`<p>Metal and magnets can throw off the compass. Move your phone in a figure of eight to set it right.</p><p>For the Prayer, the direction of the Ka'bah is what counts. A small difference is excused.</p><p>The line is the shortest way over the globe, so from New York the Qiblah is north-east, not south-east.</p><p>Your location never leaves your phone.</p>`)}`);
+    ${about(`<p>Metal and magnets can throw off the compass. Move your phone in a figure of eight to set it right.</p><p>For the Prayer, the direction of the Ka'bah is what counts. A small difference is excused.</p><p>The line is the shortest way over the globe, so from New York the Qiblah is north-east, not south-east.</p><p>Your location never leaves your device.</p>`)}`);
 }
 function bindQibla(){
   const set = (lat, lon, nm) => { delete view.pick; S.qibla = { lat, lon, b: qiblaBearing(lat, lon), nm }; save(); render(); scrollTo(0, 0); };
@@ -8381,7 +8436,7 @@ let PT = { d:0, q:"", set:false };
 const ptRing = (k, on, can) => `<button class="pt-k ${on ? "on" : ""}" data-ptk="${k}" ${can ? "" : "disabled"} aria-pressed="${on}" aria-label="I have prayed ${ptNm(k)}">${ICON.check.replace("<svg", '<svg width="17" height="17"')}</button>`;
 function ptFind(q){ const w = norm(q).trim(), L = ptCities(); if (w) return L.filter(c => norm(c.n).startsWith(w)).concat(L.filter(c => !norm(c.n).startsWith(w) && norm(c.n).includes(w))).slice(0, 12); const H = L.filter(c => c.z === ptZone()); return H.length ? H.slice(0, 8) : ["Makkah", "Madinah", "London", "Istanbul", "Cairo", "Lahore", "New York", "Kuala Lumpur"].map(n => L.find(c => c.n === n)).filter(Boolean); }
 const ptCityL = (q, k = "ptcity") => { const L = ptFind(q); return L.length ? L.map(c => `<button class="pt-ci" data-${k}="${esc(c.n)}|${c.z}"><span>${esc(c.n)}</span>${CHEV}</button>`).join("") : `<p class="muted">That town isn't in the list. Choose the nearest one, or use your location.</p>`; };
-function ptPlace(){ return shell(`<button class="back" data-go="tools">${ICON.back} More</button><h1 style="margin-bottom:6px">Prayer Times</h1><p class="muted" style="margin:0 0 16px">Your location never leaves your phone.</p>
+function ptPlace(){ return shell(`<button class="back" data-go="tools">${ICON.back} More</button><h1 style="margin-bottom:6px">Prayer Times</h1><p class="muted" style="margin:0 0 16px">Your location never leaves your device.</p>
     <button class="btn" id="ptloc">Use My Location</button><p class="label" style="margin-top:22px">Or choose a town</p><input class="search" id="ptq" type="search" placeholder="Town or city" value="${esc(PT.q)}" autocomplete="off" aria-label="Town or city"><div class="card pt-cl" id="ptcl">${ptCityL(PT.q)}</div>${ptOn() ? `<button class="btn ghost" data-ptback style="margin-top:16px">Keep ${esc(S.pt.nm || "my place")}</button>` : ""}`); }
 function timesView(){ if (!ptOn() || PT.set) return ptPlace(); const s = ptState(), n = s.n; if (!s.T) return shell(`<button class="back" data-go="tools">${ICON.back} More</button><h1>Prayer Times</h1><p>The sun does not rise or set there today, so the times can't be worked out from the sky. Please ask the nearest Masjid what they follow.</p><button class="btn ghost" data-ptset>Change Place</button>`);
   const o = ptPlus(n, PT.d), T = PT.d ? ptDay(o.y, o.m, o.d) : s.T, day = new Date(o.y, o.m - 1, o.d, 12), done = (S.pt.dn || {})[ptKey(o)] || "", c = s.cur && s.cur.k, sky = PT_SKY[c || "i"], cu = !PT.d && c && c !== "r" ? c : "", wait = s.nx.t - n.t; let hj = ""; try { const x = hijri(day); if (HM_EN[x.m - 1]) hj = `${x.d} ${HM_EN[x.m - 1]} ${x.y}`; } catch(e){}
@@ -8777,12 +8832,12 @@ let CW_LQ = null, CW_LT = 0;
 const cwLob = () => { const g = LQ_LIVE && CW_LQ && CW_LQ[0]; return g ? `<button class="cw-lq" data-cw="quiz|${esc(g.code)}">${icFor("livequiz")}<span><b>${esc(g.host)} opened a Live Quiz</b><small>${g.max ? `${g.here} of ${g.max} places taken` : `${g.here} here`}</small></span><i>Join</i></button>` : ""; };
 async function cwLobby(){ if (!LQ_LIVE || CW.t || Date.now() - CW_LT < 15000 || !navigator.onLine) return; CW_LT = Date.now(); try { const x = await sbCall("lq_list", {}); CW_LQ = (x.open || []).filter(g => !g.max || g.here < g.max); const d = document.getElementById("cwlob"); if (d) d.innerHTML = CW.t ? "" : cwLob(); } catch(e){} }
 function cwBody(){ const c = CW.t && CWC[CW.t], on = (S.cwIn || []), ord = Object.keys(CWC).sort((a, b) => on.includes(b) - on.includes(a)), n = CW_C && CW.t ? CW_C[CW.t] : null;
-  return `<div class="cw-cs" role="group" aria-label="Circles"><button data-cw="topic|" class="${CW.t ? "" : "on"}"><span class="cw-all">${ICON.users2}</span><b>All</b></button><button data-cw="topic|app" class="${CW.t === "app" ? "on" : ""}">${cwLogo}<b>News</b></button>${ord.map(t => `<button data-cw="topic|${t}" class="${CW.t === t ? "on" : ""}">${cwIcon(t)}<b>${CWC[t][0]}</b></button>`).join("")}</div>
+  return `<div class="cwside"><div class="cw-cs" role="group" aria-label="Circles"><button data-cw="topic|" class="${CW.t ? "" : "on"}"><span class="cw-all">${ICON.users2}</span><b>All</b></button><button data-cw="topic|app" class="${CW.t === "app" ? "on" : ""}">${cwLogo}<b>News</b></button>${ord.map(t => `<button data-cw="topic|${t}" class="${CW.t === t ? "on" : ""}">${cwIcon(t)}<b>${CWC[t][0]}</b></button>`).join("")}</div>
     ${c ? `<section class="cw-ch">${cwIcon(CW.t, "big")}<div><h2>${c[0]}</h2><p>${c[1]}</p>${n ? `<small>${n[0] ? `${cnum(n[0])} member${n[0] === 1 ? "" : "s"}` : "Be the first to join"}</small>` : ""}</div><button class="btn small-btn ${on.includes(CW.t) ? "ghost" : ""}" data-cw="join|${CW.t}">${on.includes(CW.t) ? "Joined" : "Join"}</button></section>` : ""}
-    ${CW.t === "app" ? `<section class="cw-ch">${cwLogo}<div><h2>News</h2><p>Announcements from Siddīq</p></div></section>` : ""}${CW.t || S.cwHi ? "" : `<section class="cw-hi"><h2>Welcome to the Community</h2><p>Ask a question, share something good you learnt, or talk it over with others. Good manners come first. Links and phone numbers can't be posted, and pictures are checked before they show.</p><button data-cw="hi" aria-label="Hide this">${ICON.x}</button></section>`}<div id="cwlob">${CW.t ? "" : cwLob()}</div>
+    ${CW.t === "app" ? `<section class="cw-ch">${cwLogo}<div><h2>News</h2><p>Announcements from Siddīq</p></div></section>` : ""}${CW.t || S.cwHi ? "" : `<section class="cw-hi"><h2>Welcome to the Community</h2><p>Ask a question, share something good you learnt, or talk it over with others. Good manners come first. Links and phone numbers can't be posted, and pictures are checked before they show.</p><button data-cw="hi" aria-label="Hide this">${ICON.x}</button></section>`}<div id="cwlob">${CW.t ? "" : cwLob()}</div></div><div class="cwfeed">
     ${CW.t === "app" ? "" : `<button class="cw-new" data-cw="new">${pfAv(S.pf && S.pf.av === "p" && PF && PF.me ? PF.me : { av:(S.pf && S.pf.av) || (isF() ? "f" : "m") })}<span>${c && CW.t === "fiqh" ? "Ask a question…" : "Write a post…"}</span>${CW_PLUS}</button>`}
     ${CW.t === "app" ? "" : `<div class="seg3 cw-so" role="group" aria-label="Order">${[["hot", "Hot"], ["new", "New"], ["top", "Top"], ...(S.pf ? [["fr", "Friends"], ["mine", "Mine"]] : [])].map(([k, x]) => `<button data-cw="sort|${k}" aria-pressed="${CW.sort === k}">${x}</button>`).join("")}</div>`}
-    <div class="cw-l" id="cwl">${cwList()}</div>`; }
+    <div class="cw-l" id="cwl">${cwList()}</div></div>`; }
 function cwDraw(all){ const b = document.getElementById("cwb"), l = document.getElementById("cwl"); if (all && b) b.innerHTML = cwBody(); else if (l) l.innerHTML = cwList(); cwSee(); cwDots(); if (typeof honorDOM === "function") honorDOM(document.getElementById("cwb")); }
 // pictures are fetched only when they come into view, and kept while the app is open
 const CW_IO = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(es => es.forEach(async e => { if (!e.isIntersecting) return; const d = e.target, id = +d.dataset.cwp; CW_IO.unobserve(d); if (CWP.has(id)) return; CWP.set(id, ""); try { const p = await pfCall("mj_pic", { p_post:id }); if (p && /^data:image\/(webp|jpeg);base64,[\w+/=]+$/.test(p)) { CWP.set(id, p); document.querySelectorAll(`[data-cwp="${id}"]`).forEach(x => { x.innerHTML = `<img src="${p}" alt="Picture in this post">`; }); } else { d.remove(); } } catch(x){ CWP.delete(id); } }), { rootMargin:"300px" });
@@ -12613,7 +12668,7 @@ window.addEventListener("popstate", e => {
 function goUp(to, id){ const p = NAVK[NAVI - 1]; if (p && p.name === to && (p.id || "") === (id || "") && (history.state || {}).i === NAVI && NAVI > 0) history.back(); else { MV_UP = true; try { go(id ? { name:to, id } : { name:to }); } finally { MV_UP = false; } } }
 // the "Aa" button (text size, transliteration) sits at the end of the page's title
 function aaUp(){ const m = document.querySelector("#app > main"), d = m && m.querySelector(".rdopt"), h = m && m.querySelector(":scope > h1"); if (!d || !h || d.classList.contains("up")) return; d.classList.add("up"); h.classList.add("aa-h"); h.after(d); }
-function appBar(){ aaUp(); const bar = document.querySelector("#app > .topbar"), bk = document.querySelector("#app > main > .back:first-child"), br = bar && bar.querySelector(".brandmark"); if (bk && br) { br.replaceWith(bk); bar.classList.add("inner"); } }
+function appBar(){ aaUp(); wideCols(); const bar = document.querySelector("#app > .topbar"), bk = document.querySelector("#app > main > .back:first-child"), br = bar && bar.querySelector(".brandmark"); if (bk && br) { br.replaceWith(bk); bar.classList.add("inner"); } }
 function fixBack(){
   const o = TABFROM[view.name];
   document.querySelectorAll("#app .back[data-go]").forEach(b => { let to = b.dataset.go;
@@ -12631,5 +12686,5 @@ else if (S.welcomed && !location.hash && !location.search) { const p = Object.va
   if (p) loadLearn().then(() => { if (view.name === "home" && !LS && !document.querySelector(".modal:not(.out)")) openLesson(p.id); }, () => {}); }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=f96d5cdff2").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=7ac192fbd1").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
