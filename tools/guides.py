@@ -189,7 +189,7 @@ SALAH = [
    says=[say("Al-Fatihah", FAT, "Bismillahi al-Rahmani al-Rahim. Al-hamdu lillahi rabbi al-'alamin. Al-Rahmani al-Rahim. Maliki yawmi al-din. Iyyaka na'budu wa iyyaka nasta'in. Ihdina al-sirata al-mustaqim. Sirata alladhina an'amta 'alayhim, ghayri al-maghdubi 'alayhim wa la al-dallin.",
      "In the name of Allah, the Most Merciful, the Most Kind. Praise be to Allah, Lord of the worlds, the Most Merciful, the Most Kind, Master of the Day of Judgement. You alone we worship and You alone we ask for help. Guide us on the straight path, the path of those You have blessed, not of those who earned anger, nor of those who went astray.", "Qur'an, al-Fatihah 1:1–7"),
      say("For example, al-Ikhlas", IKH, "Qul huwa Allahu ahad. Allahu al-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.",
-     "Say: He is Allah, One. Allah, the Everlasting Refuge. He does not beget, nor was He begotten, and there is none equal to Him.", "Qur'an, al-Ikhlas 112:1–4")]),
+     "Say you (O Beloved), 'He is Allah, He is One.' 'Allah is the Independent.' 'He has no offspring, nor is He born from anyone.' 'And there is no one equal to Him.'", "Qur'an, al-Ikhlas 112:1–4")]),
  S("Ruku' (bowing)", ["Say 'Allahu akbar' and bow.", "Men: hold the knees with fingers spread, back flat, head level with the back. Women bow a little less.", "Stay still and say the tasbih three times."],
    f"{QD}, how to pray; {NI}, how to pray", "Fard (stillness wajib)",
    says=[say("In ruku' (3 times)", "سُبْحَانَ رَبِّيَ الْعَظِيمِ", "Subhana rabbiya al-'azim.", "Glory be to my Lord, the Magnificent.", f"{QD}, how to pray")]),

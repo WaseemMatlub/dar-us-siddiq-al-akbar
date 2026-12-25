@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Quiz by Siddīq</title>
+<meta name="description" content="Host an Islamic quiz for your madrasah or your family. The questions are on your screen, and everybody answers on their own phone.">
+<meta name="theme-color" content="#0C4A38">
+<meta property="og:title" content="Live Quiz by Siddīq"><meta property="og:description" content="Join with a code, or host an Islamic quiz for your class."><meta property="og:image" content="https://waseemmatlub.github.io/dar-us-siddiq-al-akbar/icon-512.png">
+<link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="live.css?v=b16d1003">
+<style>
+@font-face{font-family:"Honor";src:url(honor.woff2) format("woff2");unicode-range:U+FDFA,U+FD40-FD4F,U+FD90-FD91,U+FBC6-FBCC,U+FDFB,U+FDFE-FDFF;font-weight:100 900;font-display:block}
+@font-face{font-family:"Scheherazade New";src:url(../data/fonts/scheherazade-new-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+FB50-FBC5,U+FE70-FEFC}
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1A1D21;--muted:#5E6570;--line:#E3E6EA;--brand:#0E5A43;--brand-ink:#FFFFFF;--ok:#1E8A4C;--ok-soft:#DDF3E5;--bad:#C2413A;--bad-soft:#FBE3E1;
+  --body:"Honor","Inter",-apple-system,system-ui,"Segoe UI",sans-serif;--arabic:"Scheherazade New","Traditional Arabic",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111315;--surface:#181B1F;--ink:#ECEEF1;--muted:#9BA2AB;--line:#2B3036;--brand:#3FB98A;--brand-ink:#06140E;--ok:#4CC27E;--ok-soft:#163A26;--bad:#EF7A72;--bad-soft:#3E1C1A;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+.pg{max-width:1120px;margin:0 auto;padding:18px 18px 48px}
+.pg header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.pg header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800;font-size:1.15rem}
+.pg header img{width:40px;height:40px;border-radius:11px;display:block}
+.pg header a+a{font-size:1rem;font-weight:700;color:var(--brand);padding:10px 0}
+.pg h1{font-size:clamp(2.1rem,8vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.pg .ld{color:var(--muted);font-size:1.12rem;margin:12px 0 24px;max-width:34ch}
+.pg ol{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:n}
+.pg ol li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:14px}
+.pg ol li::before{content:counter(n);width:36px;height:36px;border-radius:50%;background:#F6E8C9;color:#6B4A0E;font-weight:800;display:grid;place-items:center}
+.pg ol b{display:block}
+.pg ol span{color:var(--muted)}
+.pg .ft{color:var(--muted);margin:30px 0 0;font-size:.95rem;max-width:52ch}
+@media (min-width:900px){.pg main{display:grid;grid-template-columns:1fr 480px;gap:20px 72px;padding-top:3vh}.pg .a{grid-column:1}.pg #q{grid-column:2;grid-row:1/3}}
+</style>
+</head>
+<body>
+<div class="pg">
+  <header><a href="../"><img src="../logo-256.png" alt="">Siddīq</a><a href="../">Open the app</a></header>
+  <main>
+    <div class="a"><h1>A Quiz for Your Whole Class</h1><p class="ld">Everybody answers on their own phone, at the same moment.</p></div>
+    <div id="q"></div>
+    <div class="a"><ol><li><div><b>Host a Quiz</b><span>Choose a topic and how many questions.</span></div></li><li><div><b>Pupils Join</b><span>They scan the square on your screen, or type the code.</span></div></li><li><div><b>Play Together</b><span>Questions on your screen, answers on their phones, and the leaderboard after each one.</span></div></li></ol>
+      <p class="ft">The questions come from the lessons of the Siddīq app. The rulings follow the Hanafi school. Nobody needs an account, and everything is deleted within a day.</p></div>
+  </main>
+  <noscript><p>Live Quiz needs JavaScript. Please turn it on in your browser.</p></noscript>
+</div>
+<script type="module">
+import { mount } from "./live.js?v=b16d1003";
+const u = new URL(location.href), code = (u.searchParams.get("c") || "").replace(/\D/g, "").slice(0, 6); if (u.search) history.replaceState(null, "", u.pathname);
+mount(document.getElementById("q"), { base:"../", url:location.origin + location.pathname.replace(/index\.html$/, ""), code });
+</script>
+</body>
+</html>

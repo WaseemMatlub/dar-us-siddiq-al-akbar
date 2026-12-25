@@ -1,0 +1,169 @@
+# True or false questions of the Live Quiz: topic | T or F | what is said | why. Every one comes from a lesson of the app.
+belief|T|Allah has no beginning and no end.|Everything else began, and Allah brought it into being.
+belief|T|Allah hears everything, without ears.|He is not like any creature. We believe that He hears, and we don't ask how.
+belief|T|Angels write down everything we do.|They are called the noble scribes.
+belief|F|Paradise will only be created on the Last Day.|Paradise and the Fire both exist already.
+belief|F|A Muslim who commits a major sin has left Islam.|He is still a believer, but a sinful one, and he should repent.
+belief|T|The Qur'an is the speech of Allah, and it is not created.|The ink, the paper and our voices are created. His speech is not.
+belief|F|A very great Wali can be equal to a Prophet.|One Prophet is above all the Awliya'.
+belief|T|The believers will see Allah in Paradise.|We believe it, and we don't ask how.
+belief|F|A Messenger may keep back a part of his message.|Every Messenger passes on everything that he was sent with.
+belief|T|Muhammad ﷺ was sent to the jinn as well as to people.|The Messengers before him were each sent to their own people.
+belief|T|Everybody needs Allah, and He needs nobody.|We don't worship Him because He needs it. We worship Him because we need Him.
+belief|T|We may ask Allah by the rank of the Prophet ﷺ.|This is called Tawassul. Allah alone gives.
+belief|T|We enter Paradise by the mercy of Allah.|Good deeds matter very much, but nobody enters by his deeds alone.
+belief|F|Allah has decreed everything, so we have no choice in what we do.|Allah creates our actions, and we choose them. That is why we are asked about them.
+belief|F|A bad thought about faith is a sin, even if you hate it.|Hating it is a sign of faith. Say "A'udhu billah", and stop.
+belief|T|Du'a and charity help somebody who has died.|You can make Du'a and give charity for your family even after their death.
+prayer|T|Flowing blood breaks your Wudu.|That is the rule in the Hanafi school, when the blood flows from its place.
+prayer|F|You laugh out loud in Zuhr. Your Wudu is still there.|In the Hanafi school this breaks both the Prayer and the Wudu.
+prayer|F|Your Wudu only counts if you rinse your mouth.|Rinsing the mouth is a Sunnah in Wudu. It is Fard in Ghusl.
+prayer|T|Witr has three Rak'ahs with one Salam.|You recite the Qunut in the third one, before you bow.
+prayer|F|You recite al-Fatihah when you pray behind an imam.|In the Hanafi school you listen, or you stay silent.
+prayer|T|The two Rak'ahs before Fajr are the most important Sunnah Prayer.|The Prophet ﷺ kept to them more than to any other Sunnah Prayer.
+prayer|F|You forgot a Wajib, so you must pray the whole Prayer again.|Two extra Sujuds at the end put it right. This is Sujud al-Sahw.
+prayer|T|A traveller prays two Rak'ahs for Zuhr.|Zuhr, 'Asr and 'Isha' are shortened on a journey.
+prayer|F|Maghrib is shortened on a journey.|Only the Prayers with four Rak'ahs are shortened.
+prayer|T|Water that was used for Wudu can't be used for Wudu again.|It is still clean, but it no longer purifies.
+prayer|F|You may pray while the sun is rising.|It is one of the three times when we don't pray.
+prayer|T|The imam recites quietly in Zuhr and 'Asr.|He recites aloud in Fajr, and in the first two Rak'ahs of Maghrib and 'Isha'.
+prayer|F|On Eid the Khutbah comes before the Prayer.|It comes after the Prayer. On Friday it comes before.
+prayer|T|The Janazah Prayer has no Ruku' and no Sujud.|You stand, and say four Takbirs.
+prayer|F|A traveller may wipe over his leather socks for one day only.|He has three days and nights. At home it is one day and night.
+prayer|T|You wipe your head once in Wudu, and don't wash it.|The face, the arms and the feet are washed.
+pillars|T|You give one part in forty of your money as Zakat.|That is 2.5%.
+pillars|F|You forgot that you were fasting, and drank some water. Your fast is broken.|It isn't broken. Go on with your fast.
+pillars|T|You may use a Miswak while you are fasting.|At any time of the day, wet or dry.
+pillars|F|The fast begins at sunrise.|It begins at true dawn, when the time of Fajr begins.
+pillars|T|The gold that a woman wears is counted for Zakat.|In the Hanafi school gold is always counted.
+pillars|F|You may give your Zakat to your mother, if she is poor.|You look after your parents with your other money.
+pillars|T|Somebody who is too old ever to fast again gives a Fidyah for each day.|Somebody who will get better makes up the days instead.
+pillars|F|The days of Ramadan that you missed must be made up one after another.|You may spread them out over the year.
+pillars|T|Whoever misses 'Arafah has missed the Hajj.|He has until dawn on the 10th of Dhu'l-Hijjah.
+pillars|F|The Sa'y begins at al-Marwah.|It begins at al-Safa, and it ends at al-Marwah.
+pillars|F|A man in Ihram may wear a cap when it is hot.|He keeps his head uncovered, but he may sit in the shade.
+pillars|T|Seven people may share one cow for the Qurbani.|A sheep or a goat is for one person.
+pillars|F|You forgot Sadaqat al-Fitr before Eid, so you don't owe it any more.|You still owe it, so give it.
+pillars|T|A shopkeeper gives Zakat on the goods that he wants to sell.|He counts what they are worth today.
+seerah|T|The Prophet ﷺ was born on a Monday.|That is one reason why he ﷺ fasted on Mondays.
+seerah|F|The first revelation came in the Cave of Thawr.|It came in the Cave of Hira'. He ﷺ hid in the Cave of Thawr on the Hijrah.
+seerah|T|Khadijah رضي الله عنها was the first woman to become a Muslim.|She comforted him ﷺ when the first revelation had come.
+seerah|F|The Prophet ﷺ was thirty years old when revelation began.|He ﷺ was forty.
+seerah|T|One of the first things that the Prophet ﷺ did in Madinah was to build a Masjid.|He ﷺ carried the bricks himself, together with his Companions.
+seerah|F|At Badr there were more Muslims than Quraysh.|They were about three hundred against about a thousand, and Allah helped them.
+seerah|T|The five daily Prayers were given on the night of al-Mi'raj.|They are five, with the reward of fifty.
+seerah|T|When Makkah was opened, the Prophet ﷺ forgave its people.|They had hurt him ﷺ and his Companions for years.
+seerah|T|At Uhud the archers left the place that the Prophet ﷺ had given them.|That is how the battle turned.
+seerah|F|After the Hijrah the Prophet ﷺ made Hajj every year.|He ﷺ made it once. It is called the Farewell Hajj.
+seerah|T|Quraysh called the Prophet ﷺ al-Amin before he ﷺ received revelation.|It means the one whom everybody can trust.
+seerah|F|Abu Talib was the grandfather of the Prophet ﷺ.|He was his ﷺ uncle. His ﷺ grandfather was 'Abd al-Muttalib.
+seerah|T|The Prophet ﷺ wore a silver ring.|"Muhammad Rasul Allah" was written on it, in three lines.
+seerah|F|The Prophet ﷺ passed away in Makkah.|He ﷺ passed away in Madinah, in the room of 'A'ishah رضي الله عنها.
+seerah|T|The Muslims dug a trench to protect Madinah.|Salman al-Farisi رضي الله عنه had the idea.
+seerah|F|The Hijrah was the journey from Madinah to Makkah.|It was the journey from Makkah to Madinah.
+sahabah|T|Abu Bakr رضي الله عنه was the first Caliph.|After him came 'Umar, 'Uthman and 'Ali رضي الله عنهم.
+sahabah|F|'Umar رضي الله عنه was with the Prophet ﷺ in the Cave of Thawr.|It was Abu Bakr رضي الله عنه.
+sahabah|T|'Uthman رضي الله عنه married two daughters of the Prophet ﷺ.|That is why he is called the man with two lights.
+sahabah|F|Everybody who lived in the time of the Prophet ﷺ is a Companion.|A Companion met him ﷺ as a believer, and died as a Muslim.
+sahabah|T|'Ali رضي الله عنه lay in the Prophet's ﷺ bed on the night of the Hijrah.|Quraysh were waiting outside the house.
+sahabah|F|Only ten Companions were promised Paradise.|These ten were promised it together. The Prophet ﷺ promised it to others too.
+sahabah|T|The Islamic years are counted from the Hijrah.|This began in the time of 'Umar رضي الله عنه.
+sahabah|F|If you love 'Ali رضي الله عنه, you can't love 'Umar رضي الله عنه.|We love both, as they loved each other.
+sahabah|T|Al-Hasan and al-Husayn رضي الله عنهما were grandsons of the Prophet ﷺ.|Their mother was Fatimah رضي الله عنها.
+sahabah|F|'A'ishah رضي الله عنها was the daughter of 'Umar رضي الله عنه.|Her father was Abu Bakr رضي الله عنه. Hafsah رضي الله عنها was the daughter of 'Umar رضي الله عنه.
+sahabah|T|The wives of the Prophet ﷺ are called the Mothers of the Believers.|Allah gave them this name in the Qur'an.
+sahabah|F|When two Companions disagreed, we have to decide who was wrong.|We leave it to Allah, and we speak well of both.
+quran|T|Abu Bakr رضي الله عنه had the Qur'an collected into one book.|Zayd ibn Thabit رضي الله عنه did the work.
+quran|F|The whole Qur'an came down to the Prophet ﷺ on one day.|It came down in parts, so that people could learn it step by step.
+quran|T|Each letter that you read of the Qur'an counts as ten good deeds.|"Alif Lam Mim" is three letters, so it is thirty.
+quran|F|Somebody who finds reading hard has no reward for it.|He has two rewards: one for reading, and one for trying.
+quran|T|'Uthman رضي الله عنه sent the same copy of the Qur'an to every land.|So Muslims everywhere read the same words, until today.
+quran|T|A shaddah doubles the letter.|You say the letter twice: once without a vowel, and once with it.
+quran|F|The Arabic alphabet has 26 letters.|It has 28.
+quran|T|كَلْبٌ and قَلْبٌ mean two different things.|The first is a dog, and the second is a heart. Say the ق from deep in the mouth.
+quran|F|A sukun makes a letter long.|It shows that the letter has no vowel.
+quran|T|A tanween adds the sound of an "n" to the end of a word.|كِتَابٌ is read kitabun.
+quran|F|You can learn Tajweed perfectly from a book alone.|You need a teacher who hears you and corrects you.
+quran|T|Jibril عليه السلام went through the Qur'an with the Prophet ﷺ every Ramadan.|In his ﷺ last year they went through it twice.
+hadith|T|Each person gets what he intended.|"Actions are only by intentions."
+hadith|F|Islam is built on six pillars.|It is built on five. There are six beliefs.
+hadith|T|You truly believe when you want for others the good that you want for yourself.|The Prophet ﷺ said it about loving for your brother what you love for yourself.
+hadith|F|You planned a good deed, but couldn't do it. Nothing is written for you.|One complete good deed is written.
+hadith|T|A kind word is a charity.|So is every step that you take to the Prayer.
+hadith|F|You can't stop a wrong, so nothing at all is asked of you.|You still hate it in your heart. That is the least of faith.
+hadith|T|When the heart is sound, the whole body is sound.|So look after your heart first.
+hadith|F|A Hadith Qudsi is a part of the Qur'an.|The Prophet ﷺ relates it from his Lord, but it isn't recited in the Prayer.
+hadith|F|We should live in this world as if we would stay here for ever.|The Prophet ﷺ said: be like a stranger, or a traveller.
+hadith|T|Leaving what doesn't concern you is a sign of good Islam.|It saves your time, your tongue and your heart.
+hadith|F|The one who makes a claim only has to swear an oath.|He has to bring proof. The one who denies it swears an oath.
+hadith|T|Again and again the Prophet ﷺ told a man: "Do not become angry."|It holds a great deal of good in a few words.
+signs|T|Only Allah knows when the Hour will come.|So nobody can name a year or a day for it.
+signs|F|The Dajjal will enter Madinah.|Angels guard its roads.
+signs|T|'Isa عليه السلام will come back before the Last Day.|He will rule with justice, and put an end to the Dajjal.
+signs|F|'Isa عليه السلام will bring a new religion.|He will follow the way of Muhammad ﷺ.
+signs|T|The first ten verses of Surah al-Kahf protect you from the Dajjal.|So learn them by heart.
+signs|F|When the sun has risen from the west, people can still begin to believe.|It is too late then. The time for Tawbah is now.
+signs|T|One of the signs has already come: a great fire near Madinah.|It came in 654 AH, as the Prophet ﷺ had said.
+signs|F|The Hour begins while you are planting a tree. You should leave it.|The Prophet ﷺ said: plant it, if you can.
+signs|T|Whoever drinks from the Pool of the Prophet ﷺ is never thirsty again.|May Allah let us drink from it, from his ﷺ hand.
+signs|F|The word Harj, in the signs of the Hour, means hunger.|It means killing.
+signs|F|We should take some of the gold when the Euphrates uncovers it.|The Prophet ﷺ told us to take nothing from it.
+juz|T|Al-Kawthar is a river in Paradise.|Allah gave it to the Prophet ﷺ.
+juz|F|Surah al-Fil is about the journeys of Quraysh in winter and summer.|That is Surah Quraysh. Al-Fil is about the army with the elephant.
+juz|T|Laylat al-Qadr is better than a thousand months.|That is more than eighty-three years.
+juz|F|"Al-Falaq" means people.|It means the daybreak. "Al-Nas" means people.
+juz|T|The first words that came down are in Surah al-'Alaq.|"Read with the Name of your Lord."
+juz|F|Surah al-'Asr says that nobody can be saved from loss.|Those who believe, do good, and remind each other of truth and patience are saved.
+juz|F|Pharaoh told his people: "I am a servant of Allah."|He said: "I am your highest lord!"
+juz|T|Surah al-Ma'un warns those who pray only to be seen.|They also hold back small things from their neighbours.
+juz|F|Surah al-Nasr is about leaving Makkah.|It is about the opening of Makkah, when people came into Islam in large groups.
+juz|T|Abu Lahab was an uncle of the Prophet ﷺ.|His money and his family didn't help him.
+juz|T|Surah al-Ikhlas teaches that Allah has no child and no parents.|It also teaches that nobody is like Him.
+heart|T|Backbiting is a sin, even when what you say is true.|If it isn't true, it is slander, and that is worse.
+heart|F|Zuhd means that you have to be poor.|It means that your heart isn't tied to your money.
+heart|T|You can trust in Allah and still go to the doctor.|Tie your camel, and trust in Allah.
+heart|F|It is Sunnah to drink with the left hand.|We eat and drink with the right hand.
+heart|T|You don't like the food, so you leave it and say nothing bad about it.|That is what the Prophet ﷺ did.
+heart|F|You go into the Masjid with your left foot first.|The right foot goes in first, and the left foot comes out first.
+heart|T|It is Wajib to answer a Salam.|To say Salam first is Sunnah, and it has the greater reward.
+heart|F|Patience counts most a week after bad news.|It counts most at the very first moment.
+heart|F|A dream can free you from fasting in Ramadan.|A dream changes no rule.
+heart|T|It is Sunnah to lie down on your right side.|The Prophet ﷺ taught it for going to sleep.
+heart|F|Envy means that you would like something good too.|Envy means that you want somebody else to lose what he has.
+heart|T|"I don't know" is a good answer when you aren't sure.|Then ask somebody who has studied it.
+duas|F|Your friend sneezes. You say "Al-hamdu lillah" to him.|He says that. You answer "Yarhamuk Allah".
+duas|T|You leave the bathroom with your right foot first.|You go in with the left foot first.
+duas|F|Your intention only counts if you say it out loud.|The intention is in the heart.
+duas|T|Allah sends a guard for you when you recite Ayat al-Kursi at bedtime.|He stays with you until the morning.
+duas|F|When we go into the Masjid, we ask Allah for His bounty.|We ask Him to open the doors of His mercy. We ask for His bounty when we leave.
+duas|T|You send one blessing on the Prophet ﷺ, and Allah sends ten on you.|So send many, above all on Friday.
+duas|F|"Subhan Allah" means "Allah is the Greatest".|It means "Glory be to Allah". "Allahu Akbar" means "Allah is the Greatest".
+duas|T|You forgot Bismillah, so you can still say it in the middle of the meal.|Say: Bismillahi awwalahu wa akhirah.
+duas|T|"Rabbi zidni 'ilma" asks for more knowledge.|Allah taught this Du'a to the Prophet ﷺ in Surah Ta-Ha.
+duas|F|The Du'a for a journey is only for Hajj and 'Umrah.|It is for every journey.
+halal|T|A man may wear a small silver ring.|Gold isn't allowed for him, not even at his wedding.
+halal|F|A mortgage with interest is allowed for your first home.|A loan with interest is Riba, and Riba is Haram.
+halal|T|A lottery is gambling, even if the money goes to a hospital.|Give to the hospital without a ticket.
+halal|F|In the Hanafi school you may eat crab.|From the sea, only fish is Halal in this school.
+halal|T|The packet doesn't say where the gelatine is from, so you leave the sweets.|Or you find out first.
+halal|F|A seller may keep quiet about a fault that he knows of.|He has to tell the buyer.
+halal|T|Women may wear silk.|Men may not.
+halal|F|"I swear on my mother's life" is a proper oath.|We swear only by Allah, or we say nothing.
+halal|T|Your neighbour has rights, even if he isn't a Muslim.|Be good to him, and never harm him.
+halal|F|You obey your parents, even if they ask for something Haram.|You say no gently, and you stay kind to them.
+halal|T|The Prophet ﷺ named the mother three times before he ﷺ named the father.|Both have great rights over you.
+halal|F|Interest from the bank may be used to pay your Zakat.|Give it to the poor to be rid of it. It doesn't count as Zakat.
+arabic|T|هَذَا means "this".|هَذَا كِتَابٌ is "This is a book".
+arabic|F|الْكِتَابُ means "a book".|It means "the book". كِتَابٌ is "a book".
+arabic|T|مَدْرَسَةٌ is a she-word.|It ends in ة.
+arabic|F|In قَلَمُ الْوَلَدِ the pen owns the boy.|The boy owns the pen: "the boy's pen".
+arabic|T|كَتَبَ means "he wrote".|كَتَبْتُ is "I wrote".
+arabic|F|After فِي a word ends in u.|It ends in i: فِي الْبَيْتِ.
+arabic|T|لَا تَذْهَبْ tells somebody not to go.|لَا تَذْهَبُ is "you don't go".
+arabic|F|مَنْ asks "what?"|It asks "who?" The word for "what?" is مَا.
+arabic|T|كُتُبٌ is the plural of كِتَابٌ.|One book, many books.
+arabic|F|أَنَا means "you".|It means "I". أَنْتَ is "you".
+arabic|T|In الشَّمْسُ you don't hear the ل.|You say ash-shamsu. The ش takes its place.
+arabic|F|ذَلِكَ points to something near you.|It points to something far away. هَذَا is for something near.
+arabic|T|يَكْتُبُ can mean "he is writing".|It can also mean "he writes".
+arabic|F|كَبِيرٌ means "small".|It means "big". صَغِيرٌ is "small".
