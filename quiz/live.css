@@ -5,6 +5,7 @@
 :where(.lvq) button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lvq button:focus-visible,.lvq input:focus-visible{outline:3px solid var(--qo);outline-offset:2px}
 .lvq svg{display:block}
+.lvq .nb{white-space:nowrap}
 .lvq .qv-ar{font-family:var(--arabic);font-size:1.28em;line-height:1.5;letter-spacing:0;font-weight:400}
 
 /* ---- first page: join, host, open quizzes ---- */
@@ -389,6 +390,52 @@ textarea.qv-tx{height:auto;line-height:1.4;padding:13px 16px;resize:vertical;fon
 
 /* a worksheet on paper */
 .qv-print{display:none}
+/* ---- a host who only hosts: how everybody is doing ---- */
+.qv-ic.on{color:var(--brand)}
+.qv-al{border-top:1px solid var(--line);padding:14px 16px 20px}
+.qv-al header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;margin-bottom:8px}
+.qv-al h2{font-size:1.1rem}
+.qv-al header small{grid-column:1;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.qv-al header .qv-ln{grid-area:1/2/3/3;margin:0}
+.qv-al ol{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.qv-al li{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:9px 14px 9px 12px;border-top:1px solid var(--line);background:var(--surface);cursor:pointer}
+.qv-al li:first-child{border-top:0}
+.qv-al li>i{font-style:normal;color:var(--muted);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.qv-al li>div{min-width:0}
+.qv-al li>i:empty{display:none}
+.qv-al li:has(>i:empty){grid-template-columns:1fr auto;padding-left:14px}
+.qv-al li b{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;font-weight:700}
+.qv-al li small{color:var(--muted);font-size:.84rem;margin-left:8px}
+.qv-al .d{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.qv-al .d:empty{display:none}
+.qv-al u{width:10px;height:10px;border-radius:3px;text-decoration:none;background:none;border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent)}
+.qv-al u.g{background:var(--qd);border-color:var(--qd)}
+.qv-al u.r{background:var(--qa);border-color:var(--qa)}
+.qv-al em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.qv-al em svg{width:22px;height:22px;color:var(--ok)}
+.qv-al em.no{color:var(--muted);letter-spacing:.06em}
+.al .qv-m{flex:none}
+@media (max-width:899px){
+  .al .qv-q.rd{min-height:190px;max-height:none;margin-bottom:0}
+  .al .qv-q{padding:14px 16px;border-radius:20px}
+  .al .qv-q h2{font-size:1.16rem}
+  .al .qv-sp .qv-o{max-height:none;gap:8px;margin-top:10px}
+  .al .qv-o>*{min-height:44px;padding:7px 14px;font-size:1rem;border-radius:13px}
+  .al .qv-gr{height:112px;margin-top:10px}
+  .al .qv-m{padding-bottom:12px}
+  .al .qv-al{flex:1}
+  .al .qv-bd .qv-rw{display:none}
+  .al .qv-bd h1{margin:6px 0}
+  .al .qv-na:empty{display:none}
+}
+@media (min-width:900px){
+  .qv-st.al{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+  .al .qv-h,.al .qv-f{grid-column:1/-1;max-width:none}
+  .al .qv-m{grid-column:1;overflow:auto;height:100%}
+  .al .qv-al{grid-area:2/2;border-top:0;border-left:1px solid var(--line);overflow:auto;padding:6px 20px 20px;scrollbar-width:thin}
+  .al .qv-old{right:330px;max-width:none}
+}
+@media (min-width:1500px){ .qv-st.al{grid-template-columns:minmax(0,1fr) 400px} .al .qv-old{right:400px} .qv-al li{font-size:1.12rem;padding:11px 16px} .qv-al u{width:12px;height:12px} }
 @media print{
   html.qv-pr1,html.qv-pr1 body{background:#fff!important;color:#000!important;height:auto!important;overflow:visible!important}
   html.qv-pr1 body>*:not(.qv-print){display:none!important}
