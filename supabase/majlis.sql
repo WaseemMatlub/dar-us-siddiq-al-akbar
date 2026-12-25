@@ -113,8 +113,8 @@ create or replace function public.mj_check(p text) returns smallint language plp
 AS $$
 declare t text := lower(coalesce(p,'')); n text; r smallint;
 begin
-  if t ~ '(https?:|www\.|\m[a-z0-9-]+\.(com|net|org|co|uk|me|io|app|tv|gg|ly|link|info|shop|xyz)\M)' or t ~ '[a-z0-9._%+-]+@[a-z0-9-]+\.' or regexp_replace(t, '[\s().+-]', '', 'g') ~ '\d{9,}'
-    or t ~ '\m(whats ?app|snap ?chat|snap|insta|instagram|telegram|discord|tiktok|facebook|messenger|kik|omegle|my number|phone number|dm me|text me|call me|message me|add me on)\M' then return 4; end if;
+  if t ~ '(https?:|www\.|\m[a-z0-9-]+\.(com|net|org|co|uk|me|io|app|tv|gg|ly|link|info|shop|xyz)\M)' or t ~ '[a-z0-9._%+-]+@[a-z0-9-]+\.' or t ~ '\d{9,}' or regexp_replace(t, '[\s().-]', '', 'g') ~ '(\+|(^|\D)0)\d{9,}'      -- a phone number, not a row of years
+    or t ~ '\m(whats ?app|snap ?chat|snap|insta|instagram|telegram|discord|tiktok|facebook|kik|omegle|my number|phone number|dm me|text me|call me|message me|add me on)\M' then return 4; end if;
   n := regexp_replace(translate(t, '0134578@$!', 'oieastbasi'), '(.)\1{2,}', '\1\1', 'g');
   select max(case lvl when 3 then 9 else lvl end) into r from public.majlis_words where case when w ~ '[a-z]' then n ~ ('\m' || w || '\M') else strpos(t, w) > 0 end;
   return case when r = 9 then 3 else coalesce(r, 0) end;
