@@ -5,7 +5,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); B = json.loa
 for k in range((n + sp - 1) // sp):
     for q, s in enumerate(json.load(open(f"{R}/data/texts/bukhari/{k}.json"))):
         for j, e in enumerate(s.get("en") or []):
-            m = re.match(r"Bukhari (\d+)(?:\s*[-,]\s*(\d+))?", (e or "").strip())
+            m = re.match(r"Bukhari (\d+)(?:\s*[–,-]\s*(\d+))?\.", (e or "").strip())
             if m:
                 for x in range(int(m[1]), int(m[2] or m[1]) + 1): at.setdefault(x, (k * sp + q, j, s["parent"]))
         m = re.search(r"(\d+)[–-](\d+)", s["h"])

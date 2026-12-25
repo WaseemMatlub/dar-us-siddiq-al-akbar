@@ -56,8 +56,8 @@
 2448 | Ibn 'Abbas | Be careful of the Du'a of someone who has been wronged. There is no barrier between it and Allah.
 2457 | 'A'ishah | The people whom Allah dislikes most are those who quarrel the most.
 2568 | Abu Hurayrah | If I were invited to a meal of a sheep's foot, I would go. And if I were given one, I would accept it.
-2594 | 'A'ishah | I asked, "Messenger of Allah, I have two neighbours. Which of them should I give to?" He ﷺ said, "The one whose door is nearer to you."
-2989=2979 | Abu Hurayrah | Every day that the sun rises there is charity due for every joint of the body. To be fair between two people is charity. To help someone with his animal is charity. A good word is charity. Every step to Prayer is charity. And to clear something harmful from the road is charity.
+2595 | 'A'ishah | I asked, "Messenger of Allah, I have two neighbours. Which of them should I give to?" He ﷺ said, "The one whose door is nearer to you."
+2989 | Abu Hurayrah | Every day that the sun rises there is charity due for every joint of the body. To be fair between two people is charity. To help someone with his animal is charity. A good word is charity. Every step to Prayer is charity. And to clear something harmful from the road is charity.
 3250 | Sahl ibn Sa'd | A place in Paradise the size of a whip is better than the whole world and everything in it.
 3559 | 'Abdullah ibn 'Amr | The best of you are those with the best character.
 3560 | 'A'ishah | Whenever the Messenger of Allah ﷺ had to choose between two things he chose the easier one, as long as it was not a sin. And he never took revenge for himself.
@@ -74,7 +74,7 @@
 5392 | Abu Hurayrah | Food for two is enough for three, and food for three is enough for four.
 5409 | Abu Hurayrah | The Prophet ﷺ never found fault with food. If he wanted it he ate it, and if he did not like it he left it.
 5641 | Abu Sa'id and Abu Hurayrah | No tiredness, illness, worry, sadness, hurt or distress comes to a Muslim, not even the prick of a thorn, without Allah wiping away some of his sins with it.
-5645=5644 | Abu Hurayrah | When Allah wants good for someone, He tests him.
+5645 | Abu Hurayrah | When Allah wants good for someone, He tests him.
 5678 | Abu Hurayrah | Allah has not sent down an illness without sending down a cure for it.
 5971 | Abu Hurayrah | A man asked the Messenger of Allah ﷺ, "Who has the most right to my good company?" He ﷺ said, "Your mother." "Then who?" "Your mother." "Then who?" "Your mother." "Then who?" "Then your father."
 5972 | 'Abdullah ibn 'Amr | A man asked the Messenger of Allah ﷺ if he could go out and fight. "Are your parents alive?" he ﷺ asked. "Yes." "Then strive in looking after them."
@@ -89,15 +89,15 @@
 6018 | Abu Hurayrah | Whoever believes in Allah and the Last Day, let him not hurt his neighbour. Whoever believes in Allah and the Last Day, let him be generous to his guest. And whoever believes in Allah and the Last Day, let him say something good or keep quiet.
 6021 | Jabir | Every good deed is charity.
 6024 | 'A'ishah | Allah is gentle, and He loves gentleness in everything.
-6037 | Anas | I served the Prophet ﷺ for ten years. He never once said "uff" to me. He never said, "Why did you do that?" or "Why did you not do that?"
-6064=6063 | Abu Hurayrah | Be careful of thinking badly of people, because suspicion is the most untrue kind of talk. Do not spy on one another, do not envy one another, do not hate one another. Be servants of Allah, and brothers.
-6077=6074 | Abu Ayyub | It is not right for a Muslim to stay away from his brother for more than three nights, each of them turning away when they meet. The better of the two is the one who gives Salam first.
-6094=6090 | Ibn Mas'ud | Being truthful leads to goodness, and goodness leads to Paradise. A person goes on telling the truth until he becomes a truly truthful one.
-6114=6110 | Abu Hurayrah | The strong man is not the one who throws others down. The strong man is the one who controls himself when he is angry.
-6116=6112 | Abu Hurayrah | A man said to the Messenger of Allah ﷺ, "Give me some advice." "Do not get angry," he ﷺ said. The man asked again and again, and every time he ﷺ said, "Do not get angry."
-6117=6113 | 'Imran ibn Husayn | Modesty brings nothing but good.
-6133=6129 | Abu Hurayrah | A believer is not stung twice from the same hole.
-6168=6163 | Ibn Mas'ud | A person will be with those he loves.
+6038 | Anas | I served the Prophet ﷺ for ten years. He never once said "uff" to me. He never said, "Why did you do that?" or "Why did you not do that?"
+6064 | Abu Hurayrah | Be careful of thinking badly of people, because suspicion is the most untrue kind of talk. Do not spy on one another, do not envy one another, do not hate one another. Be servants of Allah, and brothers.
+6077 | Abu Ayyub | It is not right for a Muslim to stay away from his brother for more than three nights, each of them turning away when they meet. The better of the two is the one who gives Salam first.
+6094 | Ibn Mas'ud | Being truthful leads to goodness, and goodness leads to Paradise. A person goes on telling the truth until he becomes a truly truthful one.
+6114 | Abu Hurayrah | The strong man is not the one who throws others down. The strong man is the one who controls himself when he is angry.
+6116 | Abu Hurayrah | A man said to the Messenger of Allah ﷺ, "Give me some advice." "Do not get angry," he ﷺ said. The man asked again and again, and every time he ﷺ said, "Do not get angry."
+6117 | 'Imran ibn Husayn | Modesty brings nothing but good.
+6133 | Abu Hurayrah | A believer is not stung twice from the same hole.
+6168 | Ibn Mas'ud | A person will be with those he loves.
 6231 | Abu Hurayrah | The young give Salam to the old, the one who is walking by to the one who is sitting down, and the few to the many.
 6290 | Ibn Mas'ud | When there are three of you, two of you should not whisper together and leave the third out, because it would make him sad.
 6307 | Abu Hurayrah | By Allah, I ask Allah to forgive me and I turn back to Him more than seventy times a day.
@@ -116,4 +116,4 @@
 6478 | Abu Hurayrah | A person may say one word that pleases Allah, and think nothing of it, and Allah raises him by degrees for it.
 6490 | Abu Hurayrah | When you look at someone who has more wealth and beauty than you, look at someone who has less.
 6502 | Abu Hurayrah | Allah says, "My servant keeps coming closer to Me with extra acts of worship until I love him."
-7405=7404 | Abu Hurayrah | Allah says, "I am as My servant thinks of Me, and I am with him when he remembers Me."
+7405 | Abu Hurayrah | Allah says, "I am as My servant thinks of Me, and I am with him when he remembers Me."

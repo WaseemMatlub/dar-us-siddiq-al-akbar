@@ -22,7 +22,7 @@ L = []
 def lesson(id, title, about, cards, checks, more): L.append({"id": id, "title": title, "about": about, "cards": cards, "checks": checks, "more": more})
 
 # 1 ---- waking
-p = [["الْحَمْدُ لِلَّهِ", "Praise be to Allah"], ["الَّذِي أَحْيَانَا", "who gave us life"], ["بَعْدَ مَا أَمَاتَنَا", "after He caused us to die"], ["وَإِلَيْهِ النُّشُورُ", "and to Him is the return"]]; s, r = "Sahih al-Bukhari (6312)", R("bukhari", 649, 8)
+p = [["الْحَمْدُ لِلَّهِ", "Praise be to Allah"], ["الَّذِي أَحْيَانَا", "who gave us life"], ["بَعْدَ مَا أَمَاتَنَا", "after He caused us to die"], ["وَإِلَيْهِ النُّشُورُ", "and to Him is the return"]]; s, r = "Sahih al-Bukhari (6312)", R("bukhari", 624, 8)
 lesson("du_wake", "Waking Up", "The first words of the day.", [
   kid("A new day", "Abu Bakr opens his eyes, and before anything else he thanks Allah. Sleep is like a small death, and he has been given his life back.", "abu", "yay", s, r),
   dua("Say this when you wake up", "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "Praise be to Allah, who gave us life after He caused us to die, and to Him is the return.", s, r),
@@ -34,7 +34,7 @@ lesson("du_wake", "Waking Up", "The first words of the day.", [
   match("Match each part with its meaning", p, "Knowing the parts makes the whole Du'a easy to remember.", s, r)])
 
 # 2 ---- the toilet
-p = [["غُفْرَانَكَ", "I ask Your forgiveness"], ["الْحَمْدُ لِلَّهِ", "Praise be to Allah"], ["الَّذِي أَذْهَبَ عَنِّي الْأَذَى", "who took the harm away from me"], ["وَعَافَانِي", "and gave me well-being"]]; s, r = "al-Nawawi, al-Adhkar", R("adhkar", 9, 2); s1, r1 = "Sahih al-Bukhari (142)", R("bukhari", 15, 7); s2, r2 = "Imam al-Ghazali, Bidayat al-Hidayah", R("bidaya", 4, 0)
+p = [["غُفْرَانَكَ", "I ask Your forgiveness"], ["الْحَمْدُ لِلَّهِ", "Praise be to Allah"], ["الَّذِي أَذْهَبَ عَنِّي الْأَذَى", "who took the harm away from me"], ["وَعَافَانِي", "and gave me well-being"]]; s, r = "al-Nawawi, al-Adhkar", R("adhkar", 9, 2); s1, r1 = "Sahih al-Bukhari (142)", R("bukhari", 14, 7); s2, r2 = "Imam al-Ghazali, Bidayat al-Hidayah", R("bidaya", 4, 0)
 lesson("du_toilet", "Going to the Toilet", "One Du'a before you go in, and one after you come out.", [
   kid("Left foot in, right foot out", "Amaya goes in with her left foot and comes out with her right. She leaves outside anything with the name of Allah on it.", "amy", "point", s2, r2),
   dua("Before you go in", "بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", "In the name of Allah. O Allah, I seek refuge in You from male and female devils.", s1, r1),
@@ -72,7 +72,7 @@ lesson("du_home", "Leaving and Coming Home", "Guided, protected and looked after
   multi("What is said to the one who leaves home with this Du'a? Choose all three", ["You are guided", "You are looked after", "You are protected"], ["You are forgiven", "You are victorious"], "And Shaytan moves away from him.", s, r)])
 
 # 5 ---- eating
-p = [["الْحَمْدُ لِلَّهِ", "Praise be to Allah"], ["الَّذِي أَطْعَمَنِي هَذَا", "who fed me this"], ["وَرَزَقَنِيهِ", "and provided it for me"], ["مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "with no power or strength from me"]]; s, r = "Sahih al-Bukhari (5376)", R("bukhari", 555, 3); s1, r1 = "Abu Dawud (3767) and al-Tirmidhi (1858)", R("adhkar", 178, 1); s2, r2 = "al-Tirmidhi (3458)", R("adhkar", 189, 14)
+p = [["الْحَمْدُ لِلَّهِ", "Praise be to Allah"], ["الَّذِي أَطْعَمَنِي هَذَا", "who fed me this"], ["وَرَزَقَنِيهِ", "and provided it for me"], ["مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "with no power or strength from me"]]; s, r = "Sahih al-Bukhari (5376)", R("bukhari", 531, 3); s1, r1 = "Abu Dawud (3767) and al-Tirmidhi (1858)", R("adhkar", 178, 1); s2, r2 = "al-Tirmidhi (3458)", R("adhkar", 189, 14)
 lesson("du_eat", "Before and After Eating", "Begin with His name and end with His praise.", [
   kid("Three manners at the table", "Our Prophet Muhammad ﷺ taught a young boy three things: say Bismillah, eat with your right hand, and eat from what is near you. Abu Bakr does all three.", "abu", "dates", s, r),
   dua("If you forget Bismillah at the start", "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ", "In the name of Allah, at its beginning and at its end. Say it as soon as you remember.", s1, r1),
@@ -85,7 +85,7 @@ lesson("du_eat", "Before and After Eating", "Begin with His name and end with Hi
   order("Put the Du'a after eating in order", A(p), "Praise, the food, the provision, and then admitting that none of it came from our own strength.", s2, r2)])
 
 # 6 ---- the masjid
-p = [["اللَّهُمَّ افْتَحْ لِي", "O Allah, open for me"], ["أَبْوَابَ رَحْمَتِكَ", "the doors of Your mercy"], ["اللَّهُمَّ إِنِّي أَسْأَلُكَ", "O Allah, I ask You"], ["مِنْ فَضْلِكَ", "of Your bounty"]]; s, r = "Sahih Muslim (713)", R("muslim", 167, 1); s1, r1 = "al-Nawawi, al-Adhkar", R("adhkar", 12, 11); s2, r2 = "al-Nawawi, al-Adhkar", R("adhkar", 12, 12)
+p = [["اللَّهُمَّ افْتَحْ لِي", "O Allah, open for me"], ["أَبْوَابَ رَحْمَتِكَ", "the doors of Your mercy"], ["اللَّهُمَّ إِنِّي أَسْأَلُكَ", "O Allah, I ask You"], ["مِنْ فَضْلِكَ", "of Your bounty"]]; s, r = "Sahih Muslim (713)", R("muslim", 149, 9); s1, r1 = "al-Nawawi, al-Adhkar", R("adhkar", 12, 11); s2, r2 = "al-Nawawi, al-Adhkar", R("adhkar", 12, 12)
 lesson("du_masjid", "Entering and Leaving the Masjid", "Ask for mercy going in and bounty coming out.", [
   kid("Right foot in, left foot out", "Amaya steps into the Masjid with her right foot. She sends Salam on Muhammad ﷺ first, and then she makes her Du'a.", "amy", "hi", s1, r1),
   dua("When you go in", "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", "O Allah, open for me the doors of Your mercy.", s, r),
@@ -110,7 +110,7 @@ lesson("du_itikaf", "I'tikaf in the Masjid", "One small intention that turns wai
   order("Put it in order for someone who wants to rest in the Masjid", ["Go in with the right foot", "Intend I'tikaf", "Make some Dhikr or pray", "Then eat or rest"], "The intention and the worship come before the rest.", s, r)])
 
 # 8 ---- travel
-p = [["سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا", "Glory be to the One who put this in our service"], ["وَمَا كُنَّا لَهُ مُقْرِنِينَ", "and we could not have done it ourselves"], ["وَإِنَّا إِلَى رَبِّنَا", "and to our Lord"], ["لَمُنْقَلِبُونَ", "we will surely return"]]; s, r = "Sahih Muslim (1342)", R("muslim", 329, 8)
+p = [["سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا", "Glory be to the One who put this in our service"], ["وَمَا كُنَّا لَهُ مُقْرِنِينَ", "and we could not have done it ourselves"], ["وَإِنَّا إِلَى رَبِّنَا", "and to our Lord"], ["لَمُنْقَلِبُونَ", "we will surely return"]]; s, r = "Sahih Muslim (1342)", R("muslim", 292, 3)
 lesson("du_travel", "Travelling", "For the car, the bus, the train and the plane.", [
   kid("Before you set off", "Amaya puts her seat belt on. She says Allahu Akbar three times, as Muhammad ﷺ did when he had settled on his camel, and then she makes her Du'a.", "amy", "point", s, r),
   dua("Say this when you set off", "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", "Glory be to the One who put this in our service, and we could not have done it ourselves, and to our Lord we will surely return.", s, r),
@@ -123,7 +123,7 @@ lesson("du_travel", "Travelling", "For the car, the bus, the train and the plane
   match("Match each part with its meaning", p, "Say it slowly the first few times.", s, r)])
 
 # 9 ---- sleep
-p = [["بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي", "In Your name, my Lord, I lay down my side"], ["وَبِكَ أَرْفَعُهُ", "and by You I raise it"], ["إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا", "If You take my soul, have mercy on it"], ["وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا", "and if You send it back, protect it"], ["بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ", "as You protect Your righteous servants"]]; s, r = "Sahih al-Bukhari (6320)", R("bukhari", 650, 6); s1, r1 = "Sahih al-Bukhari (247)", R("bukhari", 26, 3); s2, r2 = "al-Nawawi, al-Adhkar", R("adhkar", 5, 27); s3, r3 = "Sahih al-Bukhari (5017)", R("bukhari", 517, 8)
+p = [["بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي", "In Your name, my Lord, I lay down my side"], ["وَبِكَ أَرْفَعُهُ", "and by You I raise it"], ["إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا", "If You take my soul, have mercy on it"], ["وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا", "and if You send it back, protect it"], ["بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ", "as You protect Your righteous servants"]]; s, r = "Sahih al-Bukhari (6320)", R("bukhari", 625, 6); s1, r1 = "Sahih al-Bukhari (247)", R("bukhari", 24, 12); s2, r2 = "al-Nawawi, al-Adhkar", R("adhkar", 5, 27); s3, r3 = "Sahih al-Bukhari (5017)", R("bukhari", 495, 8)
 lesson("du_sleep", "Going to Sleep", "Give the night to Allah before you close your eyes.", [
   kid("Ready for bed", "Abu Bakr makes Wudu as he does for the Prayer, and then he lies down on his right side.", "abu", "sleep", s1, r1),
   dua("The short one", "بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ", "In Your name, O Allah, I live and I die.", s2, r2),
@@ -147,7 +147,7 @@ K = [[V(2, 255, 0, 5), "Allah: there is no god but He"],
      [V(2, 255, 40, 44), "His Kursi extends over the heavens and the earth"],
      [V(2, 255, 44, 47), "and guarding them both does not tire Him"],
      [V(2, 255, 47, 50), "and He is the Most High, the Most Great"]]
-s, r = "Qur'an, al-Baqarah 2:255", None; s1, r1 = "Sahih al-Bukhari (2311)", R("bukhari", 245, 0); s2, r2 = "Maraqi al-Falah, Dhikr after the Prayer", R("maraqi", 39, 4); LK = {"q": [2, 255], "listen": [[2, 255, 255, "Listen to the verse"]]}
+s, r = "Qur'an, al-Baqarah 2:255", None; s1, r1 = "Sahih al-Bukhari (2311)", R("bukhari", 233, 0); s2, r2 = "Maraqi al-Falah, Dhikr after the Prayer", R("maraqi", 39, 4); LK = {"q": [2, 255], "listen": [[2, 255, 255, "Listen to the verse"]]}
 def ayah(t, a, b): return {"t": t, "ar": verse(2, 255, *((0, 26) if a == 0 else (26, 50))), "x": ". ".join(x[1][0].upper() + x[1][1:] for x in K[a:b]).replace("?.", "?") + ("" if K[b-1][1].endswith("?") else "."), "src": s, **LK}
 lesson("du_kursi1", "Ayat al-Kursi: The First Half", "Your guard for the night, learnt in five short parts.", [
   kid("A guard until morning", "Whoever recites Ayat al-Kursi when he goes to bed has a guard from Allah with him, and no Shaytan comes near him until morning. Amaya never misses it.", "amy", "sleep", s1, r1),
@@ -180,7 +180,7 @@ lesson("du_salawat", "Salawat", "The easiest way to have Allah's blessings come 
   match("Match each part with its meaning", p, "Say it now, three times.", s, r)])
 
 # 13 ---- sneezing
-s, r = "Sahih al-Bukhari (6224)", R("bukhari", 640, 7); s1, r1 = "Sahih al-Bukhari (6221)", R("bukhari", 640, 4)
+s, r = "Sahih al-Bukhari (6224)", R("bukhari", 615, 7); s1, r1 = "Sahih al-Bukhari (6221)", R("bukhari", 615, 4)
 lesson("du_sneeze", "When Someone Sneezes", "Three short Du'as, said back and forth.", [
   kid("Alhamdulillah!", "Abu Bakr sneezes and says Alhamdulillah. Now everybody who heard him has something to say back.", "abu", "oops", s, r),
   dua("You heard him, so you say", "يَرْحَمُكَ اللَّهُ", "May Allah have mercy on you. Say it once he has praised Allah.", s, r),
@@ -205,7 +205,7 @@ lesson("du_parents", "For Your Parents, and for Knowledge", "Two of the shortest
   match("Match each word with its meaning", [[V(17, 24, 8, 9), "have mercy on them both"], [V(17, 24, 10, 11), "they raised me"], [V(20, 114, 15, 16), "increase me"], [V(20, 114, 16, 17), "in knowledge"]], "Four words from two Du'as.", s)])
 
 # 15 ---- good in both worlds
-p = [[V(2, 201, 3, 8), "Our Lord, give us good in this world"], [V(2, 201, 8, 11), "and good in the Hereafter"], [V(2, 201, 11, 14), "and protect us from the punishment of the Fire"]]; s = "Qur'an, al-Baqarah 2:201"; s1, r1 = "Sahih al-Bukhari (6389)", R("bukhari", 657, 3)
+p = [[V(2, 201, 3, 8), "Our Lord, give us good in this world"], [V(2, 201, 8, 11), "and good in the Hereafter"], [V(2, 201, 11, 14), "and protect us from the punishment of the Fire"]]; s = "Qur'an, al-Baqarah 2:201"; s1, r1 = "Sahih al-Bukhari (6389)", R("bukhari", 632, 3)
 lesson("du_good", "Good in Both Worlds", "The Du'a Muhammad ﷺ made more than any other.", [
   kid("The one he ﷺ made most", "Anas رضي الله عنه said that this was the Du'a Muhammad ﷺ made most. It asks for everything good in a single line.", "abu", "dua", s1, r1),
   aya("Say this in any Du'a", V(2, 201, 3, 14), "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.", s, [2, 201, 201]),
@@ -229,7 +229,7 @@ lesson("du_forgive", "The Master of Seeking Forgiveness", "The best words for sa
   order("Put the last three parts in order", A(p[4:]), "Admitting, the reason, and seeking refuge.", s, r)])
 
 # 17 ---- hard times
-p = [[V(21, 87, 14, 18), "There is no god but You"], [V(21, 87, 18, 19), "Glory be to You"], [V(21, 87, 19, 23), "Truly I was one of the wrongdoers"]]; s, r = "al-Tirmidhi (3505)", R("adhkar", 80, 13); s1, r1 = "Sahih al-Bukhari (4563)", R("bukhari", 472, 4)
+p = [[V(21, 87, 14, 18), "There is no god but You"], [V(21, 87, 18, 19), "Glory be to You"], [V(21, 87, 19, 23), "Truly I was one of the wrongdoers"]]; s, r = "al-Tirmidhi (3505)", R("adhkar", 80, 13); s1, r1 = "Sahih al-Bukhari (4563)", R("bukhari", 450, 4)
 lesson("du_hard", "When Things Are Hard", "The words of the Prophets عليهم السلام in their hardest moments.", [
   kid("From inside the whale", "Yunus عليه السلام called on Allah in the darkness, inside the whale, and Allah saved him. No Muslim makes this Du'a for anything without Allah answering him.", "abu", "dua", s, r),
   aya("The Du'a of Yunus عليه السلام", V(21, 87, 14, 23), "There is no god but You. Glory be to You. Truly I was one of the wrongdoers.", "Qur'an, al-Anbiya' 21:87", [21, 87, 87]),
