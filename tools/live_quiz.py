@@ -42,6 +42,10 @@ for f, topic in (("tahawiyya", "belief"), ("arbain", "hadith"), ("signs", "signs
 for f, topic in (("seerah1", "seerah"), ("shamail_qa", "seerah")):
     for c in json.load(open(f"data/decks/{f}.json", encoding="utf-8")):
         if c.get("wr"): take(topic, {"q": c["f"], "a": (c.get("wa") or c["b"]).rstrip("."), "w": [t.rstrip(".") for t in c["wr"]], "why": ""}, c["id"])
+# al-Quduri: worship, money and daily life; family matters and punishments stay in the course
+for c in json.load(open("data/decks/quduri_qa.json", encoding="utf-8")):
+    n = int((c.get("rd") or "x|0").split("|")[1]); t = "" if n in range(80, 103) or n in (4, 112) else "prayer" if n < 26 else "pillars" if n < 46 or n == 105 else "halal"
+    if c.get("wr") and t: take(t, {"q": c["f"], "a": c["wa"], "w": c["wr"], "why": c["b"]}, c["id"])
 seen = set(); Q = {}
 for t, L in T.items():
     for k, q, a, w, why, ar, src in L:
