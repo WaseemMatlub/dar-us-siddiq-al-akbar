@@ -36,7 +36,7 @@ for uid, topic in (("aqeedah", "belief"), ("doubts", "belief"), ("seerah", "seer
 for l in LE["fiqh"]["lessons"]:
     if l["id"] not in SKIP:
         for c in l["checks"]: take("prayer" if PRAY(l["id"]) else "pillars", c, l["id"])
-for f, topic in (("tahawiyya", "belief"), ("arbain", "hadith"), ("signs", "signs"), ("juz_amma", "juz"), ("arabic1", "arabic"), ("arabic2", "arabic")):
+for f, topic in (("tahawiyya", "belief"), ("arbain", "hadith"), ("signs", "signs"), ("juz_amma", "juz"), ("arabic1", "arabic"), ("arabic2", "arabic"), ("arabic3", "arabic")):
     for l in json.load(open(f"data/lines/{f}.json", encoding="utf-8")):
         for x in l.get("q") or []: take(topic, x, l["id"])
 for f, topic in (("seerah1", "seerah"), ("shamail_qa", "seerah")):
