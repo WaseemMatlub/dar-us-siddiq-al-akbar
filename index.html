@@ -6795,7 +6795,7 @@ function bindTasbih(){
   const m = $("#tbmore"); if (m) m.onclick = () => tbManage();
 }
 /* For Teachers: its own module (teach/teach.js), fetched when somebody opens it */
-const TCH_V = "e6ab9996"; let TCH = null;
+const TCH_V = "fbf742d4"; let TCH = null;
 function teachView(app){ app.innerHTML = shell(`${view.p ? `<button class="back" data-go="teach">${ICON.back} ${view.p === "ws" ? "Your Lessons" : "For Teachers"}</button>` : `<button class="back" data-go="tools">${ICON.back} More</button>`}<div id="tch"><div class="cw-sk"></div></div>`); const el = app.querySelector("#tch"); if (!document.getElementById("tchcss")) { const l = document.createElement("link"); l.id = "tchcss"; l.rel = "stylesheet"; l.href = "teach/teach.css?v=" + TCH_V; document.head.appendChild(l); }
   if (TCH) return TCH.draw(el); import("./teach/teach.js?v=" + TCH_V).then(m => { TCH = m; const e = document.getElementById("tch"); if (view.name === "teach" && e) m.draw(e); }, () => { if (el.isConnected) el.innerHTML = `<div class="cw-e"><h3>This page needs the internet the first time</h3><p>Check your connection, and open it again.</p></div>`; }); }
 function toolsRender(app){
@@ -12742,5 +12742,5 @@ else if (S.welcomed && !location.hash && !location.search) { const p = Object.va
   if (p) loadLearn().then(() => { if (view.name === "home" && !LS && !document.querySelector(".modal:not(.out)")) openLesson(p.id); }, () => {}); }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=dab19b1ab6").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=510a1d6c19").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>

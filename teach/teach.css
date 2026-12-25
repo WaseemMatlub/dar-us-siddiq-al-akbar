@@ -88,11 +88,10 @@
 .te-rg{border-collapse:collapse;width:100%;font-size:11pt}.te-rg th,.te-rg td{border:.7pt solid #6b7078;height:7.700mm;padding:0 1.500mm;text-align:center}.te-rg .te-cn{width:52mm;text-align:left}.te-rg th{height:11mm}
 .te-pw{display:grid;grid-template-columns:14mm 1.25fr 1fr 1fr;gap:3mm;padding:1.500mm 0;border-bottom:.6pt solid #C6CAD0;font-size:10.500pt;line-height:1.3}.te-pw.h{font-weight:700}.te-pw .w{grid-column:2/-1;color:#4c525a}
 /* certificate */
-.te-pg.cert{padding:0}.cert svg{position:absolute;inset:0;width:100%;height:100%}
-.cert .ct{position:absolute;left:44mm;right:44mm;top:52mm;bottom:36mm;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5.500mm;font-size:14pt}
-.cert .ba{font-size:15pt}.te-pg.cert h1{font:700 34pt/1.15 "Libre Baskerville",Georgia,serif;color:#0C4A38}.cert h2{margin:0;font:700 25pt/1.25 "Libre Baskerville",Georgia,serif;color:#8A6420}.cert h3{margin:0;font:600 16pt/1.4 "Inter",Arial,sans-serif}
-.cert .ln{align-self:stretch;height:12mm;border-bottom:1pt solid #111}
-.cert .wd{color:#4c525a;font-size:12.500pt}.cert .se{position:relative;width:46mm;height:46mm;margin:auto 0}.cert .se svg{position:static}.cert .se .te-ar{position:absolute;inset:0;display:grid;place-items:center;color:#F6E3B4;font-size:17pt;line-height:1.2}.cert .sg{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:10mm;font-size:11pt}.cert .sg b{display:block;height:7mm;font-weight:600;font-size:12pt}.cert .sg i{display:block;border-bottom:1pt solid #111;margin-bottom:1.500mm}.cert .at{font-weight:700}
+.te-pg.cert{width:297mm;height:210mm;padding:0}.cert-svg{display:block;width:100%;height:100%}
+#teprint .te-pg.cert{height:209.500mm}
+.te-sw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.te-sw button{display:flex;align-items:center;gap:10px;padding:11px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600}.te-sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}.te-sw [aria-checked=true]{border-color:var(--brand)}
+.te-lg{display:flex;align-items:center;gap:14px}.te-lg img{width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff;padding:5px}.te-lg .btn{margin:0;display:block;text-align:center;cursor:pointer}
 #teprint{display:none}
 @media print{
 @page{size:A4;margin:0}
