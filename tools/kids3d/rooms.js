@@ -2,7 +2,7 @@
    All sizes in metres; u is the size of a metre in the scene. x: west to east, z: north to south, towards the Qiblah. */
 import {Vector2,BufferGeometry,BoxGeometry,SphereGeometry,CylinderGeometry,TorusGeometry,LatheGeometry,PlaneGeometry} from 'three';
 const PI=Math.PI, rn=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
-export function furnish(L,{a,b,c,d,u=1,flip=0,door=null,h=1.9}){
+export function furnish(L,{a,b,c,d,u=1,flip=0,door=null,h=1.9,mk='reed'}){
   /* flip: the model of the house is seen from the north, so east and west, north and south change places */
   const W=(b-a)/u, D=(d-c)/u, put=(m,g,k,x,y,z,ry=0)=>{ if(ry) g.rotateY(ry); g.translate(x,y,z); if(flip) g.rotateY(PI); g.scale(u,u,u); g.translate(flip?b:a,0,flip?d:c); L.add(m,g,k) };
   const box=(w,hh,q)=>new BoxGeometry(w,hh,q), cyl=(r,r1,hh,n=18)=>new CylinderGeometry(r,r1,hh,n), lathe=(P,n=26)=>new LatheGeometry(P.map(q=>new Vector2(...q)),n);
@@ -16,7 +16,7 @@ export function furnish(L,{a,b,c,d,u=1,flip=0,door=null,h=1.9}){
     /* the seam at the foot, open a little: the palm fibre inside */ const E=X+(w-.10)/2; for(let i=0;i<90;i++){ const g=cyl(.0028,.0022,.07+.06*R(),4); g.rotateZ(PI/2+(R()-.5)*1.1); g.rotateY((R()-.5)*1.0); put('plain',g,FIB[i%3],E+.012+.02*R(),y+.075+(R()-.5)*.05,Z+(R()-.5)*.40) }
     put('plain',soft(.30,.13,.50,.5,.003,2),'#5A351D',X-w/2+.26,y+.185,Z);
     /* the black woollen cloak, folded, with its pattern */ for(let i=0;i<3;i++) put('plain',soft(.40-.02*i,.05,.52-.03*i,.22,.004,i),'#26231F',X+w/2-.36,y+.155+i*.040,Z); for(const t of[-.13,0,.13]) put('plain',box(.33,.004,.018),'#8C7A5C',X+w/2-.36,y+.263,Z+t) }
-  /* the palm mat he prayed on at night and sat on by day */ put('reed',box(1.55,.018,.92),'#DCC590',1.62,.022,D-1.66); for(const s of[-1,1]) put('plain',box(1.55,.021,.035),'#A98C55',1.62,.022,D-1.66+s*.45);
+  /* the palm mat he prayed on at night and sat on by day */ put(mk,box(1.55,.018,.92),'#DCC590',1.62,.022,D-1.66); for(const s of[-1,1]) put('plain',box(1.55,.021,.035),'#A98C55',1.62,.022,D-1.66+s*.45);
   /* two cushions, cut from the curtain that had pictures on it */ for(const [t,r] of[[.30,.12],[.86,-.10]]){ put('plain',soft(.50,.17,.46,.42,.004,t),'#7D5A48',W-.42,.115,D-t-.35,r); put('plain',box(.30,.004,.018),'#C9A96A',W-.42,.198,D-t-.35,r) }
   /* the shelf: barley, a wooden cup banded with iron, kohl, perfume, a comb */ { const y=1.02,X=W-1.05,w=1.25,z=D-.12; put('plain',box(w,.035,.24),TIM2,X,y,z); for(const s of[-1,1]) put('plain',box(.04,.16,.18),TIM,X+s*(w/2-.12),y-.09,z-.02); const t=y+.018;
     put('plain',lathe([[0,0],[.075,0],[.125,.085],[.118,.088],[.07,.014],[0,.014]]),'#93643A',X-.42,t,z); { const g=new SphereGeometry(.108,26,10,0,PI*2,0,PI/2); g.scale(1,.38,1); put('plain',g,'#DDC48E',X-.42,t+.075,z) } for(let i=0;i<70;i++){ const an=i*2.4,q=Math.sqrt(i/70)*.10,g=new SphereGeometry(.0075,6,5); g.scale(1.9,1,1); g.rotateY(an*3); put('plain',g,i%2?'#CFAF72':'#E7D3A2',X-.42+Math.cos(an)*q,t+.078+.036*(1-q*q/.0117),z+Math.sin(an)*q) }

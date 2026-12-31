@@ -2,7 +2,7 @@
 import {height} from './world.js';
 const X0=-62,Z0=-67,Q=.5,NX=249,NZ=263;
 export function navOf(C,inside){ const G={}; const grid=r=>{ if(G[r]) return G[r]; const g=new Uint8Array(NX*NZ), mark=(a,b,c,d)=>{ const i0=Math.max(0,Math.ceil((a-r-X0)/Q)),i1=Math.min(NX-1,Math.floor((b+r-X0)/Q)),j0=Math.max(0,Math.ceil((c-r-Z0)/Q)),j1=Math.min(NZ-1,Math.floor((d+r-Z0)/Q)); for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++) g[j*NX+i]=1 };
-    for(const q of C) mark(q[0],q[1],q[2],q[3]); for(let j=1;j<NZ-1;j++){ const z=Z0+j*Q; if(z<-54||z>-24) continue; for(let i=1;i<NX-1;i++){ const x=X0+i*Q; if(height(x,z)<-.45) g[j*NX+i]=1 } } if(r>.5) for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++) if(inside(X0+i*Q,Z0+j*Q)) g[j*NX+i]=1; /* a rider goes round a Masjid */ return G[r]=g };
+    for(const q of C) if(q[5]!==2) mark(q[0],q[1],q[2],q[3]); for(let j=1;j<NZ-1;j++){ const z=Z0+j*Q; if(z<-54||z>-24) continue; for(let i=1;i<NX-1;i++){ const x=X0+i*Q; if(height(x,z)<-.45) g[j*NX+i]=1 } } if(r>.5) for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++) if(inside(X0+i*Q,Z0+j*Q)) g[j*NX+i]=1; /* a rider goes round a Masjid */ return G[r]=g };
   const at=(x,z)=>[Math.min(NX-1,Math.max(0,Math.round((x-X0)/Q))),Math.min(NZ-1,Math.max(0,Math.round((z-Z0)/Q)))];
   const near=(g,i,j)=>{ if(!g[j*NX+i]) return j*NX+i; for(let r=1;r<14;r++){ let b=-1,bd=1e9; for(let a=-r;a<=r;a++)for(let c=-r;c<=r;c++){ if(Math.max(Math.abs(a),Math.abs(c))!==r) continue; const x=i+a,y=j+c; if(x<0||y<0||x>=NX||y>=NZ||g[y*NX+x]) continue; const d=a*a+c*c; if(d<bd){bd=d;b=y*NX+x} } if(b>=0) return b } return -1 };
   const clear=(g,x,z,u,v)=>{ const n=Math.ceil(Math.hypot(u-x,v-z)/.22); for(let k=1;k<n;k++){ const [i,j]=at(x+(u-x)*k/n,z+(v-z)*k/n); if(g[j*NX+i]) return false } return true };
