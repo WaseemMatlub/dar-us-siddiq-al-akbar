@@ -14,12 +14,18 @@ create table if not exists public.lq_games(
 alter table public.lq_games add column if not exists maxp smallint not null default 100;      -- how many can play
 alter table public.lq_games add column if not exists own jsonb;                               -- questions of the teacher's own: [null | {q, o:[2 to 4 answers], y: why}, …], as many as qs
 alter table public.lq_games add column if not exists title text;
+alter table public.lq_games add column if not exists secs smallint not null default 20;        -- seconds for each question
+alter table public.lq_games add column if not exists mode text not null default 'fast';       -- fast: quick answers and three in a row count more; right: only right answers count
+alter table public.lq_games add column if not exists teams smallint not null default 0;       -- 0: everybody for himself, 2 to 4 teams (a team's points are the average of its members)
 create unique index if not exists lq_games_code on public.lq_games(code) where ph <> 'end';
 create index if not exists lq_games_open on public.lq_games(seen) where pub and ph = 'lobby';
 create table if not exists public.lq_players(
   id uuid primary key default gen_random_uuid(), game uuid not null references public.lq_games(id) on delete cascade, tok text not null, dev text not null, name text not null,
   pts integer not null default 0, ok smallint not null default 0, got integer not null default 0, rk smallint, rk0 smallint, off boolean not null default false,
   seen timestamptz not null default now(), at timestamptz not null default now());
+alter table public.lq_players add column if not exists team smallint not null default 0;
+alter table public.lq_players add column if not exists run smallint not null default 0;       -- right answers in a row
+alter table public.lq_players add column if not exists bon integer not null default 0;        -- the extra points for them in the last question
 alter table public.lq_players add column if not exists barred boolean not null default false;   -- taken out by the host: this device can't come back into this quiz
 create index if not exists lq_players_game on public.lq_players(game);
 create table if not exists public.lq_answers(
@@ -56,10 +62,11 @@ begin
   if not due then return; end if;
   select * into h from public.lq_games where id = p_game for update skip locked; if not found or h.ph <> g.ph or h.qi <> g.qi then return; end if;
   b := case when g.ph <> 'ask' and t - g.t1 < interval '2500 milliseconds' then g.t1 else t end;     -- a step begins exactly when the one before it ended: every screen turns at the same moment
-  if g.ph = 'read' then update public.lq_games set ph = 'ask', t0 = b, t1 = b + interval '20 seconds' where id = g.id;
+  if g.ph = 'read' then update public.lq_games set ph = 'ask', t0 = b, t1 = b + make_interval(secs => g.secs) where id = g.id;
   elsif g.ph = 'ask' then
-    update public.lq_players p set got = coalesce(x.pts, 0), pts = p.pts + coalesce(x.pts, 0), ok = p.ok + case when x.pts > 0 then 1 else 0 end, rk0 = p.rk
-      from (select q.id, a.pts from public.lq_players q left join public.lq_answers a on a.game = q.game and a.qi = g.qi and a.player = q.id where q.game = g.id) x where x.id = p.id;
+    update public.lq_players p set got = coalesce(x.pts, 0) + x.b, bon = x.b, pts = p.pts + coalesce(x.pts, 0) + x.b, ok = p.ok + case when x.pts > 0 then 1 else 0 end, run = case when x.pts > 0 then p.run + 1 else 0 end, rk0 = p.rk
+      from (select q.id, a.pts, case when g.mode = 'fast' and a.pts > 0 and q.run >= 2 then least((q.run - 1) * 100, 500) else 0 end b
+        from public.lq_players q left join public.lq_answers a on a.game = q.game and a.qi = g.qi and a.player = q.id where q.game = g.id) x where x.id = p.id;
     update public.lq_players p set rk = r.k from (select id, rank() over (order by pts desc) k from public.lq_players where game = g.id and not off) r where r.id = p.id;
     update public.lq_games set ph = 'show', t0 = t, t1 = t + interval '4 seconds' where id = g.id;
   elsif g.ph = 'show' then
@@ -158,12 +165,30 @@ $f$;
 
 -- the public lobbies, and the public quizzes that have begun and still have a place
 create or replace function public.lq_list() returns jsonb language sql stable security definer set search_path to '' as $f$
-  select jsonb_build_object('v', 2, 'open', coalesce((select jsonb_agg(to_jsonb(x) order by (x.here >= x.max), x.here desc, x.age) from (select g.code, g.subj, cardinality(g.qs) n, g.host, public.lq_here(g.id, true) here, g.maxp max,
+  select jsonb_build_object('v', 3, 'open', coalesce((select jsonb_agg(to_jsonb(x) order by (x.here >= x.max), x.here desc, x.age) from (select g.code, g.subj, cardinality(g.qs) n, g.host, public.lq_here(g.id, true) here, g.maxp max,
       floor(extract(epoch from now() - g.at))::int age from public.lq_games g where g.pub and g.ph = 'lobby' and g.seen > now() - interval '30 seconds' order by g.at desc limit 24) x), '[]'::jsonb),
     'live', coalesce((select jsonb_agg(to_jsonb(x) order by x.qi, x.here desc) from (select g.code, g.subj, cardinality(g.qs) n, g.host, public.lq_here(g.id, false) here, g.maxp max, greatest(g.qi, 0) + 1 qi
       from public.lq_games g where g.pub and g.ph not in ('lobby','end') and g.at > now() - interval '2 hours' and g.seen > now() - interval '2 minutes' and cardinality(g.qs) - g.qi > 3 order by g.at desc limit 12) x where x.here < x.max), '[]'::jsonb),
     'busy', (select count(*) from public.lq_games g where g.pub and g.ph not in ('lobby','end') and g.at > now() - interval '2 hours'));
 $f$;
+
+-- how it is played: seconds for each question, what counts, teams. The host sets it while everybody is still arriving
+create or replace function public.lq_set(p_game uuid, p_host text, p_secs integer, p_mode text, p_teams integer) returns text language plpgsql security definer set search_path to '' as $f$
+declare g public.lq_games; n int := case when p_teams between 2 and 4 then p_teams else 0 end;
+begin
+  select * into g from public.lq_games where id = p_game and host_hash = public.com_hash(p_host) for update; if not found or g.ph <> 'lobby' then return 'no'; end if;
+  update public.lq_games set secs = least(greatest(coalesce(p_secs, 20), 10), 90), mode = case when p_mode = 'right' then 'right' else 'fast' end, teams = n where id = g.id;
+  update public.lq_players p set run = 0, bon = 0, team = case when n = 0 then 0 else ((x.i - 1) % n) + 1 end from (select id, row_number() over (order by off, at) i from public.lq_players where game = g.id) x where x.id = p.id;
+  perform public.lq_push(g.id, ''); return 'ok';
+end $f$;
+-- whoever arrives goes to the smallest team
+create or replace function public.lq_team() returns trigger language plpgsql set search_path to '' as $f$
+declare n int;
+begin
+  select teams into n from public.lq_games where id = new.game;
+  if n > 0 then select i into new.team from generate_series(1, n) i order by (select count(*) from public.lq_players where game = new.game and team = i and not off), i limit 1; end if; return new;
+end $f$;
+drop trigger if exists lq_team on public.lq_players; create trigger lq_team before insert on public.lq_players for each row execute function public.lq_team();
 
 create or replace function public.lq_join(p_code text, p_name text, p_device text) returns jsonb language plpgsql security definer set search_path to '' as $f$
 declare d text := public.com_hash(p_device); g public.lq_games; p public.lq_players; nm text := public.lq_name(p_name); b text; i int := 1; k uuid; tk text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
@@ -199,7 +224,7 @@ begin
   if not h and p_player is null then raise exception 'bad code'; end if;
   perform public.lq_tick(p_game);
   select * into g from public.lq_games where id = p_game; if not found then return jsonb_build_object('ph', 'gone'); end if; t := clock_timestamp(); q := g.qi + 1;
-  o := jsonb_build_object('v', 2, 'ph', g.ph, 'qi', g.qi, 'n', cardinality(g.qs), 'hold', g.hold, 'host', g.host, 'subj', g.subj, 'code', g.code, 'pub', g.pub, 'max', g.maxp, 'away', g.seen < now() - interval '45 seconds',
+  o := jsonb_build_object('v', 3, 'sec', g.secs, 'mode', g.mode, 'teams', g.teams, 'ph', g.ph, 'qi', g.qi, 'n', cardinality(g.qs), 'hold', g.hold, 'host', g.host, 'subj', g.subj, 'code', g.code, 'pub', g.pub, 'max', g.maxp, 'away', g.seen < now() - interval '45 seconds',
     'np', (select count(*) from public.lq_players where game = g.id and not off and (g.ph <> 'lobby' or seen > now() - interval '45 seconds')), 'left', case when g.ph in ('lobby','end') then null else greatest(0, round(extract(epoch from g.t1 - t) * 1000)::int) end);
   if g.title is not null then o := o || jsonb_build_object('title', g.title); end if;
   if g.ph in ('read','ask','show') then o := o || jsonb_build_object('q', g.qs[q], 'x2', g.qi = any(g.dbl)); if jsonb_typeof(g.own->g.qi) = 'object' then o := o || jsonb_build_object('oq', (g.own->g.qi) - 'y'); end if; end if;
@@ -207,9 +232,10 @@ begin
     o := o || jsonb_build_object('nq', g.qs[q + 1], 'nx2', q = any(g.dbl)); if jsonb_typeof(g.own->q) = 'object' then o := o || jsonb_build_object('noq', (g.own->q) - 'y'); end if; end if;
   if g.ph = 'ask' then o := o || jsonb_build_object('na', (select count(*) from public.lq_answers where game = g.id and qi = g.qi)); end if;
   if g.ph = 'show' then o := o || jsonb_build_object('right', g.ans[q], 'cnt', (select jsonb_agg(coalesce(c.n, 0) order by i) from generate_series(0, 3) i left join (select pick, count(*) n from public.lq_answers where game = g.id and qi = g.qi group by pick) c on c.pick = i)); end if;
-  if g.ph in ('show','board','end') then o := o || jsonb_build_object('top', (select coalesce(jsonb_agg(jsonb_build_object('name', x.name, 'pts', x.pts, 'rk', x.rk, 'rk0', x.rk0, 'got', x.got, 'ok', x.ok) order by x.rk, x.at), '[]'::jsonb)
+  if g.ph in ('show','board','end') then o := o || jsonb_build_object('top', (select coalesce(jsonb_agg(jsonb_build_object('name', x.name, 'pts', x.pts, 'rk', x.rk, 'rk0', x.rk0, 'got', x.got, 'ok', x.ok, 'team', x.team, 'run', x.run) order by x.rk, x.at), '[]'::jsonb)
       from (select * from public.lq_players where game = g.id and not off and rk is not null order by rk, at limit case when g.ph = 'end' then 10 else 5 end) x)); end if;
-  if g.ph = 'lobby' then o := o || jsonb_build_object('who', (select coalesce(jsonb_agg(case when h then jsonb_build_array(x.name, x.id) else jsonb_build_array(x.name) end order by x.at), '[]'::jsonb)
+  if g.teams > 0 and g.ph in ('show','board','end') then o := o || jsonb_build_object('tm', (select coalesce(jsonb_agg(jsonb_build_array(x.team, x.a, x.n) order by x.a desc, x.team), '[]'::jsonb) from (select team, round(avg(pts))::int a, count(*) n from public.lq_players where game = g.id and not off and team > 0 group by team) x)); end if;
+  if g.ph = 'lobby' then o := o || jsonb_build_object('who', (select coalesce(jsonb_agg(case when h then jsonb_build_array(x.name, x.id, x.team) else jsonb_build_array(x.name, null, x.team) end order by x.at), '[]'::jsonb)
       from (select * from public.lq_players where game = g.id and not off and seen > now() - interval '45 seconds' order by at desc limit case when h then 150 else 40 end) x)); end if;
   -- while the quiz runs, the host sees how everybody is doing: name, id, points, right answers, place, one sign for each question so far (1 right, 0 wrong, - nothing), has he answered this one, is he still here
   if h and g.ph in ('read','ask','show','board') then o := o || jsonb_build_object('pl', (select coalesce(jsonb_agg(jsonb_build_array(p2.name, p2.id, p2.pts, p2.ok, p2.rk, coalesce(x.r, ''), coalesce(x.a, false), p2.seen > now() - interval '15 seconds') order by p2.pts desc, p2.at), '[]'::jsonb)
@@ -222,7 +248,7 @@ begin
   if g.ph = 'end' and g.own is not null then o := o || jsonb_build_object('own', g.own); end if;
   if p_player is not null then
     select * into p from public.lq_players where id = p_player;
-    o := o || jsonb_build_object('me', jsonb_build_object('name', p.name, 'pts', p.pts, 'ok', p.ok, 'got', p.got, 'rk', p.rk, 'rk0', p.rk0, 'pick', (select pick from public.lq_answers where game = g.id and qi = g.qi and player = p.id)));
+    o := o || jsonb_build_object('me', jsonb_build_object('name', p.name, 'team', p.team, 'run', p.run, 'bon', p.bon, 'pts', p.pts, 'ok', p.ok, 'got', p.got, 'rk', p.rk, 'rk0', p.rk0, 'pick', (select pick from public.lq_answers where game = g.id and qi = g.qi and player = p.id)));
     if g.ph in ('show','board') and p.rk > 1 then o := o || jsonb_build_object('next', (select jsonb_build_array(x.name, x.pts - p.pts) from public.lq_players x where x.game = g.id and not x.off and x.pts > p.pts order by x.pts, x.at limit 1)); end if;
     if g.ph = 'end' then o := o || jsonb_build_object('mine', (select coalesce(jsonb_agg(jsonb_build_array(g.qs[i + 1], a.pick, g.ans[i + 1]) order by i), '[]'::jsonb) from generate_series(0, g.qi) i left join public.lq_answers a on a.game = g.id and a.qi = i and a.player = p.id)); end if;
   end if;
@@ -237,8 +263,8 @@ begin
   update public.lq_players set seen = now() where id = p_player and seen < now() - interval '4 seconds';
   select * into g from public.lq_games where id = p_game; if g.ph = 'read' or (g.ph = 'board' and t >= g.t1) then perform public.lq_tick(p_game); perform public.lq_tick(p_game); select * into g from public.lq_games where id = p_game; end if;
   if g.ph <> 'ask' or g.qi <> p_qi then return 'late'; end if;
-  e := round(extract(epoch from t - g.t0) * 1000); m := least(greatest(coalesce(p_ms, e), e - 2500, 0), 20000);    -- up to 2.5 seconds of a slow line are forgiven
-  if g.ans[p_qi + 1] = p_pick then s := round(1000 * (1 - m / 40000.0))::int * case when p_qi = any(g.dbl) then 2 else 1 end; end if;
+  e := round(extract(epoch from t - g.t0) * 1000); m := least(greatest(coalesce(p_ms, e), e - 2500, 0), g.secs * 1000);    -- up to 2.5 seconds of a slow line are forgiven
+  if g.ans[p_qi + 1] = p_pick then s := case when g.mode = 'right' then 1000 else round(1000 * (1 - m / (g.secs * 2000.0)))::int end * case when p_qi = any(g.dbl) then 2 else 1 end; end if;
   insert into public.lq_answers(game, qi, player, pick, ms, pts) values (p_game, p_qi, p_player, p_pick, m, s) on conflict do nothing;
   perform public.lq_push(p_game, 'h-', jsonb_build_object('qi', p_qi, 'na', (select count(*) from public.lq_answers where game = p_game and qi = p_qi)));
   perform public.lq_tick(p_game); return 'ok';
