@@ -2636,8 +2636,9 @@ main:has(>.wc){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);
 #app:has(.hh)>.topbar{padding-block:9px;transition:background-color .28s,color .28s}#app:has(.hh)>.topbar *{transition:background-color .28s,color .28s,border-color .28s}
 #app.hup:has(.hh)>.topbar{background:var(--page);color:var(--ink);box-shadow:0 1px 0 var(--line)}#app.hup:has(.hh)>.topbar .brandmark,#app.hup:has(.hh)>.topbar small{color:var(--ink)}#app.hup:has(.hh)>.topbar .chip.iconbtn,#app.hup:has(.hh)>.topbar .streak{background:var(--surface);border-color:var(--line);color:var(--ink)}
 #app:has(.hh-f){--hxt:#27345F}#app:has(.hh-r){--hxt:#2E759F}#app:has(.hh-z){--hxt:#246E9B}#app:has(.hh-a){--hxt:#2F6C90}#app:has(.hh-m){--hxt:#3B2C5C}#app:has(.hh-i){--hxt:#0B1A38}
-.tds{margin:14px 0 26px;padding:12px 8px 8px;border-radius:20px;background:var(--surface);box-shadow:0 1px 2px rgba(20,30,25,.05),0 1px 8px rgba(20,30,25,.04)}.tds h2{margin:0 10px 4px;font-size:1rem}.tds ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;list-style:none;margin:0;padding:0}.tds button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:center;width:100%;min-height:52px;padding:4px 6px 4px 10px;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;text-align:start}.tds i{display:grid;place-items:center;width:24px;height:24px;border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:50%;color:#fff}.tds i svg{width:14px;height:14px}.tds .ok i{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)}.tds b,.tds small{display:block;line-height:1.25}.tds b{font-size:.95rem;font-weight:600}.tds small{color:var(--muted);font-size:.82rem}.tds button:active{background:var(--soft)}.tds .pulse i{animation:tdp .3s}@keyframes tdp{50%{transform:scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.hh-art,.hh-t{transform:none}.tds .pulse i{animation:none}}
+.tds{margin:14px 0 26px;padding:16px 10px 14px;border-radius:22px;background:var(--surface);box-shadow:0 1px 2px rgba(20,30,25,.05),0 1px 8px rgba(20,30,25,.04)}.tds-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 8px 12px}.tds h2{margin:0;font-size:1.1rem}.tds-h span{color:var(--muted);font-size:.9rem;font-weight:500}.tds ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:0}.tds button{display:grid;justify-items:center;align-content:start;gap:1px;width:100%;padding:0 2px;border:0;background:none;color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.tds-r{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:0 0 7px}.tds-r>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.tds-r circle{fill:none;stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:4}.tds-r .v{stroke:var(--brand);stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset .35s}.tds-r .v[style*="offset:100"]{stroke:transparent}.tds-r .it{width:52px;height:52px;border-radius:50%}.tds-r i{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:25px;height:25px;border:3px solid var(--surface);border-radius:50%;background:var(--brand);color:var(--brand-ink)}.tds-r i svg{width:13px;height:13px}.tds b{font-size:.95rem;font-weight:600;line-height:1.25}.tds small{color:var(--muted);font-size:.84rem;line-height:1.3}.tds button:active .it{transform:scale(.93)}.tds .pulse .it{animation:tdp .28s}@keyframes tdp{50%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.hh-art,.hh-t{transform:none}.tds .pulse .it{animation:none}}
 @media (min-width:1000px) and (min-height:480px){#app .hh{position:relative;top:auto!important;grid-column:1/-1;height:168px;margin:0 0 22px;padding:0!important;border-radius:22px;background:var(--hxt)}.hh-art{left:auto;right:0;width:470px;-webkit-mask:linear-gradient(90deg,transparent,#000 46%);mask:linear-gradient(90deg,transparent,#000 46%)}.hh-t{padding:26px 32px 0}.hh .hello{font-size:1.8rem}
 .dk{grid-column:1/-1;margin:0 0 26px}.dk .sec-row{margin-top:0}.dk-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.dk button{display:grid;justify-items:start;gap:2px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer}.dk svg{width:26px;height:26px;margin:0 0 8px;color:var(--brand)}.dk b{font-size:1.04rem;font-weight:600}.dk small{color:var(--muted);font-size:.9rem;line-height:1.35}.dk button:hover{border-color:color-mix(in srgb,var(--brand) 55%,transparent)}.tds{margin-top:0}}
 /* More: everything in sight, in plain groups */
@@ -4142,6 +4143,7 @@ function homeView(){
     : "";
   const cardsRow = cards ? `<button class="card simple-row" data-study="all">${icFor("cards")}
       <span style="flex:1"><b>Quick Review</b><span class="small muted" style="display:block">${sessionTxt(cards)}</span></span><span class="pill brand">Review</span></button>` : "";
+  const rvN = rvDue().length, rvRow = rvN ? `<button class="card simple-row slim" id="rvgo">${icFor("cards")}<span style="flex:1;min-width:0"><b>Review</b><span class="small muted" style="display:block">${rvN} question${rvN > 1 ? "s" : ""} from your lessons</span></span><span class="pill">Review</span></button>` : "";
   const last = S.lastRead && bookById(S.lastRead.id);
   const readRow = last ? `<button class="card simple-row" data-read="${last.id}|${S.lastRead.i}"><span class="libthumb">${cover(last, 30)}</span>
       <span style="flex:1;min-width:0"><b>Keep reading</b><span class="small muted" style="display:block">${esc(last.title)}</span></span><span class="pill">Read</span></button>` : "";
@@ -4161,7 +4163,7 @@ function homeView(){
     ${learnHome()}
     ${todayCard()}
     ${homeGames()}${homeFem()}
-    ${course || readRow ? `<div class="sec-row hm-cont"><h2 class="sec-h">Continue</h2></div><div class="stack">${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}</div>` : ""}
+    ${course || readRow || rvRow ? `<div class="sec-row hm-cont"><h2 class="sec-h">Continue</h2></div><div class="stack">${rvRow}${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}</div>` : ""}
     <div class="sec-row hm-day"><h2 class="sec-h">Daily practice</h2><button class="hm-edit" id="hmedit" aria-label="Customise Daily practice">Customise<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="hm-grid">
       ${homeTiles().map(([id, attr, ico, t, sf]) => { const sub = sf ? sf(cards) : "", n = id === "cards" ? 0 : id === "mycards" && typeof mdAllDue === "function" ? mdAllDue() : 0;
@@ -6923,7 +6925,7 @@ function bindTasbih(){
   const m = $("#tbmore"); if (m) m.onclick = () => tbManage();
 }
 /* Teacher Dashboard: its own module (teach/teach.js), fetched when somebody opens it */
-const TCH_V = "976e24e7"; let TCH = null;
+const TCH_V = "18250cc5"; let TCH = null;
 function teachView(app){ app.innerHTML = shell(`${view.p ? `<button class="back" data-go="teach">${ICON.back} ${view.p === "ws" ? "Your Lessons" : "Teacher Dashboard"}</button>` : `<button class="back" data-go="tools">${ICON.back} More</button>`}<div id="tch"><div class="cw-sk"></div></div>`); const el = app.querySelector("#tch"); if (!document.getElementById("tchcss")) { const l = document.createElement("link"); l.id = "tchcss"; l.rel = "stylesheet"; l.href = "teach/teach.css?v=" + TCH_V; document.head.appendChild(l); }
   if (TCH) return TCH.draw(el); import("./teach/teach.js?v=" + TCH_V).then(m => { TCH = m; const e = document.getElementById("tch"); if (view.name === "teach" && e) m.draw(e); }, () => { if (el.isConnected) el.innerHTML = `<div class="cw-e"><h3>This page needs the internet the first time</h3><p>Check your connection, and open it again.</p></div>`; }); }
 function toolsRender(app){
@@ -8011,6 +8013,9 @@ const BASICS_WHY = {
 const basicsCourses = () => BASICS_ORDER.map(id => (LEARN||[]).find(u => u.id === id)).filter(Boolean).concat((LEARN||[]).filter(u => !BASICS_ORDER.includes(u.id)));
 
 // ---- today's plan
+const SAL_DAY = 10;
+/* the Qur'an and the Du'as count once somebody has really stayed with them */
+let DAY_T = 0; setInterval(() => { const k = view.name === "quran" ? "quran" : view.name === "duas" && /^(daily|wird)$/.test(view.sec || "daily") ? (h => h >= 15 || h < 3 ? "eve" : "morn")(new Date().getHours()) : ""; if (!k || document.hidden) { DAY_T = 0; return; } if ((DAY_T += 5) >= (k === "quran" ? 45 : 30)) markToday(k); }, 5000);
 function tday(){ if (!S.td || S.td.day !== today()) S.td = { day:today(), lesson:false, review:false, practice:false }; return S.td; }
 function markToday(k){ const t = tday(); if (!t[k]) { t[k] = true; save(); } }
 document.addEventListener("click", e => { if (e.target.closest("[data-sal], #tbtap, .salbtn")) markToday("practice"); }, true);
@@ -8078,22 +8083,19 @@ const TG_ART = {
 const TG_LIT = n => n ? (n - 1) % 33 + 1 : 0, tgBeads = n => `<svg class="tg-r" viewBox="0 0 96 96" aria-hidden="true">${Array.from({ length:33 }, (_, i) => { const a = -Math.PI / 2 + (i + .5) * 2 * Math.PI / 33; return `<circle cx="${(48 + 41 * Math.cos(a)).toFixed(1)}" cy="${(48 + 41 * Math.sin(a)).toFixed(1)}" r="3.100"${i < TG_LIT(n) ? ' class="on"' : ""}/>`; }).join("")}</svg>`;
 function todayCard(){
   if (!LEARN) return "";
-  const t = tday(), cur = LEARN.find(x => x.id === (OLD_TOPIC[S.topic] || S.topic));
-  let u = cur && cur.lessons.some(l => !learnDone(l.id)) ? cur : null, k;
-  if (!u) { const nx = nextLearn(); if (nx) { u = nx.u; k = nx.k; } } else k = u.lessons.findIndex(l => !learnDone(l.id));
-  const kp = t.lesson ? null : lesKept(); if (kp) { u = kp.u; k = kp.k; }
-  const l = u && u.lessons[k], due = rvDue().length, rv = Object.keys(S.rv || {}).length > 0, rvOk = t.review || (!due && t.lesson), parts = [t.lesson, ...(rv ? [rvOk] : []), t.practice], done = parts.filter(Boolean).length, np = parts.length, all = done === np, sal = salToday();
-  const tick = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>`;
-  const step = (ok, attr, t, sub) => `<li class="${ok ? "ok" : ""}"><button ${attr}><i>${ok ? tick : ""}</i><span><b>${t}</b><small>${sub}</small></span></button></li>`;
-  return `<section class="tds ${all ? "tg-all" : ""}" aria-labelledby="td-h"><h2 id="td-h">${all ? "Done for today, ma sha' Allah" : "Today"}</h2><ol>
-      ${l ? step(t.lesson, `data-learn="${u.id}|${k}"`, "Lesson", t.lesson ? "Done" : kp ? "Carry on" : "One a day") : ""}${rv ? step(rvOk, 'id="rvgo"', "Review", rvOk ? "Done" : due ? `${due} question${due > 1 ? "s" : ""}` : "Ten questions") : ""}
-      ${step(t.practice, `data-salq aria-label="Send one salawat. ${sal} today"`, "Salawat", `<span id="td-sals">${sal ? `${sal} today` : "Tap to send"}</span>`)}</ol></section>`;
+  // three things for every day; the lesson has its own card above
+  const t = tday(), h = new Date().getHours(), eve = h >= 15 || h < 3, dk = eve ? "eve" : "morn", sal = salToday(), done = [t.quran, sal >= SAL_DAY, t[dk]].filter(Boolean).length, all = done === 3;
+  const step = (ok, p, attr, ic, n, sub) => `<li class="${ok ? "ok" : ""}"><button ${attr}><span class="tds-r"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><circle class="v" cx="36" cy="36" r="33" pathLength="100" style="stroke-dashoffset:${100 - Math.round(100 * Math.min(1, p))}"/></svg>${icFor(ic)}${ok ? `<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>` : ""}</span><b>${n}</b><small>${sub}</small></button></li>`;
+  return `<section class="tds ${all ? "tg-all" : ""}" aria-labelledby="td-h"><div class="tds-h"><h2 id="td-h">Every day</h2><span>${all ? "Done for today, ma sha' Allah" : `${done} of 3 today`}</span></div><ol>
+    ${step(t.quran, t.quran ? 1 : 0, 'data-go="quran"', "quran", "Qur'an", t.quran ? "Read today" : "Read a little")}
+    ${step(sal >= SAL_DAY, sal / SAL_DAY, `data-salq aria-label="Send one salawat. ${sal} today"`, "salawat", "Salawat", `<span id="td-sals">${sal ? `${sal} of ${SAL_DAY}` : "Tap to send"}</span>`)}
+    ${step(t[dk], t[dk] ? 1 : 0, `data-dua="wird"`, "duas", "Du'as", t[dk] ? "Done" : eve ? "This evening" : "This morning")}</ol></section>`;
 }
 document.addEventListener("click", e => { if (e.target.closest("#rvgo")) startReview();
   const q = e.target.closest("[data-salq]"); if (!q) return; salAdd("short"); const c = document.getElementById("td-salc"); if (c) c.textContent = salToday();
   q.querySelectorAll(".tg-r circle").forEach((c, i) => c.classList.toggle("on", i < TG_LIT(salToday()))); const sb = document.getElementById("td-sals"); if (sb) sb.textContent = `${salToday()} today`;
   q.setAttribute("aria-label", `Send one salawat. ${salToday()} today`); q.classList.remove("pulse"); void q.offsetWidth; q.classList.add("pulse");
-  const li = q.closest("li"); if (li && !li.classList.contains("ok")) setTimeout(() => { render(); const t = tday(); if (document.querySelector(".tg-all")) celebrate(); }, 700); });
+  const li = q.closest("li"); const rg = q.querySelector(".v"); if (rg) rg.style.strokeDashoffset = 100 - Math.min(100, Math.round(100 * salToday() / SAL_DAY)); if (sb) sb.textContent = salToday() > SAL_DAY ? `${salToday()} today` : `${salToday()} of ${SAL_DAY}`; if (li && !li.classList.contains("ok") && salToday() >= SAL_DAY) setTimeout(() => { render(); if (document.querySelector(".tg-all")) celebrate(); }, 500); });
 
 // ---- the full path through the basics
 function basicsView(){
@@ -9018,7 +9020,7 @@ const cwSee = () => { const v = document.querySelectorAll("[data-cwv]"); if (v.l
 const comHead = on => `<div class="cw-top"><h1>Community</h1>${!cwOn() ? "" : `<button class="cw-bell" data-cw="news" data-cwd="news" aria-label="Replies to you"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4s2-1.500 2-6.500M10 20a2.200 2.200 0 0 0 4 0"/></svg></button>`}</div>
     <div class="yt cm-tabs" role="tablist" aria-label="Community">${[...(cwOn() ? [["po", "Posts"]] : []), ...(LQ_LIVE ? [["lq", "Live Quiz"]] : []), ["ch", "Challenges"], ["fr", "Friends"]].map(([k, x]) => `<button role="tab" aria-selected="${k === on}" class="${k === on ? "on" : ""}" data-cw="tab|${k}" ${k === "fr" ? 'data-cwd="fr"' : ""}>${x}</button>`).join("")}</div>`;
 /* Live Quiz: its own small module (quiz/live.js), shared with the website page and fetched when somebody opens it */
-const LQ_V = "114f58e8";
+const LQ_V = "a8d2b042";
 function lqView(app){ if (LQM_ON && app.querySelector("#lqhome .lvq")) return; const code = view.code || "", set = view.set || null; view.code = ""; view.set = null; app.innerHTML = shell(`${comHead("lq")}<div id="lqhome"><div class="cw-sk"></div></div>`); const el = app.querySelector("#lqhome");
   if (!document.getElementById("lqcss")) { const l = document.createElement("link"); l.id = "lqcss"; l.rel = "stylesheet"; l.href = "quiz/live.css?v=" + LQ_V; document.head.appendChild(l); }
   import("./quiz/live.js?v=" + LQ_V).then(m => { if (view.name !== "livequiz" || !el.isConnected) return; LQM = m; LQM_ON = true; m.mount(el, { cards:lqCards, base:"./", url:APP_URL + "quiz/", name:S.name || "", snd:S.snd !== false, code, set, buzz:k => k === "tap" ? HAPTIC() : BUZZ(k) }); },
@@ -12908,5 +12910,5 @@ else if (S.welcomed && !location.hash && !location.search) { const p = Object.va
   if (p) loadLearn().then(() => { if (view.name === "home" && !LS && !document.querySelector(".modal:not(.out)")) openLesson(p.id); }, () => {}); }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=3c3170a1bc").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=a96565841c").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
