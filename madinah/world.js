@@ -26,9 +26,14 @@ rumah: { n:"The Well of 'Uthman رضي الله عنه", go:[-37,-5.4,3.14], t:[
 });
 /* what there is to see inside, and the lesson in it */
 const SEE = {
-bed:["His ﷺ Bed", "His ﷺ bed was leather, filled with palm fibre. 'Umar رضي الله عنه once saw the marks of a mat on his side and wept. He ﷺ said, \"Are you not pleased that this world is for them and the next is for us?\"", "Bukhari 6456 and 4913"],
-shelf:["The Shelf", "'A'ishah رضي الله عنها said that when the Prophet ﷺ passed away, there was nothing in her house to eat except a little barley on a shelf. She ate from it for a long time.", "Bukhari 3097"],
-mat:["The Doorway to the Masjid", "When he ﷺ stayed in the Masjid for I'tikaf, he would lean his head into this room, and 'A'ishah رضي الله عنها would comb his hair.", "Bukhari 2028"],
+bed:["His ﷺ Bed", "'A'ishah رضي الله عنها said that he ﷺ slept on leather filled with palm fibre. You can see the fibre at the open seam. The pillow was the same. The black woollen cloak with a pattern is one he ﷺ wore.", "al-Shama'il, on his ﷺ bed; Muslim 2081 and 2082"],
+shelf:["The Shelf", "'A'ishah رضي الله عنها said that when the Prophet ﷺ passed away, there was nothing in her house to eat except a little barley on a shelf. Beside it are a thick wooden cup held with iron, his ﷺ kohl jar and his box of perfume.", "Bukhari 3097; al-Shama'il, on his ﷺ cup, kohl and perfume"],
+mat:["The Palm Mat", "He ﷺ had one mat. By day he spread it out to sit on, and by night he put it up as a screen and prayed behind it. This room was so small that the bed lay between him and the Qiblah.", "Bukhari 730, 5861 and 508"],
+door:["The Doorway to the Masjid", "Only a curtain hung between his ﷺ room and the Masjid. When he heard two men arguing there, he ﷺ lifted this curtain and settled it between them. In I'tikaf he would lean his head in here, and 'A'ishah رضي الله عنها combed his hair.", "Bukhari 457 and 2028"],
+cushions:["The Two Cushions", "'A'ishah رضي الله عنها once hung up a curtain with pictures of living things on it. He ﷺ took it down. She cut it into two cushions, and they were used for sitting on.", "Bukhari 2479"],
+skin:["The Waterskin", "Water was kept in a skin like this one, hung up to stay cool. There was no lamp in the room. At night they had only the dark, and he ﷺ prayed in it for a long time.", "al-Shama'il, on how he ﷺ drank; Bukhari 382"],
+miswak:["His ﷺ Miswak and Water", "'A'ishah رضي الله عنها got his Miswak and his water for Wudu ready before the night Prayer. The Miswak was also the first thing he ﷺ used when he came home.", "Muslim 746 and 253"],
+north:["The Door to the North", "This was the door to the small yard. It was a single door made of juniper or teak. Outside, a screen of palm stalks was covered with cloth woven from hair.", "al-Adab al-Mufrad 776"],
 curtain:["The Teacher Behind the Curtain", "People travelled here to learn from 'A'ishah رضي الله عنها, and she taught them from behind a curtain. When she was asked about his ﷺ character, she said, \"His character was the Qur'an.\"", "Muslim 746"],
 mill:["The Hand Mill", "Fatimah رضي الله عنها turned this stone to grind barley until it left marks on her hands. When you are tired at bedtime, say the words her father ﷺ gave her.", "Bukhari 3705", "tasbih"],
 pillow:["Her Wedding Gifts", "When Fatimah رضي الله عنها married, the Prophet ﷺ sent her a soft cloth, a waterskin, and a leather pillow filled with sweet-smelling grass.", "al-Nasa'i 3384"],

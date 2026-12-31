@@ -34,7 +34,7 @@
 @media (max-height:480px) and (max-width:759px){.mh .mw-c{bottom:0;right:50%}.mh-p{left:50%;top:0;height:auto;border-radius:24px 0 0 24px}}
 
 /* how the three rest, seen from above */
-.mh-pl{position:relative;width:320px;max-width:100%;margin:6px 0 14px}.mh-pl svg{display:block;width:320px}.mh-pl .q{font:600 14px Inter,system-ui,sans-serif;fill:#0F5A43}.mh-pl figcaption span{position:absolute;display:grid;place-items:center;width:206px;height:28px;font-size:.88rem;font-weight:600;color:#4A3524}
+.mh-pl{position:relative;width:320px;max-width:100%;margin:6px 0 14px}.mh-pl svg{display:block;width:320px}.mh-pl .q{font:600 14px Inter,system-ui,sans-serif;fill:#0F5A43}.mh-pl figcaption>span{position:absolute;display:flex;justify-content:center;align-items:center;gap:5px;white-space:nowrap;width:206px;height:28px;font-size:.88rem;font-weight:600;color:#4A3524}
 /* what he can do here, the Du'as of the Masjid, and the Prayer */
 .mw-a{position:absolute;left:50%;bottom:calc(196px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 40px);min-height:48px;padding:11px 24px;border:0;border-radius:24px;background:#F3D48A;color:#3A2A0C;font-size:1.02rem;font-weight:700;box-shadow:0 2px 10px rgba(40,30,10,.25);white-space:nowrap}.mw-r:not([hidden])~.mw-a{bottom:calc(270px + env(safe-area-inset-bottom))}.mw-w.mw-say{padding-top:calc(130px + env(safe-area-inset-top))}
 .mw-z{position:absolute;inset:calc(70px + env(safe-area-inset-top)) 12px auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:none}.mw-z button{pointer-events:auto;min-height:42px;padding:9px 16px;border:0;border-radius:21px;background:rgba(252,250,244,.95);box-shadow:0 1px 5px rgba(40,30,10,.18);font-size:.95rem;font-weight:600;color:#1C3A2F}.mw-z button.g{background:#0F5A43;color:#fff}
@@ -44,3 +44,4 @@
 @media (min-width:760px){.mw-pr{left:auto;right:20px;bottom:20px;width:420px;border-radius:24px;max-height:70%}}@media (max-height:480px){.mw-a{bottom:18px}.mw-r:not([hidden])~.mw-a{bottom:84px}.mw-pr{left:auto;width:52%;max-height:92%}}
 .mw-s .ar{font-size:1.5rem;line-height:2.05;text-align:right;margin:6px 0}.mw-s .tr{font-style:italic;color:#4E4A40}
 @media (orientation:portrait) and (max-width:759px){.mw-r:not([hidden])~.mw-a{bottom:calc(196px + env(safe-area-inset-bottom))}.mw-r:not([hidden])~.mw-z{top:calc(134px + env(safe-area-inset-top))}.mw-w.mw-say{padding-top:calc(192px + env(safe-area-inset-top))}}
+.mh-lh{margin:16px 0 4px;font-size:1.05rem}.mh-l{margin:0 0 10px}.mh-l>div{padding:10px 0;border-bottom:1px solid #E6DECB}.mh-l dt{font-weight:700}.mh-l dd{margin:2px 0 0;line-height:1.45}.mh-l small{display:block;color:#6B6558;margin-top:2px}.mh-n{font-size:.92rem;color:#6B6558}
