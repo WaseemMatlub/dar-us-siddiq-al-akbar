@@ -8,12 +8,14 @@ const H=(p,f,n,c=.15,s=.1,e=[.6,-.6,-.5])=>[...p,...f,...n,c,s,...e];
 const SIDE=H([.185,.60,.03],[.05,-1,.1],[-1,0,.1],.28,.05,[.5,0,-1]);
 const base={tw:0,pw:0,bo:0,dr:0,ar:-1,bv:0,bf:0,bh:0,bg:0,rg:0,sf:0,gr:0,bd:0,tc:0,ls:0,hc:0,wk:0,sb:0,hd:0,cs:0,kb:0,ln:0,as:1,tb:0,cp:0,dt:0,gm:0,mg:0,bx:0,by2:0,bz:0,cap:0,sp:0,cw:0,jy:0,jx:0,fs:0,hy:.643,hz:0,le:0,nk:2,hp:4,yw:0,rl:0,ft:0,ftl:0,fx:0,kw:0,ix:0,sm:.76,op:0,bw:0,bt:0,sq:0,ew:0,pu:0,sk:0,pf:0,b1:0,tu:0,tl:0,gx:0,mw:0,bk:0,ey:1,gz:0,R:SIDE,L:SIDE,lz:0,ly:0,rz:0,ry:0,by:0,rot:0};
 const P=(o,b=base)=>({...b,...o});
-function prayerPoses(f){
+function prayerPoses(f,mz='h'){ if(mz!=='h') f=false;
   const q={op:0,sm:.20,bt:.25,hp:24,nk:8,gz:.5,ey:.34};
   const stand=P(q);
   const takbir=P({...q,hp:6,nk:3,R:f?H([.15,.925,.10],[0,1,.12],[0,0,1],.05,.02,[.7,-1,-.2]):H([.215,1.105,.040],[-.10,1,0],[0,0,1],.05,.12,[1,-.7,-.2]),get L(){return this.R}});
   const fold=f?P({...q,R:H([.014,.862,.176],[-1,.10,-.02],[0,0,-1],.10,0,[.7,-1,-.1]),L:H([.060,.850,.140],[-1,.10,.03],[0,0,-1],.12,0,[.7,-1,-.1])})
               :P({...q,R:H([.012,.702,.176],[-1,-.06,-.02],[0,0,-1],.30,0,[.8,-.7,-.5]),L:H([.060,.690,.138],[-1,-.04,.03],[0,0,-1],.12,0,[.8,-.7,-.5])});
+  if(mz==='s'){ fold.R=H([.012,.775,.182],[-1,-.04,-.02],[0,0,-1],.30,0,[.8,-.8,-.4]); fold.L=H([.060,.763,.144],[-1,-.03,.03],[0,0,-1],.12,0,[.8,-.8,-.4]) } /* below the chest */
+  if(mz==='m'){ fold.R=stand.R.slice?stand.R.slice():stand.R; fold.L=stand.L.slice?stand.L.slice():stand.L } /* at the sides */
   const ruku=f?P({...q,hy:.612,hz:-.055,le:52,nk:56,hp:60,R:H([.085,.425,.135],[0,-1,.15],[0,-.1,-1],.12,0,[.4,.2,-1]),get L(){return this.R}})
               :P({...q,hy:.640,hz:-.085,le:87,nk:88,hp:84,R:H([.076,.352,.152],[.10,-1,-.02],[.10,.04,-1],.14,.55,[1,.1,0]),get L(){return this.R}});
   const kneel=P({...q,hy:.355,hz:.385,le:10,ft:80,ftl:80,hp:28,R:H([.095,.335,.50],[-.05,-.5,1],[0,-1,-.3],.15,.05,[.8,0,-1]),get L(){return this.R}});
@@ -23,16 +25,19 @@ function prayerPoses(f){
   const T=H([.075,.196,.345],[-.06,-.16,1],[0,-1,-.12],.14,.03,[.8,-.3,-.7]);
   const sit=f?P({...q,hy:.150,hz:.215,le:3,hp:30,ft:80,ftl:80,fx:-.17,kw:.02,R:H([.075,.178,.345],[-.04,-.14,1],[0,-1,-.12],.14,0,[.5,-.5,-.7]),get L(){return this.R}})
              :P({...q,hy:.178,hz:.215,le:3,hp:30,ft:80,ftl:172,kw:.02,R:T,L:T});
-  const shah={...sit,ix:1}, right={...sit,yw:-72,hp:14,ey:.8}, left={...sit,yw:72,hp:14,ey:.8};
+  /* the hip on the ground, the left foot out to the right */ const last=mz==='s'||mz==='m'?{...sit,hy:.142,hz:.235,fx:-.13,rl:3}:sit;
+  const shah={...last,ix:1}, right={...sit,yw:-72,hp:14,ey:.8}, left={...sit,yw:72,hp:14,ey:.8};
   const mid=P({...q,hy:.46,hz:.20,le:26,ft:62,ftl:62,hp:36,R:H([.10,.40,.36],[0,-.7,.7],[0,-.7,-.7],.2,.05,[.8,0,-1]),get L(){return this.R}});
-  return {stand,takbir,fold,ruku,kneel,hands,sujud,sit,shah,right,left,mid};
+  return {last,stand,takbir,fold,ruku,kneel,hands,sujud,sit,shah,right,left,mid};
 }
 export const SAY={
  takbir:["Takbir","اللَّهُ أَكْبَرُ"],fold:["Standing","سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ"],fat:["Al-Fatihah and a Surah","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"],ruku:["Ruku'","سُبْحَانَ رَبِّيَ الْعَظِيمِ"],rise:["Rising","سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ"],
  down:["Going Down","اللَّهُ أَكْبَرُ"],sujud:["Sujud","سُبْحَانَ رَبِّيَ الْأَعْلَى"],sit:["Sitting Between the Two","اللَّهُ أَكْبَرُ"],sujud2:["Second Sujud","سُبْحَانَ رَبِّيَ الْأَعْلَى"],up:["Second Rak'ah","اللَّهُ أَكْبَرُ"],tash:["Final Sitting","التَّحِيَّاتُ لِلَّهِ"],shah:["The Shahadah","أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ"],salr:["Salam to the Right","السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"],sall:["Salam to the Left","السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"]};
 /* the whole Prayer of two rak'ahs: [pose, seconds to get there, seconds held, caption] */
-export function prayer(f){ const a=prayerPoses(f), down=[["mid",.75,0,"down"],["kneel",.65,.05],["hands",.65,.05]], upk=[["hands",.6,0],["kneel",.55,0],["mid",.6,0]];
+export function prayer(f,mz='h'){ const a=prayerPoses(f,mz), up2=mz==='s'||mz==='b', down=[["mid",.75,0,"down"],["kneel",.65,.05],["hands",.65,.05]], upk=[["hands",.6,0],["kneel",.55,0],["mid",.6,0]];
   const S=[["stand",.01,.8,"fold0"],["takbir",.9,.7,"takbir"],["fold",.9,1.6,"fold"],["fold",.01,1.8,"fat"],["ruku",1.3,2.0,"ruku"],["stand",1.2,1.0,"rise"],...down,["sujud",.6,2.0,"sujud"],["hands",.55,0,"sit"],["sit",.75,1.1],["hands",.7,0,"sujud2"],["sujud",.55,1.9],...upk.map((x,i)=>i?x:[...x,"up"]),["stand",.7,.15],["fold",.7,1.8,"fat"],["ruku",1.3,1.9,"ruku"],["stand",1.2,.9,"rise"],...down,["sujud",.6,1.8,"sujud"],["hands",.55,0,"sit"],["sit",.75,1.0],["hands",.7,0,"sujud2"],["sujud",.55,1.8],["hands",.55,0,"tash"],["sit",.75,1.8],["shah",.4,1.1,"shah"],["sit",.4,.8,"tash"],["right",.9,1.1,"salr"],["left",1.4,1.1,"sall"],["sit",.9,.8]];
+  if(up2) for(let k=S.length-1;k>=0;k--){ if(S[k][0]==='ruku') S.splice(k,0,["takbir",.7,.25,"ruku"]); else if(S[k][0]==='stand'&&S[k][3]==='rise') S.splice(k+1,0,["takbir",.7,.2,"rise"],["stand",.7,.3]) }
+  { const n=S.map(x=>x[0]).lastIndexOf('sit'); if(n>=0) S[n]=['last',...S[n].slice(1)]; if(mz==='m'){ const k=S.findIndex(x=>x[0]==='left'); if(k>0) S.splice(k,1) } }
   let t=0,c=""; const K=[]; for(const [p,m,h,s] of S){ if(s) c=s; K.push({a:t,b:t+m,e:t+m+h,p:a[p],s:SAY[c]?c:""}); t+=m+h; } return {K,T:t}; }
 const NUM=Object.keys(base).filter(k=>typeof base[k]==='number');
 const mix=(A,B,t)=>{const o={}; for(const k of NUM) o[k]=lerp(A[k],B[k],t); o.gm=Math.max(A.gm||0,B.gm||0); for(const h of['R','L']) o[h]=A[h].map((v,i)=>lerp(v,B[h][i],t)); return o};
@@ -751,3 +756,4 @@ export function stage(canvas,{bg='#DCEBF3',floor='#CFE3D3'}={}){ const r=new THR
   sc.add(new THREE.HemisphereLight('#FFFFFF','#F3D9C6',.80)); const fill=new THREE.DirectionalLight('#FFF3E8',.62); fill.position.set(-.7,.35,2.8); sc.add(fill); const k=new THREE.DirectionalLight('#FFF1E2',2.05); k.position.set(1.1,3.7,1.9); k.castShadow=true; k.shadow.mapSize.set(1024,1024); Object.assign(k.shadow.camera,{left:-1.1,right:1.1,top:1.6,bottom:-1.1,near:.5,far:7}); k.shadow.radius=5; k.shadow.bias=-.0006; k.shadow.normalBias=.02; sc.add(k,k.target); const rim=new THREE.DirectionalLight('#C9E0FF',1.3); rim.position.set(-2.4,2.2,-2.2); sc.add(rim);
   const cam=new THREE.PerspectiveCamera(26,1,.1,30); return {r,sc,cam,key:k,look(p,t){cam.position.set(...p);cam.lookAt(...t)},size(w,h,dpr=1){r.setPixelRatio(dpr);r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()},draw(){r.render(sc,cam)}} }
 export {THREE,prayerPoses,P,H,mix,talk};
+export {nalaynShoe};
