@@ -24,3 +24,11 @@
 @media (max-height:480px){.mw-st{width:112px;height:112px;bottom:16px}.mw-rt{bottom:14px;gap:6px}.mw-r{bottom:18px}.mw-s{left:auto;right:12px;bottom:0;width:min(430px,70%);max-height:94%}}
 @media (hover:hover) and (pointer:fine){.mw-st{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.mw-s{animation:none}}
+.mh .mw-c{bottom:46%}.mh{background:#E9E2D3}.mh .mw-top .mw-t{padding:0 18px}
+.mh-p{position:absolute;left:0;right:0;bottom:0;height:46%;box-sizing:border-box;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#FBF9F3;box-shadow:0 -2px 18px rgba(40,30,10,.12);display:flex;flex-direction:column}
+.mh-p h2{margin:2px 0 8px;font-size:1.34rem;line-height:1.25}.mh-p p{margin:0 0 10px;font-size:1.02rem;line-height:1.55}.mh-p>small{color:#626860;font-size:.88rem;line-height:1.4}.mh-p .mw-src{margin-bottom:12px}
+.mh-d{display:flex;justify-content:center;gap:2px;margin:-6px 0 2px}.mh-d button{width:34px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center}.mh-d button::before{content:"";width:22px;height:5px;border-radius:3px;background:#D9D2BF;transition:background .2s}.mh-d [aria-current=true]::before{background:#A97B1F}
+.mh-b{display:flex;gap:10px;margin-top:auto;position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom));background:#FBF9F3;padding:8px 0 calc(12px + env(safe-area-inset-bottom));margin-bottom:calc(-14px - env(safe-area-inset-bottom))}.mh-b button{flex:1;min-height:50px;margin:0;border-radius:16px;border:1.5px solid #DDD6C4;background:#fff;font-weight:700}.mh-b .mw-go{flex:2;border:0;background:#0F5A43}.mh-b button:disabled{opacity:.4}
+.mw-story .mh-z{width:100%;margin-bottom:16px}.mh-z{min-height:46px;margin:0 0 6px;border:1.5px solid #0F5A43!important;border-radius:14px;background:none;color:#0F5A43!important;font-weight:700}
+@media (min-width:760px){.mh .mw-c{bottom:0;right:440px}.mh-p{left:auto;top:0;height:auto;width:440px;border-radius:24px 0 0 24px;padding:34px 34px 20px}.mh .mw-top{right:456px}.mh-d{justify-content:flex-start;margin:0 -6px 18px}}
+@media (max-height:480px) and (max-width:759px){.mh .mw-c{bottom:0;right:50%}.mh-p{left:50%;top:0;height:auto;border-radius:24px 0 0 24px}}
