@@ -1,0 +1,18 @@
+/* Abu Bakr and Amaya are brother and sister. When they meet, they talk: one begins, the other chooses what to say. o: how it begins; r: [reply, answer]. {me}: brother or sister. l: the land, or nothing for anywhere; go: a place to walk to together */
+const PB = "peace and blessings be upon him";
+export const TALK = [
+{ id:"cat", o:"There's a cat asleep in the shade. I didn't want to wake it.", r:[["That was kind. Allah rewards it.", "Even for a cat? Al-hamdu lillah!"], ["Let's bring it some water.", "Good idea. There's a well close by."]] },
+{ id:"love", o:"Do you know what I love most about this place?", r:[["Tell me!", "That the Prophet walked here, *."], ["Is it the animals?", "I love them too! But most of all, that he walked here, *."]] },
+{ id:"sorry", o:"I was upset with you this morning. I'm sorry.", r:[["I forgive you. Salam!", "Salam! The better of two people is the one who gives Salam first."], ["I'm sorry too.", "Then let's both forget about it."]] },
+{ id:"salawat", o:"Shall we say Salawat together while we walk?", r:[["Yes! Ten times.", "Then Allah will send a hundred blessings on each of us."], ["You start, and I'll join in.", "Allahumma salli 'ala Sayyidina Muhammad."]] },
+{ id:"thirsty", o:"I'm thirsty. Are you?", r:[["Let's sit down and drink.", "With the right hand, and in three breaths."], ["You drink first.", "No, you first. You're my {me}!"]] },
+{ id:"care", o:"Mum says we should look after each other here.", r:[["I'll always look after you.", "And I'll look after you. In sha' Allah we'll come here for real one day."], ["Then stay close to me.", "I will. We're brother and sister!"]] },
+{ id:"wells", l:"madinah", o:"Guess how many wells I've found!", r:[["All of them?", "Not yet. Let's look for the rest together."], ["Show me one.", "Come on, it isn't far."]] },
+{ id:"palms", l:"madinah", o:"Salman's trees all lived. Not one of them died!", r:[["Because the Prophet planted them, *.", "Yes! And all the Companions helped him."], ["Let's plant something too.", "There's a farm near the market. Let's go!"]] },
+{ id:"uhud", l:"madinah", o:"I read the Hadiths on Mount Uhud. Did you?", r:[["Yes. It loves us, and we love it.", "It's my favourite mountain now."], ["Not yet. Will you come with me?", "Of course. Walk slowly, it's steep."]] },
+{ id:"few", l:"badr", o:"They were so few, and the army was so big.", r:[["But Allah was with them.", "And He is with us when we are patient."], ["Were they afraid?", "Maybe a little. But they trusted Allah."]] },
+{ id:"turns", l:"badr", o:"The Prophet took his turn to walk, *. Will you take turns with me?", r:[["Yes. You ride first.", "And then it's your turn. That's only fair."], ["Let's both walk!", "Then we'll both have the reward."]] },
+{ id:"forgive", l:"makkah", o:"He forgave everybody. Even the people who had hurt him.", r:[["I want to forgive like that.", "Me too. Let's start with each other!"], ["That must have been hard.", "It was. That's why the reward is so big."]] },
+{ id:"tawaf", l:"makkah", o:"Will you make Tawaf with me?", r:[["Yes! Keep the Ka'bah on our left.", "Seven times, and we make Du'a as we go."], ["Where do we begin?", "At the corner with the Black Stone."]] },
+{ id:"hajar", l:"makkah", o:"Hajar ran here all alone, looking for water.", r:[["And Allah gave her Zamzam.", "We still drink from it today!"], ["She must have been so tired.", "She was. But she knew that Allah would not leave her."]] } ];
+/* what is shown on the screen, and what is spoken */ export const show = (t, me) => t.replace(", *", " ﷺ").replace("{me}", me), said = (t, me) => t.replace("*", PB).replace("{me}", me);

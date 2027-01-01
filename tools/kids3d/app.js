@@ -4,7 +4,7 @@ import {shadeMat,makeKid,stage,matMesh,prayer,prayerPoses,sample,mix,act,ACT,SUN
 import {duel,fight} from './fight.js';
 import {kaabah,safa,arafah,jamrah,pebble} from './places.js';
 import {sports,HORSES} from './sports.js';
-export {house,HOUSE} from './house.js'; export {explore,places} from './explore.js'; export {range} from './range.js'; export {ROADMAP as roads,GARDENS as gardens} from './world.js'; export const horseBuf=()=>HB;
+export {house,HOUSE} from './house.js'; export {explore,places,roads,gardens,arrive} from './explore.js'; export {range} from './range.js'; export const horseBuf=()=>HB;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), es=x=>x*x*(3-2*x), lp=(a,b,t)=>a+(b-a)*t;
 const EX={laugh:act('hips','laugh',{T:3.2}),shy:act('hands','shy',{T:3.2}),thumb:act('thumb','happy',{T:2.6}),heart:act('heart','content',{T:3}),joy:act('open','joy',{T:2.8}),nervous:act('hands','nervous',{T:3}),sad:act('hands','sad',{T:3.2}),shocked:act('open','shocked',{T:2.6}),oops:act('scratch','nervous',{T:2.8}),confused:act('chin','confused',{T:3}),cheeky:act('hips','cheeky',{T:3}),bliss:act('heart','bliss',{T:3.2}),calm:act('heart','angry',{T:2.2})};
 const MOV=k=>(who==='abu'&&LAD[k])||SPORT[k]||SUN2[k]||SUN[k]||SITS[k]||MORE[k]||EX[k]||ACT[k];
