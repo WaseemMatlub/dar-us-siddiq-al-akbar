@@ -1,0 +1,10 @@
+/* The trunk of a date palm. The stubs of its old fronds climb it in a spiral, each standing out over the next. The pillars of his ﷺ Masjid were trunks like these.
+   The bark is painted by tools (tex/palm/mk.py); eight stubs go round the trunk, and a row is .07 high */
+import {BufferAttribute,CylinderGeometry,DoubleSide,MeshStandardMaterial,NoColorSpace,RepeatWrapping,Vector2} from 'three'; import {hs} from './kit.js';
+const ROW=.07, N8=8;
+/* q '': a living palm; 'w': a pillar, its stubs trimmed away and the wood worn smooth */ export const trunkM=(F9,q='')=>{ const a=F9.pic('trunk'+q,{an:8}), b=F9.pic('trunk'+q+'n',{an:4}); b.colorSpace=NoColorSpace; for(const t of[a,b]) t.wrapS=t.wrapT=RepeatWrapping; return new MeshStandardMaterial({vertexColors:true,map:a,normalMap:b,normalScale:new Vector2(1.25,1.25),roughness:.96,side:DoubleSide}) };
+/* how far a stub stands out. X counted in stubs, Y in rows */
+const out=(X,Y)=>{ let m=0; const k0=Math.floor(Y); for(let k=k0-2;k<=k0;k++){ const x=X-(((k%2)+2)%2)*.5, a=x-Math.round(x), b=(Y-k)/1.85, w=.56*(1-Math.pow(Math.min(1,Math.max(0,b)),1.5)*.6); if(b<0||b>.97||Math.abs(a)>w) continue; m=Math.max(m,(.16+.84*Math.pow(b,.85))*Math.min(1,(w-Math.abs(a))/.10+.35)) } return m };
+export const trunk=(x,z,h,r=.165,y=0,sd=0,nr=18,fine=1)=>{ const g=new CylinderGeometry(r*.92,r*1.04,h,nr,fine?Math.max(4,Math.round(h/ROW)):Math.max(4,Math.round(h*2.6))), p=g.attributes.position, u=g.attributes.uv, n0=(nr+1)*((g.parameters.heightSegments)+1), C=Math.cos(sd*2.1), S=Math.sin(sd*2.1), lean=.012*(hs(sd*9|0,3)-.5), T=Math.floor(hs(sd*7|0,5)*8)*ROW;
+  for(let i=0;i<p.count;i++){ let X=p.getX(i),Y=p.getY(i)+h/2,Z=p.getZ(i); const side=i<n0, a=u.getX(i); if(side){ const k=fine?.975+.032*out(a*N8,(Y+T)/ROW):1; X*=k; Z*=k; u.setXY(i,a*2,(Y+T)/(ROW*8)) } else u.setXY(i,.1+a*.3,.1+u.getY(i)*.3); const q=X*C-Z*S, w=X*S+Z*C; p.setXYZ(i,x+q+lean*Y/h*h,y+Y,z+w) } g.computeVertexNormals(); return g };
+/* a trunk laid flat, as the beam of a roof: along x, or along z */ export const beam=(len,r,ax,sd=0)=>{ const g=trunk(0,0,len,r,-len/2,sd,10,0); ax==='x'?g.rotateZ(Math.PI/2):g.rotateX(Math.PI/2); return g };

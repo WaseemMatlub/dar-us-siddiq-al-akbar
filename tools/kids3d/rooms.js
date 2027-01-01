@@ -1,6 +1,9 @@
 /* What stood in the room of 'A'ishah, from the books of Hadith: used in the blessed house and in old Madinah.
    All sizes in metres; u is the size of a metre in the scene. x: west to east, z: north to south, towards the Qiblah. */
 import {Vector2,BufferGeometry,BoxGeometry,SphereGeometry,CylinderGeometry,TorusGeometry,LatheGeometry,PlaneGeometry} from 'three';
+/* a screen of palm stalks tied to two rails; and a cloth of hair hung in a doorway, drawn aside. In the units of old Madinah */
+export const stalks=(L,R,x0,z0,x1,z1,h)=>{ const l=Math.hypot(x1-x0,z1-z0),n=Math.round(l/.047),a=Math.atan2(x1-x0,z1-z0); for(let i=0;i<n;i++){ const u=(i+.5)/n,hh=h*(.90+.13*R()),g=new CylinderGeometry(.012+.007*R(),.022+.006*R(),hh,5); g.rotateZ((R()-.5)*.07); g.rotateX((R()-.5)*.05); g.translate(x0+(x1-x0)*u+(R()-.5)*.018,hh/2,z0+(z1-z0)*u+(R()-.5)*.018); L.add('plain',g,['#A08F68','#8E7F5C','#B3A27A','#7F7153'][R()*4|0]) } for(const y of[.30,.80]) for(const s of[-1,1]){ const g=new CylinderGeometry(.020,.022,l,7); g.rotateX(Math.PI/2); g.rotateY(a); g.translate((x0+x1)/2+Math.cos(a)*.034*s,h*y,(z0+z1)/2-Math.sin(a)*.034*s); L.add('plain',g,'#86734C') } };
+export const drawn=(L,x,z,w,h,al)=>{ const q=new PlaneGeometry(w,h-.05,46,6),p=q.attributes.position,u=q.attributes.uv; for(let i=0;i<p.count;i++){ const X=p.getX(i)+w/2,y=p.getY(i); p.setXYZ(i,X,y+(h-.05)/2+.03,.055*Math.sin(X/w*36+.3*Math.sin(y*3))*(1-.35*y/h)); u.setXY(i,X/w,y/.9) } q.computeVertexNormals(); if(!al) q.rotateY(PI/2); q.translate(x,0,z); L.add('hair',q,'#FFFFFF') };
 const PI=Math.PI, rn=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
 export function furnish(L,{a,b,c,d,u=1,flip=0,door=null,h=1.9,mk='reed'}){
   /* flip: the model of the house is seen from the north, so east and west, north and south change places */
@@ -29,3 +32,6 @@ export function furnish(L,{a,b,c,d,u=1,flip=0,door=null,h=1.9,mk='reed'}){
   /* the curtain in the doorway of the Masjid, drawn to one side; and the wooden door of one leaf towards the north */ if(door){ const [zc,dw,dh]=door; const rod=cyl(.018,.018,dw+.30,10); rod.rotateX(PI/2); put('plain',rod,TIM,.06,dh+.02,zc); const g=new PlaneGeometry(.42,dh-.10,40,12),p=g.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i); p.setZ(i,.040*Math.sin(x*62)*(1-.25*Math.cos(y*2))); p.setX(i,x*(.82+.18*Math.abs(y)/(dh/2))) } g.computeVertexNormals(); g.rotateY(PI/2); put('plain',g,'#8C6A48',.09,(dh-.10)/2+.07,zc+dw/2-.02) }
   { const X=W*.30,w=.86,H=Math.min(h-.12,1.62),n=6; for(let i=0;i<n;i++) put('plain',box(w/n-.010,H,.05),i%2?'#7B5233':'#6C4529',X-w/2+(i+.5)*w/n,H/2,.028); for(const q of[.18,.52,.84]) put('plain',box(w,.07,.03),'#583820',X,H*q,.066); for(const s of[-1,1]) put('plain',box(.07,H+.08,.09),'#583820',X+s*(w/2+.03),(H+.08)/2,.03); put('plain',box(w+.20,.09,.10),'#583820',X,H+.08,.03); const g=new TorusGeometry(.04,.008,8,26); put('plain',g,'#8C8A84',X+w/2-.12,H*.52,.092) }
 }
+
+/* the opening of the little yard behind the room of 'A'ishah */
+export const yard=(L,R)=>{ stalks(L,R,13.04,3.38,13.04,3.98,1.1); stalks(L,R,13.04,4.72,13.04,4.90,1.1); const g=new CylinderGeometry(.018,.018,.92,8); g.rotateX(Math.PI/2); g.translate(13.04,1.10,4.35); L.add('plain',g,'#86734C'); drawn(L,13.04,4.28,.24,1.10,0) };

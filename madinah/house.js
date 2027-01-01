@@ -20,5 +20,5 @@ export async function mount(el, o){ close(); let i = 0, roof = 1, X = null, dead
   const key = e => { if (e.key === "ArrowRight") to(i + 1); else if (e.key === "ArrowLeft") to(i - 1); else if (e.key === "Escape") o.exit(); };
   el.addEventListener("click", on); addEventListener("keydown", key); draw();
   cur = { end(){ if (dead) return; dead = 1; removeEventListener("keydown", key); el.removeEventListener("click", on); if (X) X.close(); X = null; } };
-  try { X = o.K3.house(el.querySelector(".mw-c"), { stage:0, lost:() => o.bad() }); draw(); } catch (e) { cur.end(); o.bad(e); } }
+  try { X = o.K3.house(el.querySelector(".mw-c"), { stage:0, tex:o.tex, lost:() => o.bad() }); draw(); } catch (e) { cur.end(); o.bad(e); } }
 export function stories(el, o){ el.innerHTML = H.map(h => `<details class="mw-li"><summary>${h.n}</summary><small>${h.y}</small>${h.t.map(x => `<p>${x}</p>`).join("")}<small>${h.s}</small></details>`).join(""); o.hon && o.hon(el); }
