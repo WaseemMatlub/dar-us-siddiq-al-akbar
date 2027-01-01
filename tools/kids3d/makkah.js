@@ -1,5 +1,5 @@
 /* Makkah after the Conquest (8 AH): the Ka'bah in its valley, Zamzam, al-Safa and al-Marwah, the homes around them, and the mountains of Hira and Thawr. The places lie in their true directions; the roads between them are much shorter. No people are shown. North is -z. */
-import {kit,cl,ss,lp,hs,fbm,segD,Lot,box,post,climb,cvs} from './kit.js';
+import {boulders} from './climb.js'; import {kit,cl,ss,lp,hs,fbm,segD,Lot,box,post,climb,cvs} from './kit.js';
 import {beasts} from './beasts.js';
 import {doves} from './birds.js';
 import {BoxGeometry,CircleGeometry,Color,CylinderGeometry,DoubleSide,Group,IcosahedronGeometry,Mesh,MeshStandardMaterial,PlaneGeometry,RingGeometry,SphereGeometry} from 'three';
@@ -51,6 +51,7 @@ export function world(buf,FK){ const K=kit(buf,FK,height,PLACES,undefined,{hills
   const BD=doves(G,height,[[0,0,8.4,13],[26,-10,8,12]],[[-6,11],[3.5,-14.5],[17,-6]]), HS=[];
   const room=(x,z,r,me)=>{ if(!inBox(x,z,1.5)||Math.hypot(x,z)<14||quiet(x+r,z)||quiet(x-r,z)||quiet(x,z+r)||quiet(x,z-r)) return false; for(const q of C) if(x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r) return false; for(const b of BE.L) if(b!==me){ const d=Math.hypot(b.x-x,b.z-z); if(d<r+b.P.cr*b.q*.62+.12&&(!me||d<Math.hypot(b.x-me.x,b.z-me.z))) return false } return true };
   const zone=()=>'', LK=[['stone',5.3,.25,1.5],['hijr',-7.6,-6.4,1.5],['key',5.9,-4.2,1.0]];
-  return {G,C,sky:K.sky,marks:K.marks,BE,KC,HS,BD,room,quiet,top:K.top,HOMES:[],inside:()=>false,zone,doors:K.DR,door:()=>0,gates:K.gates,done(ids){K.done(ids)},
+  const PL=boulders(G,M,C,height,[[-30,26],[31,-46],[-33,-24],[33,36],[-27,-54],[-34,4]],(x,z,r)=>inBox(x,z,r)&&!quiet(x,z)&&!C.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r)&&!PLACES.some(q=>Math.hypot(q[1]-x,q[2]-z)<3.2)&&!ROADS.some(L=>segD(x,z,L)<1.3+r*.5));
+  return {G,C,PL,sky:K.sky,marks:K.marks,BE,KC,HS,BD,room,quiet,top:K.top,HOMES:[],inside:()=>false,zone,doors:K.DR,door:()=>0,gates:K.gates,done(ids){K.done(ids)},
     act(x,z){ if(quiet(x,z)) return {k:'salam',id:'mualla'}; let b=null,m=1e9; const put=(d,r,a)=>{ if(d<r&&d/r<m){m=d/r;b=a} }; for(const q of BE.L) if(!q.hid&&!q.rid) put(Math.hypot(x-q.x,z-q.z),{camel:1.75,kneel:1.6,cat:.95}[q.k]||1.05,q.ck?{k:'camel',id:q.ck,ck:q.ck}:{k:'pet',id:q.id,b:q}); for(const h of HS) if(!h.rid) put(Math.hypot(x-h.x,z-h.z),1.55,{k:'horse',id:h.k,h}); put(Math.hypot(x-14.6,z-3),1.9,{k:'drink',id:'zamzam',x:14.6,z:3}); for(const [id,a,c,r0] of LK) put(Math.hypot(x-a,z-c),r0,{k:'look',id,x:a,z:c}); return b },
     tick(t,x,z,eye,dt,v){ K.ticks(t,x,z,eye,dt); BE.tick(t,dt||.016,x,z,v||0,room,height); BD.tick(t,dt||.016,x,z,v||0) } } }
