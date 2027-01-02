@@ -303,3 +303,8 @@ do $d$ begin
     perform cron.schedule('live-quiz-tidy', '17 * * * *', $c$delete from public.lq_games where at < now() - interval '20 hours' or (ph in ('lobby','end') and seen < now() - interval '3 hours')$c$);
   end if;
 end $d$;
+
+-- 2 Jan 2027, migration live_quiz_pictures_names_times_teams: 5 to 180 seconds for a question, 2 to 20 teams (lq_set);
+-- lq_players.av is the picture a player chose ('a0' to 'a39', see quiz/art/faces.webp): lq_state gives it in who, top, pl and me;
+-- lq_me(p_game, p_player, p_token, p_name, p_av) changes the picture, and the name while the quiz waits for its start.
+alter table public.lq_players add column if not exists av text not null default '';
