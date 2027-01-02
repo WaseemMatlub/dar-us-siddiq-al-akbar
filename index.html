@@ -2859,6 +2859,7 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-
 #app:has(.hx) .topbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #app:has(.hx) .topbar .chip.iconbtn,#app:has(.hx) .topbar .streak{-webkit-backdrop-filter:none;backdrop-filter:none}
 .am-ck{position:relative}.am-ck::after{content:"";position:absolute;inset:-9px}.zr-u{min-width:36px;min-height:36px}.pb-chip{min-height:40px;min-width:44px}
+.st-day-txt{padding-top:72px!important;background:linear-gradient(transparent,rgba(10,18,16,.62) 42%,rgba(10,18,16,.90))!important}
 /* after the walk through the whole app */
 .lcard .lc-em{height:184px!important}.lcard .k-own .ls-w,.lcard .k-disc .ls-w{height:152px!important;margin-top:12px!important}.lcard .ls-w img{object-fit:contain}.lcard .k-full .ls-w img{object-fit:cover}.lcard .k-kid .ls-w{height:132px!important;bottom:18px!important}
 .lcard .lc-body{padding-top:12px!important}
@@ -9970,7 +9971,7 @@ function tripShow(i, first){ const id = view.id, L = tripL(id); i = Math.max(0, 
   const b = document.getElementById("t3b"), n = document.getElementById("t3x"); b.disabled = !i; n.textContent = i === L.length - 1 ? "Read the full guide" : "Next"; document.querySelectorAll("#t3d i").forEach((d, j) => d.className = j === i ? "on" : j < i ? "ok" : ""); document.querySelectorAll("#t3l button").forEach((d, j) => d.classList.toggle("on", j === i));
   if (!first && k3Live()) K3.scene(x.k); if (!first) { if (x.k === "talb" && !isF()) gmSay("talbiyah", KID_PH.talbiyah[0]); else gmHush(); } if (typeof honorDOM === "function") honorDOM(c); }
 /* Old Madinah: its own page (madinah/world.js), fetched when somebody opens it */
-const MW_V = "889ea0af"; const MW_A = "data/3d/animals-643fdd59.bin"; let MWM = null, MWF = "home", mwHorses = {}, ARF = "";
+const MW_V = "21b74fad"; const MW_A = "data/3d/animals-643fdd59.bin"; let MWM = null, MWF = "home", mwHorses = {}, ARF = "";
 document.addEventListener("click", e => { if (e.target.closest('[data-go="madinah"]') && view.name !== "madinah") MWF = view.name; }, true);
 /* the Du'as of the Masjid and the market, and the words of the Prayer, from the app's own pages */
 function mwWords(){ const D = DUAS && DUAS.sections ? DUAS.sections[0].items : [], f = (re, t, p) => { const x = D.find(d => re.test(d.t || "")); return x ? { t, p, ar:esc(x.ar).replace(/\n/g, "<br>"), tr:tlLine(x.ar).replace(/^<[^>]+>|<\/[^>]+>$/g, ""), en:esc(x.en || ""), s:esc(x.src || "") } : null; }, m = MZ();
@@ -13468,5 +13469,5 @@ else if (S.welcomed && !location.hash && !location.search) { const p = Object.va
   if (p) loadLearn().then(() => { if (view.name === "home" && !LS && !document.querySelector(".modal:not(.out)")) openLesson(p.id); }, () => {}); }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=03d65a3da5").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=19d3b13f22").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>

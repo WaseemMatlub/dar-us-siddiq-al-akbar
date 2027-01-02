@@ -2,7 +2,7 @@
    The stops on each road are the ones that Ibn Ishaq names in the Sirah of Ibn Hisham. The line between two stops is an estimate.
    Places and roads are in units of the picture, 600 by 1146. Made by tools/map/relief.py */
 export const MAPV = "3", W = 600, H = 916.7;
-export const TOWN = { madinah:[311.5, 152.0, "r"], badr:[157.6, 293.1, "r"], abwa:[213.9, 432.1, "r"], makkah:[351.9, 772.0, "l"], taif:[462.5, 802.7, "b"] };
+export const TOWN = { madinah:[311.5, 152.0, "r"], badr:[157.6, 293.1, "r"], abwa:[213.9, 432.1, "r"], makkah:[351.9, 772.0, "l"], taif:[462.5, 802.7, "t"] };
 /* the picture of each land from above: x, z, width and depth in the units of the land */ export const VIEW = { madinah:[-66, -86, 132, 154], badr:[-50, -52, 100, 112], makkah:[-50, -96, 124, 184] };
 export const ROAD = {
 hijrah:{ w:["madinah","makkah"], n:"The Hijrah", c:"#0F5A43", p:[[351.9,772.0],[356.4,781.2],[328.2,790.6],[287.0,772.5],[253.2,724.1],[245.7,671.6],[234.5,631.2],[242.0,582.5],[225.1,517.6],[247.6,493.2],[272.0,460.6],[279.5,421.9],[287.0,366.8],[272.0,325.9],[270.1,284.9],[281.4,252.1],[290.7,215.1],[312.7,157.7]], s:[["Thawr",356.4,781.2,"b"],["'Usfan",245.7,671.6],["Qudayd",242.0,582.5],["Al-Kharrar",225.1,517.6],["Al-'Arj",270.1,284.9],["Quba",312.7,157.7]],
