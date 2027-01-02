@@ -1,3 +1,4 @@
+-- The first part. Approved teachers, admins and kept recordings came later: migration live_teachers_and_admins in the project.
 -- Live Classes. A teacher goes live inside the app: public (on the page for everybody) or private (only with the code).
 -- Only a teacher with a code from the madrasa can go live. Pupils have no account, no camera and no messages; the teacher sees their first name and may let one speak.
 -- Picture and sound go straight from the teacher's device to the pupils; what is kept here is only how they find each other, and the recordings (bucket "live", closed).
