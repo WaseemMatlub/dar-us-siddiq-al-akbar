@@ -472,3 +472,5 @@ textarea.qv-tx{height:auto;line-height:1.4;padding:13px 16px;resize:vertical;fon
 @media (prefers-reduced-motion:reduce){.qv-tms u{animation:none}}
 .lvq .qv-tb{color:#fff}.qv-hi+.qv-bd{margin-top:18px}
 @media (min-width:1000px) and (min-height:480px){#app .qv-hg{grid-template-columns:1fr 1fr;gap:36px;align-items:start}#app .qv-hg>div:last-child>.qv-hb{margin-top:0}#app .qv-hg .qv-join{margin-top:0}.qv-tms>div{font-size:1.3rem;grid-template-columns:150px 1fr 90px}.qv-tms em{height:38px}.al .qv-bd .qv-tms{max-width:640px;margin-inline:auto}}
+
+.qv-cu{display:flex;align-items:center;gap:12px;margin-top:8px}.qv-cu[hidden]{display:none}.qv-cu span{flex:1;color:var(--muted);font-size:.92rem}.qv-cu .qv-tx{width:112px;height:48px;flex:none}@media (max-width:480px){.qv-sg:has(button:nth-child(7)) button{font-size:.875rem;padding:0 2px}}

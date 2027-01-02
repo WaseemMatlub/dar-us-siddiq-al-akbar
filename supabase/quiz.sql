@@ -63,9 +63,10 @@ begin
   select * into h from public.lq_games where id = p_game for update skip locked; if not found or h.ph <> g.ph or h.qi <> g.qi then return; end if;
   b := case when g.ph <> 'ask' and t - g.t1 < interval '2500 milliseconds' then g.t1 else t end;     -- a step begins exactly when the one before it ended: every screen turns at the same moment
   if g.ph = 'read' then update public.lq_games set ph = 'ask', t0 = b, t1 = b + make_interval(secs => g.secs) where id = g.id;
-  elsif g.ph = 'ask' then
+  elsif g.ph = 'ask' then      -- the first right answer gets 1000, every later one less by the time it came after him (a right one never less than 100)
+    update public.lq_answers a set pts = greatest(100, round(1000 * (1 - (a.ms - f.m) / (g.secs * 1000.0))))::int from (select min(ms) m from public.lq_answers where game = g.id and qi = g.qi and pts > 0) f where a.game = g.id and a.qi = g.qi and a.pts > 0;
     update public.lq_players p set got = coalesce(x.pts, 0) + x.b, bon = x.b, pts = p.pts + coalesce(x.pts, 0) + x.b, ok = p.ok + case when x.pts > 0 then 1 else 0 end, run = case when x.pts > 0 then p.run + 1 else 0 end, rk0 = p.rk
-      from (select q.id, a.pts, case when g.mode = 'fast' and a.pts > 0 and q.run >= 2 then least((q.run - 1) * 100, 500) else 0 end b
+      from (select q.id, a.pts, case when g.mode = 'fast' and a.pts > 0 and q.run >= 2 then 0 else 0 end b
         from public.lq_players q left join public.lq_answers a on a.game = q.game and a.qi = g.qi and a.player = q.id where q.game = g.id) x where x.id = p.id;
     update public.lq_players p set rk = r.k from (select id, rank() over (order by pts desc) k from public.lq_players where game = g.id and not off) r where r.id = p.id;
     update public.lq_games set ph = 'show', t0 = t, t1 = t + interval '4 seconds' where id = g.id;
@@ -77,9 +78,9 @@ begin
   perform public.lq_push(g.id, '');
 end $f$;
 
--- 3 to 30 questions, each with the place of its right answer
+-- 3 to 100 questions, each with the place of its right answer
 create or replace function public.lq_ok(p_subj text, p_qs text[], p_ans integer[], p_dbl integer[]) returns boolean language sql immutable set search_path to '' as $f$
-  select coalesce(p_subj ~ '^[a-z]{2,12}$' and cardinality(p_qs) between 3 and 30 and cardinality(p_ans) = cardinality(p_qs) and coalesce(cardinality(p_dbl), 0) <= cardinality(p_qs)
+  select coalesce(p_subj ~ '^[a-z]{2,12}$' and cardinality(p_qs) between 3 and 100 and cardinality(p_ans) = cardinality(p_qs) and coalesce(cardinality(p_dbl), 0) <= cardinality(p_qs)
     and not exists (select 1 from unnest(p_qs) x where x is null or x !~ '^[0-9a-f]{8}[a-x]$') and not exists (select 1 from unnest(p_ans) x where x is null or x not between 0 and 3), false);
 $f$;
 create or replace function public.lq_code() returns text language plpgsql volatile set search_path to '' as $f$
@@ -101,7 +102,7 @@ end $f$;
 -- With p_game and p_token it is another round with the people who are still here: same code, new questions, points from zero
 create or replace function public.lq_open(p_device text, p_host text, p_subj text, p_pub boolean, p_max integer, p_qs text[], p_ans integer[], p_dbl integer[], p_own jsonb default null, p_title text default null, p_game uuid default null, p_token text default null)
   returns jsonb language plpgsql security definer set search_path to '' as $f$
-declare d text; g public.lq_games; nm text; c text; k uuid; bad int; w jsonb; m int := least(greatest(coalesce(p_max, 30), 2), 100); tk text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+declare d text; g public.lq_games; nm text; c text; k uuid; bad int; w jsonb; m int := least(greatest(coalesce(p_max, 30), 2), 500); tk text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
   ti text := nullif(left(btrim(regexp_replace(coalesce(p_title, ''), '\s+', ' ', 'g')), 40), '');
 begin
   if not public.lq_ok(p_subj, p_qs, p_ans, p_dbl) then raise exception 'bad quiz'; end if;
@@ -115,7 +116,7 @@ begin
     c := case when exists (select 1 from public.lq_games where code = g.code and ph <> 'end') then public.lq_code() else g.code end; if c is null then return jsonb_build_object('err', 'busy'); end if;
     delete from public.lq_answers where game = g.id;
     update public.lq_players set pts = 0, ok = 0, got = 0, rk = null, rk0 = null, off = off or seen < now() - interval '60 seconds' where game = g.id;
-    update public.lq_games set code = c, subj = p_subj, qs = p_qs, ans = p_ans, dbl = coalesce(p_dbl, '{}'), own = w, title = ti, pub = coalesce(p_pub, false) and w is null, maxp = m,
+    update public.lq_games set code = c, subj = p_subj, qs = p_qs, ans = p_ans, dbl = '{}', own = w, title = ti, pub = coalesce(p_pub, false) and w is null, maxp = m,
       ph = 'lobby', qi = -1, t0 = null, t1 = null, hold = false, seen = now(), at = now() where id = g.id;
     perform public.lq_push(g.id, ''); return jsonb_build_object('id', g.id, 'code', c); end if;
   d := public.com_hash(p_device); nm := public.lq_name(p_host); if nm is null then return jsonb_build_object('err', 'name'); end if;
@@ -125,7 +126,7 @@ begin
   if (select count(*) from public.lq_games where ph <> 'end') > 400 then return jsonb_build_object('err', 'busy'); end if;
   c := public.lq_code(); if c is null then return jsonb_build_object('err', 'busy'); end if;
   insert into public.lq_games(code, host_hash, dev, host, pub, subj, qs, ans, dbl, own, title, maxp)
-    values (c, public.com_hash(tk), d, nm, coalesce(p_pub, false) and w is null, p_subj, p_qs, p_ans, coalesce(p_dbl, '{}'), w, ti, m) returning id into k;
+    values (c, public.com_hash(tk), d, nm, coalesce(p_pub, false) and w is null, p_subj, p_qs, p_ans, '{}', w, ti, m) returning id into k;
   return jsonb_build_object('id', k, 'code', c, 'token', tk, 'host', nm);
 end $f$;
 
@@ -140,7 +141,7 @@ begin
   update public.lq_games set ph = 'end' where dev = d and ph = 'lobby';
   if (select count(*) from public.lq_games where ph <> 'end') > 400 then return jsonb_build_object('err', 'busy'); end if;
   c := public.lq_code(); if c is null then return jsonb_build_object('err', 'busy'); end if;
-  insert into public.lq_games(code, host_hash, dev, host, pub, subj, qs, ans, dbl) values (c, public.com_hash(tk), d, nm, coalesce(p_pub, false), p_subj, p_qs, p_ans, coalesce(p_dbl, '{}')) returning id into k;
+  insert into public.lq_games(code, host_hash, dev, host, pub, subj, qs, ans, dbl) values (c, public.com_hash(tk), d, nm, coalesce(p_pub, false), p_subj, p_qs, p_ans, '{}') returning id into k;
   return jsonb_build_object('id', k, 'code', c, 'token', tk, 'host', nm);
 end $f$;
 
@@ -154,7 +155,7 @@ begin
   c := case when exists (select 1 from public.lq_games where code = g.code and ph <> 'end') then public.lq_code() else g.code end; if c is null then return jsonb_build_object('err', 'busy'); end if;
   delete from public.lq_answers where game = g.id;
   update public.lq_players set pts = 0, ok = 0, got = 0, rk = null, rk0 = null, off = off or seen < now() - interval '60 seconds' where game = g.id;
-  update public.lq_games set code = c, subj = p_subj, qs = p_qs, ans = p_ans, dbl = coalesce(p_dbl, '{}'), own = null, title = null, ph = 'lobby', qi = -1, t0 = null, t1 = null, hold = false, seen = now(), at = now() where id = g.id;
+  update public.lq_games set code = c, subj = p_subj, qs = p_qs, ans = p_ans, dbl = '{}', own = null, title = null, ph = 'lobby', qi = -1, t0 = null, t1 = null, hold = false, seen = now(), at = now() where id = g.id;
   return jsonb_build_object('code', c);
 end $f$;
 
@@ -177,7 +178,7 @@ create or replace function public.lq_set(p_game uuid, p_host text, p_secs intege
 declare g public.lq_games; n int := case when p_teams between 2 and 4 then p_teams else 0 end;
 begin
   select * into g from public.lq_games where id = p_game and host_hash = public.com_hash(p_host) for update; if not found or g.ph <> 'lobby' then return 'no'; end if;
-  update public.lq_games set secs = least(greatest(coalesce(p_secs, 20), 10), 90), mode = case when p_mode = 'right' then 'right' else 'fast' end, teams = n where id = g.id;
+  update public.lq_games set secs = least(greatest(coalesce(p_secs, 20), 10), 90), mode = 'fast', teams = n where id = g.id;
   update public.lq_players p set run = 0, bon = 0, team = case when n = 0 then 0 else ((x.i - 1) % n) + 1 end from (select id, row_number() over (order by off, at) i from public.lq_players where game = g.id) x where x.id = p.id;
   perform public.lq_push(g.id, ''); return 'ok';
 end $f$;
@@ -263,8 +264,8 @@ begin
   update public.lq_players set seen = now() where id = p_player and seen < now() - interval '4 seconds';
   select * into g from public.lq_games where id = p_game; if g.ph = 'read' or (g.ph = 'board' and t >= g.t1) then perform public.lq_tick(p_game); perform public.lq_tick(p_game); select * into g from public.lq_games where id = p_game; end if;
   if g.ph <> 'ask' or g.qi <> p_qi then return 'late'; end if;
-  e := round(extract(epoch from t - g.t0) * 1000); m := least(greatest(coalesce(p_ms, e), e - 2500, 0), g.secs * 1000);    -- up to 2.5 seconds of a slow line are forgiven
-  if g.ans[p_qi + 1] = p_pick then s := case when g.mode = 'right' then 1000 else round(1000 * (1 - m / (g.secs * 2000.0)))::int end * case when p_qi = any(g.dbl) then 2 else 1 end; end if;
+  e := round(extract(epoch from t - g.t0) * 1000); m := least(greatest(coalesce(p_ms, e), e - 1500, 0), g.secs * 1000);    -- up to 1.5 seconds of a slow line are forgiven
+  if g.ans[p_qi + 1] = p_pick then s := 1;      /* how many points it is, is known when the time is over (lq_tick) */ end if;
   insert into public.lq_answers(game, qi, player, pick, ms, pts) values (p_game, p_qi, p_player, p_pick, m, s) on conflict do nothing;
   perform public.lq_push(p_game, 'h-', jsonb_build_object('qi', p_qi, 'na', (select count(*) from public.lq_answers where game = p_game and qi = p_qi)));
   perform public.lq_tick(p_game); return 'ok';
