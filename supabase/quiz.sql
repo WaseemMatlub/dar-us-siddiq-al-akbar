@@ -102,7 +102,7 @@ end $f$;
 -- With p_game and p_token it is another round with the people who are still here: same code, new questions, points from zero
 create or replace function public.lq_open(p_device text, p_host text, p_subj text, p_pub boolean, p_max integer, p_qs text[], p_ans integer[], p_dbl integer[], p_own jsonb default null, p_title text default null, p_game uuid default null, p_token text default null)
   returns jsonb language plpgsql security definer set search_path to '' as $f$
-declare d text; g public.lq_games; nm text; c text; k uuid; bad int; w jsonb; m int := least(greatest(coalesce(p_max, 30), 2), 500); tk text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+declare d text; g public.lq_games; nm text; c text; k uuid; bad int; w jsonb; m int := least(greatest(coalesce(p_max, 30), 1), 500); tk text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
   ti text := nullif(left(btrim(regexp_replace(coalesce(p_title, ''), '\s+', ' ', 'g')), 40), '');
 begin
   if not public.lq_ok(p_subj, p_qs, p_ans, p_dbl) then raise exception 'bad quiz'; end if;
