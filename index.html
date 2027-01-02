@@ -6325,7 +6325,7 @@ const TOOL_CATS = [
     ['seerahl', 'data-lpath="seerah"', "His ﷺ Life", "The Seerah lessons, from his ﷺ birth to his ﷺ passing"],
     ['ziyarah', 'data-guide="ziyarah"', "Visiting Him ﷺ", "What to say when you give Salam"],
     ['blessed', 'data-go="blessed"', "His ﷺ Blessed House in 3D", "His ﷺ room, and how it became the place we visit"],
-    ['madinah', 'data-go="madinah"', "Hijaz", "Old Madinah, Badr and Makkah in 3D, with tasks, horses and camels"],
+    ['madinah', 'data-go="madinah"', "Hijaz", "Madinah, Badr and Makkah in 3D, with tasks, horses and camels"],
     ['horses', 'data-go="horses"', "His ﷺ Animals and Weapons", "Horses, camels, swords and more, with their names"],
     ['cards', 'data-go="cards"', "Flashcards", "Quick review and your own cards"],
     ['live', 'data-golive=""', "Live Classes", "Learn with a teacher, or watch the recordings"],
@@ -7611,7 +7611,7 @@ function bindMyWords(app){
 
 /* ---- Home shortcuts: the user chooses which tools appear on the home page, and in what order ---- */
 const HOME_TOOLS = [
-  ["madinah", 'data-go="madinah"', () => TOOL_ICON.star, "Hijaz", () => "Old Madinah, Badr and Makkah"],
+  ["madinah", 'data-go="madinah"', () => TOOL_ICON.star, "Hijaz", () => "Madinah, Badr and Makkah"],
   ["archery", 'data-go="archery"', () => TOOL_ICON.star, "Archery", () => "Three arrows, and a friend to beat"],
   ["livequiz", 'data-go="livequiz"', () => TOOL_ICON.star, "Live Quiz", () => "For a class or a family"],
   ["lastdays", 'data-go="lastdays"', () => TOOL_ICON.star, "The Last Days", () => "The signs, from our books"],
@@ -10088,7 +10088,7 @@ function tripShow(i, first){ const id = view.id, L = tripL(id); i = Math.max(0, 
   const b = document.getElementById("t3b"), n = document.getElementById("t3x"); b.disabled = !i; n.textContent = i === L.length - 1 ? "Read the full guide" : "Next"; document.querySelectorAll("#t3d i").forEach((d, j) => d.className = j === i ? "on" : j < i ? "ok" : ""); document.querySelectorAll("#t3l button").forEach((d, j) => d.classList.toggle("on", j === i));
   if (!first && k3Live()) K3.scene(x.k); if (!first) { if (x.k === "talb" && !isF()) gmSay("talbiyah", KID_PH.talbiyah[0]); else gmHush(); } if (typeof honorDOM === "function") honorDOM(c); }
 /* Old Madinah: its own page (madinah/world.js), fetched when somebody opens it */
-const MW_V = "b38080ba"; const MW_A = "data/3d/animals-643fdd59.bin"; let MWM = null, MWF = "home", mwHorses = {}, ARF = "", MWB = 0, MWU = 0;
+const MW_V = "06f67f73"; const MW_A = "data/3d/animals-643fdd59.bin"; let MWM = null, MWF = "home", mwHorses = {}, ARF = "", MWB = 0, MWU = 0;
 document.addEventListener("click", e => { if (e.target.closest('[data-go="madinah"]') && view.name !== "madinah") MWF = view.name; }, true);
 /* the Du'as of the Masjid and the market, and the words of the Prayer, from the app's own pages */
 function mwWords(){ const D = DUAS && DUAS.sections ? DUAS.sections[0].items : [], f = (re, t, p) => { const x = D.find(d => re.test(d.t || "")); return x ? { t, p, ar:esc(x.ar).replace(/\n/g, "<br>"), tr:tlLine(x.ar).replace(/^<[^>]+>|<\/[^>]+>$/g, ""), en:esc(x.en || ""), s:esc(x.src || "") } : null; }, m = MZ();
@@ -13586,5 +13586,5 @@ else if (S.welcomed && !location.hash && !location.search) { const p = Object.va
   if (p) loadLearn().then(() => { if (view.name === "home" && !LS && !document.querySelector(".modal:not(.out)")) openLesson(p.id); }, () => {}); }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=3f307761ec").then(function(g){var u=function(){if(!document.hidden)g.update().catch(function(){})};document.addEventListener("visibilitychange",u);setInterval(u,300000);});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;/* the new version opens as soon as nothing is being played or written */(function f(){var a=document.activeElement;if(document.querySelector(".player,.modal,dialog[open],#mar,#mw,#mh,.lvq")||a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return setTimeout(f,1500);location.reload()})();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=1dbe11d84f").then(function(g){var u=function(){if(!document.hidden)g.update().catch(function(){})};document.addEventListener("visibilitychange",u);setInterval(u,300000);});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;/* the new version opens as soon as nothing is being played or written */(function f(){var a=document.activeElement;if(document.querySelector(".player,.modal,dialog[open],#mar,#mw,#mh,.lvq")||a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return setTimeout(f,1500);location.reload()})();});</script></body>
 </html>

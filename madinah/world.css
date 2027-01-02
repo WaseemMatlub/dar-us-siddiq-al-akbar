@@ -157,3 +157,7 @@
 /* Training: the name of the target, and how it comes */
 .ar-t small{display:block;margin-top:2px;font-size:1rem;font-weight:600}.ar-s .mw-go+.mw-l{display:block;width:100%;min-height:48px;margin:2px 0 12px;padding:0;border:0;background:none;font-weight:700;color:#0F5A43;text-align:center}
 .ar-fr p{font-weight:400;color:#2A2A24;margin:3px 0 4px}
+/* the map: the year of each land, and the road of the Hijrah */
+.jz-n small em{display:inline-block;margin-right:7px;font-style:normal;font-weight:700;color:#0F5A43}.jz-h{position:absolute;min-height:44px;padding:0 6px;border:0;background:none;font:inherit;cursor:pointer;transform:translate(6px,-50%)}.jz-h span{display:block;padding:5px 11px;border-radius:12px;background:#0F5A43;color:#fff;font-weight:700;font-size:.9rem;line-height:1.2;box-shadow:0 1px 5px rgba(60,42,20,.3)}.jz-i:not(.fit) .l{stroke-width:5}.jz-n b i{font-style:normal}
+@media (max-width:480px){.jz-n b i{display:block}.jz-n b{font-size:.96rem}.jz-n span{padding:6px 10px 7px}}
+.jz-n.q{display:none}.jz-n[data-town="makkah"] span{transform:translateX(26px)}
