@@ -35,6 +35,7 @@ w = re.sub(r'\["(data/[^"]+)","[0-9a-f]*"\]', lambda m: f'["{m[1]}","{dv[m[1]]}"
 qv = h(open("quiz/live.js", "rb").read() + open("quiz/desk.js", "rb").read() + open("quiz/live.css", "rb").read())[:8]; s, k = re.subn(r'const LQ_V = "[0-9a-f]*";', f'const LQ_V = "{qv}";', s); assert k == 1
 mv = h(b"".join(open(f, "rb").read() for f in sorted(__import__("glob").glob("madinah/*.js") + __import__("glob").glob("madinah/*.css"))))[:8]; s, k = re.subn(r'const MW_V = "[0-9a-f]*";', f'const MW_V = "{mv}";', s); assert k == 1
 tv = h(b"".join(open(f, "rb").read() for f in sorted(__import__("glob").glob("teach/*.js") + __import__("glob").glob("teach/*.css"))))[:8]; s, k = re.subn(r'const TCH_V = "[0-9a-f]*"', f'const TCH_V = "{tv}"', s); assert k == 1      # the teachers' page
+rv = h(open("live/room.js", "rb").read())[:8]; s, k = re.subn(r'const LV_V = "[0-9a-f]*"', f'const LV_V = "{rv}"', s); assert k == 1      # the live classroom
 qp = open("quiz/index.html", encoding="utf-8").read(); qp, k = re.subn(r'live\.(js|css)(\?v=[0-9a-f]+)?"', lambda m: f'live.{m[1]}?v={qv}"', qp); assert k == 2; open("quiz/index.html", "w", encoding="utf-8").write(qp)
 ver = h(re.sub(r"sw\.js\?g=2&v=[0-9a-f]+", "", s).encode())[:10]
 s = re.sub(r"sw\.js\?g=2&v=[0-9a-f]+", "sw.js?g=2&v=" + ver, s); w = re.sub(r'const V="ihsan-[0-9a-f]+"', f'const V="ihsan-{ver}"', w)

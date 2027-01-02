@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob: https://cdn.islamic.network; connect-src 'self' data: blob: https://xzjwitslughozgywmcvi.supabase.co https://overpass-api.de https://overpass.kumi.systems https://xaus.com https://cdn.islamic.network; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob: https://cdn.islamic.network https://xzjwitslughozgywmcvi.supabase.co; connect-src 'self' data: blob: https://xzjwitslughozgywmcvi.supabase.co https://overpass-api.de https://overpass.kumi.systems https://xaus.com https://cdn.islamic.network; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siddīq</title>
@@ -517,7 +517,7 @@ mark.hl.has-note{border-bottom:2px solid #8A6D00}
 .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#D92D20;margin-right:8px;vertical-align:middle;animation:livep 1.4s infinite}@keyframes livep{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
 .lc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.lc-row.on{border-color:#F1B5AE}
-.lc-t{margin:0;font-weight:600}.lc-own{flex-basis:100%;display:flex;gap:16px}
+.lc-m{flex:1;min-width:0}.lc-t{margin:0;font-weight:600;overflow-wrap:anywhere}.lc-s{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:0 12px;font-size:.875rem;line-height:1.5;color:var(--muted)}.lc-on{color:var(--ink);font-weight:600}.lc-own{flex-basis:100%;display:flex;gap:16px}.lc-own .linkbtn,.lc-k .linkbtn{min-height:32px}.lc-k{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;font-size:.875rem;color:var(--muted)}.lc-row>.btn.small-btn{width:auto;min-height:40px;height:auto;padding:8px 16px!important;font-size:.875rem}.lc-own .linkbtn,.lc-k .linkbtn{font-size:.875rem}.cform{grid-template-columns:minmax(0,1fr)}.cform label,.cform>*{min-width:0}.cform input,.cform select{width:100%;min-width:0;min-height:44px;font-size:1rem}.cform .btnrow .btn{min-height:48px;font-size:1rem}.lc-seg{width:100%}.lc-seg button{flex:1;min-height:36px}
 .cform{display:grid;gap:12px;margin-top:8px}.cform label{display:grid;gap:4px;font-weight:600}.cform input,.cform select{font:inherit;font-weight:400;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .tl{font-style:italic;color:var(--muted);margin:4px 0 8px;line-height:1.6;font-size:.9375rem}.dl-text+.tl,.tl-read{font-size:.92rem}
 .tl-sw{margin-bottom:6px}
@@ -6321,6 +6321,7 @@ const TOOL_CATS = [
     ['madinah', 'data-go="madinah"', "Old Madinah in 3D", "Madinah, Badr and Makkah, with tasks, horses and camels"],
     ['horses', 'data-go="horses"', "His ﷺ Animals and Weapons", "Horses, camels, swords and more, with their names"],
     ['cards', 'data-go="cards"', "Flashcards", "Quick review and your own cards"],
+    ['live', 'data-golive=""', "Live Classes", "Learn with a teacher, or watch the recordings"],
     ['livequiz', 'data-go="livequiz"', "Live Quiz", "Host one for your class, or join with a code"],
     ['teach', 'data-go="teach"', "Teacher Dashboard", "Lessons on your screen, worksheets and a plan for the year"],
     ['glossary', 'data-go="glossary"', "Words to know", "Terms from the lessons"]] },
@@ -6331,7 +6332,7 @@ const TOOL_CATS = [
     ['techdict', 'data-go="techdict"', "Scholars' terms", "Key terms in plain English"]] },
 ];
 const MORE_H = { pray:"Times, Qiblah, Wudu", wor:"Du'as, Dala'il, Tasbih", him:"His ﷺ life and family", read:"Prophets عليهم السلام and scholars", arab:"Letters, dictionary", date:"Zakat, Hajj, calendar", home:"Baby names, foods", teach:"Register, Live Quiz" };
-const MORE_G = [["pray", "Prayer", "times qibla wudu ghusl salah masjids late breaks qada schools funeral"], ["wor", "Qur'an and Worship", "quran duas salawat tasbih dalail names qasaid khatam sunnahs amal"], ["him", "The Prophet ﷺ", "seerahl blessed madinah family horses ziyarah"], ["read", "Stories", "tales stories prophets ready"], ["arab", "Arabic", "qaida dict match techdict cards glossary"], ["date", "Dates and Giving", "calendar zakat pilgrim give fidyah inherit"], ["home", "Family and Home", "cycle cradle names1 parenting foods remedies sports growfood"], ["teach", "Teaching", "teach livequiz"]];
+const MORE_G = [["pray", "Prayer", "times qibla wudu ghusl salah masjids late breaks qada schools funeral"], ["wor", "Qur'an and Worship", "quran duas salawat tasbih dalail names qasaid khatam sunnahs amal"], ["him", "The Prophet ﷺ", "seerahl blessed madinah family horses ziyarah"], ["read", "Stories", "tales stories prophets ready"], ["arab", "Arabic", "qaida dict match techdict cards glossary"], ["date", "Dates and Giving", "calendar zakat pilgrim give fidyah inherit"], ["home", "Family and Home", "cycle cradle names1 parenting foods remedies sports growfood"], ["teach", "Teaching", "teach live livequiz"]];
 const MORE_A = { stories:'data-gost="awliya"' }, MORE_T = { salah:"How to Pray", late:"Joined Late", breaks:"Does It Break It?", tales:"Stories of the Prophets عليهم السلام", stories:"Stories of the Shuyukh", prophets:"All the Prophets عليهم السلام", family:"His ﷺ Family", seerahl:"His ﷺ Life", ziyarah:"Visiting Him ﷺ", archery:"Archery", blessed:"His ﷺ Blessed House", madinah:"Old Madinah", horses:"His ﷺ Animals and Weapons", pilgrim:"Hajj and 'Umrah", growfood:"Grow Food", cycle:"Prayer Days", names1:"Baby Names", masjids:"Masjid Finder", glossary:"Words to Know", teach:"Teacher Dashboard", funeral:"Janazah", amal:"Daily 'Amal", schools:"Four Schools", qada:"Missed Prayers", techdict:"Scholars' Terms", calendar:"Calendar", remedies:"Sunnah Medicine", sports:"Sunnah Sports", parenting:"Raising Children", foods:"Prophetic Foods" };
 document.addEventListener("click", e => { const b = e.target.closest("[data-mo]"); if (!b) return; const d = document.getElementById("mo-" + b.dataset.mo); if (!d) return; moLock = Date.now() + 700; moOn(b.dataset.mo); const y = d.getBoundingClientRect().top + scrollY - 128; scrollTo({ top:y, behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); });
 let moLock = 0; const moOn = k => document.querySelectorAll(".mo-j button").forEach(x => { const on = x.dataset.mo === k; if (on !== x.classList.contains("on")) { x.classList.toggle("on", on); if (on) { const n = x.parentElement; n.scrollTo({ left:x.offsetLeft - n.clientWidth / 2 + x.offsetWidth / 2, behavior:"smooth" }); } } });
@@ -8133,79 +8134,92 @@ function stickyBind(b, i){
 }
 
 /* ============================ LIVE CLASSES ============================
-   Teachers from the madrasa at Dar-us-Siddiq al-Akbar teach a book of their choice live; anyone can join.
-   Timetable in Supabase (supabase/live.sql); the classroom is a free Jitsi Meet room; recordings are refined
-   (noise removed, loudness levelled, silences trimmed, transcript and chapters added) and listed here afterwards. */
-let LIVE = null, LIVE_ERR = false;
+   Public classes are on the page for everybody; private ones open with the code from the teacher (supabase/live.sql).
+   Only teachers with a code from the madrasa can go live. The classroom itself is live/room.js, fetched when it is needed. */
+const LV_V = "0476114b"; let LIVE = null, LIVE_ERR = false, LVP = {}, LVM = null, LVR = null, LVK = "public", LVAT = 0, LVF = {};
 async function sbCall(fn, body){ const c = await sbConf(); if (!c) throw new Error("offline");
   const r = await fetch(`${c.url}/rest/v1/rpc/${fn}`, { signal:netWait(), method:"POST", headers:{ apikey:c.key, "Content-Type":"application/json" }, body:JSON.stringify(body||{}) });
-  const t = await r.text(); if (!r.ok) throw new Error(/teacher code/.test(t) ? "That teacher code isn't recognised." : "Something went wrong. Check your connection and try again.");
+  const t = await r.text(); if (!r.ok) throw new Error("Something went wrong. Check your connection and try again.");
   try { return JSON.parse(t); } catch(e){ return t; } }
+async function lvFn(body){ const c = await sbConf(); if (!c) throw new Error("offline"); const r = await fetch(`${c.url}/functions/v1/live`, { signal:netWait(30000), method:"POST", headers:{ apikey:c.key, "Content-Type":"application/json" }, body:JSON.stringify(body) }); if (!r.ok) throw new Error("Something went wrong. Check your connection and try again."); return r.json(); }
+const lvRoom = () => window.LiveRoom ? Promise.resolve(window.LiveRoom) : LVR || (LVR = new Promise((ok, no) => { const x = document.createElement("script"); x.src = `live/room.js?v=${LV_V}`; x.onload = () => ok(window.LiveRoom); x.onerror = () => { LVR = null; no(new Error("The classroom needs the internet.")); }; document.head.appendChild(x); }));
 async function loadLive(force){
-  if (LIVE && !force) return LIVE; const c = await sbConf(); if (!c) { LIVE_ERR = true; return (LIVE = []); }
-  try { const r = await fetch(`${c.url}/rest/v1/classes?select=*&order=starts_at.desc&limit=80`, { headers:{ apikey:c.key } });
-    if (!r.ok) throw 0; LIVE = await r.json(); LIVE_ERR = false; } catch(e){ LIVE_ERR = true; LIVE = LIVE || []; }
-  return LIVE;
+  if (LIVE && !force) return LIVE;
+  try { const T = S.teacher && S.teacher.k, [L, M, ...P] = await Promise.all([sbCall("lc_list"), T ? sbCall("lc_mine", { p_code:T }) : null, ...(S.lvc || []).map(k => sbCall("lc_open", { p_code:k, p_device:khDev() }))]);
+    LIVE = L; LVM = M && M.list || null; if (M && M.err) { delete S.teacher; save(); } LVP = {}; (S.lvc || []).forEach((k, i) => { if (P[i].list) LVP[k] = P[i].list; }); const keep = (S.lvc || []).filter((k, i) => P[i].err !== "none"); if (keep.length !== (S.lvc || []).length) { S.lvc = keep; save(); } LIVE_ERR = false; }
+  catch(e){ LIVE_ERR = true; LIVE = LIVE || []; }
+  LVAT = Date.now(); return LIVE;
 }
-const roomUrl = c => `https://meet.jit.si/${encodeURIComponent(c.room)}`;
 const when = d => { const t = new Date(d), now = new Date(), day = t.toDateString() === now.toDateString() ? "Today" : t.toLocaleDateString(undefined, { weekday:"short", day:"numeric", month:"short" });
   return `${day}, ${t.toLocaleTimeString(undefined, { hour:"2-digit", minute:"2-digit" })}`; };
+function liveAll(){ const m = new Map((LIVE || []).map(c => [c.id, c])); for (const k in LVP) LVP[k].forEach(c => m.set(c.id, { ...c, code:k })); return [...m.values()].sort((a, b) => new Date(b.at) - new Date(a.at)); }
 function liveSplit(list, book){
-  const now = Date.now(), L = (list || []).filter(c => !book || c.book_id === book);
-  return { live: L.filter(c => c.status === "live" && now - new Date(c.starts_at) < 6 * 3600e3),
-           next: L.filter(c => c.status === "scheduled" && new Date(c.starts_at) > now - 3600e3).reverse(),
-           recs: L.filter(c => c.status === "ended" && c.recording) };
+  const now = Date.now(), L = (list || []).filter(c => !book || c.book === book);
+  return { live: L.filter(c => c.status === "live"), next: L.filter(c => c.status === "scheduled" && new Date(c.at) > now - 2 * 3600e3).reverse(), recs: L.filter(c => c.status === "ended" && c.rec > 0) };
 }
+const lvCode = k => `${k.slice(0, 4)} ${k.slice(4)}`, lvLen = s => s < 60 ? `${Math.round(s)} sec` : `${Math.round(s / 60)} min`;
 function classRow(c, mine){
-  const isLive = c.status === "live";
-  return `<div class="lc-row ${isLive ? "on" : ""}"><div style="flex:1;min-width:0">
-      <p class="lc-t">${isLive ? `<span class="live-dot" aria-hidden="true"></span><b>Live now</b> · ` : ""}${esc(c.book_title)}</p>
-      <p class="small muted" style="margin:2px 0 0">${esc(c.teacher)}${c.topic ? ` · ${esc(c.topic)}` : ""}${!isLive ? ` · ${when(c.starts_at)}` : ""}</p></div>
-    ${c.status === "ended" ? `<a class="btn small-btn ghost" href="${esc(c.recording)}" target="_blank" rel="noopener">Watch</a>${c.transcript ? `<a class="linkbtn small" href="${esc(c.transcript)}" target="_blank" rel="noopener" style="margin-left:6px">Transcript</a>` : ""}`
-      : `<a class="btn small-btn ${isLive ? "" : "ghost"}" href="${roomUrl(c)}" target="_blank" rel="noopener">${isLive ? "Join" : "Link"}</a>`}
-    ${mine ? `<div class="lc-own">${c.status === "scheduled" ? `<button class="linkbtn small" data-cset="${c.id}|live">Start now</button><button class="linkbtn small" data-cset="${c.id}|deleted">Cancel</button>` : ""}${c.status === "live" ? `<button class="linkbtn small" data-cset="${c.id}|ended">End class</button>` : ""}</div>` : ""}</div>`;
+  const on = c.status === "live", priv = c.kind === "private", sub = [mine ? "" : c.teacher, c.topic, on ? "" : when(c.at), c.status === "ended" && c.rec ? lvLen(c.rec) : ""].filter(Boolean);
+  const act = mine ? (c.status === "scheduled" ? `<button class="btn small-btn" data-lhost="${c.id}">Start</button>` : on ? `<button class="btn small-btn" data-lhost="${c.id}">Return</button>` : c.rec ? `<button class="btn small-btn ghost" data-lplay="${c.id}">Watch</button>` : "")
+    : on ? `<button class="btn small-btn" data-ljoin="${c.id}">Join</button>` : c.status === "ended" ? `<button class="btn small-btn ghost" data-lplay="${c.id}">Watch</button>` : "";
+  return `<div class="lc-row ${on ? "on" : ""}"><div class="lc-m"><p class="lc-t">${esc(c.title)}</p><p class="lc-s">${on ? `<span class="lc-on"><span class="live-dot" aria-hidden="true"></span>Live now</span>` : ""}${priv ? `<span>Private</span>` : mine ? `<span>Public</span>` : ""}${sub.map(x => `<span>${esc(x)}</span>`).join("")}</p></div>${act}
+    ${mine && (priv || !on) ? `<div class="lc-own">${priv ? `<button class="linkbtn small" data-lshare="${c.code}">Code ${lvCode(c.code)}</button>` : ""}${c.status === "scheduled" ? `<button class="linkbtn small" data-lcancel="${c.id}">Cancel Class</button>` : ""}${c.status === "ended" ? `<button class="linkbtn small" data-ldel="${c.id}">Delete</button>` : ""}</div>` : ""}</div>`;
 }
 function liveView(){
-  if (!LIVE) { loadLive().then(() => { if (view.name === "live") render(); }); return shell(`<p class="muted skl">Loading classes…</p>`); }
-  const book = view.book ? bookById(view.book) : null, { live, next, recs } = liveSplit(LIVE, view.book), T = S.teacher;
-  const mine = c => T && c.teacher === T.name;
-  const books = LIB().map(b => [b.id, b.title]).sort((a, b) => a[1].localeCompare(b[1]));
+  if (!LIVE || Date.now() - LVAT > 45000) { const first = !LIVE; LVAT = Date.now(); loadLive(true).then(() => { if (view.name === "live" && !document.querySelector(".lvr") && !/^(INPUT|SELECT)$/.test((document.activeElement || {}).tagName || "")) render(); }); if (first) return shell(`<p class="muted skl">Loading classes…</p>`); }
+  const book = view.book ? bookById(view.book) : null, { live, next, recs } = liveSplit(liveAll(), view.book), T = S.teacher && S.teacher.k ? S.teacher : null;
+  const books = LIB().map(b => [b.id, b.title]).sort((a, b) => a[1].localeCompare(b[1])), list = (t, L) => `<h2 class="sec-h" style="margin-top:24px">${t}</h2><div class="stack">${L.map(c => classRow(c)).join("")}</div>`;
+  const groups = []; (LVM || []).forEach(c => { if (c.code && !groups.some(g => g.code === c.code)) groups.push(c); });
   return shell(`<button class="back" data-go="${book ? "library" : "syllabus"}">${ICON.back} ${book ? "Library" : "Course"}</button>
-    <h1 style="margin-bottom:4px">Live classes${book ? `: ${esc(book.title)}` : ""}</h1>
-    <p class="small muted" style="margin:0 0 12px">Join a class live, or catch up on the recordings.</p>
-    ${LIVE_ERR ? `<div class="notice"><span>Live classes are being set up. Check back soon, in sha' Allah.</span></div>` : ""}
-    ${live.length ? `<p class="label">On now</p><div class="stack">${live.map(c => classRow(c, mine(c))).join("")}</div>` : ""}
-    <p class="label">Coming up</p>${next.length ? `<div class="stack">${next.map(c => classRow(c, mine(c))).join("")}</div>` : `<p class="small muted">No classes scheduled${book ? " for this book" : ""} yet.</p>`}
-    <p class="label">Recordings</p>${recs.length ? `<div class="stack">${recs.map(c => classRow(c, false)).join("")}</div>` : `<p class="small muted">Recordings appear here after each class.</p>`}
-    <details class="exbox" style="margin-top:12px"><summary><b>How joining works</b></summary><ul class="small" style="margin:8px 0 0;padding-left:18px;line-height:1.6">
-      <li>Tap <b>Join</b>. The class opens in Jitsi Meet, free, with no account needed. On a phone it opens the Jitsi app if you have it.</li>
-      <li>Keep your microphone off unless the teacher asks; use the chat for questions.</li><li>Brothers and sisters: follow the teacher's guidance on cameras.</li></ul></details>
-    <details class="exbox" style="margin-top:10px" ${T ? "open" : ""}><summary><b>For teachers</b></summary>
-      ${T ? `<p class="small" style="margin:8px 0">Signed in as <b>${esc(T.name)}</b>. <button class="linkbtn small" id="tout">Sign out</button></p>
-        <form id="cform" class="cform"><label class="small">Book<select id="cbook">${books.map(([id, t]) => `<option value="${id}" ${view.book === id ? "selected" : ""}>${esc(t)}</option>`).join("")}<option value="">Another book…</option></select></label>
-          <label class="small" id="cotherl" hidden>Book title<input id="cother" maxlength="120"></label>
-          <label class="small">What you'll cover (optional)<input id="ctopic" maxlength="200" placeholder="e.g. Book of Purity, chapter on wudu"></label>
-          <label class="small">When<input type="datetime-local" id="cwhen"></label>
-          <div class="btnrow"><button type="button" class="btn ghost" id="csched">Schedule</button><button type="button" class="btn" id="cnow">Go live now</button></div></form>
-        <p class="small muted" style="margin:8px 0 0">To keep a recording, in Jitsi tap ⋯ then <b>Start live stream</b> (to the madrasa's YouTube) or <b>Start recording</b>. After the class, send the recording to the admin: it is cleaned up (noise removed, volume levelled, silences trimmed), transcribed with chapters, and added here.</p>`
-      : `<p class="small" style="margin:8px 0">Teachers from the madrasa sign in with the teacher code they were given.</p>
-        <form id="tform" class="dsearch"><input id="tcode" type="password" autocomplete="off" placeholder="Teacher code" aria-label="Teacher code"><button class="btn small-btn">Sign in</button></form>`}</details>`);
+    <h1 style="margin-bottom:4px">Live Classes${book ? `: ${esc(book.title)}` : ""}</h1>
+    <p class="muted" style="margin:0 0 16px">Learn with a teacher live, or watch the recordings.</p>
+    ${LIVE_ERR ? `<div class="notice"><span>Live classes need the internet. Check your connection, then open this page again.</span></div>` : ""}
+    ${live.length ? list("On Now", live) : ""}
+    <h2 class="sec-h">Private Class</h2><form id="lvf" class="dsearch" style="margin-bottom:4px"><input id="lvcode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Code from your teacher" aria-label="Class code"><button class="btn small-btn">Open</button></form>
+    ${(S.lvc || []).filter(k => LVP[k]).map(k => `<div class="lc-k"><span>${esc(LVP[k][0].teacher)}, code ${lvCode(k)}</span><button class="linkbtn small" data-lforget="${k}">Leave</button></div>`).join("")}
+    ${next.length ? list("Coming Up", next) : live.length ? "" : `<h2 class="sec-h" style="margin-top:24px">Coming Up</h2><p class="muted" style="margin:0">No classes planned${book ? " for this book" : ""} yet.</p>`}
+    ${recs.length ? list("Recordings", recs) : ""}
+    <details class="exbox" style="margin-top:24px" id="lvt" ${T ? "open" : ""}><summary><b>For Teachers</b></summary>
+      ${T ? `<p class="small" style="margin:8px 0 12px">Signed in as <b>${esc(T.name)}</b>. <button class="linkbtn small" id="tout">Sign Out</button></p>
+        <form id="cform" class="cform"><div class="seg mini lc-seg" role="group" aria-label="Who can join">${[["public", "Public"], ["private", "Private"]].map(([k, t]) => `<button type="button" data-lk="${k}" class="${LVK === k ? "on" : ""}" aria-pressed="${LVK === k}">${t}</button>`).join("")}</div>
+          <p class="small muted" style="margin:0">${LVK === "public" ? "Everybody who uses the app can join and watch the recording." : "Only those with the class code can join and watch the recording."}</p>
+          ${LVK === "private" && groups.length ? `<label class="small">Class Code<select id="cgroup"><option value="">New code</option>${groups.map(g => `<option value="${g.code}">${lvCode(g.code)}, ${esc(g.title)}</option>`).join("")}</select></label>` : ""}
+          <label class="small">Book<select id="cbook"><option value="">No book, or another one</option>${books.map(([id, t]) => `<option value="${id}" ${view.book === id ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+          <label class="small" id="cotherl" ${view.book ? "hidden" : ""}>Name of the Class<input id="cother" maxlength="120"></label>
+          <label class="small">What You'll Cover (Optional)<input id="ctopic" maxlength="200"></label>
+          <label class="small">Later? Choose the Time<input type="datetime-local" id="cwhen"></label>
+          <div class="btnrow"><button type="button" class="btn ghost" id="csched">Plan It</button><button type="button" class="btn" id="cnow">Go Live</button></div></form>
+        ${LVM && LVM.length ? `<h2 class="sec-h" style="margin-top:24px">Your Classes</h2><div class="stack">${LVM.filter(c => c.status !== "ended" || c.rec).slice(0, 30).map(c => classRow(c, true)).join("")}</div>` : ""}`
+      : `<p class="small" style="margin:8px 0">Sign in with the teacher code from the madrasa.</p>
+        <form id="tform" class="dsearch"><input id="tcode" type="password" autocomplete="off" placeholder="Teacher code" aria-label="Teacher code"><button class="btn small-btn">Sign In</button></form>`}</details>`);
 }
 function bindLive(){
-  const tf = $("#tform"); if (tf) tf.onsubmit = async e => { e.preventDefault(); const code = $("#tcode").value.trim(); if (!code) return;
-    try { const name = await sbCall("teacher_login", { p_code:code }); S.teacher = { code, name }; save(); toast(`Welcome, ${name}`); render(); } catch(err){ toast(err.message); } };
-  const to = $("#tout"); if (to) to.onclick = () => { delete S.teacher; save(); render(); };
+  const again = async () => { await loadLive(true); if (view.name === "live") render(); }, find = id => (LVM || []).find(c => c.id === id) || liveAll().find(c => c.id === id), on = (q, f) => document.querySelectorAll(q).forEach(b => b.onclick = () => f(b)), T = S.teacher && S.teacher.k;
+  const room = async (k, c, x) => { try { const R = await lvRoom(); R[k]({ cls:c, code:c.code, dev:khDev(), call:sbCall, fn:lvFn, toast, done:again, ...x }); } catch(e){ toast(e.message); } };
+  const host = c => room("host", c, { teacher:T });
+  const f = $("#lvf"); if (f) f.onsubmit = async e => { e.preventDefault(); const k = $("#lvcode").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (!k) return $("#lvcode").focus(); if (k.length !== 8) return toast("A class code has eight letters and numbers.");
+    try { const r = await sbCall("lc_open", { p_code:k, p_device:khDev() }); if (r.err) return toast(r.err === "none" ? "No class has this code. Check it with your teacher." : "Too many tries today. Please come back tomorrow."); S.lvc = [k, ...(S.lvc || []).filter(x => x !== k)].slice(0, 12); save(); LVP[k] = r.list; $("#lvcode").blur(); render(); const c = r.list.find(x => x.status === "live"); if (c) room("watch", { ...c, code:k }, { name:S.lvn || S.name || "", named:n => { S.lvn = n; save(); } }); else toast("Class added"); } catch(err){ toast(err.message); } };
+  on("[data-lforget]", b => confirmBox("Leave this private class? You can come back with the code.", () => { S.lvc = (S.lvc || []).filter(x => x !== b.dataset.lforget); delete LVP[b.dataset.lforget]; save(); render(); }, "Leave", "Stay"));
+  on("[data-ljoin]", b => room("watch", find(b.dataset.ljoin), { name:S.lvn || S.name || "", named:n => { S.lvn = n; save(); } }));
+  on("[data-lplay]", b => room("play", find(b.dataset.lplay), (LVM || []).some(c => c.id === b.dataset.lplay) ? { teacher:T } : {}));
+  on("[data-lhost]", b => host(find(b.dataset.lhost)));
+  on("[data-lshare]", async b => { const k = b.dataset.lshare, url = `${location.origin}${location.pathname}#live=${k}`, text = `Join our private class in the Siddīq app. Code: ${lvCode(k)}`; try { if (navigator.share) return await navigator.share({ text, url }); await navigator.clipboard.writeText(`${text}\n${url}`); toast("Code and link copied"); } catch(e){ if (e.name !== "AbortError") toast(`Code: ${lvCode(k)}`); } });
+  on("[data-lcancel]", b => confirmBox("Cancel this class?", async () => { try { await sbCall("lc_act", { p_code:T, p_id:b.dataset.lcancel, p_act:"cancel" }); } catch(e){ toast(e.message); } again(); }, "Cancel Class", "Keep It"));
+  on("[data-ldel]", b => confirmBox("Delete this class and its recording? This can't be undone.", async () => { try { const r = await lvFn({ a:"del", id:b.dataset.ldel, teacher:T }); toast(r.ok ? "Deleted" : "That didn't work. Please try again."); } catch(e){ toast(e.message); } again(); }, "Delete", "Keep It"));
+  const tf = $("#tform"); if (tf) tf.onsubmit = async e => { e.preventDefault(); const k = $("#tcode").value.trim(); if (!k) return;
+    try { const r = await sbCall("lc_who", { p_code:k, p_device:khDev() }); if (r.err) return toast(r.err === "none" ? "That teacher code isn't right." : "Too many tries today. Please come back tomorrow."); S.teacher = { k, name:r.name }; save(); toast(`Welcome, ${r.name}`); again(); } catch(err){ toast(err.message); } };
+  const to = $("#tout"); if (to) to.onclick = () => { delete S.teacher; LVM = null; save(); render(); };
+  on("[data-lk]", b => { LVK = b.dataset.lk; render(); });
+  const cf = $("#cform"); if (cf) { if (view.book && !("cbook" in LVF)) LVF.cbook = view.book; cf.querySelectorAll("input,select").forEach(x => { if (LVF[x.id]) x.value = LVF[x.id]; x.addEventListener("input", () => LVF[x.id] = x.value); }); $("#cotherl").hidden = !!$("#cbook").value; }      // what is written stays when the page is drawn again
   const sel = $("#cbook"); if (sel) sel.onchange = () => { $("#cotherl").hidden = !!sel.value; };
-  const make = async live => { const T = S.teacher, id = sel.value, b = id ? bookById(id) : null, title = b ? b.title : $("#cother").value.trim(), w = $("#cwhen").value;
-    if (!title) return toast("Choose a book or type its title.");
-    if (!live && !w) return toast("Choose a date and time, or tap Go live now.");
-    try { await sbCall("class_create", { p_code:T.code, p_book_id:id || null, p_book_title:title, p_topic:$("#ctopic").value.trim() || null, p_starts_at:live ? null : new Date(w).toISOString(), p_live:live });
-      await loadLive(true); render(); toast(live ? "You're live. Tap Join to open the classroom." : "Class scheduled"); } catch(err){ toast(err.message); } };
+  const make = async live => { const b = sel.value ? bookById(sel.value) : null, title = b ? b.title : $("#cother").value.trim(), w = $("#cwhen").value, g = $("#cgroup");
+    if (!title) { toast("Choose a book, or write the name of the class."); return $("#cother").focus(); } if (!live && !w) { toast("Choose the day and time first."); return $("#cwhen").focus(); }
+    try { const r = await sbCall("lc_make", { p_code:T, p_kind:LVK, p_book:b ? b.id : null, p_title:title, p_topic:$("#ctopic").value.trim() || null, p_at:live ? null : new Date(w).toISOString(), p_group:g ? g.value : null });
+      if (r.err) return toast({ title:"Please write the name in other words.", when:"Choose a time that is still to come.", limit:"That's many classes for one day. Please come back tomorrow.", none:"Please sign in again with your teacher code." }[r.err] || "That didn't work. Please try again."); LVF = {}; await again(); if (live) host(find(r.id)); else toast(r.code ? `Planned. Code ${lvCode(r.code)}` : "Planned"); } catch(err){ toast(err.message); } };
   const cn = $("#cnow"); if (cn) cn.onclick = () => make(true); const cs = $("#csched"); if (cs) cs.onclick = () => make(false);
-  document.querySelectorAll("[data-cset]").forEach(b => b.onclick = () => { const [id, st] = b.dataset.cset.split("|");
-    const run = async () => { try { await sbCall("class_set", { p_code:S.teacher.code, p_id:id, p_status:st }); await loadLive(true); render(); } catch(err){ toast(err.message); } };
-    st === "live" ? run() : confirmBox(st === "ended" ? "End this class for everyone?" : "Cancel this class?", run, st === "ended" ? "End class" : "Cancel class", "Keep it"); });
 }
+// a link from the teacher opens the private class
+if (/^#live=[A-Za-z0-9]{8}$/.test(location.hash)) { const k = location.hash.slice(6).toUpperCase(); S.lvc = [k, ...(S.lvc || []).filter(x => x !== k)].slice(0, 12); save(); setTimeout(() => { try { history.replaceState(history.state, "", location.pathname); } catch(e){} go({ name:"live" }); }, 0); }
 // Small box on book and course pages
 function liveBox(bookId, label){
   const s = LIVE ? liveSplit(LIVE, bookId) : null, n = s ? s.live.length + s.next.length : 0;
@@ -13469,5 +13483,5 @@ else if (S.welcomed && !location.hash && !location.search) { const p = Object.va
   if (p) loadLearn().then(() => { if (view.name === "home" && !LS && !document.querySelector(".modal:not(.out)")) openLesson(p.id); }, () => {}); }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=19d3b13f22").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?g=2&v=6aa902e584").then(function(g){document.addEventListener("visibilitychange",function(){if(!document.hidden)g.update()});});var swr=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swr)return;swr=1;var on=document.querySelector(".player,.modal,dialog[open]");if(!on)location.reload();});</script></body>
 </html>
